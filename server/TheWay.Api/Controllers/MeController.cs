@@ -133,6 +133,21 @@ public class MeController : ControllerBase
     }
 
     // ──────────────────────────────────────────
+    // GET /api/me/reviews
+    // All of this GodChild's non-expired priest comments, newest first
+    // (the Father tab)
+    // ──────────────────────────────────────────
+    [HttpGet("reviews")]
+    public async Task<IActionResult> GetMyReviews()
+    {
+        var userId = GetUserId();
+        if (userId == null) return Unauthorized();
+
+        var reviews = await _reviewService.GetReviewsForChildAsync(userId.Value);
+        return Ok(reviews);
+    }
+
+    // ──────────────────────────────────────────
     // GET /api/me/reviews/pending
     // Priest comments this GodChild hasn't said "Amen" to yet (for the pop-up)
     // ──────────────────────────────────────────
