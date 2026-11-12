@@ -18,6 +18,26 @@ var jwtSettings = builder.Configuration
     .GetSection(JwtSettings.SectionName)
     .Get<JwtSettings>()!;
 
+// Secrets are NOT stored in appsettings.json (it is committed to git).
+// Production: environment variables, e.g. JwtSettings__Secret, ConnectionStrings__DefaultConnection.
+// Local dev:  dotnet user-secrets (stored in your home folder, outside the repo).
+// Fail fast with a clear message instead of starting half-configured.
+if (string.IsNullOrWhiteSpace(jwtSettings.Secret) || Encoding.UTF8.GetByteCount(jwtSettings.Secret) < 32)
+{
+    throw new InvalidOperationException(
+        "JwtSettings:Secret is missing or shorter than 32 bytes. Set the environment variable " +
+        "JwtSettings__Secret (production) or run: dotnet user-secrets set \"JwtSettings:Secret\" \"<value>\" (local).");
+}
+
+var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
+if (string.IsNullOrWhiteSpace(connectionString))
+{
+    throw new InvalidOperationException(
+        "ConnectionStrings:DefaultConnection is missing. Set the environment variable " +
+        "ConnectionStrings__DefaultConnection (production) or run: dotnet user-secrets set " +
+        "\"ConnectionStrings:DefaultConnection\" \"<value>\" (local).");
+}
+
 builder.Services.Configure<JwtSettings>(
     builder.Configuration.GetSection(JwtSettings.SectionName));
 
@@ -125,10 +145,10 @@ builder.Services.AddSwaggerGen(c =>
 
 
 // ──────────────────────────────────────────────
-// 5. TODO: Add DbContext (Task 1.2)
+// 5. DbContext (PostgreSQL)
 // ──────────────────────────────────────────────
 builder.Services.AddDbContext<AppDbContext>(options =>
-    options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));
+    options.UseNpgsql(connectionString));
 
 // ──────────────────────────────────────────────
 // 6. Register application services
@@ -175,13 +195,22 @@ using (var scope = app.Services.CreateScope())
 
     if (!await db.Users.AnyAsync(u => u.Email == "priest@theway.app"))
     {
+        // Only needed on the very first start against an empty database.
+        var seedPassword = app.Configuration["Seed:PriestPassword"];
+        if (string.IsNullOrWhiteSpace(seedPassword))
+        {
+            throw new InvalidOperationException(
+                "No priest account exists yet and Seed:PriestPassword is not set. Set the environment " +
+                "variable Seed__PriestPassword for the first start (the priest must change it on first login).");
+        }
+
         db.Users.Add(new User
         {
             Id = Guid.Parse("a1b2c3d4-e5f6-7890-abcd-ef1234567890"),
             FormalName = "Administrator",
             SpiritualName = "ቀሲስ",
             Email = "priest@theway.app",
-            PasswordHash = BCrypt.Net.BCrypt.HashPassword("ChangeMe!2026"),
+            PasswordHash = BCrypt.Net.BCrypt.HashPassword(seedPassword),
             Role = "Priest",
             MustChangePassword = true,
             IsActive = true,
