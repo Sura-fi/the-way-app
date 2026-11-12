@@ -51,6 +51,17 @@ public class AppDbContext : DbContext
 
             entity.Property(u => u.PhoneNumber)
                   .HasMaxLength(25);
+
+            // Defaults also fill in existing rows when the migration adds the columns.
+            entity.Property(u => u.TimeZone)
+                  .IsRequired()
+                  .HasMaxLength(64)
+                  .HasDefaultValue("Africa/Addis_Ababa");
+
+            entity.Property(u => u.Locale)
+                  .IsRequired()
+                  .HasMaxLength(5)
+                  .HasDefaultValue("am");
         });
 
         // ─────────────────────────────────────

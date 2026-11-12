@@ -14,6 +14,8 @@ public class User
     public bool IsActive { get; set; } = true;
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
     public DateTime? LastSeenAt { get; set; }        // last real-time connect/disconnect (null = never)
+    public string TimeZone { get; set; } = "Africa/Addis_Ababa"; // IANA id reported by the user's device
+    public string Locale { get; set; } = "am";       // "am" | "en" — language for notifications
 
 
      // Navigation properties — EF Core uses these to understand relationships

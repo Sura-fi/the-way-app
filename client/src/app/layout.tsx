@@ -5,6 +5,7 @@ import { AuthProvider } from "@/components/providers/AuthProvider";
 import { QuoteProvider } from "@/components/providers/QuoteProvider";
 import { OnlineStatusProvider } from "@/components/providers/OnlineStatusProvider";
 import { LocaleProvider } from "@/components/providers/LocaleProvider";
+import { PreferencesSync } from "@/components/providers/PreferencesSync";
 import "./globals.css";
 
 // ── Load Google Fonts ────────────────────────────
@@ -66,6 +67,7 @@ export default function RootLayout({
         <AuthProvider>
           <OnlineStatusProvider>
             <LocaleProvider>
+              <PreferencesSync />
               <QuoteProvider>{children}</QuoteProvider>
             </LocaleProvider>
           </OnlineStatusProvider>
