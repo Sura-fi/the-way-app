@@ -168,7 +168,9 @@
       "priest_reviewed": "Priest Reviewed ✓",
       "father_comments": "Comments from Father",
       "amen": "Amen",
-      "amen_failed": "Couldn't send. Check your connection."
+      "amen_failed": "Couldn't send. Check your connection.",
+      "clear_week_confirm": "Clear all your activity logs for Week {week}? Father's comments will be kept.",
+      "clear_week_failed": "Failed to clear the week."
     },
     "notify": {
       "comment_one": "You received a comment from {name}",

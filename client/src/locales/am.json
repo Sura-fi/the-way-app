@@ -168,7 +168,9 @@
       "priest_reviewed": "ቅሲስ አይተውታል ✓",
       "father_comments": "የአባት አስተያየቶች",
       "amen": "አሜን",
-      "amen_failed": "መላክ አልተቻለም። ግንኙነትዎን ያረጋግጡ።"
+      "amen_failed": "መላክ አልተቻለም። ግንኙነትዎን ያረጋግጡ።",
+      "clear_week_confirm": "የሳምንት {week} የእንቅስቃሴ መዝገቦችዎን በሙሉ ማጥፋት ይፈልጋሉ? የአባ አስተያየቶች አይጠፉም።",
+      "clear_week_failed": "ሳምንቱን ማጥፋት አልተቻለም።"
     },
     "notify": {
       "comment_one": "ከ{name} አስተያየት ደርሶዎታል",

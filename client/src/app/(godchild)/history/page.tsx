@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useEffect, useState } from "react";
+import { Suspense, useCallback, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { useLocale } from "@/components/providers/LocaleProvider";
 import { apiFetch } from "@/lib/api";
@@ -14,48 +14,8 @@ import {
   formatReviewDate,
   markReviewsNotified,
 } from "@/lib/reviews";
-
-interface WeekSummary {
-  daysWithActivity: number;
-  totalActivities: number;
-  completionRate: number;
-  strongestAreas: string[];
-  weakestAreas: string[];
-}
-
-interface WeekHistoryItem {
-  weekNumber: number;
-  weekStart: string;
-  weekEnd: string;
-  isCurrentWeek: boolean;
-  isComplete: boolean;
-  daysWithActivity: number;
-  completionRate: number;
-  reviewCount: number;
-}
-
-interface DailyLog {
-  id: string;
-  logDate: string;
-  prayer: string[];
-  bibleReading: string[];
-  spiritualBooks: string[];
-  goodDeeds: string[];
-  avoidingEvil: string[];
-  updatedAt: string;
-}
-
-interface WeekLogsResponse {
-  weekNumber: number;
-  weekStart: string;
-  weekEnd: string;
-  isCurrentWeek: boolean;
-  isComplete: boolean;
-  logs: (DailyLog | null)[];
-  summary: WeekSummary;
-  hasReview: boolean;
-  reviews: ReviewResponse[];
-}
+import { ACTIVITIES } from "@/lib/activities";
+import type { DailyLog, WeekHistoryItem, WeekLogsResponse } from "@/lib/types";
 
 function WeekDetail({
   weekNumber,
@@ -138,13 +98,7 @@ function WeekDetail({
 
   // Compute Strongest / Needs Focus locally so never-done activities
   // correctly surface as "Needs Focus" (god-child view only).
-  const CATEGORY_LABELS: { key: keyof DailyLog; labelKey: string }[] = [
-    { key: "prayer", labelKey: "today.prayer" },
-    { key: "bibleReading", labelKey: "today.bible_reading" },
-    { key: "spiritualBooks", labelKey: "today.spiritual_books" },
-    { key: "goodDeeds", labelKey: "today.good_deeds" },
-    { key: "avoidingEvil", labelKey: "today.avoiding_evil" },
-  ];
+  const CATEGORY_LABELS = ACTIVITIES;
 
   const counts = CATEGORY_LABELS.map((c) => ({
     label: t(c.labelKey),
@@ -286,20 +240,22 @@ function HistoryContent() {
   const [loading, setLoading] = useState(true);
   const [expandedWeek, setExpandedWeek] = useState<number | null>(null);
   const [isDeleting, setIsDeleting] = useState(false);
+  const { t } = useLocale();
+
+  const loadWeeks = useCallback(async () => {
+    try {
+      const data = await apiFetch<WeekHistoryItem[]>("/api/me/weeks");
+      // Show newest first
+      setWeeks(data.sort((a, b) => b.weekNumber - a.weekNumber));
+    } catch {
+      // Silent fail
+    }
+    setLoading(false);
+  }, []);
 
   useEffect(() => {
-    async function loadWeeks() {
-      try {
-        const data = await apiFetch<WeekHistoryItem[]>("/api/me/weeks");
-        // Show newest first
-        setWeeks(data.sort((a, b) => b.weekNumber - a.weekNumber));
-      } catch {
-        // Silent fail
-      }
-      setLoading(false);
-    }
     loadWeeks();
-  }, []);
+  }, [loadWeeks]);
 
   // Open the week linked from a comment pop-up (also when already on this page)
   useEffect(() => {
@@ -307,15 +263,17 @@ function HistoryContent() {
   }, [focusWeek, focusReviewId]);
 
   const handleClearWeek = async (weekNumber: number) => {
-    if (!confirm(`Are you sure you want to clear all logs and reviews for Week ${weekNumber}?`)) return;
+    if (!confirm(t("history.clear_week_confirm").replace("{week}", String(weekNumber)))) return;
 
     setIsDeleting(true);
     try {
       await apiFetch(`/api/me/weeks/${weekNumber}`, { method: "DELETE" });
-      setWeeks(weeks.filter(w => w.weekNumber !== weekNumber));
+      // Reload instead of removing the week: Father's comments are kept,
+      // so the week can still have something to show.
       setExpandedWeek(null);
+      await loadWeeks();
     } catch {
-      alert("Failed to clear week.");
+      alert(t("history.clear_week_failed"));
     }
     setIsDeleting(false);
   };

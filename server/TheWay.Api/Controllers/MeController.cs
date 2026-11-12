@@ -64,7 +64,7 @@ public class MeController : ControllerBase
         var userId = GetUserId();
         if (userId == null) return Unauthorized();
 
-        var success = await _userService.DeleteWeekDataAsync(userId.Value, weekNumber);
+        var success = await _userService.DeleteWeekDataAsync(userId.Value, weekNumber, includeReviews: false);
 
         if (!success)
             return NotFound(new { message = "Week not found or cannot be deleted." });

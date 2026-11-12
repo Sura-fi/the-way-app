@@ -96,7 +96,7 @@ public class UsersController : ControllerBase
     [HttpDelete("{id}/weeks/{weekNumber}")]
     public async Task<IActionResult> DeleteWeekData(Guid id, int weekNumber)
     {
-        var success = await _userService.DeleteWeekDataAsync(id, weekNumber);
+        var success = await _userService.DeleteWeekDataAsync(id, weekNumber, includeReviews: true);
 
         if (!success)
             return NotFound(new { message = "Week not found or cannot be deleted." });

@@ -386,9 +386,11 @@ public class UserService
     }
 
     // ──────────────────────────────────────────
-    // DELETE WEEK — Delete logs + reviews for a week
+    // DELETE WEEK — Delete a completed week's logs (and, for the priest, his reviews)
     // ──────────────────────────────────────────
-    public async Task<bool> DeleteWeekDataAsync(Guid userId, int weekNumber)
+    // includeReviews: only the priest may remove his own comments. When a god
+    // child clears a week, Father's comments (and their replies) are kept.
+    public async Task<bool> DeleteWeekDataAsync(Guid userId, int weekNumber, bool includeReviews)
     {
         var user = await _db.Users
             .AsNoTracking()
@@ -411,7 +413,9 @@ public class UserService
             .Where(d => d.UserId == userId && d.LogDate >= weekStart && d.LogDate <= weekEnd)
             .ExecuteDeleteAsync();
 
-        // Delete reviews for this week
+        if (!includeReviews) return true;
+
+        // Delete reviews for this week (priest only)
         var weekStartDt = weekStart.ToDateTime(TimeOnly.MinValue, DateTimeKind.Utc);
         var weekEndDt = weekEnd.ToDateTime(TimeOnly.MaxValue, DateTimeKind.Utc);
         await _db.PriestReviews
