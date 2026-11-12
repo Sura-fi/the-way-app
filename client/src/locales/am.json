@@ -10,7 +10,15 @@
       "logout_confirm_title": "ያልተቀመጠ እንቅስቃሴ",
       "logout_confirm_body": "ገና ወደ አገልጋዩ ያልተቀመጠ እንቅስቃሴ አለዎት። ከመውጣትዎ በፊት ኢንተርኔት ያገናኙ፣ አለበለዚያ ይጠፋል።",
       "logout_stay": "ቆይ እና ኋላ አስተካክል",
-      "logout_discard": "ውጣ እና ጣል"
+      "logout_discard": "ውጣ እና ጣል",
+      "tab_bible": "መጽሐፍ ቅዱስ",
+      "tab_confession": "ንስሐ",
+      "tab_father": "አባ",
+      "tab_me": "እኔ",
+      "account": "መለያ",
+      "language": "ቋንቋ",
+      "menu": "ማውጫ",
+      "version": "ስሪት {version}"
     },
     "auth": {
       "sign_in": "ግባ",
@@ -151,7 +159,13 @@
       "needs_review": "ግምገማ ያስፈልጋል",
       "day7_summary_ready": "የሳምንት ማጠቃለያ ለግምገማ ዝግጁ ነው",
       "day7_summary_soon": "የሳምንት ማጠቃለያ በቀን 7 ይከፈታል",
-      "needs_review_section": "ግምገማ ያስፈልጋል"
+      "needs_review_section": "ግምገማ ያስፈልጋል",
+      "nav_schedule": "መርሐ ግብር",
+      "nav_urgent": "አስቸኳይ",
+      "schedule_soon": "የሚገኙበትን ጊዜ ያስቀምጡ፣ ቀጠሮ የያዙትንም ይመልከቱ። በቅርቡ ይመጣል።",
+      "urgent_soon": "ከንስሐ ልጆችዎ የሚመጡ አስቸኳይ መልእክቶች እዚህ ይታያሉ። በቅርቡ ይመጣል።",
+      "review_queue_empty": "ለግምገማ የሚጠብቅ የሳምንት ማጠቃለያ የለም።",
+      "see_all_children": "ሁሉንም የንስሐ ልጆች ይመልከቱ"
     },
     "profile": {
       "total_days": "አጠቃላይ ቀናት",
@@ -219,7 +233,32 @@
         ]
       }
     },
+    "father": {
+      "title": "የንስሐ አባቴ",
+      "call": "ደውል",
+      "no_comments": "እስካሁን ከአባ አስተያየት የለም።",
+      "week": "ሳምንት {week}",
+      "appointments_title": "ቀጠሮ",
+      "appointments_soon": "ከአባ ጋር ለመገናኘት ቀጠሮ ይያዙ። በቅርቡ ይመጣል።",
+      "urgent_title": "አስቸኳይ መልእክት",
+      "urgent_soon": "በጣም ሲያስፈልግዎ አባን በፍጥነት ያግኙ። በቅርቡ ይመጣል።",
+      "see_comments": "የአባን አስተያየቶች ይመልከቱ"
+    },
+    "me": {
+      "history_title": "የሳምንት ታሪክ",
+      "history_desc": "ሳምንታትዎ፣ እድገትዎ እና ማጠቃለያዎች"
+    },
+    "bible": {
+      "title": "የመጽሐፍ ቅዱስ ንባብ ዕቅድ",
+      "soon": "መጽሐፍ ቅዱስን በአንድ ዓመት ውስጥ በየቀኑ በክፍል ያንብቡ። በቅርቡ ይመጣል።"
+    },
+    "confession": {
+      "title": "የንስሐ ዝግጅት",
+      "soon": "ለንስሐ ደረጃ በደረጃ ይዘጋጁ። ሁሉም በስልክዎ ላይ ብቻ ይቀመጣል። በቅርቡ ይመጣል።"
+    },
     "common": {
-      "and": "እና"
+      "and": "እና",
+      "coming_soon": "በቅርቡ",
+      "load_failed": "መጫን አልተቻለም። ግንኙነትዎን ያረጋግጡ።"
     }
   }

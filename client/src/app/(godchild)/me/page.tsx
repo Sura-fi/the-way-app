@@ -1,15 +1,17 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { useAuth } from "@/components/providers/AuthProvider";
 import { useLocale } from "@/components/providers/LocaleProvider";
 import { useOnline } from "@/components/providers/OnlineStatusProvider";
 import { db } from "@/lib/db";
 import { apiFetch } from "@/lib/api";
-import { Flame, BookOpen, CalendarDays, Phone, Edit3, Check, X, CloudOff } from "lucide-react";
+import { Flame, BookOpen, CalendarDays, Phone, Edit3, Check, X, CloudOff, History, ChevronRight } from "lucide-react";
+import { Card, CardContent } from "@/components/ui/card";
 import type { LocalDailyLog } from "@/lib/db";
-import NoteSection from "@/components/ui/NoteSection";
-import { AvatarUploader } from "@/components/ui/AvatarUploader";
+import NoteSection from "@/components/app/NoteSection";
+import { AvatarUploader } from "@/components/app/AvatarUploader";
 import en from "@/locales/en.json";
 import am from "@/locales/am.json";
 import { PHONE_REGEX } from "@/lib/validation";
@@ -243,6 +245,22 @@ export default function ProfilePage() {
           <span>{t("today.offline_data")}</span>
         </div>
       )}
+
+      {/* Weekly history (moved here from its own tab) */}
+      <Link href="/me/history" className="block rounded-xl focus-visible:ring-2 focus-visible:ring-ring">
+        <Card className="transition-shadow hover:shadow-md">
+          <CardContent className="flex items-center gap-4 p-4">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary/15 text-primary">
+              <History className="h-5 w-5" />
+            </span>
+            <div className="min-w-0 flex-1">
+              <p className="font-ethiopic font-bold leading-snug">{t("me.history_title")}</p>
+              <p className="text-sm text-muted-foreground">{t("me.history_desc")}</p>
+            </div>
+            <ChevronRight className="h-5 w-5 text-muted-foreground" />
+          </CardContent>
+        </Card>
+      </Link>
 
       {/* Phone Number */}
       <div className="sacred-card">

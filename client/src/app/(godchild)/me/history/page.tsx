@@ -1,45 +1,32 @@
 "use client";
 
 import { Suspense, useCallback, useEffect, useState } from "react";
+import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useLocale } from "@/components/providers/LocaleProvider";
 import { apiFetch } from "@/lib/api";
 import { motion, AnimatePresence } from "framer-motion";
-import { History, ChevronDown, ChevronUp, Trash2, Target, CalendarDays, CheckCircle2, MessageSquare, Clock, Cross } from "lucide-react";
-import ProgressGraph from "@/components/ui/ProgressGraph";
-import {
-  ReviewResponse,
-  getDaysRemaining,
-  getExpiryStyle,
-  formatReviewDate,
-  markReviewsNotified,
-} from "@/lib/reviews";
+import { ArrowLeft, ChevronDown, ChevronRight, ChevronUp, Trash2, Target, CalendarDays, CheckCircle2, MessageSquare } from "lucide-react";
+import ProgressGraph from "@/components/app/ProgressGraph";
 import { ACTIVITIES } from "@/lib/activities";
 import type { DailyLog, WeekHistoryItem, WeekLogsResponse } from "@/lib/types";
 
 function WeekDetail({
   weekNumber,
-  focusReviewId,
   onClear,
 }: {
   weekNumber: number;
-  focusReviewId: string | null;
   onClear: () => void;
 }) {
   const { t } = useLocale();
   const [data, setData] = useState<WeekLogsResponse | null>(null);
   const [loading, setLoading] = useState(true);
-  const [reviews, setReviews] = useState<ReviewResponse[]>([]);
-  const [amenBusy, setAmenBusy] = useState<string | null>(null);
-  const [amenError, setAmenError] = useState<string | null>(null);
-  const [highlightId, setHighlightId] = useState<string | null>(null);
 
   useEffect(() => {
     async function fetchWeek() {
       try {
         const result = await apiFetch<WeekLogsResponse>(`/api/me/weeks/${weekNumber}`);
         setData(result);
-        setReviews(result.reviews ?? []);
       } catch {
         // Silent fail
       }
@@ -47,37 +34,6 @@ function WeekDetail({
     }
     fetchWeek();
   }, [weekNumber]);
-
-  // Scroll to (and briefly highlight) the comment opened from the pop-up
-  useEffect(() => {
-    if (!focusReviewId || !data) return;
-    const scrollTimer = setTimeout(() => {
-      document
-        .getElementById(`review-${focusReviewId}`)
-        ?.scrollIntoView({ behavior: "smooth", block: "center" });
-      setHighlightId(focusReviewId);
-    }, 350); // let the expand animation settle first
-    const clearTimer = setTimeout(() => setHighlightId(null), 3000);
-    return () => {
-      clearTimeout(scrollTimer);
-      clearTimeout(clearTimer);
-    };
-  }, [focusReviewId, data]);
-
-  const handleAmen = async (reviewId: string) => {
-    setAmenBusy(reviewId);
-    setAmenError(null);
-    try {
-      const updated = await apiFetch<ReviewResponse>(`/api/me/reviews/${reviewId}/acknowledge`, {
-        method: "POST",
-      });
-      setReviews((rs) => rs.map((r) => (r.id === reviewId ? updated : r)));
-      markReviewsNotified([reviewId]);
-    } catch {
-      setAmenError(reviewId);
-    }
-    setAmenBusy(null);
-  };
 
   if (loading) return <div className="p-4 flex justify-center"><div className="w-6 h-6 border-2 border-gold-muted border-t-transparent rounded-full animate-spin" /></div>;
   if (!data) return <div className="p-4 text-center text-umber-soft text-sm">Failed to load week details.</div>;
@@ -143,60 +99,18 @@ function WeekDetail({
         </div>
       )}
 
-      {/* Priest comments written during this week */}
-      {reviews.length > 0 && (
-        <div className="space-y-3">
-          <div className="flex items-center gap-2">
-            <MessageSquare className="w-4 h-4 text-gold-muted" />
-            <h4 className="font-bold text-sm text-umber-deep">{t("history.father_comments")}</h4>
-          </div>
-          {reviews.map((review) => {
-            const daysLeft = getDaysRemaining(review.expiresAt);
-            const expiryStyle = getExpiryStyle(daysLeft);
-
-            return (
-              <div
-                key={review.id}
-                id={`review-${review.id}`}
-                className={`bg-white/60 rounded-xl border border-parchment-dark/10 border-l-4 ${expiryStyle.border} p-4 space-y-3 transition-shadow duration-500 ${
-                  highlightId === review.id ? "ring-2 ring-gold-muted shadow-lg" : ""
-                }`}
-              >
-                <div className="flex justify-between items-start gap-2">
-                  <p className="text-sm font-medium text-umber-deep">{review.priestName}</p>
-                  <span className={`text-[11px] px-2 py-0.5 rounded-full flex items-center gap-1 shrink-0 ${expiryStyle.badge}`}>
-                    <Clock className="w-3 h-3" />
-                    {daysLeft} {t("priest.days_remaining")}
-                  </span>
-                </div>
-
-                <p className="text-sm text-umber-deep whitespace-pre-wrap">{review.content}</p>
-
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs text-umber-soft">{formatReviewDate(review.createdAt)}</span>
-                  {review.acknowledgedAt ? (
-                    <span className="flex items-center gap-1 text-xs px-2.5 py-1 rounded-full bg-sage/10 text-sage font-medium">
-                      <CheckCircle2 className="w-3 h-3" />
-                      {t("history.amen")} · {formatReviewDate(review.acknowledgedAt)}
-                    </span>
-                  ) : (
-                    <button
-                      onClick={() => handleAmen(review.id)}
-                      disabled={amenBusy === review.id}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-sage/15 text-sage text-sm font-medium font-ethiopic hover:bg-sage/25 disabled:opacity-50 transition-colors"
-                    >
-                      <Cross className="w-4 h-4" strokeWidth={2.25} />
-                      {t("history.amen")}
-                    </button>
-                  )}
-                </div>
-                {amenError === review.id && (
-                  <p className="text-xs text-warm-red">{t("history.amen_failed")}</p>
-                )}
-              </div>
-            );
-          })}
-        </div>
+      {/* Father's comments now live on the Father tab; link there instead */}
+      {(data.reviews?.length ?? 0) > 0 && (
+        <Link
+          href="/father"
+          className="flex items-center justify-between gap-2 rounded-lg border border-parchment-dark/20 bg-white/60 p-3 text-sm font-medium text-umber-deep transition-colors hover:bg-white"
+        >
+          <span className="flex items-center gap-2">
+            <MessageSquare className="h-4 w-4 text-gold-muted" />
+            {t("father.see_comments")} ({data.reviews.length})
+          </span>
+          <ChevronRight className="h-4 w-4 text-umber-soft" />
+        </Link>
       )}
 
       {!data.isCurrentWeek && (
@@ -233,8 +147,8 @@ export default function HistoryPage() {
 
 function HistoryContent() {
   const searchParams = useSearchParams();
+  // ?week=N opens that week (old /history?week=N links redirect here)
   const focusWeek = Number(searchParams.get("week")) || null;
-  const focusReviewId = searchParams.get("review");
 
   const [weeks, setWeeks] = useState<WeekHistoryItem[]>([]);
   const [loading, setLoading] = useState(true);
@@ -257,10 +171,10 @@ function HistoryContent() {
     loadWeeks();
   }, [loadWeeks]);
 
-  // Open the week linked from a comment pop-up (also when already on this page)
+  // Open the linked week (also when already on this page)
   useEffect(() => {
     if (focusWeek) setExpandedWeek(focusWeek);
-  }, [focusWeek, focusReviewId]);
+  }, [focusWeek]);
 
   const handleClearWeek = async (weekNumber: number) => {
     if (!confirm(t("history.clear_week_confirm").replace("{week}", String(weekNumber)))) return;
@@ -285,9 +199,15 @@ function HistoryContent() {
   return (
     <div className="space-y-5 pb-10">
       <div className="flex items-center gap-2 mb-6">
-        <History className="w-6 h-6 text-gold-muted" />
+        <Link
+          href="/me"
+          aria-label={t("nav.tab_me")}
+          className="-ml-2 rounded-lg p-2 text-umber-soft transition-colors hover:bg-gold-muted/10 hover:text-umber-deep"
+        >
+          <ArrowLeft className="h-5 w-5" />
+        </Link>
         <h1 className="text-2xl font-bold font-ethiopic text-umber-deep">
-          My Journey
+          {t("me.history_title")}
         </h1>
       </div>
 
@@ -347,7 +267,6 @@ function HistoryContent() {
                     >
                       <WeekDetail
                         weekNumber={week.weekNumber}
-                        focusReviewId={week.weekNumber === focusWeek ? focusReviewId : null}
                         onClear={() => handleClearWeek(week.weekNumber)}
                       />
                     </motion.div>

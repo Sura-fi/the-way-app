@@ -10,7 +10,15 @@
       "logout_confirm_title": "Unsaved activity",
       "logout_confirm_body": "You have activity that hasn't been saved to the server yet. Connect to the internet before logging out, or it will be lost.",
       "logout_stay": "Stay & sync later",
-      "logout_discard": "Log out & discard"
+      "logout_discard": "Log out & discard",
+      "tab_bible": "Bible",
+      "tab_confession": "Confession",
+      "tab_father": "Father",
+      "tab_me": "Me",
+      "account": "Account",
+      "language": "Language",
+      "menu": "Menu",
+      "version": "Version {version}"
     },
     "auth": {
       "sign_in": "Sign In",
@@ -151,7 +159,13 @@
       "needs_review": "Needs Review",
       "day7_summary_ready": "Week summary is ready for review",
       "day7_summary_soon": "Week summary unlocks on Day 7",
-      "needs_review_section": "Needs Review"
+      "needs_review_section": "Needs Review",
+      "nav_schedule": "Schedule",
+      "nav_urgent": "Urgent",
+      "schedule_soon": "Set when you're available and see who has booked. Coming soon.",
+      "urgent_soon": "Urgent messages from your god children will appear here. Coming soon.",
+      "review_queue_empty": "No week summaries are waiting for your review.",
+      "see_all_children": "See all god children"
     },
     "profile": {
       "total_days": "Total Days",
@@ -219,7 +233,32 @@
         ]
       }
     },
+    "father": {
+      "title": "My Father",
+      "call": "Call",
+      "no_comments": "No comments from Father yet.",
+      "week": "Week {week}",
+      "appointments_title": "Appointments",
+      "appointments_soon": "Book a time to meet Father. Coming soon.",
+      "urgent_title": "Urgent message",
+      "urgent_soon": "Reach Father quickly when you really need him. Coming soon.",
+      "see_comments": "See Father's comments"
+    },
+    "me": {
+      "history_title": "Weekly history",
+      "history_desc": "Your weeks, progress and summaries"
+    },
+    "bible": {
+      "title": "Bible reading plan",
+      "soon": "Read the whole Bible in one year, a portion every day. Coming soon."
+    },
+    "confession": {
+      "title": "Confession planner",
+      "soon": "Prepare for confession step by step. Everything stays on your phone. Coming soon."
+    },
     "common": {
-      "and": "and"
+      "and": "and",
+      "coming_soon": "Coming soon",
+      "load_failed": "Couldn't load. Check your connection."
     }
   }

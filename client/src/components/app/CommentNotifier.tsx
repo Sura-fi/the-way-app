@@ -11,7 +11,7 @@ import { ReviewResponse, getNotifiedReviewIds, markReviewsNotified } from "@/lib
 
 /**
  * In-app pop-up for the God Child: "You received a comment from …".
- * Tapping it opens the week the comment belongs to on the History tab.
+ * Tapping it opens the comment on the Father tab.
  */
 export default function CommentNotifier() {
   const { t } = useLocale();
@@ -45,7 +45,7 @@ export default function CommentNotifier() {
   const open = () => {
     if (!newest) return;
     dismiss();
-    router.push(`/history?week=${newest.weekNumber}&review=${newest.id}`);
+    router.push(`/father?review=${newest.id}`);
   };
 
   const title = !newest

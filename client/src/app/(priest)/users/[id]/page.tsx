@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { useLocale } from "@/components/providers/LocaleProvider";
 import { apiFetch } from "@/lib/api";
-import { Avatar } from "@/components/ui/Avatar"; 
+import { Avatar } from "@/components/app/Avatar"; 
 import en from "@/locales/en.json";
 import {
   ArrowLeft,
@@ -20,10 +20,10 @@ import {
   Mail,
   Phone
 } from "lucide-react";
-import ReviewSection from "@/components/ui/ReviewSection";
+import ReviewSection from "@/components/app/ReviewSection";
 import { useHubEvent } from "@/components/providers/QuoteProvider";
-import { PresenceIndicator, PresenceChange } from "@/components/ui/PresenceIndicator";
-import ProgressGraph from "@/components/ui/ProgressGraph";
+import { PresenceIndicator, PresenceChange } from "@/components/app/PresenceIndicator";
+import ProgressGraph from "@/components/app/ProgressGraph";
 import { parseLocalDate, toLocalYmd, todayYmd } from "@/lib/dates";
 import type { DailyLog, WeekLogsResponse } from "@/lib/types";
 
@@ -150,7 +150,7 @@ export default function PriestUserDetailPage() {
     setIsDeleting(true);
     try {
       await apiFetch(`/api/users/${userId}`, { method: "DELETE" });
-      router.replace("/dashboard");
+      router.replace("/children");
     } catch {
       // Handle error silently
     }
@@ -219,7 +219,7 @@ export default function PriestUserDetailPage() {
         <div className="flex flex-col gap-4">
           <div className="flex items-center justify-between">
             <button
-              onClick={() => router.push("/dashboard")}
+              onClick={() => router.push("/children")}
               className="p-1.5 text-umber-soft hover:text-umber-deep hover:bg-gold-muted/10 rounded-xl transition-colors"
             >
               <ArrowLeft className="w-5 h-5" />

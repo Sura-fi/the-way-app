@@ -2,9 +2,9 @@
 
 import { useState, useMemo } from "react";
 import { motion } from "framer-motion";
-import QuoteCallout from "@/components/ui/QuoteCallout";
-import ActivityCard from "@/components/ui/ActivityCard";
-import ActivityCalendar from "@/components/ui/ActivityCalendar";
+import QuoteCallout from "@/components/app/QuoteCallout";
+import ActivityCard from "@/components/app/ActivityCard";
+import ActivityCalendar from "@/components/app/ActivityCalendar";
 import { useChecklist, ToggleKey } from "@/hooks/useChecklist";
 import { ACTIVITIES as ACTIVITY_DEFINITIONS } from "@/lib/activities";
 import { useOnline } from "@/components/providers/OnlineStatusProvider";

@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import { ReactNode } from "react";
-import { Logo } from "@/components/ui/Logo";
+import { Logo } from "@/components/app/Logo";
 
 /**
  * Shared layout for /login and /register pages.

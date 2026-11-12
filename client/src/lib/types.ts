@@ -12,6 +12,31 @@ export interface ChecklistResponse extends ActivitySelections {
 /** A saved day as shown in history/detail screens. */
 export type DailyLog = ChecklistResponse;
 
+/** Server: GET /api/me/priest — the god child's Father. */
+export interface PriestInfo {
+  id: string;
+  formalName: string;
+  spiritualName: string;
+  phoneNumber: string;
+  profilePictureUrl?: string | null;
+  isOnline: boolean;
+  lastSeenAt: string | null;
+}
+
+/** Server: GET /api/users — one god child in the priest's list. */
+export interface UserSummary {
+  id: string;
+  formalName: string;
+  spiritualName: string;
+  email: string;
+  isActive: boolean;
+  createdAt: string;
+  currentDayInWeek: number;
+  currentWeekNumber: number;
+  isOnline: boolean;
+  lastSeenAt: string | null;
+}
+
 /** Server: WeekSummary */
 export interface WeekSummary {
   daysWithActivity: number;

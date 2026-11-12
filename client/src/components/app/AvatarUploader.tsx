@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 import { Camera } from "lucide-react";
 import { fileToAvatarDataUrl } from "@/lib/image";
-import { Avatar } from "@/components/ui/Avatar";
+import { Avatar } from "@/components/app/Avatar";
 
 
 
