@@ -42,7 +42,9 @@ export async function apiFetch<T>(
 
   // 4. If the response is not OK, throw an error with the server message
   if (!response.ok) {
-    // 401 + we thought we were logged in → stale session
+    // 401 + we thought we were logged in → stale session.
+    // Only the session is cleared here, NOT the local data: unsynced offline logs
+    // survive, and login decides (by owner) whether to keep or wipe them.
     if (response.status === 401 && typeof window !== "undefined") {
       const storedUser = localStorage.getItem("theway_user");
       if (storedUser) {

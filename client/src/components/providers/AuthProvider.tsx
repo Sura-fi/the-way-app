@@ -9,7 +9,8 @@ import {
   ReactNode,
 } from "react";
 import { useRouter } from "next/navigation";
-import { AuthUser, saveAuth, getStoredUser, clearAuth, isTokenExpired, validateTokenWithServer } from "@/lib/auth";
+import { AuthUser, saveAuth, getStoredUser, clearAuth, isTokenExpired, validateTokenWithServer, getUserIdFromToken } from "@/lib/auth";
+import { clearLocalData, prepareLocalDataFor } from "@/lib/localData";
 import { apiFetch } from "@/lib/api";
 import { db } from "@/lib/db";
 import { syncPendingLogs } from "@/lib/sync";
@@ -87,12 +88,18 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         body: JSON.stringify(data),
       });
 
-      // Drop any offline cache left by a previous identity on this device
-      // so the new user never inherits another account's local logs.
-      await db.dailyLogs.clear();
+      // Keep this phone's local data only if it belongs to the same person
+      // (e.g. they were logged out by an expired session); otherwise wipe it so
+      // nobody inherits another account's data.
+      await prepareLocalDataFor(getUserIdFromToken(response.token));
 
       saveAuth(response);
       setUser(response);
+
+      // Upload anything that was still waiting from before the session ended.
+      if (typeof navigator !== "undefined" && navigator.onLine) {
+        void syncPendingLogs();
+      }
 
       // Redirect based on role and password status
       if (response.mustChangePassword) {
@@ -114,8 +121,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         body: JSON.stringify(data),
       });
 
-      // Fresh identity — never inherit a prior account's local logs.
-      await db.dailyLogs.clear();
+      // Fresh identity: a new account id never matches, so this always wipes.
+      await prepareLocalDataFor(getUserIdFromToken(response.token));
 
       saveAuth(response);
       setUser(response);
@@ -152,12 +159,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         if (!proceed) return; // stay logged in, cache intact
       }
 
-      // 3. Safe to clear the per-device offline cache so the next account on this
-      //    device can't read or sync this user's logs.
-      await db.dailyLogs.clear();
-      await db.cachedQuote.clear();
-
-      clearAuth();
+      // 3. Erase everything personal on this device (all local tables, caches
+      //    and the session) so the next person can't read or sync it.
+      await clearLocalData();
       setUser(null);
       router.push("/login");
     },

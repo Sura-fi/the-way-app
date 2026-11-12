@@ -55,14 +55,35 @@ export interface AuthUser {
     }
   }
   
+  // ── Read the token's payload ─────────────────────
+  // JWTs use base64URL ("-" and "_" instead of "+" and "/", no "=" padding), and
+  // our tokens contain UTF-8 (Amharic names). Plain atob() throws on "-"/"_" and
+  // garbles UTF-8, which made valid tokens look expired. Decode properly instead.
+  export function decodeTokenPayload(token: string): Record<string, unknown> | null {
+    try {
+      const base64 = token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/");
+      const padded = base64 + "=".repeat((4 - (base64.length % 4)) % 4);
+      const bytes = Uint8Array.from(atob(padded), (c) => c.charCodeAt(0));
+      return JSON.parse(new TextDecoder().decode(bytes));
+    } catch {
+      return null;
+    }
+  }
+
+  // The server writes ClaimTypes.NameIdentifier, which the .NET token handler
+  // shortens to "nameid".
+  export function getUserIdFromToken(token: string): string | null {
+    const payload = decodeTokenPayload(token);
+    const id =
+      payload?.nameid ??
+      payload?.["http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier"];
+    return typeof id === "string" ? id : null;
+  }
+
   // ── Token Expiry Check ───────────────────────────
   export function isTokenExpired(token: string): boolean {
-    try {
-      const payload = JSON.parse(atob(token.split(".")[1]));
-      return payload.exp * 1000 < Date.now();
-    } catch {
-      return true;
-    }
+    const exp = decodeTokenPayload(token)?.exp;
+    return typeof exp !== "number" || exp * 1000 < Date.now();
   }
 
   // ── Clear (Logout) ──────────────────────────────
