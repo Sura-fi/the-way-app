@@ -167,7 +167,11 @@
       "schedule_soon": "የሚገኙበትን ጊዜ ያስቀምጡ፣ ቀጠሮ የያዙትንም ይመልከቱ። በቅርቡ ይመጣል።",
       "urgent_soon": "ከንስሐ ልጆችዎ የሚመጡ አስቸኳይ መልእክቶች እዚህ ይታያሉ። በቅርቡ ይመጣል።",
       "review_queue_empty": "ለግምገማ የሚጠብቅ የሳምንት ማጠቃለያ የለም።",
-      "see_all_children": "ሁሉንም የንስሐ ልጆች ይመልከቱ"
+      "see_all_children": "ሁሉንም የንስሐ ልጆች ይመልከቱ",
+      "review_reply": "የንስሐ ልጅዎ መልስ",
+      "review_replied": "መልስ ሰጥተዋል",
+      "reply_toast": "{name} ለአስተያየትዎ መልስ ሰጥተዋል",
+      "open": "ክፈት"
     },
     "profile": {
       "total_days": "አጠቃላይ ቀናት",
@@ -247,7 +251,18 @@
       "appointments_soon": "ከአባ ጋር ለመገናኘት ቀጠሮ ይያዙ። በቅርቡ ይመጣል።",
       "urgent_title": "አስቸኳይ መልእክት",
       "urgent_soon": "በጣም ሲያስፈልግዎ አባን በፍጥነት ያግኙ። በቅርቡ ይመጣል።",
-      "see_comments": "የአባን አስተያየቶች ይመልከቱ"
+      "see_comments": "የአባን አስተያየቶች ይመልከቱ",
+      "reply": "መልስ",
+      "reply_placeholder": "ለአባ አጭር መልስ ይጻፉ…",
+      "reply_send": "ላክ",
+      "reply_cancel": "ተው",
+      "reply_words": "{count}/{max} ቃላት",
+      "reply_too_long": "እባክዎ በ{max} ቃላት ይወሰኑ።",
+      "reply_offline": "ከመስመር ውጭ ነዎት። ለመላክ ይገናኙ።",
+      "reply_sent": "መልስዎ ለአባ ተልኳል።",
+      "reply_failed": "መልስዎን መላክ አልተቻለም። ግንኙነትዎን ያረጋግጡ።",
+      "reply_already": "ለዚህ አስተያየት አስቀድመው መልስ ሰጥተዋል።",
+      "your_reply": "የእርስዎ መልስ"
     },
     "me": {
       "history_title": "የሳምንት ታሪክ",

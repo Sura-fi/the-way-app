@@ -167,7 +167,11 @@
       "schedule_soon": "Set when you're available and see who has booked. Coming soon.",
       "urgent_soon": "Urgent messages from your god children will appear here. Coming soon.",
       "review_queue_empty": "No week summaries are waiting for your review.",
-      "see_all_children": "See all god children"
+      "see_all_children": "See all god children",
+      "review_reply": "Reply from your god child",
+      "review_replied": "Replied",
+      "reply_toast": "{name} replied to your comment",
+      "open": "Open"
     },
     "profile": {
       "total_days": "Total Days",
@@ -247,7 +251,18 @@
       "appointments_soon": "Book a time to meet Father. Coming soon.",
       "urgent_title": "Urgent message",
       "urgent_soon": "Reach Father quickly when you really need him. Coming soon.",
-      "see_comments": "See Father's comments"
+      "see_comments": "See Father's comments",
+      "reply": "Reply",
+      "reply_placeholder": "Write a short reply to Father…",
+      "reply_send": "Send",
+      "reply_cancel": "Cancel",
+      "reply_words": "{count}/{max} words",
+      "reply_too_long": "Please keep it to {max} words.",
+      "reply_offline": "You're offline. Connect to send.",
+      "reply_sent": "Your reply was sent to Father.",
+      "reply_failed": "Couldn't send your reply. Check your connection.",
+      "reply_already": "You already replied to this comment.",
+      "your_reply": "Your reply"
     },
     "me": {
       "history_title": "Weekly history",

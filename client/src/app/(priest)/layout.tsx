@@ -2,8 +2,9 @@
 
 import { ReactNode, useState } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { motion } from "framer-motion";
+import { toast } from "sonner";
 import {
   CalendarClock,
   Globe,
@@ -18,11 +19,13 @@ import {
 import { useAuth } from "@/components/providers/AuthProvider";
 import { useOnline } from "@/components/providers/OnlineStatusProvider";
 import { useLocale } from "@/components/providers/LocaleProvider";
+import { useHubEvent } from "@/components/providers/QuoteProvider";
 import ProtectedRoute from "@/components/providers/ProtectedRoute";
 import { Logo } from "@/components/app/Logo";
 import { LogoutConfirmDialog, useLogoutConfirm } from "@/components/app/LogoutConfirm";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetDescription, SheetTitle } from "@/components/ui/sheet";
+import type { ReviewReplied } from "@/lib/reviews";
 import { cn } from "@/lib/utils";
 
 // ── The five priest sections ────────────────────
@@ -53,8 +56,21 @@ export default function PriestLayout({ children }: { children: ReactNode }) {
   const { isOnline } = useOnline();
   const { t, locale, switchLocale } = useLocale();
   const pathname = usePathname() ?? "";
+  const router = useRouter();
   const [menuOpen, setMenuOpen] = useState(false);
   const { confirmDiscard, dialogProps } = useLogoutConfirm();
+
+  // A god child replied to a comment. On that child's page the reply appears
+  // in place (ReviewSection listens too), so only toast everywhere else.
+  useHubEvent<ReviewReplied>("ReviewReplied", (ev) => {
+    const childPage = `/users/${ev.godChildId}`;
+    if (pathname === childPage) return;
+    toast(t("priest.reply_toast").replace("{name}", ev.godChildName), {
+      description: ev.reply.length > 120 ? `${ev.reply.slice(0, 120)}…` : ev.reply,
+      action: { label: t("priest.open"), onClick: () => router.push(childPage) },
+      duration: 10000,
+    });
+  });
 
   const handleSignOut = () => {
     setMenuOpen(false);

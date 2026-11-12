@@ -3,12 +3,13 @@
 import { Suspense, useCallback, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { toast } from "sonner";
-import { CalendarClock, CheckCircle2, Clock, Cross, MessageSquare, Phone, Siren } from "lucide-react";
+import { CalendarClock, CheckCircle2, Clock, Cross, MessageSquare, Phone, Reply, Siren } from "lucide-react";
 import { useLocale } from "@/components/providers/LocaleProvider";
 import { useHubEvent } from "@/components/providers/QuoteProvider";
 import { Avatar } from "@/components/app/Avatar";
 import { ComingSoon } from "@/components/app/ComingSoon";
 import { PresenceIndicator, type PresenceChange } from "@/components/app/PresenceIndicator";
+import { ReplyBubble, ReplyForm } from "@/components/app/ReviewReply";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -101,6 +102,19 @@ function FatherContent() {
     };
   }, [focusReviewId, loading]);
 
+  // ── Replace one comment with the server's newer copy ──
+  const updateReview = useCallback((updated: ReviewResponse) => {
+    setReviews((rs) => rs.map((r) => (r.id === updated.id ? updated : r)));
+    markReviewsNotified([updated.id]); // answered: the pop-up shouldn't come back
+  }, []);
+
+  // ── Reload all comments (e.g. after "already replied" from another phone) ──
+  const reloadReviews = useCallback(() => {
+    apiFetch<ReviewResponse[]>("/api/me/reviews")
+      .then(setReviews)
+      .catch(() => {});
+  }, []);
+
   // ── "Amen" ────────────────────────────────────
   const handleAmen = useCallback(
     async (reviewId: string) => {
@@ -109,14 +123,13 @@ function FatherContent() {
         const updated = await apiFetch<ReviewResponse>(`/api/me/reviews/${reviewId}/acknowledge`, {
           method: "POST",
         });
-        setReviews((rs) => rs.map((r) => (r.id === reviewId ? updated : r)));
-        markReviewsNotified([reviewId]);
+        updateReview(updated);
       } catch {
         toast.error(t("history.amen_failed"));
       }
       setAmenBusy(null);
     },
-    [t]
+    [t, updateReview]
   );
 
   if (loading) return <FatherSkeleton />;
@@ -171,65 +184,17 @@ function FatherContent() {
             </CardContent>
           </Card>
         ) : (
-          reviews.map((review) => {
-            const daysLeft = getDaysRemaining(review.expiresAt);
-            const expiry = getExpiryStyle(daysLeft);
-            return (
-              <Card
-                key={review.id}
-                id={`review-${review.id}`}
-                className={cn(
-                  "border-l-4 transition-shadow duration-500",
-                  expiry.border,
-                  highlightId === review.id && "shadow-lg ring-2 ring-ring"
-                )}
-              >
-                <CardContent className="space-y-3 p-4">
-                  <div className="flex items-start justify-between gap-2">
-                    <Badge variant="secondary">
-                      {t("father.week").replace("{week}", String(review.weekNumber))}
-                    </Badge>
-                    <span
-                      className={cn(
-                        "flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-[11px]",
-                        expiry.badge
-                      )}
-                    >
-                      <Clock className="h-3 w-3" />
-                      {daysLeft} {t("priest.days_remaining")}
-                    </span>
-                  </div>
-
-                  <p className="whitespace-pre-wrap text-sm">{review.content}</p>
-
-                  {/* flex-wrap: on a narrow phone the Amen badge drops to its own
-                      line instead of squeezing the date onto two lines */}
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="whitespace-nowrap text-xs text-muted-foreground">
-                      {formatReviewDate(review.createdAt)}
-                    </span>
-                    {review.acknowledgedAt ? (
-                      <Badge variant="success" className="gap-1 whitespace-nowrap rounded-full font-medium">
-                        <CheckCircle2 className="h-3 w-3" />
-                        {t("history.amen")} · {formatReviewDate(review.acknowledgedAt)}
-                      </Badge>
-                    ) : (
-                      <Button
-                        variant="success"
-                        size="sm"
-                        className="rounded-full font-ethiopic"
-                        disabled={amenBusy === review.id}
-                        onClick={() => handleAmen(review.id)}
-                      >
-                        <Cross strokeWidth={2.25} />
-                        {t("history.amen")}
-                      </Button>
-                    )}
-                  </div>
-                </CardContent>
-              </Card>
-            );
-          })
+          reviews.map((review) => (
+            <CommentCard
+              key={review.id}
+              review={review}
+              highlighted={highlightId === review.id}
+              amenBusy={amenBusy === review.id}
+              onAmen={() => handleAmen(review.id)}
+              onUpdated={updateReview}
+              onAlreadyReplied={reloadReviews}
+            />
+          ))
         )}
       </section>
 
@@ -241,5 +206,104 @@ function FatherContent() {
       />
       <ComingSoon icon={Siren} title={t("father.urgent_title")} description={t("father.urgent_soon")} />
     </div>
+  );
+}
+
+// ── One comment from Father: Amen, and one short reply ──
+function CommentCard({
+  review,
+  highlighted,
+  amenBusy,
+  onAmen,
+  onUpdated,
+  onAlreadyReplied,
+}: {
+  review: ReviewResponse;
+  highlighted: boolean;
+  amenBusy: boolean;
+  onAmen: () => void;
+  onUpdated: (updated: ReviewResponse) => void;
+  onAlreadyReplied: () => void;
+}) {
+  const { t } = useLocale();
+  const [replying, setReplying] = useState(false);
+  const daysLeft = getDaysRemaining(review.expiresAt);
+  const expiry = getExpiryStyle(daysLeft);
+
+  return (
+    <Card
+      id={`review-${review.id}`}
+      className={cn(
+        "border-l-4 transition-shadow duration-500",
+        expiry.border,
+        highlighted && "shadow-lg ring-2 ring-ring"
+      )}
+    >
+      <CardContent className="space-y-3 p-4">
+        <div className="flex items-start justify-between gap-2">
+          <Badge variant="secondary">{t("father.week").replace("{week}", String(review.weekNumber))}</Badge>
+          <span
+            className={cn("flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-[11px]", expiry.badge)}
+          >
+            <Clock className="h-3 w-3" />
+            {daysLeft} {t("priest.days_remaining")}
+          </span>
+        </div>
+
+        <p className="whitespace-pre-wrap text-sm">{review.content}</p>
+
+        {/* flex-wrap: on a narrow phone the buttons drop to their own line
+            instead of squeezing the date onto two lines */}
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <span className="whitespace-nowrap text-xs text-muted-foreground">
+            {formatReviewDate(review.createdAt)}
+          </span>
+          <div className="ml-auto flex flex-wrap items-center justify-end gap-2">
+            {!review.reply && !replying && (
+              <Button variant="outline" size="sm" className="rounded-full" onClick={() => setReplying(true)}>
+                <Reply />
+                {t("father.reply")}
+              </Button>
+            )}
+            {review.acknowledgedAt ? (
+              <Badge variant="success" className="gap-1 whitespace-nowrap rounded-full font-medium">
+                <CheckCircle2 className="h-3 w-3" />
+                {t("history.amen")} · {formatReviewDate(review.acknowledgedAt)}
+              </Badge>
+            ) : (
+              <Button
+                variant="success"
+                size="sm"
+                className="rounded-full font-ethiopic"
+                disabled={amenBusy}
+                onClick={onAmen}
+              >
+                <Cross strokeWidth={2.25} />
+                {t("history.amen")}
+              </Button>
+            )}
+          </div>
+        </div>
+
+        {review.reply ? (
+          <ReplyBubble label={t("father.your_reply")} reply={review.reply} repliedAt={review.repliedAt} />
+        ) : (
+          replying && (
+            <ReplyForm
+              reviewId={review.id}
+              onSent={(updated) => {
+                setReplying(false);
+                onUpdated(updated);
+              }}
+              onCancel={() => setReplying(false)}
+              onAlreadyReplied={() => {
+                setReplying(false);
+                onAlreadyReplied();
+              }}
+            />
+          )
+        )}
+      </CardContent>
+    </Card>
   );
 }

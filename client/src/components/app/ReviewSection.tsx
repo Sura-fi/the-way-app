@@ -5,9 +5,11 @@ import { motion } from "framer-motion";
 import { useLocale } from "@/components/providers/LocaleProvider";
 import { useHubEvent } from "@/components/providers/QuoteProvider";
 import { apiFetch } from "@/lib/api";
+import { ReplyBubble } from "@/components/app/ReviewReply";
 import {
   ReviewResponse,
   ReviewAcknowledged,
+  ReviewReplied,
   getDaysRemaining,
   getExpiryStyle,
   formatReviewDate,
@@ -40,6 +42,14 @@ export default function ReviewSection({ userId }: { userId: string }) {
     if (ack.godChildId !== userId) return;
     setReviews((rs) =>
       rs.map((r) => (r.id === ack.reviewId ? { ...r, acknowledgedAt: ack.acknowledgedAt } : r))
+    );
+  });
+
+  // Live reply from the God Child
+  useHubEvent<ReviewReplied>("ReviewReplied", (ev) => {
+    if (ev.godChildId !== userId) return;
+    setReviews((rs) =>
+      rs.map((r) => (r.id === ev.reviewId ? { ...r, reply: ev.reply, repliedAt: ev.repliedAt } : r))
     );
   });
 
@@ -168,6 +178,15 @@ export default function ReviewSection({ userId }: { userId: string }) {
                   {review.content}
                 </p>
 
+                {/* The God Child's one reply */}
+                {review.reply && (
+                  <ReplyBubble
+                    label={t("priest.review_reply")}
+                    reply={review.reply}
+                    repliedAt={review.repliedAt}
+                  />
+                )}
+
                 {/* Footer: created date + God Child's response */}
                 <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                   <div className="flex items-center gap-1.5 text-umber-soft">
@@ -180,6 +199,11 @@ export default function ReviewSection({ userId }: { userId: string }) {
                     <span className="flex items-center gap-1 px-2.5 py-1 rounded-full bg-sage/10 text-sage font-medium">
                       <CheckCircle2 className="w-3 h-3" />
                       {t("priest.review_amen")} · {formatReviewDate(review.acknowledgedAt)}
+                    </span>
+                  ) : review.reply ? (
+                    <span className="flex items-center gap-1 px-2.5 py-1 rounded-full bg-gold-muted/10 text-umber-soft font-medium">
+                      <MessageSquare className="w-3 h-3" />
+                      {t("priest.review_replied")}
                     </span>
                   ) : (
                     <span className="text-umber-soft/60 italic">
