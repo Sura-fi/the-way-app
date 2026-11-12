@@ -144,9 +144,10 @@ function ActivityCalendar({ refreshKey }: ActivityCalendarProps) {
 
       {/* Day-of-week header */}
       <div className="grid grid-cols-7 mb-1.5">
-        {DAY_NAMES.map((name) => (
+        {/* index key: "S" and "T" each appear twice */}
+        {DAY_NAMES.map((name, i) => (
           <div
-            key={name}
+            key={i}
             className="text-center text-[10px] font-semibold text-gold-muted/60 uppercase tracking-widest py-1"
           >
             {name}
