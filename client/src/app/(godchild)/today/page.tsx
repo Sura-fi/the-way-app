@@ -6,6 +6,7 @@ import QuoteCallout from "@/components/ui/QuoteCallout";
 import ActivityCard from "@/components/ui/ActivityCard";
 import ActivityCalendar from "@/components/ui/ActivityCalendar";
 import { useChecklist, ToggleKey } from "@/hooks/useChecklist";
+import { ACTIVITIES as ACTIVITY_DEFINITIONS } from "@/lib/activities";
 import { useOnline } from "@/components/providers/OnlineStatusProvider";
 import { useLocale } from "@/components/providers/LocaleProvider";
 import en from "@/locales/en.json";
@@ -23,20 +24,19 @@ interface SubOption {
   label: string;
 }
 
-interface ActivityDef {
-  key: ToggleKey;
-  labelKey: string;
-  icon: React.ReactNode;
-  choiceKey: string;
-}
+// The activity list lives in lib/activities.ts; icons are a UI concern, added here.
+const ACTIVITY_ICONS: Record<ToggleKey, React.ReactNode> = {
+  prayer: <Flame className="w-7 h-7" />,
+  bibleReading: <BookOpen className="w-7 h-7" />,
+  spiritualBooks: <BookMarked className="w-7 h-7" />,
+  goodDeeds: <HandHeart className="w-7 h-7" />,
+  avoidingEvil: <ShieldCheck className="w-7 h-7" />,
+};
 
-const ACTIVITIES: ActivityDef[] = [
-  { key: "prayer", labelKey: "today.prayer", icon: <Flame className="w-7 h-7" />, choiceKey: "prayer_choices" },
-  { key: "bibleReading", labelKey: "today.bible_reading", icon: <BookOpen className="w-7 h-7" />, choiceKey: "bible_choices" },
-  { key: "spiritualBooks", labelKey: "today.spiritual_books", icon: <BookMarked className="w-7 h-7" />, choiceKey: "spiritual_choices" },
-  { key: "goodDeeds", labelKey: "today.good_deeds", icon: <HandHeart className="w-7 h-7" />, choiceKey: "deeds_choices" },
-  { key: "avoidingEvil", labelKey: "today.avoiding_evil", icon: <ShieldCheck className="w-7 h-7" />, choiceKey: "evil_choices" },
-];
+const ACTIVITIES = ACTIVITY_DEFINITIONS.map((activity) => ({
+  ...activity,
+  icon: ACTIVITY_ICONS[activity.key],
+}));
 
 const LOCALE_DATA: Record<string, typeof en> = { en, am };
 

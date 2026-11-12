@@ -10,10 +10,7 @@ import { AvatarUploader } from "@/components/ui/AvatarUploader";
 import { APP_VERSION } from "@/lib/version";
 import en from "@/locales/en.json";
 import am from "@/locales/am.json";
-
-
-const PHONE_REGEX = /^(\+251|0)[79]\d{8}$/;
-
+import { PHONE_REGEX } from "@/lib/validation";
 
 export default function PriestProfilePage() {
   const router = useRouter();

@@ -11,16 +11,9 @@ import {
   ResponsiveContainer,
   Legend,
 } from "recharts";
+import type { ActivitySelections } from "@/lib/activities";
 
-interface DailyLog {
-  id: string;
-  logDate: string;
-  prayer: string[];
-  bibleReading: string[];
-  spiritualBooks: string[];
-  goodDeeds: string[];
-  avoidingEvil: string[];
-}
+type DailyLog = ActivitySelections & { logDate: string };
 
 interface ProgressGraphProps {
   logs: DailyLog[];

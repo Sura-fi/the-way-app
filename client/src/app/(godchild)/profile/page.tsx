@@ -12,6 +12,8 @@ import NoteSection from "@/components/ui/NoteSection";
 import { AvatarUploader } from "@/components/ui/AvatarUploader";
 import en from "@/locales/en.json";
 import am from "@/locales/am.json";
+import { PHONE_REGEX } from "@/lib/validation";
+import { toLocalYmd } from "@/lib/dates";
 
 interface ProfileStats {
   totalDays: number;
@@ -45,7 +47,7 @@ function calcStreak(logs: LocalDailyLog[]): number {
   for (let i = 0; ; i++) {
     const d = new Date(today);
     d.setDate(d.getDate() - i);
-    const dateStr = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    const dateStr = toLocalYmd(d);
 
     const log = logs.find((l) => l.logDate === dateStr);
     if (!log) break;
@@ -65,7 +67,6 @@ function calcStreak(logs: LocalDailyLog[]): number {
   return streak;
 }
 
-const PHONE_REGEX = /^(\+251|0)[79]\d{8}$/;
 
 export default function ProfilePage() {
   const { user, updateProfile } = useAuth();
@@ -91,7 +92,7 @@ export default function ProfilePage() {
       setLoading(true);
 
       const now = new Date();
-      const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+      const today = toLocalYmd(now);
 
       try {
         // Server is the source of truth — survives the offline-cache clear.

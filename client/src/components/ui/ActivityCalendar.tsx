@@ -6,6 +6,8 @@ import { db } from "@/lib/db";
 import { apiFetch } from "@/lib/api";
 import { useOnline } from "@/components/providers/OnlineStatusProvider";
 import { useLocale } from "@/components/providers/LocaleProvider";
+import { countCompletedActivities, type ActivitySelections } from "@/lib/activities";
+import { todayYmd } from "@/lib/dates";
 
 interface ActivityCalendarProps {
   refreshKey: number;
@@ -13,33 +15,10 @@ interface ActivityCalendarProps {
 
 // Minimal shape the calendar needs — satisfied by BOTH the server response
 // (ChecklistResponse) and a local Dexie LocalDailyLog, so neither path errors.
-interface CalendarLog {
-  logDate: string;
-  prayer: string[];
-  bibleReading: string[];
-  spiritualBooks: string[];
-  goodDeeds: string[];
-  avoidingEvil: string[];
-}
-
-const ACTIVITY_FIELDS: (keyof Pick<
-  CalendarLog,
-  "prayer" | "bibleReading" | "spiritualBooks" | "goodDeeds" | "avoidingEvil"
->)[] = [
-  "prayer",
-  "bibleReading",
-  "spiritualBooks",
-  "goodDeeds",
-  "avoidingEvil",
-];
+type CalendarLog = ActivitySelections & { logDate: string };
 
 const DAY_NAMES = ["S", "M", "T", "W", "T", "F", "S"];
 
-function countCompleted(log: CalendarLog): number {
-  return ACTIVITY_FIELDS.filter(
-    (field) => Array.isArray(log[field]) && log[field].length > 0
-  ).length;
-}
 
 function getMonthDays(year: number, month: number): (number | null)[][] {
   const firstDay = new Date(year, month, 1).getDay();
@@ -69,10 +48,7 @@ function ActivityCalendar({ refreshKey }: ActivityCalendarProps) {
   const { isOnline } = useOnline();
   const { t } = useLocale();
 
-  const today = useMemo(() => {
-    const d = new Date();
-    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-  }, []);
+  const today = useMemo(() => todayYmd(), []);
 
   const [currentDate, setCurrentDate] = useState(() => new Date());
   const [logs, setLogs] = useState<CalendarLog[]>([]);
@@ -204,7 +180,7 @@ function ActivityCalendar({ refreshKey }: ActivityCalendarProps) {
 
                   const dateStr = `${year}-${String(month + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
                   const log = logsByDate.get(dateStr);
-                  const completed = log ? countCompleted(log) : 0;
+                  const completed = countCompletedActivities(log);
                   const isToday = dateStr === today;
 
                   let bg = "";

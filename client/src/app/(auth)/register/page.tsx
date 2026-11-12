@@ -4,6 +4,7 @@ import { useState, FormEvent } from "react";
 import Link from "next/link";
 import { ArrowLeft, Eye, EyeOff } from "lucide-react";
 import { useAuth } from "@/components/providers/AuthProvider";
+import { PHONE_REGEX } from "@/lib/validation";
 
 export default function RegisterPage() {
   const { register } = useAuth();
@@ -20,7 +21,6 @@ export default function RegisterPage() {
   const [error, setError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const PHONE_REGEX = /^(\+251|0)[79]\d{8}$/;
 
   // ── Handle Submit ─────────────────────────────
   const handleSubmit = async (e: FormEvent) => {

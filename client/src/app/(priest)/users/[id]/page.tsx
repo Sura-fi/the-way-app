@@ -24,6 +24,8 @@ import ReviewSection from "@/components/ui/ReviewSection";
 import { useHubEvent } from "@/components/providers/QuoteProvider";
 import { PresenceIndicator, PresenceChange } from "@/components/ui/PresenceIndicator";
 import ProgressGraph from "@/components/ui/ProgressGraph";
+import { parseLocalDate, toLocalYmd, todayYmd } from "@/lib/dates";
+import type { DailyLog, WeekLogsResponse } from "@/lib/types";
 
 // Keep this synchronized with backend UserDetailResponse
 interface UserDetail {
@@ -46,36 +48,6 @@ interface UserDetail {
   lastSeenAt: string | null;
 }
 
-interface DailyLog {
-  id: string;
-  logDate: string;
-  prayer: string[];
-  bibleReading: string[];
-  spiritualBooks: string[];
-  goodDeeds: string[];
-  avoidingEvil: string[];
-  updatedAt: string;
-}
-
-interface WeekSummary {
-  daysWithActivity: number;
-  totalActivities: number;
-  completionRate: number;
-  strongestAreas: string[];
-  weakestAreas: string[];
-}
-
-interface WeekLogsResponse {
-  weekNumber: number;
-  weekStart: string;
-  weekEnd: string;
-  isCurrentWeek: boolean;
-  isComplete: boolean;
-  logs: (DailyLog | null)[];
-  summary: WeekSummary;
-  hasReview: boolean;
-}
-
 const CHOICE_LABELS: Record<string, string> = {};
 function getChoiceLabel(key: string): string {
   if (CHOICE_LABELS[key]) return CHOICE_LABELS[key];
@@ -95,11 +67,6 @@ function formatSelections(items: string[] | undefined): string {
     if (it.startsWith("Other:")) return it.slice(6) || getChoiceLabel("Other");
     return getChoiceLabel(it);
   }).join(", ");
-}
-
-function parseLocalDate(dateString: string) {
-  const [y, m, d] = dateString.split("-").map(Number);
-  return new Date(y, m - 1, d);
 }
 
 export default function PriestUserDetailPage() {
@@ -217,10 +184,7 @@ export default function PriestUserDetailPage() {
     // Week logs are always 7 items, null if not exist/future
     const currentD = parseLocalDate(weekData.weekStart);
     for (let i = 0; i < 7; i++) {
-      const y = currentD.getFullYear();
-      const m = String(currentD.getMonth() + 1).padStart(2, "0");
-      const d = String(currentD.getDate()).padStart(2, "0");
-      dateRange.push(`${y}-${m}-${d}`);
+      dateRange.push(toLocalYmd(currentD));
       currentD.setDate(currentD.getDate() + 1);
     }
 
@@ -497,11 +461,7 @@ export default function PriestUserDetailPage() {
                       const log = logsByDate.get(date);
                       const d = parseLocalDate(date);
                       
-                      const todayLocal = new Date();
-                      const todayY = todayLocal.getFullYear();
-                      const todayM = String(todayLocal.getMonth() + 1).padStart(2, "0");
-                      const todayD = String(todayLocal.getDate()).padStart(2, "0");
-                      const todayStr = `${todayY}-${todayM}-${todayD}`;
+                      const todayStr = todayYmd();
                       
                       const isToday = date === todayStr;
                       const isFuture = date > todayStr;
