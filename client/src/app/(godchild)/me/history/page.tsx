@@ -6,10 +6,9 @@ import { useSearchParams } from "next/navigation";
 import { useLocale } from "@/components/providers/LocaleProvider";
 import { apiFetch } from "@/lib/api";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowLeft, ChevronDown, ChevronRight, ChevronUp, Trash2, Target, CalendarDays, CheckCircle2, MessageSquare } from "lucide-react";
-import ProgressGraph from "@/components/app/ProgressGraph";
-import { ACTIVITIES } from "@/lib/activities";
-import type { DailyLog, WeekHistoryItem, WeekLogsResponse } from "@/lib/types";
+import { ArrowLeft, ChevronDown, ChevronRight, ChevronUp, Trash2, CalendarDays, CheckCircle2, MessageSquare } from "lucide-react";
+import { WeekProgress } from "@/components/app/WeekProgress";
+import type { WeekHistoryItem, WeekLogsResponse } from "@/lib/types";
 
 function WeekDetail({
   weekNumber,
@@ -38,59 +37,9 @@ function WeekDetail({
   if (loading) return <div className="p-4 flex justify-center"><div className="w-6 h-6 border-2 border-gold-muted border-t-transparent rounded-full animate-spin" /></div>;
   if (!data) return <div className="p-4 text-center text-umber-soft text-sm">Failed to load week details.</div>;
 
-  const validLogs: DailyLog[] = [];
-  const dateRange: string[] = [];
-  const currentD = new Date(data.weekStart);
-  for (let i = 0; i < 7; i++) {
-    dateRange.push(currentD.toISOString().split("T")[0]);
-    currentD.setDate(currentD.getDate() + 1);
-  }
-
-  data.logs.forEach(log => {
-    if (log && log.id !== "00000000-0000-0000-0000-000000000000") {
-      validLogs.push(log);
-    }
-  });
-
-  // Compute Strongest / Needs Focus locally so never-done activities
-  // correctly surface as "Needs Focus" (god-child view only).
-  const CATEGORY_LABELS = ACTIVITIES;
-
-  const counts = CATEGORY_LABELS.map((c) => ({
-    label: t(c.labelKey),
-    count: validLogs.filter((l) => {
-      const v = l[c.key];
-      return Array.isArray(v) && v.length > 0;
-    }).length,
-  }));
-  const maxCount = Math.max(0, ...counts.map((c) => c.count));
-  const strongest = counts.filter((c) => c.count === maxCount && c.count > 0).map((c) => c.label);
-  const needsFocus = counts.filter((c) => c.count < maxCount).map((c) => c.label);
-
   return (
     <div className="border-t border-parchment-dark/10 p-4 space-y-5 bg-parchment/20">
-      <div className="w-full h-64 mb-6">
-        <ProgressGraph logs={validLogs} dateRange={dateRange} />
-      </div>
-
-      {(data.isComplete || data.isCurrentWeek) && (
-        <div className="bg-white/50 p-4 rounded-xl border border-parchment-dark/10 space-y-3">
-          <div className="flex items-center gap-2 mb-2">
-            <Target className="w-4 h-4 text-gold-muted" />
-            <h4 className="font-bold text-sm text-umber-deep">Summary</h4>
-          </div>
-          <div className="space-y-2 text-xs">
-            <div className="flex flex-col gap-0.5">
-              <span className="text-umber-soft font-medium">Strongest</span>
-              <span className="text-sage">{strongest.join(", ") || "—"}</span>
-            </div>
-            <div className="flex flex-col gap-0.5">
-              <span className="text-umber-soft font-medium">Needs Focus</span>
-              <span className="text-warm-red/80">{needsFocus.join(", ") || "—"}</span>
-            </div>
-          </div>
-        </div>
-      )}
+      <WeekProgress week={data} />
 
       {data.hasReview && (
         <div className="bg-sage/10 p-3 rounded-lg border border-sage/20 flex items-center gap-2">

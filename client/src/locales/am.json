@@ -90,7 +90,9 @@
       "this_week": "የዚህ ሳምንት",
       "other_placeholder": "ምን አደረጉ?",
       "not_done": "ገና አልተደረገም",
-      "offline_data": "ከመስመር ውጭ ውሂብ በማሳየት ላይ"
+      "offline_data": "ከመስመር ውጭ ውሂብ በማሳየት ላይ",
+      "see_all_weeks": "ሁሉንም ሳምንታት ይመልከቱ",
+      "this_week_title": "ይህ ሳምንት · ሳምንት {week}"
     },
     "priest": {
       "title": "ቀሲስ",
@@ -184,7 +186,10 @@
       "amen": "አሜን",
       "amen_failed": "መላክ አልተቻለም። ግንኙነትዎን ያረጋግጡ።",
       "clear_week_confirm": "የሳምንት {week} የእንቅስቃሴ መዝገቦችዎን በሙሉ ማጥፋት ይፈልጋሉ? የአባ አስተያየቶች አይጠፉም።",
-      "clear_week_failed": "ሳምንቱን ማጥፋት አልተቻለም።"
+      "clear_week_failed": "ሳምንቱን ማጥፋት አልተቻለም።",
+      "summary": "ማጠቃለያ",
+      "strongest": "ጠንካራ ጎን",
+      "needs_focus": "ትኩረት የሚያስፈልገው"
     },
     "notify": {
       "comment_one": "ከ{name} አስተያየት ደርሶዎታል",

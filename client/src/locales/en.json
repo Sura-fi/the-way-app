@@ -90,7 +90,9 @@
       "this_week": "This Week",
       "other_placeholder": "What did you do?",
       "not_done": "Not done yet",
-      "offline_data": "Showing offline data"
+      "offline_data": "Showing offline data",
+      "see_all_weeks": "See all weeks",
+      "this_week_title": "This week · Week {week}"
     },
     "priest": {
       "title": "Priest",
@@ -184,7 +186,10 @@
       "amen": "Amen",
       "amen_failed": "Couldn't send. Check your connection.",
       "clear_week_confirm": "Clear all your activity logs for Week {week}? Father's comments will be kept.",
-      "clear_week_failed": "Failed to clear the week."
+      "clear_week_failed": "Failed to clear the week.",
+      "summary": "Summary",
+      "strongest": "Strongest",
+      "needs_focus": "Needs Focus"
     },
     "notify": {
       "comment_one": "You received a comment from {name}",

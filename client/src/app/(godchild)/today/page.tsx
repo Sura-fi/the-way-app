@@ -5,8 +5,10 @@ import { motion } from "framer-motion";
 import QuoteCallout from "@/components/app/QuoteCallout";
 import ActivityCard from "@/components/app/ActivityCard";
 import ActivityCalendar from "@/components/app/ActivityCalendar";
+import { ThisWeekCard } from "@/components/app/ThisWeekCard";
 import { useChecklist, ToggleKey } from "@/hooks/useChecklist";
 import { ACTIVITIES as ACTIVITY_DEFINITIONS } from "@/lib/activities";
+import { todayYmd } from "@/lib/dates";
 import { useOnline } from "@/components/providers/OnlineStatusProvider";
 import { useLocale } from "@/components/providers/LocaleProvider";
 import en from "@/locales/en.json";
@@ -165,6 +167,9 @@ export default function TodayPage() {
             );
           })}
         </div>
+
+        {/* This week's graph + summary, right when the day is finished */}
+        <ThisWeekCard todayLog={{ ...checklist, logDate: todayYmd() }} />
 
         <ActivityCalendar refreshKey={refreshKey} />
       </div>
