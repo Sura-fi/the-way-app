@@ -1,6 +1,7 @@
 using System.Security.Claims;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using TheWay.Api.Models.Dtos.Reviews;
 using TheWay.Api.Services;
 
 namespace TheWay.Api.Controllers;
@@ -176,6 +177,29 @@ public class MeController : ControllerBase
             return NotFound(new { message = "Comment not found." });
 
         return Ok(review);
+    }
+
+    // ──────────────────────────────────────────
+    // POST /api/me/reviews/{reviewId}/reply
+    // GodChild sends ONE short reply (≤ 50 words) to a priest comment.
+    //   400 = bad text (checked by [MaxWords] / [MaxLength] before this runs)
+    //   404 = not theirs, expired or missing
+    //   409 = they already replied
+    // ──────────────────────────────────────────
+    [HttpPost("reviews/{reviewId:guid}/reply")]
+    public async Task<IActionResult> ReplyToReview(Guid reviewId, [FromBody] ReplyToReviewRequest request)
+    {
+        var userId = GetUserId();
+        if (userId == null) return Unauthorized();
+
+        var result = await _reviewService.ReplyAsync(reviewId, userId.Value, request.Content);
+
+        return result.Outcome switch
+        {
+            ReplyOutcome.Replied => Ok(result.Review),
+            ReplyOutcome.AlreadyReplied => Conflict(new { message = "You already replied to this comment." }),
+            _ => NotFound(new { message = "Comment not found." }),
+        };
     }
 
     // ──────────────────────────────────────────

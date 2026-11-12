@@ -117,6 +117,11 @@ public class AppDbContext : DbContext
                   .IsRequired()
                   .HasMaxLength(1000);
 
+            // The God Child's reply: the 50-word rule is checked by the API;
+            // 500 characters is only a safety cap
+            entity.Property(r => r.Reply)
+                  .HasMaxLength(500);
+
             // Index on ExpiresAt for the cleanup job
             entity.HasIndex(r => r.ExpiresAt);
 

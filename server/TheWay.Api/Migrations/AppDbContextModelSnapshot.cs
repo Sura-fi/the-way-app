@@ -126,6 +126,13 @@ namespace TheWay.Api.Migrations
                     b.Property<Guid>("PriestId")
                         .HasColumnType("uuid");
 
+                    b.Property<DateTime?>("RepliedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Reply")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)");
+
                     b.HasKey("Id");
 
                     b.HasIndex("ExpiresAt");
