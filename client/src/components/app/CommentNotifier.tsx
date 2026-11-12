@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { MessageSquare, X } from "lucide-react";
 import { useLocale } from "@/components/providers/LocaleProvider";
@@ -16,6 +16,7 @@ import { ReviewResponse, getNotifiedReviewIds, markReviewsNotified } from "@/lib
 export default function CommentNotifier() {
   const { t } = useLocale();
   const router = useRouter();
+  const pathname = usePathname();
   const [pending, setPending] = useState<ReviewResponse[]>([]);
 
   // Comments that arrived while the app was closed
@@ -34,6 +35,15 @@ export default function CommentNotifier() {
   useHubEvent<ReviewResponse>("ReviewReceived", (review) => {
     setPending((p) => (p.some((r) => r.id === review.id) ? p : [review, ...p]));
   });
+
+  // On the Father tab the comments are already on screen (new ones are added
+  // there live), so count them as seen instead of covering the page with a pop-up.
+  const onFatherTab = pathname === "/father" || (pathname?.startsWith("/father/") ?? false);
+  useEffect(() => {
+    if (!onFatherTab || pending.length === 0) return;
+    markReviewsNotified(pending.map((r) => r.id));
+    setPending([]);
+  }, [onFatherTab, pending]);
 
   const newest = pending[0];
 
