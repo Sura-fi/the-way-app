@@ -1,0 +1,213 @@
+"use client";
+
+import { useEffect, useMemo, useState } from "react";
+import { useRouter } from "next/navigation";
+import { ChevronLeft, ScrollText } from "lucide-react";
+import { useLocale } from "@/components/providers/LocaleProvider";
+import {
+  AnswerButtons,
+  BackHeader,
+  CategoryChecklist,
+  categoryLabel,
+  partLabel,
+} from "@/components/app/confession/parts";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { Progress } from "@/components/ui/progress";
+import { Skeleton } from "@/components/ui/skeleton";
+import { Textarea } from "@/components/ui/textarea";
+import { CONFESSION_CONTENT_IS_DRAFT } from "@/data/confession/prayers";
+import type { CategoryId } from "@/data/confession/types";
+import { useConfession } from "@/hooks/useConfession";
+import { type Answer, CATEGORIES, REFLECTION_MAX_CHARS, categoryStarts } from "@/lib/confession";
+import { cn } from "@/lib/utils";
+
+/**
+ * Step 2: one question at a time, resuming where the person stopped.
+ * Shows a short "Part n" screen before each category and, once everything is
+ * answered, the completion screen with the optional reflection.
+ */
+export default function ConfessionQuestionsPage() {
+  const { t, locale } = useLocale();
+  const lang = locale === "am" ? "am" : "en";
+  const ethiopic = lang === "am";
+  const router = useRouter();
+  const { session, questions, loading, dispatch } = useConfession();
+  const [introSeen, setIntroSeen] = useState<number | null>(null);
+
+  useEffect(() => {
+    if (loading) return;
+    if (!session) router.replace("/confession");
+    else if (session.status === "saved") router.replace("/confession/report");
+  }, [loading, session, router]);
+
+  const starts = useMemo(() => categoryStarts(questions), [questions]);
+  const index = session?.currentIndex ?? 0;
+
+  // A new question appears at the top of the screen
+  useEffect(() => {
+    window.scrollTo({ top: 0 });
+  }, [index, introSeen]);
+
+  if (loading || !session || session.status === "saved") {
+    return (
+      <div className="space-y-4">
+        <Skeleton className="h-8 w-2/3" />
+        <Skeleton className="h-72 rounded-xl" />
+      </div>
+    );
+  }
+
+  const total = questions.length;
+  const question = questions[index];
+  const categoriesBefore = (i: number) =>
+    new Set<CategoryId>(CATEGORIES.slice(0, CATEGORIES.indexOf(questions[i].category)));
+  const answer = (value: Answer) => dispatch({ type: "answer", questionId: question.id, answer: value });
+  const previous = () => dispatch({ type: "previous" });
+
+  const header = (
+    <BackHeader href="/confession" title={t("confession.examination")} backLabel={t("confession.back")}>
+      {CONFESSION_CONTENT_IS_DRAFT && <Badge variant="outline">{t("confession.draft_badge")}</Badge>}
+    </BackHeader>
+  );
+
+  // ── All answered: the three parts ticked, reflection, create the list ──
+  if (index >= total) {
+    return (
+      <div className="space-y-5 pb-4">
+        {header}
+        <h2 className={cn("text-center text-xl font-bold text-primary", ethiopic && "font-ethiopic")}>
+          {t("confession.done_title")}
+        </h2>
+        <CategoryChecklist done={new Set(CATEGORIES)} t={t} ethiopic={ethiopic} />
+        <Card>
+          <CardContent className="space-y-2 p-4">
+            <label htmlFor="reflection" className={cn("block font-semibold", ethiopic && "font-ethiopic")}>
+              {t("confession.reflection")}
+            </label>
+            <p className={cn("text-xs text-muted-foreground", ethiopic && "font-ethiopic")}>
+              {t("confession.reflection_hint")}
+            </p>
+            <Textarea
+              id="reflection"
+              value={session.reflection}
+              onChange={(e) => dispatch({ type: "reflect", text: e.target.value })}
+              maxLength={REFLECTION_MAX_CHARS}
+              rows={5}
+              autoComplete="off"
+              className={cn(ethiopic && "font-ethiopic")}
+            />
+          </CardContent>
+        </Card>
+        <div className="grid grid-cols-2 gap-3">
+          <Button variant="outline" size="touch" onClick={previous}>
+            <ChevronLeft />
+            {t("confession.previous")}
+          </Button>
+          <Button size="touch" onClick={() => router.push("/confession/report")}>
+            <ScrollText />
+            {t("confession.create_list")}
+          </Button>
+        </div>
+      </div>
+    );
+  }
+
+  // ── Before each part: what's done, what's next ──
+  const showIntro = starts.has(index) && !session.answers[question.id] && introSeen !== index;
+  if (showIntro) {
+    const category = question.category;
+    const first = index === 0;
+    const previousPart = CATEGORIES[CATEGORIES.indexOf(category) - 1];
+    return (
+      <div className="space-y-5 pb-4">
+        {header}
+        <div className={cn("space-y-2 text-center", ethiopic && "font-ethiopic")}>
+          <h2 className="text-xl font-bold text-primary">
+            {first ? t("confession.intro_title") : t("confession.part_done").replace("{n}", String(CATEGORIES.indexOf(previousPart) + 1))}
+          </h2>
+          {first && <p className="text-sm text-muted-foreground">{t("confession.intro_body")}</p>}
+        </div>
+        <CategoryChecklist done={categoriesBefore(index)} current={category} t={t} ethiopic={ethiopic} />
+        <p className={cn("text-center", ethiopic && "font-ethiopic")}>
+          <span className="block text-sm text-muted-foreground">{t("confession.next_part")}</span>
+          <span className="block font-semibold text-primary">
+            {partLabel(t, category)}: {categoryLabel(t, category)}
+          </span>
+        </p>
+        <div className={cn("grid gap-3", first ? "grid-cols-1" : "grid-cols-2")}>
+          {!first && (
+            <Button variant="outline" size="touch" onClick={previous}>
+              <ChevronLeft />
+              {t("confession.previous")}
+            </Button>
+          )}
+          <Button size="touch" onClick={() => setIntroSeen(index)}>
+            {t("confession.begin")}
+          </Button>
+        </div>
+      </div>
+    );
+  }
+
+  // ── One question ──
+  return (
+    <div className="space-y-4 pb-4">
+      {header}
+
+      <div className="space-y-2">
+        <div className={cn("flex items-baseline justify-between gap-3 text-sm", ethiopic && "font-ethiopic")}>
+          <span className="font-semibold text-primary">
+            {partLabel(t, question.category)} · {categoryLabel(t, question.category)}
+          </span>
+          <span className="shrink-0 tabular-nums text-muted-foreground">
+            {t("confession.question_of").replace("{current}", String(index + 1)).replace("{total}", String(total))}
+          </span>
+        </div>
+        <Progress value={(index / total) * 100} aria-label={t("confession.examination")} />
+      </div>
+
+      <div key={question.id} className="space-y-4 duration-200 animate-in fade-in-0 slide-in-from-right-4">
+        <Card>
+          <CardContent className={cn("space-y-4 p-5", ethiopic && "font-ethiopic")}>
+            <div>
+              <p className="text-xs text-muted-foreground">{t("confession.related_to")}</p>
+              <p className="font-semibold text-destructive">{question.topic[lang]}</p>
+            </div>
+            {question.commandment && (
+              <p className="rounded-lg bg-secondary/60 px-3 py-2 text-sm text-primary">
+                <span className="font-semibold">{t("confession.commandment")}:</span> {question.commandment[lang]}
+              </p>
+            )}
+            <p className="text-lg font-medium leading-relaxed">{question.question[lang]}</p>
+            <div className="border-t pt-3">
+              <p className="text-xs text-muted-foreground">{t("confession.in_your_list")}</p>
+              <p className="text-sm text-destructive/90">{question.summary[lang]}</p>
+            </div>
+          </CardContent>
+        </Card>
+
+        <AnswerButtons value={session.answers[question.id]} onAnswer={answer} t={t} ethiopic={ethiopic} />
+
+        {question.refs.length > 0 && (
+          <div className="space-y-2">
+            <p className={cn("text-sm font-semibold", ethiopic && "font-ethiopic")}>{t("confession.refs")}</p>
+            <div className="flex flex-wrap gap-2">
+              {question.refs.map((ref) => (
+                <Badge key={ref.en} variant="secondary" className={cn("font-normal", ethiopic && "font-ethiopic")}>
+                  {ref[lang]}
+                </Badge>
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
+
+      <Button variant="outline" size="touch" className="w-full" onClick={previous} disabled={index === 0}>
+        <ChevronLeft />
+        {t("confession.previous")}
+      </Button>
+    </div>
+  );
+}
