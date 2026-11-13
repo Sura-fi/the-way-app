@@ -3,8 +3,9 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ChevronRight, ClipboardList, HandHeart, Lock, PenLine, RotateCcw } from "lucide-react";
+import { ChevronRight, Lock, RotateCcw } from "lucide-react";
 import { useLocale } from "@/components/providers/LocaleProvider";
+import { ConfessionListIcon, ExaminationIcon, IconMedallion, PrayerIcon } from "@/components/app/confession/icons";
 import { expiryText } from "@/components/app/confession/parts";
 import {
   AlertDialog,
@@ -39,16 +40,15 @@ export default function ConfessionHomePage() {
   };
 
   const tile =
-    "flex h-full flex-col items-center justify-center gap-2 rounded-xl border bg-card p-4 text-center shadow-sm transition-colors hover:bg-secondary/40";
-  const icon = "flex h-12 w-12 items-center justify-center rounded-full bg-primary/15 text-primary";
+    "flex h-full flex-col items-center justify-start gap-2 rounded-xl border bg-card p-4 text-center shadow-sm transition-colors hover:bg-secondary/40";
 
   // The second tile: start, or carry on with the current session
   const inProgress = session && session.status !== "saved";
   const progressTile = inProgress ? (
     <Link href={session.status === "answering" ? "/confession/questions" : "/confession/report"} className={tile}>
-      <span className={icon}>
-        <PenLine className="h-6 w-6" />
-      </span>
+      <IconMedallion>
+        <ExaminationIcon />
+      </IconMedallion>
       <span className={cn("font-semibold", ethiopic)}>{t("confession.continue")}</span>
       <span className={cn("text-xs text-muted-foreground", ethiopic)}>
         {session.status === "answering"
@@ -61,17 +61,17 @@ export default function ConfessionHomePage() {
   ) : session ? (
     // A saved list exists: starting again replaces it, so ask first
     <button type="button" onClick={() => setConfirmNew(true)} className={tile}>
-      <span className={icon}>
-        <PenLine className="h-6 w-6" />
-      </span>
+      <IconMedallion>
+        <ExaminationIcon />
+      </IconMedallion>
       <span className={cn("font-semibold", ethiopic)}>{t("confession.start")}</span>
       <span className={cn("text-xs text-muted-foreground", ethiopic)}>{t("confession.start_hint")}</span>
     </button>
   ) : (
     <Link href="/confession/new" className={tile}>
-      <span className={icon}>
-        <PenLine className="h-6 w-6" />
-      </span>
+      <IconMedallion>
+        <ExaminationIcon />
+      </IconMedallion>
       <span className={cn("font-semibold", ethiopic)}>{t("confession.start")}</span>
       <span className={cn("text-xs text-muted-foreground", ethiopic)}>{t("confession.start_hint")}</span>
     </Link>
@@ -103,9 +103,9 @@ export default function ConfessionHomePage() {
         <>
           <div className="grid grid-cols-2 gap-3">
             <Link href="/confession/prayers" className={tile}>
-              <span className={icon}>
-                <HandHeart className="h-6 w-6" />
-              </span>
+              <IconMedallion>
+                <PrayerIcon />
+              </IconMedallion>
               <span className={cn("font-semibold", ethiopic)}>{t("confession.prayers")}</span>
               <span className={cn("text-xs text-muted-foreground", ethiopic)}>{t("confession.prayers_hint")}</span>
             </Link>
@@ -129,9 +129,9 @@ export default function ConfessionHomePage() {
               href="/confession/report"
               className="flex items-center gap-4 rounded-xl border border-primary/40 bg-card p-4 shadow-sm transition-colors hover:bg-secondary/40"
             >
-              <span className={icon}>
-                <ClipboardList className="h-6 w-6" />
-              </span>
+              <IconMedallion size="md">
+                <ConfessionListIcon />
+              </IconMedallion>
               <span className={cn("min-w-0 flex-1", ethiopic)}>
                 <span className="block font-semibold">{t("confession.saved_title")}</span>
                 <span className="block text-xs text-muted-foreground">{t("confession.saved_hint")}</span>

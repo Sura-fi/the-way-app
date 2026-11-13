@@ -11,6 +11,7 @@ import {
   categoryLabel,
   partLabel,
 } from "@/components/app/confession/parts";
+import { ExaminationIcon, IconMedallion } from "@/components/app/confession/icons";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -123,7 +124,10 @@ export default function ConfessionQuestionsPage() {
     return (
       <div className="space-y-5 pb-4">
         {header}
-        <div className={cn("space-y-2 text-center", ethiopic && "font-ethiopic")}>
+        <div className={cn("flex flex-col items-center gap-2 text-center", ethiopic && "font-ethiopic")}>
+          <IconMedallion>
+            <ExaminationIcon />
+          </IconMedallion>
           <h2 className="text-xl font-bold text-primary">
             {first ? t("confession.intro_title") : t("confession.part_done").replace("{n}", String(CATEGORIES.indexOf(previousPart) + 1))}
           </h2>

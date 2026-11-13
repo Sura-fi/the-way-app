@@ -1,6 +1,7 @@
 "use client";
 
 import { useLocale } from "@/components/providers/LocaleProvider";
+import { IconMedallion, PrayerIcon } from "@/components/app/confession/icons";
 import { BackHeader } from "@/components/app/confession/parts";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
@@ -17,6 +18,13 @@ export default function ConfessionPrayersPage() {
       <BackHeader href="/confession" title={t("confession.prayers")} backLabel={t("confession.back")}>
         {CONFESSION_CONTENT_IS_DRAFT && <Badge variant="outline">{t("confession.draft_badge")}</Badge>}
       </BackHeader>
+
+      <div className="flex flex-col items-center gap-2 pt-1">
+        <IconMedallion>
+          <PrayerIcon />
+        </IconMedallion>
+        <p className={cn("text-sm text-muted-foreground", ethiopic)}>{t("confession.prayers_hint")}</p>
+      </div>
 
       {PRAYERS.map((prayer) => (
         <Card key={prayer.title.en}>
