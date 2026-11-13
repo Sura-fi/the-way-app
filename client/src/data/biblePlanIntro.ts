@@ -1,7 +1,8 @@
 // The introduction to the yearly Bible reading plan, from the client's PDF
 // (docs/reference/bible-plan-2019.pdf, pages 1-3).
 //
-// Amharic: verbatim from the PDF (only a stray space in "? ›" removed).
+// Amharic: verbatim from the PDF, except a stray space in "? ›" and two typos
+// the client approved fixing (በመጸሐፍ → በመጽሐፍ, ክርሰቲያን → ክርስቲያን).
 // English: a DRAFT translation, waiting for the client's approval.
 // Generated once from the PDF; edit by hand from now on.
 
@@ -135,7 +136,7 @@ export const BIBLE_PLAN_INTRO = {
         {
           kind: "p",
           text: {
-            am: "በመጸሐፍ ቅዱስ ውስጥ የሚገኘው አንዱ መጽሐፍ ሌላውን ሙሉ የሚያደርግ፣ ራሱ ሙሉ ለመሆን ደግሞ ሌላውን የሚፈልግ፣ ሁሉም ደግሞ በመተባበር ቆመው አንድን ሙሉ አሳብ የሚያስተላልፉ፣ አንድን መጽሐፍ የፈጠሩ ናቸው፡፡ እንዲህ እንዲሆን ያደረገው፣ ከመጀመሪያው ዐረፍተ ነገር እስከ መጨረሻው ድረስ ያሉት ሁሉ የሚናገሩለት፣ ሁሉን ያስማማ፣ ሁሉን ያስተሳሰረው ገመድ፣ በመጽሐፉ ውስጥ በየገጹ የምናገኘው ክርስቶስ ነው፡፡",
+            am: "በመጽሐፍ ቅዱስ ውስጥ የሚገኘው አንዱ መጽሐፍ ሌላውን ሙሉ የሚያደርግ፣ ራሱ ሙሉ ለመሆን ደግሞ ሌላውን የሚፈልግ፣ ሁሉም ደግሞ በመተባበር ቆመው አንድን ሙሉ አሳብ የሚያስተላልፉ፣ አንድን መጽሐፍ የፈጠሩ ናቸው፡፡ እንዲህ እንዲሆን ያደረገው፣ ከመጀመሪያው ዐረፍተ ነገር እስከ መጨረሻው ድረስ ያሉት ሁሉ የሚናገሩለት፣ ሁሉን ያስማማ፣ ሁሉን ያስተሳሰረው ገመድ፣ በመጽሐፉ ውስጥ በየገጹ የምናገኘው ክርስቶስ ነው፡፡",
             en: "The books found in the Bible each complete one another, and each needs the others to be complete; standing together they carry one whole message and form one book. What makes it so is Christ, whom we find on every page: the One all of them speak of from the first sentence to the last, who brings everything into harmony, the cord that binds everything together.",
           },
         },
@@ -163,7 +164,7 @@ export const BIBLE_PLAN_INTRO = {
         {
           kind: "p",
           text: {
-            am: "ስለዚህም የትኛውንም የመጽሐፍ ቅዱስ ክፍል የሚያነብብ ንባቡን ከሌሎች ክፍሎች ጋር በማስተሳሰር በውጤቱም ክርስቶስን ማዕከል በማድረግ ሊያነብብ ይገባል፡፡ ክርሰቲያን ማለት ወደ የትኛውም ቦታ ቢመለከት ክርስቶስን ማየት የሚችልና በዚያም ምክንያት በእርሱ የሚደሰት ነው፡፡",
+            am: "ስለዚህም የትኛውንም የመጽሐፍ ቅዱስ ክፍል የሚያነብብ ንባቡን ከሌሎች ክፍሎች ጋር በማስተሳሰር በውጤቱም ክርስቶስን ማዕከል በማድረግ ሊያነብብ ይገባል፡፡ ክርስቲያን ማለት ወደ የትኛውም ቦታ ቢመለከት ክርስቶስን ማየት የሚችልና በዚያም ምክንያት በእርሱ የሚደሰት ነው፡፡",
             en: "So whoever reads any part of the Bible should read it connected with the other parts, and so with Christ at the centre. A Christian is one who can see Christ wherever he looks, and who rejoices in Him because of it.",
           },
         },

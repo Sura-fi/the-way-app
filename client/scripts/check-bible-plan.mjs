@@ -10,6 +10,9 @@
 //   3. every book code exists, and every book is used
 //   4. each book is read from chapter 1 to its end, in order, with no gap or overlap
 //   5. the server's copy is byte-for-byte the same as this one
+//
+// Psalms and the Gospel of John are not in this plan on purpose (confirmed by
+// the client, 2026-11-13), so their absence is not an error.
 import { readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
