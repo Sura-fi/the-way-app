@@ -1,5 +1,6 @@
 import { db } from "@/lib/db";
 import { clearAuth } from "@/lib/auth";
+import { purgeExpiredConfession } from "@/lib/confessionStore";
 
 // ── Who owns the data on this phone? ────────────
 // Local data (offline logs, caches, and later the confession planner) belongs
@@ -45,4 +46,13 @@ export async function prepareLocalDataFor(userId: string | null): Promise<void> 
   if (userId && typeof window !== "undefined") {
     localStorage.setItem(OWNER_KEY, userId);
   }
+}
+
+/**
+ * Deletes local data whose time is up (today: confession lists older than
+ * 7 days). Called on every app start, including the login page, so an expired
+ * list is gone even if its owner never signs in again.
+ */
+export async function purgeExpiredLocalData(): Promise<void> {
+  await purgeExpiredConfession();
 }

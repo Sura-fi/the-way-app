@@ -10,7 +10,7 @@ import {
 } from "react";
 import { useRouter } from "next/navigation";
 import { AuthUser, saveAuth, getStoredUser, clearAuth, isTokenExpired, validateTokenWithServer, getUserIdFromToken } from "@/lib/auth";
-import { clearLocalData, prepareLocalDataFor } from "@/lib/localData";
+import { clearLocalData, prepareLocalDataFor, purgeExpiredLocalData } from "@/lib/localData";
 import { apiFetch } from "@/lib/api";
 import { db } from "@/lib/db";
 import { syncPendingLogs } from "@/lib/sync";
@@ -58,6 +58,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   // On mount: restore user from localStorage if token is still valid
   useEffect(() => {
+    // Local data with an expiry (the confession planner's 7 days) is deleted
+    // on every app start, signed in or not.
+    void purgeExpiredLocalData();
+
     const stored = getStoredUser();
     if (stored) {
       if (isTokenExpired(stored.token)) {

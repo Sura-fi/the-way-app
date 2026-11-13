@@ -1,5 +1,6 @@
 import Dexie, { type Table } from "dexie";
 import type { BibleProgress } from "@/lib/bibleProgress";
+import type { ConfessionSession } from "@/lib/confession";
 
 // ── The shape of a daily log stored locally ─────
 export interface LocalDailyLog {
@@ -44,6 +45,7 @@ class TheWayDB extends Dexie {
   cachedQuote!: Table<CachedQuote>;
   bibleQueue!: Table<BibleQueueRow, number>;
   bibleProgress!: Table<CachedBibleProgress, string>;
+  confession!: Table<ConfessionSession, string>;
 
   constructor() {
     super("TheWayDB");
@@ -62,6 +64,17 @@ class TheWayDB extends Dexie {
       cachedQuote: "id",
       bibleQueue: "planDay",
       bibleProgress: "id",
+    });
+
+    // Version 3: the confession planner (v2.0). Never synced anywhere: it
+    // stays on this phone, expires after 7 days (indexed by expiresAt for the
+    // purge) and, like every table, is wiped by clearLocalData().
+    this.version(3).stores({
+      dailyLogs: "++id, logDate, syncStatus",
+      cachedQuote: "id",
+      bibleQueue: "planDay",
+      bibleProgress: "id",
+      confession: "id, expiresAt",
     });
   }
 }
