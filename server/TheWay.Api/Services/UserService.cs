@@ -9,11 +9,13 @@ public class UserService
 {
     private readonly AppDbContext _db;
     private readonly PresenceTracker _presence;
+    private readonly BiblePlanService _bible;
 
-    public UserService(AppDbContext db, PresenceTracker presence)
+    public UserService(AppDbContext db, PresenceTracker presence, BiblePlanService bible)
     {
         _db = db;
         _presence = presence;
+        _bible = bible;
     }
 
     // ──────────────────────────────────────────
@@ -49,6 +51,10 @@ public class UserService
 
         var today = DateOnly.FromDateTime(DateTime.UtcNow);
 
+        // Bible plan % for the whole page in one query (not one per child)
+        var biblePercents = await _bible.GetPercentsAsync(
+            users.Select(u => (u.Id, u.CreatedAt, (string?)u.TimeZone)));
+
         // 5. Map to DTOs with week cycle fields
         return users.Select(u =>
         {
@@ -65,6 +71,7 @@ public class UserService
                 CreatedAt = u.CreatedAt,
                 CurrentDayInWeek = dayInWeek,
                 CurrentWeekNumber = weekNum,
+                BiblePercent = biblePercents.GetValueOrDefault(u.Id),
                 IsOnline = _presence.IsOnline(u.Id),
                 LastSeenAt = u.LastSeenAt
             };

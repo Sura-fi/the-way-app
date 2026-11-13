@@ -159,6 +159,8 @@ builder.Services.AddScoped<QuoteService>();
 builder.Services.AddScoped<UserService>();
 builder.Services.AddScoped<ReviewService>();
 builder.Services.AddScoped<NoteService>();
+builder.Services.AddScoped<BiblePlanService>();
+builder.Services.AddSingleton<BiblePlanProvider>(); // the 366-day plan, read once into memory
 builder.Services.AddSingleton<PresenceTracker>();
 builder.Services.AddHostedService<ReviewCleanupService>();
 // builder.Services.AddHostedService<DataPurgeService>();

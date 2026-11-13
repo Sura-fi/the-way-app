@@ -15,6 +15,9 @@ public class UserSummaryResponse
     public int CurrentDayInWeek { get; set; }     // 1–7
     public int CurrentWeekNumber { get; set; }    // W1, W2, …
 
+    // ── Yearly Bible plan ───────────────────────
+    public int BiblePercent { get; set; }         // 0–100
+
     // ── Presence ────────────────────────────────
     public bool IsOnline { get; set; }            // has the app open right now
     public DateTime? LastSeenAt { get; set; }

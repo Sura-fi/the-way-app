@@ -15,6 +15,7 @@ public class AppDbContext : DbContext
     public DbSet<PriestQuote> PriestQuotes => Set<PriestQuote>();
     public DbSet<PriestReview> PriestReviews => Set<PriestReview>();
     public DbSet<UserNote> UserNotes => Set<UserNote>();
+    public DbSet<BibleReading> BibleReadings => Set<BibleReading>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -158,5 +159,20 @@ public class AppDbContext : DbContext
                   .OnDelete(DeleteBehavior.Cascade);
         });
 
+        // ─────────────────────────────────────
+        // BIBLE READING table configuration
+        // ─────────────────────────────────────
+        modelBuilder.Entity<BibleReading>(entity =>
+        {
+            entity.HasKey(r => r.Id);
+
+            // One row per user per plan day: makes "mark as read" idempotent
+            entity.HasIndex(r => new { r.UserId, r.EthYear, r.PlanDay }).IsUnique();
+
+            entity.HasOne(r => r.User)
+                  .WithMany()
+                  .HasForeignKey(r => r.UserId)
+                  .OnDelete(DeleteBehavior.Cascade);
+        });
     }
 }

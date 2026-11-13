@@ -10,10 +10,23 @@ namespace TheWay.Api.Controllers;
 public class UsersController : ControllerBase
 {
     private readonly UserService _userService;
+    private readonly BiblePlanService _bible;
 
-    public UsersController(UserService userService)
+    public UsersController(UserService userService, BiblePlanService bible)
     {
         _userService = userService;
+        _bible = bible;
+    }
+
+    // ──────────────────────────────────────────
+    // GET /api/users/{id}/bible-progress
+    // A God Child's progress in the yearly Bible plan
+    // ──────────────────────────────────────────
+    [HttpGet("{id}/bible-progress")]
+    public async Task<IActionResult> GetBibleProgress(Guid id)
+    {
+        var progress = await _bible.GetProgressAsync(id);
+        return progress == null ? NotFound() : Ok(progress);
     }
 
     // ──────────────────────────────────────────

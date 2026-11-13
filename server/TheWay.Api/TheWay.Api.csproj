@@ -7,6 +7,13 @@
     <UserSecretsId>906adb89-9b07-4f8e-8efe-742082a32af8</UserSecretsId>
   </PropertyGroup>
 
+  <!-- The yearly Bible plan ships inside the DLL (a copy of client/src/data/biblePlan2019.json;
+       `npm run check:bible` in client/ checks the two are identical) -->
+  <ItemGroup>
+    <EmbeddedResource Include="Data\Seed\biblePlan2019.json" LogicalName="biblePlan2019.json" />
+    <Content Remove="Data\Seed\biblePlan2019.json" />
+  </ItemGroup>
+
   <ItemGroup>
     <PackageReference Include="BCrypt.Net-Next" Version="4.2.0" />
     <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="8.0.*" />

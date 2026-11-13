@@ -23,6 +23,35 @@ namespace TheWay.Api.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
+            modelBuilder.Entity("TheWay.Api.Models.Domain.BibleReading", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<int>("EthYear")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("PlanDay")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime>("ReadAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateOnly>("ReadOnLocalDate")
+                        .HasColumnType("date");
+
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserId", "EthYear", "PlanDay")
+                        .IsUnique();
+
+                    b.ToTable("BibleReadings");
+                });
+
             modelBuilder.Entity("TheWay.Api.Models.Domain.DailyLog", b =>
                 {
                     b.Property<Guid>("Id")
@@ -241,6 +270,17 @@ namespace TheWay.Api.Migrations
                     b.HasIndex("UserId");
 
                     b.ToTable("UserNotes");
+                });
+
+            modelBuilder.Entity("TheWay.Api.Models.Domain.BibleReading", b =>
+                {
+                    b.HasOne("TheWay.Api.Models.Domain.User", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("TheWay.Api.Models.Domain.DailyLog", b =>
