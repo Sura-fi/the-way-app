@@ -21,6 +21,7 @@ import {
   Phone
 } from "lucide-react";
 import ReviewSection from "@/components/app/ReviewSection";
+import { BibleProgressCard } from "@/components/app/bible/BibleProgressCard";
 import { useHubEvent } from "@/components/providers/QuoteProvider";
 import { PresenceIndicator, PresenceChange } from "@/components/app/PresenceIndicator";
 import ProgressGraph from "@/components/app/ProgressGraph";
@@ -602,6 +603,9 @@ export default function PriestUserDetailPage() {
           <div className="p-8 text-center text-umber-soft">Failed to load week data.</div>
         )}
       </div>
+
+      {/* Yearly Bible plan */}
+      <BibleProgressCard userId={userId} />
 
       {/* Priest Reviews */}
       <ReviewSection userId={userId} />

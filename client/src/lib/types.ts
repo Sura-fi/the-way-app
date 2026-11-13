@@ -33,6 +33,7 @@ export interface UserSummary {
   createdAt: string;
   currentDayInWeek: number;
   currentWeekNumber: number;
+  biblePercent: number; // yearly Bible plan, 0–100
   isOnline: boolean;
   lastSeenAt: string | null;
 }

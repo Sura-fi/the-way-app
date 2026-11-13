@@ -169,6 +169,9 @@ export default function ChildrenPage() {
                       <span className={`w-1.5 h-1.5 rounded-full ${user.isActive ? "bg-emerald-500 animate-pulse" : "bg-rose-500"}`} />
                       {user.isActive ? t("priest.active") : t("priest.inactive")}
                     </span>
+                    <p className="text-xs text-umber-soft mt-1" title={t("bible.title")}>
+                      📖 {user.biblePercent ?? 0}%
+                    </p>
                     <p className="text-xs text-umber-soft mt-1">
                       W{user.currentWeekNumber} • {t("priest.joined")}{" "}
                       {new Date(user.createdAt).toLocaleDateString("en-US", {
