@@ -299,7 +299,11 @@
       "legend_missed": "ያመለጠ",
       "legend_today": "ዛሬ",
       "prev_month": "ያለፈው ወር",
-      "next_month": "የሚቀጥለው ወር"
+      "next_month": "የሚቀጥለው ወር",
+      "not_read_yet": "ገና አልተነበበም",
+      "upcoming": "ገና ያልደረሰ",
+      "back_to_today": "ወደ ዛሬ ተመለስ",
+      "priest_day_hint": "የዚያን ቀን ንባብ ለማየት ቀኑን ይንኩ።"
     },
     "confession": {
       "title": "የንስሐ ዝግጅት",

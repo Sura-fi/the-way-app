@@ -18,8 +18,9 @@ export interface MonthGridLabels {
 
 /**
  * One Ethiopian month of the plan: 30 days (Pagume 5–6) in rows of 6.
- * Shared by the god child's Bible tab (tap a day to open it) and the priest's
- * view of a god child (read-only: no onSelect).
+ * Shared by the god child's Bible tab (tap a day to open it and mark it) and
+ * the priest's view of a god child (tap any day, future ones too, to see what
+ * that day's reading is).
  */
 export function BibleMonthGrid({
   month,
@@ -29,6 +30,7 @@ export function BibleMonthGrid({
   todayPlanDay,
   selectedDay,
   onSelect,
+  futureSelectable = false,
   locale,
   labels,
   compact = false,
@@ -40,6 +42,8 @@ export function BibleMonthGrid({
   todayPlanDay: number;
   selectedDay?: number | null;
   onSelect?: (planDay: number) => void;
+  /** Days still to come can be tapped too (only to look; nothing is marked). */
+  futureSelectable?: boolean;
   locale: "am" | "en";
   labels: MonthGridLabels;
   compact?: boolean;
@@ -92,7 +96,7 @@ export function BibleMonthGrid({
       <div className={cn("grid grid-cols-6", compact ? "gap-1" : "gap-1.5")}>
         {days.map((day) => {
           const state = stateOf(day.d);
-          const selectable = !!onSelect && state !== "future";
+          const selectable = !!onSelect && (state !== "future" || futureSelectable);
           const name = `${ETHIOPIAN_MONTHS[locale][month - 1]} ${day.md}`;
           return (
             <button

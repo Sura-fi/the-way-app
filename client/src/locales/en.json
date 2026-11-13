@@ -299,7 +299,11 @@
       "legend_missed": "Missed",
       "legend_today": "Today",
       "prev_month": "Previous month",
-      "next_month": "Next month"
+      "next_month": "Next month",
+      "not_read_yet": "Not read yet",
+      "upcoming": "Upcoming",
+      "back_to_today": "Back to today",
+      "priest_day_hint": "Tap a day to see its reading."
     },
     "confession": {
       "title": "Confession planner",
