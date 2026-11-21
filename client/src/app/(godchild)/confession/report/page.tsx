@@ -3,9 +3,11 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
-import { Check, Expand, Pencil, Save, Trash2 } from "lucide-react";
+import { Check, ChevronRight, Expand, Pencil, Save, Trash2 } from "lucide-react";
+import Link from "next/link";
 import { useLocale } from "@/components/providers/LocaleProvider";
-import { BackHeader, ItemNote, categoryLabel, partLabel } from "@/components/app/confession/parts";
+import { IconMedallion, PrayerIcon } from "@/components/app/confession/icons";
+import { BackHeader, ItemNote, PersonalNotes, categoryLabel, partLabel } from "@/components/app/confession/parts";
 import { ReadingMode, enterFullscreen } from "@/components/app/confession/ReadingMode";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import {
@@ -24,9 +26,8 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Textarea } from "@/components/ui/textarea";
 import { useConfession } from "@/hooks/useConfession";
-import { CATEGORIES, REFLECTION_MAX_CHARS, groupByTopic, listFor } from "@/lib/confession";
+import { CATEGORIES, groupByTopic, listFor } from "@/lib/confession";
 import { cn } from "@/lib/utils";
 
 /** Step 3: the person's list. Summary (what they repent of) and every answer. */
@@ -136,10 +137,12 @@ export default function ConfessionReportPage() {
                           <p className="text-muted-foreground">{t("confession.nothing_marked")}</p>
                         ) : (
                           groups.map((group) => (
-                            <section key={group.topic.en} className="space-y-2">
-                              <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                                {group.topic[lang]}
-                              </h3>
+                            <section key={group.key} className="space-y-2">
+                              {group.topic && (
+                                <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                                  {group.topic[lang]}
+                                </h3>
+                              )}
                               <ul className="space-y-3">
                                 {group.questions.map((q) => (
                                   <li key={q.id} className="space-y-1">
@@ -147,7 +150,7 @@ export default function ConfessionReportPage() {
                                       <span className="text-primary" aria-hidden>
                                         –
                                       </span>
-                                      <span>{q.summary[lang]}</span>
+                                      <span className="whitespace-pre-line">{q.summary[lang]}</span>
                                     </p>
                                     <div className="pl-4">
                                       <ItemNote
@@ -172,19 +175,12 @@ export default function ConfessionReportPage() {
           </Card>
 
           <Card>
-            <CardContent className="space-y-2 p-4">
-              <label htmlFor="report-reflection" className={cn("block font-semibold", font)}>
-                {t("confession.your_reflection")}
-              </label>
-              <Textarea
-                id="report-reflection"
-                value={session.reflection}
-                onChange={(e) => dispatch({ type: "reflect", text: e.target.value })}
-                maxLength={REFLECTION_MAX_CHARS}
-                rows={4}
-                autoComplete="off"
-                placeholder={t("confession.reflection_hint")}
-                className={cn(font)}
+            <CardContent className="p-4">
+              <PersonalNotes
+                session={session}
+                onChange={(field, text) => dispatch({ type: "reflect", field, text })}
+                t={t}
+                ethiopic={ethiopic}
               />
             </CardContent>
           </Card>
@@ -205,15 +201,17 @@ export default function ConfessionReportPage() {
                     </AccordionTrigger>
                     <AccordionContent className={cn("space-y-5", font)}>
                       {groupByTopic(questions.filter((q) => q.category === category)).map((group) => (
-                        <section key={group.topic.en} className="space-y-3">
-                          <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                            {group.topic[lang]}
-                          </h3>
+                        <section key={group.key} className="space-y-3">
+                          {group.topic && (
+                            <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                              {group.topic[lang]}
+                            </h3>
+                          )}
                           {group.questions.map((q) => {
                             const value = session.answers[q.id];
                             return (
                               <div key={q.id} className="space-y-2 rounded-lg bg-secondary/40 p-3">
-                                <p className="text-[0.95rem]">{q.question[lang]}</p>
+                                <p className="whitespace-pre-line text-[0.95rem]">{q.question[lang]}</p>
                                 <div className="flex flex-wrap items-center gap-2">
                                   {value && (
                                     <Badge
@@ -250,6 +248,22 @@ export default function ConfessionReportPage() {
           </Card>
         </TabsContent>
       </Tabs>
+
+      {saved && (
+        <Link
+          href="/confession/prayers#after"
+          className="flex items-center gap-4 rounded-xl border bg-card p-4 shadow-sm transition-colors hover:bg-secondary/40"
+        >
+          <IconMedallion size="md">
+            <PrayerIcon />
+          </IconMedallion>
+          <span className={cn("min-w-0 flex-1", font)}>
+            <span className="block font-semibold">{t("confession.after_title")}</span>
+            <span className="block text-xs text-muted-foreground">{t("confession.after_hint")}</span>
+          </span>
+          <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" />
+        </Link>
+      )}
 
       <p className={cn("text-center text-xs leading-relaxed text-destructive", font)}>
         {t("confession.expiry_note").replace("{date}", expiresOn)}

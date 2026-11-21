@@ -1,0 +1,96 @@
+{
+  "opening": "In the name of the Father, and of the Son, and of the Holy Spirit, one God. Amen.",
+  "notice": {
+    "title": "Please note",
+    "subtitle": [
+      "For those over 18 and not married",
+      "For personal self-examination and preparing for confession"
+    ],
+    "paragraphs": [
+      "This app has no way of collecting any kind of information, such as your name, email or location, and it respects all privacy rules. Everything is kept only on your phone or device.",
+      "This Confession Planner is prepared for people over 13 years of age.",
+      "The purpose of this app is to make easier, and to support, the confession a penitent makes with their Father of repentance.",
+      "In no way does this app replace the prayer of absolution (fitat) that you receive from the priest.",
+      "This examination is a tool to help a person look at themselves honestly and prepare for confession. Use it with prayer and humility, not in haste."
+    ]
+  },
+  "steps": {
+    "title": "Introduction",
+    "lead": "There are four steps that a person who repents should go through.",
+    "items": [
+      "Examining yourself",
+      "Holding yourself accountable",
+      "Confessing and repenting before God: asking His forgiveness, and praying for His grace to support you in the spiritual struggle ahead.",
+      "Going to church (to your Father of repentance): going to church with the words \"I have sinned against heaven and before you\" in mind. Finally, confessing your sins and wrongs before the priest, and asking for guidance and counsel."
+    ]
+  },
+  "rules": {
+    "title": "The rules of confession",
+    "items": [
+      "Always make sure you are paying attention while you confess.",
+      "Name your sins one by one, unless the priest asks for more details about a particular sin.",
+      "During confession, do not justify yourself by blaming anyone other than yourself (do not accuse anyone).",
+      "Confession, and the priest's counsel, are kept secret forever.",
+      "Before confession, it is important to ask in prayer that God would speak to us through the priest and give us guidance that helps our spiritual life."
+    ]
+  },
+  "prayerBefore": {
+    "title": "Prayer before confession",
+    "text": "Our Father, who desires the return of sinners and has promised to receive those who repent: look upon my soul, which has gone down into the valley by not keeping Your commandments, for I have tasted how bitter it is to be far from the fountain of Your salvation. Now I have come to be cleansed of my sin. Look on me with the eyes of Your mercy and love and receive me; do not cast me away. For if You turn Your face from me, I am frail and broken. O Lord my God, grant me Your blessing, so that having confessed my sins I may be given strength not to return to them again. May Your Holy Spirit help me, so that I do not remain in vain. O Lord my God, enlighten the eyes of my heart, that I may see the weight of my sin; strengthen me to worship Your holy name and to keep Your law. Amen."
+  },
+  "psalms": [
+    {
+      "title": "Psalm 6",
+      "verses": [
+        "O Lord, do not rebuke me in Your anger, nor chasten me in Your wrath, for I am weak.",
+        "Have mercy on me, O Lord, and heal me, for my bones are troubled.",
+        "My soul also is greatly troubled; but You, O Lord, how long?",
+        "Return, O Lord, and deliver my soul.",
+        "Save me for Your mercy's sake. For in death there is no remembrance of You; in Sheol who will give You thanks?",
+        "I am weary with my groaning; all night I flood my bed, I drench my couch with my tears.",
+        "My eye is troubled because of grief; it grows old because of all my enemies.",
+        "Depart from me, all you who do iniquity, for the Lord has heard the voice of my weeping; the Lord has heard my supplication; the Lord has received my prayer.",
+        "Let all my enemies be ashamed and greatly troubled; let them turn back and be ashamed suddenly."
+      ]
+    },
+    {
+      "title": "Psalm 25 (24 in the Ethiopian Bible)",
+      "verses": [
+        "To You, O Lord, I lift up my soul. O my God, I trust in You; let me not be ashamed.",
+        "Let not my enemies triumph over me, for none who hope in You shall be ashamed; but those who boast in vain shall be ashamed.",
+        "Show me Your ways, O Lord; lead me in Your righteousness and teach me; make Your paths known to me, for You are the God of my salvation.",
+        "Remember, O Lord, Your mercies and Your loving-kindness, for they are from of old. Do not remember the sins of my youth or my transgressions, for I have hoped in You all the day.",
+        "For the greatness of Your goodness, O Lord, remember me according to Your mercy.",
+        "Good and upright is the Lord; therefore He guides sinners in the way. He reveals wisdom to the gentle, and teaches justice to the upright.",
+        "To those who keep His covenant and His commandments, all the ways of the Lord are mercy and truth.",
+        "O Lord, my sin is very great: forgive me for Your name's sake.",
+        "Who is the man that fears the Lord? He will guide him in the way that He chooses. His soul shall dwell in goodness, and his descendants shall inherit the earth.",
+        "The Lord is the strength of those who fear Him, and of those who call on His name; He will make His covenant known to them. For He will bring my feet out of the snare.",
+        "My eyes are ever toward the Lord, for I am alone and afflicted. Turn Your face to me and have mercy on me. The troubles of my heart are many; bring me out of my distress. Look on my weakness and my affliction, and forgive all my sins. See how many my enemies are, and how cruelly they hate me. Keep my soul and deliver me.",
+        "Let me not be ashamed, for I trust in You; I have hoped in You. Let integrity and uprightness preserve me. O Lord, deliver Israel out of all its troubles."
+      ]
+    },
+    {
+      "title": "Psalm 51 (50 in the Ethiopian Bible)",
+      "verses": [
+        "Have mercy on me, O Lord, according to Your loving-kindness; according to the multitude of Your mercies blot out my transgressions.",
+        "Wash me thoroughly from my iniquity, and cleanse me from my sin. For I know my transgressions, and my sin is always before me.",
+        "Against You only have I sinned, and done evil in Your sight, that You may be justified in Your words and blameless in Your judgment. Behold, I was conceived in iniquity, and in sin my mother bore me. Behold, You love truth; You have made known to me hidden wisdom.",
+        "Sprinkle me with hyssop, and I shall be clean; wash me, and I shall be whiter than snow. Make me hear joy and gladness,",
+        "and the bones You have broken will rejoice. Hide Your face from my sins, and blot out all my iniquities.",
+        "Create in me a clean heart, O Lord, and renew a right spirit within me. Do not cast me away from Your presence, and do not take Your Holy Spirit from me.",
+        "Give me the joy of Your salvation, and uphold me with a steadfast spirit.",
+        "I will teach transgressors Your ways, and sinners shall return to You.",
+        "O Lord, God of my salvation, deliver me from bloodguilt,",
+        "and my tongue shall rejoice in Your righteousness. O Lord, open my lips, that my mouth may declare Your praise. Had You desired sacrifice, I would have given it; You take no delight in burnt offering. The sacrifice of God is a broken spirit; a broken and humbled heart God will not despise.",
+        "Do good to Zion in Your good pleasure; build the walls of Jerusalem. Then You will delight in the sacrifice of righteousness, in offerings and whole burnt offerings; then they will offer young bulls on Your altar."
+      ]
+    }
+  ],
+  "prayerAfter": {
+    "title": "Prayer after confession",
+    "text": "Father, we thank You for Your goodness and for Your love for mankind. It is not Your will that I should perish; rather, You woke me from my sleep and led me to Your way. You rescued me from the valley of death and brought me into the strong shelter of life. Now fill my heart with hope and faith for Your house. I, Your servant, come as the sick to be healed, as the hungry to be filled, as the poor to the source of riches, as a sinner for redemption, and as the dead to the fountain of life. O Lord, You are my salvation, my health, my life and my strength. In Your comfort I find joy and peace. Help me, keep me, and shelter me in Your goodness. Teach me to put my will in You and to live according to Your will and Your pleasure. Take away my weakness, that I may be steadfast and true. Amen."
+  },
+  "psalmsAfter": "Pray the Psalms of David, chapters 30, 32 and 66.",
+  "closing": "Glory be to God."
+}

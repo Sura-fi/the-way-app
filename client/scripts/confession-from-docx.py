@@ -1,0 +1,347 @@
+#!/usr/bin/env python3
+"""Turns the client's confession document into the planner's content files.
+
+    python3 scripts/confession-from-docx.py           write the content files
+    python3 scripts/confession-from-docx.py --dump    print what was read (to check the document's shape)
+
+Source: content/confession/source/confession.docx, a snapshot of the client's
+Google Doc (File > Download > Microsoft Word, or the Doc's export?format=docx
+link). When the client edits the Doc, download it again over this file and
+re-run: git then shows exactly what changed. Nothing here fetches from the network.
+
+The document's shape (checked below, so a changed document can't import silently wrong):
+  * prose first: the notice, the four steps, the rules of confession, the
+    prayer before confession and three Psalms;
+  * three "Heading 2" parts (God, neighbour, self), each item a one-row table:
+      left cell   "☐ statement", then optionally a second paragraph (a note)
+      right cell  "መጽሐፍ ቅዱስ" and the Bible references (may be empty);
+  * prose last: the personal-note prompts and the prayer after confession.
+
+Writes:
+  content/confession/questions.csv   one row per item (Amharic from the document;
+                                     English kept from the previous CSV for rows
+                                     whose Amharic is unchanged)
+  src/data/confession/prose.am.json  the prose, by section (notice, steps, rules, prayers,
+                                     Psalms); prose.en.json beside it is the hand-written
+                                     English with the same shape
+  content/confession/refs-to-check.txt   references that can't be right (for the client)
+Then run `npm run import:confession` to regenerate src/data/confession/questions.ts.
+
+Standard library only (a .docx is a zip of XML files).
+"""
+import csv
+import io
+import json
+import re
+import sys
+import zipfile
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SOURCE = ROOT / "content/confession/source/confession.docx"
+CSV_PATH = ROOT / "content/confession/questions.csv"
+PROSE_PATH = ROOT / "src/data/confession/prose.am.json"
+REFS_REPORT = ROOT / "content/confession/refs-to-check.txt"
+
+W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
+CATEGORIES = ["god", "neighbour", "self"]
+EXPECTED = {"god": 25, "neighbour": 71, "self": 29}  # the document received 2026-11-21
+REFS_HEADING = "መጽሐፍ ቅዱስ"
+
+
+# ── Reading the document ─────────────────────────────────────────────────────
+
+def paragraph(p):
+    """A paragraph's text (line breaks kept), its style, and whether it's all bold."""
+    parts, bold_runs, runs = [], 0, 0
+    for r in p.iter(f"{W}r"):
+        text = ""
+        for node in r:
+            if node.tag == f"{W}t":
+                text += node.text or ""
+            elif node.tag == f"{W}br":
+                text += "\n"
+            elif node.tag == f"{W}tab":
+                text += " "
+        if text.strip():
+            runs += 1
+            rpr = r.find(f"{W}rPr")
+            b = rpr.find(f"{W}b") if rpr is not None else None
+            if b is not None and b.get(f"{W}val") not in ("0", "false"):
+                bold_runs += 1
+        parts.append(text)
+    style = p.find(f"{W}pPr/{W}pStyle")
+    return {
+        "text": tidy("".join(parts)),
+        "style": style.get(f"{W}val") if style is not None else "",
+        "bold": runs > 0 and bold_runs == runs,
+    }
+
+
+def tidy(text):
+    """Spaces tidied (incl. no-break spaces), single line breaks kept."""
+    text = text.replace(" ", " ")
+    text = re.sub(r"[ \t]+", " ", text)
+    text = re.sub(r" *\n *", "\n", text)
+    text = re.sub(r"\n{2,}", "\n", text)
+    return text.strip()
+
+
+def blocks(path):
+    """The document body in order: ("p", paragraph) or ("table", [cells → [paragraphs]])."""
+    with zipfile.ZipFile(path) as z:
+        root = ET.fromstring(z.read("word/document.xml"))
+    for child in root.find(f"{W}body"):
+        if child.tag == f"{W}p":
+            yield "p", paragraph(child)
+        elif child.tag == f"{W}tbl":
+            rows = child.findall(f"{W}tr")
+            cells = [[paragraph(p) for p in tc.findall(f"{W}p")] for tc in rows[0].findall(f"{W}tc")]
+            yield "table", {"rows": len(rows), "cells": cells}
+
+
+# ── Bible references ─────────────────────────────────────────────────────────
+
+# Amharic book abbreviations used in the document → English name and chapter count
+BOOKS = {
+    "ዘፍ": ("Genesis", 50), "ዘፀ": ("Exodus", 40), "ዘጸ": ("Exodus", 40), "ዘጻ": ("Exodus", 40), "ዘጽ": ("Exodus", 40),
+    "ዘሌ": ("Leviticus", 27), "ሌዋ": ("Leviticus", 27), "ዘሌዋ": ("Leviticus", 27),
+    "ዘኁ": ("Numbers", 36), "ዘዳ": ("Deuteronomy", 34), "ኢያ": ("Joshua", 24),
+    "1 ሳሙ": ("1 Samuel", 31), "1 ዜና": ("1 Chronicles", 29), "2 ዜና": ("2 Chronicles", 36),
+    "ዕዝ": ("Ezra", 10), "መዝ": ("Psalms", 150), "ምሳ": ("Proverbs", 31), "መክ": ("Ecclesiastes", 12),
+    "ኢሳ": ("Isaiah", 66), "ኤር": ("Jeremiah", 52), "ሕዝ": ("Ezekiel", 48), "ኢል": ("Joel", 3),
+    "ዘካ": ("Zechariah", 14), "ሚል": ("Malachi", 4),
+    "ማቴ": ("Matthew", 28), "ማር": ("Mark", 16), "ሉቃ": ("Luke", 24), "ዮሐ": ("John", 21),
+    "ሐዋ": ("Acts", 28), "ሮሜ": ("Romans", 16), "1 ቆሮ": ("1 Corinthians", 16), "2 ቆሮ": ("2 Corinthians", 13),
+    "1 ቆር": ("1 Corinthians", 16), "2 ቆር": ("2 Corinthians", 13),
+    "ገላ": ("Galatians", 6), "ኤፌ": ("Ephesians", 6), "ፊሊ": ("Philippians", 4), "ቆላ": ("Colossians", 4),
+    "1 ተሰ": ("1 Thessalonians", 5), "2 ተሰ": ("2 Thessalonians", 3), "1 ጢሞ": ("1 Timothy", 6),
+    "2 ጢሞ": ("2 Timothy", 4), "ቲቶ": ("Titus", 3), "ዕብ": ("Hebrews", 13), "ያዕ": ("James", 5),
+    "1 ጴጥ": ("1 Peter", 5), "2 ጴጥ": ("2 Peter", 3), "1 ዮሐ": ("1 John", 5), "3 ዮሐ": ("3 John", 1),
+    "ይሁ": ("Jude", 1), "ራእ": ("Revelation", 22), "ራዕ": ("Revelation", 22),
+}
+LETTER = "ሀ-ፚ"  # Ethiopic syllables (not the punctuation ፡ ፣ ፤)
+REF = re.compile(
+    rf"^(?P<book>(?:[123]\s*(?:ኛ\s*)?)?[{LETTER}]+)\s*[፡:]?\s*(?P<ch>\d+)\s*[፡:፥]\s*(?P<vs>[\d\s\-–,]+)$"
+)
+
+
+# Verse counts for chapters the document cites past their end (checked by hand,
+# 2026-11-21). Other chapters are only checked against the book's chapter count.
+VERSES = {
+    ("Matthew", 3): 17, ("Matthew", 8): 34, ("Mark", 2): 28,
+    ("Galatians", 2): 21, ("Galatians", 5): 26, ("Ephesians", 6): 24,
+}
+
+# Books that come in numbered parts: "1 ቆሮ", "2 ጢሞ", "3 ዮሐ"
+NUMBERED = {name.split(" ", 1)[1] for name in BOOKS if name[0] in "123"}
+
+
+def starts_numbered_book(text):
+    m = re.match(rf"([123])\s*(?:ኛ\s*)?([{LETTER}]+)", text)
+    return bool(m) and m[2] in NUMBERED
+
+
+def split_refs(text):
+    """
+    The references in a cell. The document separates them with ፤ ፣ ; or a new
+    line, but also writes ፤ for chapter:verse ("ፊሊ 2፤3-4"), sometimes leaves the
+    separator out ("ዮሐ 14፡6 ምሳ3፡5"), and adds verses of the same chapter on
+    their own ("ኤፌ 4፡25፣ 29 ማር 2፡42").
+    """
+    text = text.replace(REFS_HEADING, "")
+    text = re.sub(rf"([{LETTER}]\s*\d+)\s*፤\s*(?=\d)", r"\1፡", text)  # ፤ as chapter:verse
+    # A new reference straight after a verse number, with no separator
+    text = re.sub(rf"([፡:]\s*\d+(?:\s*[-–]\s*\d+)?)\s+(?=(?:[123]\s*(?:ኛ\s*)?)?[{LETTER}])", r"\1\n", text)
+    refs = []
+    for part in re.split(r"[፤፣;\n]", text):
+        part = part.strip(" .")
+        while part:
+            verses = re.match(r"(\d+(?:\s*[-–]\s*\d+)?)(?:\s+|$)(.*)", part)
+            if verses and refs and not starts_numbered_book(part):
+                refs[-1] += f"፣ {verses[1]}"  # more verses of the previous reference
+                part = verses[2].strip(" .")
+                continue
+            refs.append(part)
+            break
+    return refs
+
+
+def english_ref(ref):
+    """("Galatians 5:20", None) or (None, why it can't be right)."""
+    m = REF.match(re.sub(r"(\d)\s*ና\s*", r"\1, ", ref.replace("፣", ",")))  # "6ና 10" = 6 and 10
+    if not m:
+        return None, "not a reference I can read"
+    book = re.sub(r"^([123])\s*(?:ኛ\s*)?", r"\1 ", m["book"]).strip()
+    if book not in BOOKS:
+        return None, f'unknown book "{m["book"]}"'
+    name, chapters = BOOKS[book]
+    ch = int(m["ch"])
+    if not 1 <= ch <= chapters:
+        return None, f"{name} has {chapters} chapter{'s' if chapters > 1 else ''}"
+    verses = re.sub(r"\s+", "", m["vs"]).replace("-", "–").replace(",", ", ")
+    last = max(int(v) for v in re.findall(r"\d+", verses))
+    if (name, ch) in VERSES and last > VERSES[(name, ch)]:
+        return None, f"{name} {ch} has {VERSES[(name, ch)]} verses"
+    return f"{name} {ch}:{verses}", None
+
+
+# ── Turning blocks into content ──────────────────────────────────────────────
+
+def read(path):
+    errors, before, after, items = [], [], [], []
+    category = None
+    for kind, block in blocks(path):
+        if kind == "p":
+            p = block
+            if p["style"] == "Heading2" and p["text"]:
+                if len([c for c in [category] if c]) and category == CATEGORIES[-1]:
+                    errors.append(f'a fourth part heading: "{p["text"]}"')
+                category = CATEGORIES[CATEGORIES.index(category) + 1] if category else CATEGORIES[0]
+                continue
+            if not p["text"] or set(p["text"]) <= {"_"}:  # blank lines and "____" writing lines
+                continue
+            (after if category else before).append({"text": p["text"], "bold": p["bold"]})
+            continue
+
+        table = block
+        if category is None:
+            errors.append("an item table before the first part heading")
+            continue
+        if table["rows"] != 1 or len(table["cells"]) != 2:
+            errors.append(f"item {len(items) + 1}: expected 1 row × 2 cells, got {table['rows']} × {len(table['cells'])}")
+            continue
+        left = [p["text"] for p in table["cells"][0] if p["text"]]
+        right = "\n".join(p["text"] for p in table["cells"][1] if p["text"])
+        if not left or not left[0].startswith("☐"):
+            errors.append(f'item {len(items) + 1}: doesn\'t start with ☐: "{(left or [""])[0][:40]}"')
+            continue
+        question = left[0].lstrip("☐ ").strip()
+        note = "\n".join(left[1:])
+        if question.startswith("ሀ)"):  # an item in lettered parts: ሀ) … ለ) … stay together
+            question, note = "\n".join([question, *left[1:]]), ""
+        items.append({"category": category, "question": question, "note": note, "refs": split_refs(right)})
+
+    counts = {c: sum(1 for i in items if i["category"] == c) for c in CATEGORIES}
+    if counts != EXPECTED:
+        errors.append(f"expected {EXPECTED} items, read {counts}: check the document, then EXPECTED")
+    return items, before, after, errors
+
+
+def structure_prose(before, after, errors):
+    """The prose, found by its titles, so a changed document fails here instead of importing wrong."""
+    texts = [p["text"] for p in before]
+
+    def at(predicate, what):
+        hits = [i for i, t in enumerate(texts) if predicate(t)]
+        if len(hits) != 1:
+            errors.append(f"expected one {what}, found {len(hits)}")
+            return None
+        return hits[0]
+
+    notice = at(lambda t: t == "ማሳሰቢያ", 'title "ማሳሰቢያ"')
+    intro = at(lambda t: t == "መግቢያ", 'title "መግቢያ"')
+    rules = at(lambda t: t == "የኑዛዜ ሥርዓቶች", 'title "የኑዛዜ ሥርዓቶች"')
+    prayer = at(lambda t: t.startswith("ንስሐ ከመግባት በፊት የሚጸለይ ጸሎት"), "prayer before confession")
+    psalms = [i for i, t in enumerate(texts) if re.fullmatch(r"መዝሙር \d+( \(\d+\))?", t)]
+    if len(psalms) != 3:
+        errors.append(f"expected 3 Psalm titles before the items, found {len(psalms)}")
+    if None in (notice, intro, rules, prayer) or len(psalms) != 3 or not notice < intro < rules < prayer < psalms[0]:
+        errors.append("the prose before the items isn't in the expected order")
+        return None
+
+    steps = texts[intro + 2 : rules]
+    rule_items = [re.sub(r"^\d+\.\s*", "", t) for t in texts[rules + 1 : prayer]]
+    title, _, prayer_text = texts[prayer].partition("\n")
+    out = {
+        "opening": texts[0] if notice == 1 else errors.append("expected one line before the notice"),
+        "notice": {"title": texts[notice], "subtitle": texts[notice + 1 : notice + 3], "paragraphs": texts[notice + 3 : intro]},
+        "steps": {"title": texts[intro], "lead": texts[intro + 1], "items": steps},
+        "rules": {"title": texts[rules], "items": rule_items},
+        "prayerBefore": {"title": title, "text": prayer_text},
+        "psalms": [
+            {"title": texts[start], "verses": [v for t in texts[start + 1 : end] for v in t.split("\n")]}
+            for start, end in zip(psalms, psalms[1:] + [len(texts)])
+        ],
+    }
+    if len(out["notice"]["paragraphs"]) != 5 or len(steps) != 4 or len(rule_items) != 5:
+        errors.append(f"expected 5 notice paragraphs, 4 steps and 5 rules; found "
+                      f"{len(out['notice']['paragraphs'])}, {len(steps)}, {len(rule_items)}")
+
+    tail = [p["text"] for p in after]
+    after_title = next((i for i, t in enumerate(tail) if t.startswith("ንሰሐ ከተገባ በኋላ")), None)
+    if after_title is None or after_title + 3 >= len(tail) + 1 or len(tail) != after_title + 4:
+        errors.append(f"expected the prayer after confession, the Psalms line and the closing at the end; found {tail}")
+        return None
+    out["prayerAfter"] = {"title": tail[after_title], "text": tail[after_title + 1]}
+    out["psalmsAfter"] = tail[after_title + 2]
+    out["closing"] = tail[after_title + 3]
+    return out
+
+
+def load_english():
+    """English already written for an item, keyed by its Amharic, from the current CSV."""
+    if not CSV_PATH.exists():
+        return {}
+    rows = csv.DictReader(io.StringIO(CSV_PATH.read_text(encoding="utf-8-sig")))
+    return {r.get("question_am", ""): r for r in rows if r.get("question_am")}
+
+
+def main():
+    items, before, after, errors = read(SOURCE)
+    prose = structure_prose(before, after, errors)
+    if "--dump" in sys.argv:
+        for p in before:
+            print(("## " if p["bold"] else "   ") + p["text"][:110].replace("\n", " ⏎ "))
+        print(f"\n[items] {len(items)}\n")
+        for p in after:
+            print(("## " if p["bold"] else "   ") + p["text"][:110].replace("\n", " ⏎ "))
+    if errors:
+        sys.exit("Confession document: " + str(len(errors)) + " problem(s)\n  - " + "\n  - ".join(errors))
+    if "--dump" in sys.argv:
+        return
+
+    english = load_english()
+    problems = []
+    out = io.StringIO()
+    columns = ["states", "category", "question_am", "question_en", "note_am", "note_en", "refs_am", "refs_en"]
+    writer = csv.DictWriter(out, fieldnames=columns, lineterminator="\r\n")
+    writer.writeheader()
+    for n, item in enumerate(items, 1):
+        refs_en = []
+        kept_refs = []
+        for ref in item["refs"]:
+            en, why = english_ref(ref)
+            if en:
+                refs_en.append(en)
+                kept_refs.append(ref)
+            else:
+                problems.append(f'item {n} ({item["category"]}): "{ref}": {why}\n    {item["question"][:70]}')
+        old = english.get(item["question"], {})
+        writer.writerow({
+            "states": "single",
+            "category": item["category"],
+            "question_am": item["question"],
+            "question_en": old.get("question_en", ""),
+            "note_am": item["note"],
+            "note_en": old.get("note_en", "") if item["note"] else "",
+            # A reference that can't be read stays out of the app until the client corrects it
+            "refs_am": "; ".join(kept_refs),
+            "refs_en": "; ".join(refs_en),
+        })
+
+    CSV_PATH.write_text("﻿" + out.getvalue(), encoding="utf-8")  # BOM: Excel opens it as UTF-8
+    PROSE_PATH.write_text(json.dumps(prose, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    REFS_REPORT.write_text(
+        "Bible references in the confession document that can't be right.\n"
+        "They are left out of the app until corrected in the document.\n\n" + "\n".join(problems) + "\n",
+        encoding="utf-8",
+    )
+    missing = sum(1 for i in items if not english.get(i["question"], {}).get("question_en"))
+    print(f"Read {len(items)} items ({', '.join(f'{c} {n}' for c, n in EXPECTED.items())}), "
+          f"{len(problems)} reference(s) to check, {missing} item(s) still without English.")
+
+
+if __name__ == "__main__":
+    main()

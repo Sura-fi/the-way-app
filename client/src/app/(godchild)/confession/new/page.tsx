@@ -4,11 +4,12 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useLocale } from "@/components/providers/LocaleProvider";
 import { BackHeader } from "@/components/app/confession/parts";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import type { LifeState } from "@/data/confession/types";
 import { useConfession } from "@/hooks/useConfession";
-import { LIFE_STATES } from "@/lib/confession";
+import { LIFE_STATES, hasQuestions } from "@/lib/confession";
 import { cn } from "@/lib/utils";
 
 /** Step 1: the state of life decides which questions are asked. */
@@ -43,22 +44,35 @@ export default function ConfessionNewPage() {
         className="gap-3"
         aria-label={t("confession.state_title")}
       >
-        {LIFE_STATES.map((state) => (
-          <label
-            key={state}
-            htmlFor={`state-${state}`}
-            className={cn(
-              "flex cursor-pointer items-center gap-4 rounded-xl border bg-card p-4 shadow-sm transition-colors",
-              choice === state ? "border-primary bg-primary/10 ring-1 ring-primary" : "hover:bg-secondary/40"
-            )}
-          >
-            <RadioGroupItem id={`state-${state}`} value={state} className="h-5 w-5" />
-            <span className={cn("space-y-0.5", ethiopic)}>
-              <span className="block font-semibold">{t(`confession.state_${state}`)}</span>
-              <span className="block text-xs text-muted-foreground">{t(`confession.state_${state}_hint`)}</span>
-            </span>
-          </label>
-        ))}
+        {LIFE_STATES.map((state) => {
+          // The client's questions for this state of life haven't arrived yet
+          const ready = hasQuestions(state);
+          return (
+            <label
+              key={state}
+              htmlFor={`state-${state}`}
+              className={cn(
+                "flex items-center gap-4 rounded-xl border bg-card p-4 shadow-sm transition-colors",
+                !ready && "cursor-not-allowed opacity-60 shadow-none",
+                ready && "cursor-pointer",
+                ready && (choice === state ? "border-primary bg-primary/10 ring-1 ring-primary" : "hover:bg-secondary/40")
+              )}
+            >
+              <RadioGroupItem id={`state-${state}`} value={state} disabled={!ready} className="h-5 w-5" />
+              <span className={cn("min-w-0 flex-1 space-y-0.5", ethiopic)}>
+                <span className="block font-semibold">{t(`confession.state_${state}`)}</span>
+                <span className="block text-xs text-muted-foreground">
+                  {ready ? t(`confession.state_${state}_hint`) : t("confession.coming_soon_hint")}
+                </span>
+              </span>
+              {!ready && (
+                <Badge variant="secondary" className={cn("shrink-0", ethiopic)}>
+                  {t("confession.coming_soon")}
+                </Badge>
+              )}
+            </label>
+          );
+        })}
       </RadioGroup>
 
       <Button size="touch" className="w-full" disabled={!choice || starting} onClick={() => void begin()}>

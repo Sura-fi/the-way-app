@@ -7,15 +7,20 @@
 // (the screens). New or corrected questions only need a new CSV: no code changes.
 //
 // ── The CSV ──
-// Save from Excel or Google Sheets as "CSV UTF-8" so Amharic survives.
-// One row per question, in the order they are asked. Columns:
+// Written by scripts/confession-from-docx.py from the client's document, or by
+// hand. Save from Excel or Google Sheets as "CSV UTF-8" so Amharic survives.
+// One row per question, in the order they are asked. Columns, in any order:
 //   states          all | any of: single married servant (space- or comma-separated)
 //   category        god | neighbour | self
-//   topic_en/_am    short heading the list groups by ("Prayer" / "ጸሎት")
-//   commandment_en/_am   optional: the commandment it relates to
-//   question_en/_am the question ("Have you…?")
-//   summary_en/_am  how it reads in the person's list ("I have…")
-//   refs_en/_am     Bible references separated by ";", the same number in both languages
+//   question_am/_en the item as asked; line breaks are kept (ሀ) ለ) ሐ))
+//   refs_am/_en     Bible references separated by ";", the same number in both languages
+// Optional columns (fill both languages or neither):
+//   note_am/_en     a second line shown smaller under the question
+//   summary_am/_en  how it reads in the person's list (default: the question itself)
+//   topic_am/_en    a heading the list groups by
+//   commandment_am/_en   the commandment it relates to
+//
+// A state of life with no questions at all is shown as "coming soon".
 //
 // Each import gets a new CONTENT_VERSION (a hash of the content). Any session
 // on a phone made with different questions is then discarded, so an answer can
@@ -32,10 +37,7 @@ const checkOnly = process.argv.includes("--check");
 
 const STATES = ["single", "married", "servant"];
 const CATEGORIES = ["god", "neighbour", "self"];
-const COLUMNS = [
-  "states", "category", "topic_en", "topic_am", "commandment_en", "commandment_am",
-  "question_en", "question_am", "summary_en", "summary_am", "refs_en", "refs_am",
-];
+const COLUMNS = ["states", "category", "question_am", "question_en", "refs_am", "refs_en"];
 
 /** RFC 4180 CSV: quoted fields may hold commas, quotes ("") and newlines. */
 function parseCsv(text) {
@@ -67,13 +69,20 @@ const col = Object.fromEntries(header.map((name, i) => [name.trim(), i]));
 for (const name of COLUMNS) if (!(name in col)) errors.push(`missing column "${name}"`);
 if (errors.length) finish();
 
-const clean = (s) => (s ?? "").replace(/\s+/g, " ").trim();
+// Spaces tidied; single line breaks kept (items with ሀ) ለ) ሐ) parts)
+const clean = (s) =>
+  (s ?? "")
+    .replace(/\r\n?/g, "\n")
+    .replace(/[ \t\u00a0]+/g, " ")
+    .replace(/ *\n */g, "\n")
+    .replace(/\n{2,}/g, "\n")
+    .trim();
 const counters = Object.fromEntries(CATEGORIES.map((c) => [c, 0]));
 const questions = [];
 
 rows.forEach((cells, i) => {
   const line = i + 2; // +1 for the header, +1 because spreadsheets count from 1
-  const get = (name) => clean(cells[col[name]]);
+  const get = (name) => (name in col ? clean(cells[col[name]]) : ""); // missing optional column = empty
   const where = `row ${line}`;
 
   const rawStates = get("states").toLowerCase();
@@ -90,10 +99,11 @@ rows.forEach((cells, i) => {
     if (!required && !value.am !== !value.en) errors.push(`${where}: fill both ${name}_am and ${name}_en, or neither`);
     return value;
   };
-  const topic = pair("topic");
-  const commandment = pair("commandment", false);
   const question = pair("question");
-  const summary = pair("summary");
+  const note = pair("note", false);
+  const summary = pair("summary", false);
+  const topic = pair("topic", false);
+  const commandment = pair("commandment", false);
 
   const split = (s) => s.split(";").map(clean).filter(Boolean);
   const refsEn = split(get("refs_en"));
@@ -108,22 +118,40 @@ rows.forEach((cells, i) => {
     id: `${category}-${String(counters[category]).padStart(2, "0")}`,
     states: STATES.filter((s) => states.includes(s)),
     category,
-    topic,
+    ...(topic.en ? { topic } : {}),
     ...(commandment.en ? { commandment } : {}),
     question,
-    summary,
+    ...(note.en ? { note } : {}),
+    summary: summary.en ? summary : question,
     refs: refsEn.map((en, k) => ({ en, am: refsAm[k] ?? "" })),
   });
 });
 
-// Every state needs at least one question in every category
+// A state of life has no questions yet ("coming soon"), or questions in all three parts
 for (const state of STATES) {
+  const own = questions.filter((q) => q.states.includes(state));
+  if (own.length === 0) continue;
   for (const category of CATEGORIES) {
-    if (!questions.some((q) => q.category === category && q.states.includes(state))) {
-      errors.push(`no "${category}" question for "${state}"`);
-    }
+    if (!own.some((q) => q.category === category)) errors.push(`"${state}" has no "${category}" question`);
   }
 }
+if (!questions.length) errors.push("no questions at all");
+
+// The prose (prayers, notice, steps, rules): the English must match the Amharic
+// line for line, so each English line sits beside the right Amharic one.
+const proseAm = JSON.parse(readFileSync(resolve(here, "../src/data/confession/prose.am.json"), "utf8"));
+const proseEn = JSON.parse(readFileSync(resolve(here, "../src/data/confession/prose.en.json"), "utf8"));
+(function sameShape(a, b, path) {
+  if (typeof a === "string") {
+    if (typeof b !== "string" || !b.trim()) errors.push(`prose.en.json ${path}: missing English`);
+  } else if (Array.isArray(a)) {
+    if (!Array.isArray(b) || b.length !== a.length) {
+      errors.push(`prose.en.json ${path}: ${a.length} Amharic lines but ${Array.isArray(b) ? b.length : 0} English`);
+    } else a.forEach((item, i) => sameShape(item, b[i], `${path}[${i}]`));
+  } else {
+    for (const key of Object.keys(a)) sameShape(a[key], b?.[key], path ? `${path}.${key}` : key);
+  }
+})(proseAm, proseEn, "");
 if (errors.length) finish();
 
 // Asked in category order (God → neighbour → self), CSV order within each
@@ -148,7 +176,10 @@ if (checkOnly) {
   finish(`Confession questions OK: ${questions.length} questions, version ${version}.`);
 } else {
   writeFileSync(outPath, output);
-  const perState = STATES.map((s) => `${s} ${questions.filter((q) => q.states.includes(s)).length}`).join(", ");
+  const perState = STATES.map((s) => {
+    const n = questions.filter((q) => q.states.includes(s)).length;
+    return `${s} ${n || "coming soon"}`;
+  }).join(", ");
   finish(`Wrote ${questions.length} questions (${perState}), version ${version}.`);
 }
 

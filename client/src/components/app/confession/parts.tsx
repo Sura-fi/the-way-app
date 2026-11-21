@@ -6,7 +6,14 @@ import { ArrowLeft, Check, Pencil, Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import type { CategoryId } from "@/data/confession/types";
-import { type Answer, CATEGORIES, NOTE_MAX_CHARS } from "@/lib/confession";
+import {
+  type Answer,
+  type ConfessionSession,
+  type PersonalNote,
+  CATEGORIES,
+  NOTE_MAX_CHARS,
+  REFLECTION_MAX_CHARS,
+} from "@/lib/confession";
 import { cn } from "@/lib/utils";
 
 type T = (key: string) => string;
@@ -184,5 +191,51 @@ export function ItemNote({
       <Plus />
       {t("confession.add_note")}
     </Button>
+  );
+}
+
+/**
+ * The two personal notes from the end of the client's planner: what the person
+ * noticed, and what they want to discuss with their Father of repentance.
+ * Kept on this phone only, like the answers.
+ */
+export function PersonalNotes({
+  session,
+  onChange,
+  t,
+  ethiopic,
+}: {
+  session: ConfessionSession;
+  onChange: (field: PersonalNote, text: string) => void;
+  t: T;
+  ethiopic: boolean;
+}) {
+  const fields: { field: PersonalNote; label: string }[] = [
+    { field: "reflection", label: t("confession.noticed") },
+    { field: "forFather", label: t("confession.for_father") },
+  ];
+  return (
+    <div className={cn("space-y-4", ethiopic && "font-ethiopic")}>
+      <div>
+        <p className="font-semibold">{t("confession.personal_notes")}</p>
+        <p className="text-xs text-muted-foreground">{t("confession.personal_notes_hint")}</p>
+      </div>
+      {fields.map(({ field, label }) => (
+        <div key={field} className="space-y-1.5">
+          <label htmlFor={`note-${field}`} className="block text-sm font-medium">
+            {label}
+          </label>
+          <Textarea
+            id={`note-${field}`}
+            value={session[field]}
+            onChange={(e) => onChange(field, e.target.value)}
+            maxLength={REFLECTION_MAX_CHARS}
+            rows={4}
+            autoComplete="off"
+            className={cn(ethiopic && "font-ethiopic")}
+          />
+        </div>
+      ))}
+    </div>
   );
 }

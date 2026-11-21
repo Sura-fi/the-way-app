@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { ChevronLeft, ChevronRight, Type, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { type ConfessionSession, CATEGORIES, listFor } from "@/lib/confession";
+import { type ConfessionSession, CATEGORIES, hasPersonalNotes, listFor } from "@/lib/confession";
 import { cn } from "@/lib/utils";
 import { categoryLabel, partLabel } from "./parts";
 
@@ -89,8 +89,8 @@ export function ReadingMode({
       title: categoryLabel(t, category),
       groups: listFor(session, category),
     })),
-    ...(session.reflection.trim()
-      ? [{ key: "reflection", eyebrow: "", title: t("confession.your_reflection"), groups: null }]
+    ...(hasPersonalNotes(session)
+      ? [{ key: "notes", eyebrow: "", title: t("confession.personal_notes"), groups: null }]
       : []),
   ];
   const current = pages[Math.min(page, pages.length - 1)];
@@ -154,15 +154,28 @@ export function ReadingMode({
           <div key={current.key} className="flex-1 overflow-y-auto px-6 py-6 animate-in fade-in-0">
             <div className={cn("mx-auto max-w-2xl space-y-8 leading-relaxed", TEXT_SIZES[size], ethiopic && "font-ethiopic")}>
               {current.groups === null ? (
-                <p className="whitespace-pre-wrap">{session.reflection}</p>
+                // The personal notes page: only the notes that were written
+                [
+                  { label: t("confession.noticed"), text: session.reflection },
+                  { label: t("confession.for_father"), text: session.forFather },
+                ]
+                  .filter((note) => note.text.trim())
+                  .map((note) => (
+                    <section key={note.label} className="space-y-3">
+                      <h3 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">{note.label}</h3>
+                      <p className="whitespace-pre-wrap">{note.text}</p>
+                    </section>
+                  ))
               ) : current.groups.length === 0 ? (
                 <p className="text-muted-foreground">{t("confession.nothing_marked")}</p>
               ) : (
                 current.groups.map((group) => (
-                  <section key={group.topic.en} className="space-y-3">
-                    <h3 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">
-                      {group.topic[lang]}
-                    </h3>
+                  <section key={group.key} className="space-y-3">
+                    {group.topic && (
+                      <h3 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">
+                        {group.topic[lang]}
+                      </h3>
+                    )}
                     <ul className="space-y-4">
                       {group.questions.map((q) => (
                         <li key={q.id} className="space-y-1">
@@ -170,7 +183,7 @@ export function ReadingMode({
                             <span className="text-primary" aria-hidden>
                               •
                             </span>
-                            <span>{q.summary[lang]}</span>
+                            <span className="whitespace-pre-line">{q.summary[lang]}</span>
                           </p>
                           {session.notes[q.id] && (
                             <p className="ml-6 whitespace-pre-wrap border-l-2 border-primary/50 pl-3 text-[0.8em] italic text-muted-foreground">

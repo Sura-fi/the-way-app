@@ -3,429 +3,990 @@
 import type { ConfessionQuestion } from "./types";
 
 /** Changes whenever the questions change; older sessions on phones are then discarded. */
-export const CONTENT_VERSION = "f7b4c8c83784";
+export const CONTENT_VERSION = "860a9d7ac6de";
 
 export const QUESTIONS: ConfessionQuestion[] = [
   {
     "id": "god-01",
     "states": [
-      "single",
-      "married",
-      "servant"
+      "single"
     ],
     "category": "god",
-    "topic": {
-      "am": "ጸሎት",
-      "en": "Prayer"
-    },
     "question": {
-      "am": "የጠዋትና የማታ ጸሎትን ወይም የቤተ ክርስቲያንን ጸሎት ቸል ብለዋል?",
-      "en": "Have you neglected prayer: in the morning, in the evening, or the prayers of the Church?"
+      "am": "በጥንቆላ፣ በኮከብ ቆጠራ፣ አስማት፣ ድግምት ወይም ጣዖጥን በማምላክ ተሳትፌ አውቃለው",
+      "en": "I have taken part in fortune-telling, astrology, magic, sorcery, or the worship of idols."
     },
     "summary": {
-      "am": "ጸሎትን ቸል ብያለሁ።",
-      "en": "I have neglected prayer."
+      "am": "በጥንቆላ፣ በኮከብ ቆጠራ፣ አስማት፣ ድግምት ወይም ጣዖጥን በማምላክ ተሳትፌ አውቃለው",
+      "en": "I have taken part in fortune-telling, astrology, magic, sorcery, or the worship of idols."
     },
     "refs": [
       {
-        "en": "1 Thessalonians 5:17",
-        "am": "1ኛ ተሰ 5፥17"
+        "en": "Galatians 5:20",
+        "am": "ገላ 5፡20"
       },
       {
-        "en": "Luke 18:1",
-        "am": "ሉቃ 18፥1"
+        "en": "Deuteronomy 4:19",
+        "am": "ዘዳ 4፡19"
+      },
+      {
+        "en": "Revelation 21:8",
+        "am": "ራእ 21፡8"
+      },
+      {
+        "en": "Leviticus 20:6",
+        "am": "ዘሌ 20፡6"
+      },
+      {
+        "en": "Leviticus 19:31",
+        "am": "ዘሌ 19፡31"
       }
     ]
   },
   {
     "id": "god-02",
     "states": [
-      "single",
-      "married",
-      "servant"
+      "single"
     ],
     "category": "god",
-    "topic": {
-      "am": "ጥንቆላና አስማት",
-      "en": "Sorcery and fortune-telling"
-    },
-    "commandment": {
-      "am": "ከእኔ በቀር ሌሎች አማልክት አይሁኑልህ።",
-      "en": "You shall have no other gods before me."
-    },
     "question": {
-      "am": "እግዚአብሔርን ከመታመን ይልቅ ወደ ጠንቋይ ወይም ወደ መተተኛ ሄደዋል፣ ወይም በክታብ ተማምነዋል?",
-      "en": "Instead of trusting God, have you gone to sorcerers or fortune-tellers, or relied on amulets?"
+      "am": "ለግል ጽሎት ሰዓት አልመደብኩም (ጠዋት ወይም ማታ፣ ከምግብ በፊትና ከምግብ በኋላ)",
+      "en": "I have not set aside times for personal prayer (morning or evening, before and after meals)."
+    },
+    "note": {
+      "am": "ከእግዚአብሔር ጋር ላለኝ ኝኙነት እንደተገባው ትኩረት አልሰጠሁም።",
+      "en": "I have not given my relationship with God the attention it deserves."
     },
     "summary": {
-      "am": "ከጥንቆላ ወይም ከአስማት እርዳታ ፈልጌአለሁ።",
-      "en": "I have sought help from sorcery or fortune-telling."
+      "am": "ለግል ጽሎት ሰዓት አልመደብኩም (ጠዋት ወይም ማታ፣ ከምግብ በፊትና ከምግብ በኋላ)",
+      "en": "I have not set aside times for personal prayer (morning or evening, before and after meals)."
     },
     "refs": [
       {
-        "en": "Exodus 20:3",
-        "am": "ዘፀ 20፥3"
+        "en": "Luke 18:1",
+        "am": "ሉቃ 18፡1"
       },
       {
-        "en": "Deuteronomy 18:10-12",
-        "am": "ዘዳ 18፥10-12"
+        "en": "1 Thessalonians 5:17",
+        "am": "1ኛ ተሰ 5፡17"
+      },
+      {
+        "en": "Colossians 4:2",
+        "am": "ቆላ 4፡2"
+      },
+      {
+        "en": "Ephesians 6:18",
+        "am": "ኤፌ 6፡18"
       }
     ]
   },
   {
     "id": "god-03",
     "states": [
-      "single",
-      "married",
-      "servant"
+      "single"
     ],
     "category": "god",
-    "topic": {
-      "am": "የእግዚአብሔር ስም",
-      "en": "God's name"
-    },
-    "commandment": {
-      "am": "የአምላክህን የእግዚአብሔርን ስም በከንቱ አትጥራ።",
-      "en": "You shall not take the name of the Lord your God in vain."
-    },
     "question": {
-      "am": "የእግዚአብሔርን ስም በከንቱ ጠርተዋል፣ በሐሰት ምለዋል ወይም የተሳሉትን ስእለት ሳይፈጽሙ ቀርተዋል?",
-      "en": "Have you used God's name carelessly, sworn falsely, or left a vow unfulfilled?"
+      "am": "በምጸልይ ወቅት ሃሳቤ እንዲበተን ፈቅጃለው፤ ከመጠን ባለፈ ፍጥነት ጽሎት ለማድረስ ሞክሬላው",
+      "en": "I have let my thoughts wander while praying; I have rushed through my prayers just to finish them."
+    },
+    "note": {
+      "am": "ከእግዚአብሔር ጋር ላለኝ ኝኙነት እንደተገባው ትኩረት አልሰጠሁም።",
+      "en": "I have not given my relationship with God the attention it deserves."
     },
     "summary": {
-      "am": "የእግዚአብሔርን ስም በከንቱ ጠርቻለሁ ወይም ስእለቴን አልፈጸምኩም።",
-      "en": "I have used God's name carelessly or broken a vow."
+      "am": "በምጸልይ ወቅት ሃሳቤ እንዲበተን ፈቅጃለው፤ ከመጠን ባለፈ ፍጥነት ጽሎት ለማድረስ ሞክሬላው",
+      "en": "I have let my thoughts wander while praying; I have rushed through my prayers just to finish them."
     },
     "refs": [
       {
-        "en": "Exodus 20:7",
-        "am": "ዘፀ 20፥7"
+        "en": "Matthew 6:7",
+        "am": "ማቴ 6፡7"
       },
       {
-        "en": "Ecclesiastes 5:4-5",
-        "am": "መክ 5፥4-5"
+        "en": "1 Timothy 2:8",
+        "am": "1ጢሞ 2፡8"
+      },
+      {
+        "en": "Romans 8:6",
+        "am": "ሮሜ 8፡6"
       }
     ]
   },
   {
     "id": "god-04",
     "states": [
-      "single",
-      "married",
-      "servant"
+      "single"
     ],
     "category": "god",
-    "topic": {
-      "am": "ሰንበትና በዓላት",
-      "en": "Sundays and feast days"
-    },
-    "commandment": {
-      "am": "የሰንበትን ቀን ትቀድሰው ዘንድ አስብ።",
-      "en": "Remember the Sabbath day, to keep it holy."
-    },
     "question": {
-      "am": "ያለ በቂ ምክንያት በእሑድ ወይም በበዓላት ከቅዳሴ ቀርተዋል?",
-      "en": "Have you stayed away from the Divine Liturgy on Sundays or feast days without a serious reason?"
+      "am": "ዕለት ዕለት መጻሕፍ ቅዱስ አላነብም።",
+      "en": "I do not read the Bible every day."
+    },
+    "note": {
+      "am": "ከእግዚአብሔር ጋር ላለኝ ኝኙነት እንደተገባው ትኩረት አልሰጠሁም።",
+      "en": "I have not given my relationship with God the attention it deserves."
     },
     "summary": {
-      "am": "በእሑድና በበዓላት ከቅዳሴ ቀርቻለሁ።",
-      "en": "I have missed the Liturgy on Sundays or feast days."
+      "am": "ዕለት ዕለት መጻሕፍ ቅዱስ አላነብም።",
+      "en": "I do not read the Bible every day."
     },
     "refs": [
       {
-        "en": "Exodus 20:8",
-        "am": "ዘፀ 20፥8"
+        "en": "2 Timothy 3:16",
+        "am": "2 ጢሞ 3፡16"
       },
       {
-        "en": "Hebrews 10:25",
-        "am": "ዕብ 10፥25"
+        "en": "Romans 15:4",
+        "am": "ሮሜ 15፡4"
+      },
+      {
+        "en": "Joshua 1:8",
+        "am": "ኢያ 1፡8"
+      },
+      {
+        "en": "Revelation 1:3",
+        "am": "ራዕ 1፡3"
       }
     ]
   },
   {
     "id": "god-05",
     "states": [
-      "single",
-      "married",
-      "servant"
+      "single"
     ],
     "category": "god",
-    "topic": {
-      "am": "ጾም",
-      "en": "Fasting"
-    },
     "question": {
-      "am": "የንስሐ አባትዎ ሳይፈቅዱልዎ የቤተ ክርስቲያንን ጾም ሽረዋል?",
-      "en": "Have you broken the fasts of the Church without your Father of confession's permission?"
+      "am": "በሁሉም የሕይወቴ ዘርፍ እግዚአብሔርን አላስብም።",
+      "en": "I do not keep God in mind in every part of my life."
+    },
+    "note": {
+      "am": "ከእግዚአብሔር ጋር ላለኝ ኝኙነት እንደተገባው ትኩረት አልሰጠሁም።",
+      "en": "I have not given my relationship with God the attention it deserves."
     },
     "summary": {
-      "am": "የቤተ ክርስቲያንን ጾም ሽሬአለሁ።",
-      "en": "I have broken the Church's fasts."
+      "am": "በሁሉም የሕይወቴ ዘርፍ እግዚአብሔርን አላስብም።",
+      "en": "I do not keep God in mind in every part of my life."
     },
     "refs": [
       {
-        "en": "Joel 2:12",
-        "am": "ኢዩ 2፥12"
+        "en": "Isaiah 46:9",
+        "am": "ኢሳ 46፡9"
       },
       {
-        "en": "Matthew 6:16-18",
-        "am": "ማቴ 6፥16-18"
+        "en": "Ecclesiastes 12:1",
+        "am": "መክ 12፡1"
+      },
+      {
+        "en": "Proverbs 3:5",
+        "am": "ምሳ 3፡5"
+      },
+      {
+        "en": "Hebrews 3:16",
+        "am": "ዕብ 3፡16"
       }
     ]
   },
   {
     "id": "god-06",
     "states": [
-      "single",
-      "married",
-      "servant"
+      "single"
     ],
     "category": "god",
-    "topic": {
-      "am": "ቅዱስ ቁርባን",
-      "en": "Holy Communion"
-    },
     "question": {
-      "am": "በንስሐ ሳይዘጋጁ ቅዱስ ቁርባን ተቀብለዋል?",
-      "en": "Have you received Holy Communion without preparing yourself through repentance?"
+      "am": "የቤተ ክርስቲያን የአዋጅ አጽዋማትን አልጾምኩም (ዐብይ ጾም፣ ሮብ እና አርብ (ጾመ ድኅነት)...)",
+      "en": "I have not kept the fasts proclaimed by the Church (the Great Lent, Wednesdays and Fridays (the Fast of Salvation)…)."
+    },
+    "note": {
+      "am": "አልጾምም።",
+      "en": "I do not fast."
     },
     "summary": {
-      "am": "ሳልዘጋጅ ቅዱስ ቁርባን ተቀብያለሁ።",
-      "en": "I have received Communion without preparing."
+      "am": "የቤተ ክርስቲያን የአዋጅ አጽዋማትን አልጾምኩም (ዐብይ ጾም፣ ሮብ እና አርብ (ጾመ ድኅነት)...)",
+      "en": "I have not kept the fasts proclaimed by the Church (the Great Lent, Wednesdays and Fridays (the Fast of Salvation)…)."
     },
     "refs": [
       {
-        "en": "1 Corinthians 11:27-29",
-        "am": "1ኛ ቆሮ 11፥27-29"
+        "en": "Ezra 8:23",
+        "am": "ዕዝ 8፡23"
+      },
+      {
+        "en": "Joel 2:12",
+        "am": "ኢል 2፡12"
+      },
+      {
+        "en": "Isaiah 58:6",
+        "am": "ኢሳ 58፡6"
       }
     ]
   },
   {
     "id": "god-07",
     "states": [
-      "married"
+      "single"
     ],
     "category": "god",
-    "topic": {
-      "am": "የቤተሰብ ጸሎት",
-      "en": "Prayer at home"
-    },
     "question": {
-      "am": "ከቤተሰብዎ ጋር አብሮ መጸለይንና በቤት ውስጥ እምነትን ማስተማርን ቸል ብለዋል?",
-      "en": "Have you neglected praying together as a family and teaching the faith at home?"
+      "am": "እግዚአብሔርን በነገር ሁሉ አላመሰግውም፤",
+      "en": "I do not thank God in all things."
     },
     "summary": {
-      "am": "የቤተሰብ ጸሎትንና በቤቴ የእምነት ትምህርትን ቸል ብያለሁ።",
-      "en": "I have neglected family prayer and teaching the faith at home."
+      "am": "እግዚአብሔርን በነገር ሁሉ አላመሰግውም፤",
+      "en": "I do not thank God in all things."
     },
     "refs": [
       {
-        "en": "Joshua 24:15",
-        "am": "ኢያ 24፥15"
+        "en": "Ephesians 5:21",
+        "am": "ኤፌ 5፡21"
       },
       {
-        "en": "Ephesians 6:4",
-        "am": "ኤፌ 6፥4"
+        "en": "1 Chronicles 23:30",
+        "am": "1 ዜና 23፡30"
+      },
+      {
+        "en": "Colossians 3:17",
+        "am": "ቆላ 3፡17"
+      },
+      {
+        "en": "1 Thessalonians 5:18",
+        "am": "1 ተሰ 5፡18"
       }
     ]
   },
   {
     "id": "god-08",
     "states": [
-      "servant"
+      "single"
     ],
     "category": "god",
-    "topic": {
-      "am": "አገልግሎት",
-      "en": "Service"
-    },
     "question": {
-      "am": "በቤተ ክርስቲያን ለሰው ምስጋና ብለው ወይም በቸልተኝነት አገልግለዋል?",
-      "en": "Have you served in the church to be praised by people, or carelessly?"
+      "am": "በእግዚአብሔር ላይ ባለ ጠንካራ እምነትና በቅዱሳን አማላጅነት ላይ የተመሰረተ ሕይወት የለኝም።",
+      "en": "My life is not built on a strong faith in God and on the intercession of the saints."
+    },
+    "note": {
+      "am": "ከእግዚአብሔር ጋር ላለኝ ኝኙነት እንደተገባው ትኩረት አልሰጠሁም።",
+      "en": "I have not given my relationship with God the attention it deserves."
     },
     "summary": {
-      "am": "ለሰው ምስጋና ብዬ ወይም በቸልተኝነት አገልግያለሁ።",
-      "en": "I have served carelessly or for people's praise."
+      "am": "በእግዚአብሔር ላይ ባለ ጠንካራ እምነትና በቅዱሳን አማላጅነት ላይ የተመሰረተ ሕይወት የለኝም።",
+      "en": "My life is not built on a strong faith in God and on the intercession of the saints."
     },
     "refs": [
       {
-        "en": "Matthew 6:1",
-        "am": "ማቴ 6፥1"
+        "en": "Hebrews 11:6",
+        "am": "ዕብ 11፡6"
       },
       {
-        "en": "1 Peter 4:10",
-        "am": "1ኛ ጴጥ 4፥10"
+        "en": "Proverbs 3:5",
+        "am": "ምሳ 3፡5"
+      },
+      {
+        "en": "Luke 1:37",
+        "am": "ሉቃ 1፡37"
+      },
+      {
+        "en": "Matthew 17:20",
+        "am": "ማቴ 17፡20"
+      }
+    ]
+  },
+  {
+    "id": "god-09",
+    "states": [
+      "single"
+    ],
+    "category": "god",
+    "question": {
+      "am": "ከእግዚአብሔር ይልቅ ሙሉ ለሙሉ በራሴ ላይ ተማምኛለው። (ማንኛውንም ነገር ከመጀመሬ በፊት እግዚአብሔርን በጸሎት አልጥይቅም)",
+      "en": "I have relied completely on myself rather than on God. (I do not ask God in prayer before I begin anything.)"
+    },
+    "note": {
+      "am": "ትዕቢተኛ ሆኛለው፤ እንደሚገባኝ መጠን ትሁት አልነበርኩም",
+      "en": "I have been proud; I have not been as humble as I should be."
+    },
+    "summary": {
+      "am": "ከእግዚአብሔር ይልቅ ሙሉ ለሙሉ በራሴ ላይ ተማምኛለው። (ማንኛውንም ነገር ከመጀመሬ በፊት እግዚአብሔርን በጸሎት አልጥይቅም)",
+      "en": "I have relied completely on myself rather than on God. (I do not ask God in prayer before I begin anything.)"
+    },
+    "refs": [
+      {
+        "en": "Jeremiah 17:5",
+        "am": "ኤር 17፡5"
+      },
+      {
+        "en": "John 14:6",
+        "am": "ዮሐ 14፡6"
+      },
+      {
+        "en": "Proverbs 3:5",
+        "am": "ምሳ3፡5"
+      },
+      {
+        "en": "Isaiah 41:13",
+        "am": "ኢሳ 41፡13"
+      },
+      {
+        "en": "Hebrews 11:6",
+        "am": "ዕብ 11፡6"
+      }
+    ]
+  },
+  {
+    "id": "god-10",
+    "states": [
+      "single"
+    ],
+    "category": "god",
+    "question": {
+      "am": "ከእግዚአብሔር ይልቅ ሌሎችን አስቀድሜ ወድጃለሁ (ከእግዚአብሔር ጋር ጊዜ ከማሳለፍ ይልቅ በሌሎች ነገሮች ላይ በማተኮርና በመጨነቅ የበለጠ ጊዜ አሳልፌለሁ)",
+      "en": "I have loved others more than God. (I spend more time focused on and anxious about other things than I spend with God.)"
+    },
+    "note": {
+      "am": "ከእግዚአብሔር ጋር ላለኝ ኝኙነት እንደተገባው ትኩረት አልሰጠሁም።",
+      "en": "I have not given my relationship with God the attention it deserves."
+    },
+    "summary": {
+      "am": "ከእግዚአብሔር ይልቅ ሌሎችን አስቀድሜ ወድጃለሁ (ከእግዚአብሔር ጋር ጊዜ ከማሳለፍ ይልቅ በሌሎች ነገሮች ላይ በማተኮርና በመጨነቅ የበለጠ ጊዜ አሳልፌለሁ)",
+      "en": "I have loved others more than God. (I spend more time focused on and anxious about other things than I spend with God.)"
+    },
+    "refs": [
+      {
+        "en": "James 4:4",
+        "am": "ያዕ 4፡4"
+      },
+      {
+        "en": "Matthew 6:24",
+        "am": "ማቴ 6፡24"
+      },
+      {
+        "en": "Luke 10:27",
+        "am": "ሉቃ 10፡27"
+      }
+    ]
+  },
+  {
+    "id": "god-11",
+    "states": [
+      "single"
+    ],
+    "category": "god",
+    "question": {
+      "am": "የእግዚአብሔርን መኖር ተጠራጥሬ ወይም ክጄ አውቃለው።",
+      "en": "I have doubted or denied that God exists."
+    },
+    "note": {
+      "am": "ሐልዎተ እግዚአብሔርን ክጃለው",
+      "en": "I have denied the existence of God."
+    },
+    "summary": {
+      "am": "የእግዚአብሔርን መኖር ተጠራጥሬ ወይም ክጄ አውቃለው።",
+      "en": "I have doubted or denied that God exists."
+    },
+    "refs": [
+      {
+        "en": "James 1:6",
+        "am": "ያዕ 1፡6"
+      },
+      {
+        "en": "Luke 8:25",
+        "am": "ሉቃ 8፡25"
+      },
+      {
+        "en": "Mark 11:22",
+        "am": "ማር 11፡22"
+      },
+      {
+        "en": "Matthew 10:33",
+        "am": "ማቴ 10፡33"
+      }
+    ]
+  },
+  {
+    "id": "god-12",
+    "states": [
+      "single"
+    ],
+    "category": "god",
+    "question": {
+      "am": "ለእግዚአብሔር ወይም ለቅዱሳን ወይም ለሰዎች የገባሁትን ቃል (ውል) አፍርሻለው፤ ወይም ሌሎች ቃላቸውን እንዲያፈርሱ አስገድጃለው።",
+      "en": "I have broken a promise (a vow) I made to God, to the saints or to people, or I have forced others to break theirs."
+    },
+    "note": {
+      "am": "የገባኋቸውን ቃላት ሳልጠብቅ ቀርቻለውሁ።",
+      "en": "I have not kept the promises I made."
+    },
+    "summary": {
+      "am": "ለእግዚአብሔር ወይም ለቅዱሳን ወይም ለሰዎች የገባሁትን ቃል (ውል) አፍርሻለው፤ ወይም ሌሎች ቃላቸውን እንዲያፈርሱ አስገድጃለው።",
+      "en": "I have broken a promise (a vow) I made to God, to the saints or to people, or I have forced others to break theirs."
+    },
+    "refs": [
+      {
+        "en": "Numbers 30:2",
+        "am": "ዘኁ 30፡2"
+      },
+      {
+        "en": "Ecclesiastes 5:4",
+        "am": "መክ 5፡4"
+      },
+      {
+        "en": "Deuteronomy 32:21",
+        "am": "ዘዳ 32፡21"
+      }
+    ]
+  },
+  {
+    "id": "god-13",
+    "states": [
+      "single"
+    ],
+    "category": "god",
+    "question": {
+      "am": "አስራቴን በአግባቡ አላወጣም።",
+      "en": "I do not give my tithe properly."
+    },
+    "summary": {
+      "am": "አስራቴን በአግባቡ አላወጣም።",
+      "en": "I do not give my tithe properly."
+    },
+    "refs": [
+      {
+        "en": "2 Corinthians 9:6–8",
+        "am": "2 ቆሮ 9፡6-8"
+      },
+      {
+        "en": "Proverbs 3:9",
+        "am": "ምሳ 3፡9"
+      },
+      {
+        "en": "Matthew 23:23",
+        "am": "ማቴ 23፡23"
+      },
+      {
+        "en": "Leviticus 27:27",
+        "am": "ዘሌ 27፡27"
+      }
+    ]
+  },
+  {
+    "id": "god-14",
+    "states": [
+      "single"
+    ],
+    "category": "god",
+    "question": {
+      "am": "በኋላ እናዘዛለው ብዬ እያወኩኝ ኃጥያት ሰርቻለው።",
+      "en": "I have sinned knowingly, telling myself I would confess it later."
+    },
+    "note": {
+      "am": "በእግዚአብሔር መሐሪነት ላይ ተዘባብቻለው።",
+      "en": "I have made light of God's mercy."
+    },
+    "summary": {
+      "am": "በኋላ እናዘዛለው ብዬ እያወኩኝ ኃጥያት ሰርቻለው።",
+      "en": "I have sinned knowingly, telling myself I would confess it later."
+    },
+    "refs": [
+      {
+        "en": "James 4:17",
+        "am": "ያዕ 4፡17"
+      },
+      {
+        "en": "Romans 16:18",
+        "am": "ሮሜ 16፡18"
+      }
+    ]
+  },
+  {
+    "id": "god-15",
+    "states": [
+      "single"
+    ],
+    "category": "god",
+    "question": {
+      "am": "በችግር፣ በፈተና በማጣትና በህመም ወቅት እግዚአብሔርን አማርሬዋለው። በእሱም ላይ አጉረምርሜለሁ።",
+      "en": "In hardship, temptation, need or illness I have complained against God, and grumbled at Him."
+    },
+    "summary": {
+      "am": "በችግር፣ በፈተና በማጣትና በህመም ወቅት እግዚአብሔርን አማርሬዋለው። በእሱም ላይ አጉረምርሜለሁ።",
+      "en": "In hardship, temptation, need or illness I have complained against God, and grumbled at Him."
+    },
+    "refs": [
+      {
+        "en": "1 Corinthians 10:10",
+        "am": "1 ቆሮ፡10፡10"
+      },
+      {
+        "en": "1 Thessalonians 5:17",
+        "am": "1ተሰ 5፡17"
+      },
+      {
+        "en": "Romans 9:20",
+        "am": "ሮሜ 9፡20"
+      },
+      {
+        "en": "James 1:2–4",
+        "am": "ያዕ 1፡2-4"
+      }
+    ]
+  },
+  {
+    "id": "god-16",
+    "states": [
+      "single"
+    ],
+    "category": "god",
+    "question": {
+      "am": "በእግዚአብሔር ስም ምያለሁ፣ በከንቱ ወይም በቸልተኝነት ጠርቻለሁ",
+      "en": "I have sworn by God's name, or called on it in vain or carelessly."
+    },
+    "summary": {
+      "am": "በእግዚአብሔር ስም ምያለሁ፣ በከንቱ ወይም በቸልተኝነት ጠርቻለሁ",
+      "en": "I have sworn by God's name, or called on it in vain or carelessly."
+    },
+    "refs": [
+      {
+        "en": "James 5:2",
+        "am": "ያዕ 5፡2"
+      },
+      {
+        "en": "Mark 3:29",
+        "am": "ማር 3፡29"
+      },
+      {
+        "en": "Hebrews 10:29",
+        "am": "ዕብ 10፡29"
+      },
+      {
+        "en": "James 3:10",
+        "am": "ያዕ 3፡10"
+      },
+      {
+        "en": "Colossians 3:8",
+        "am": "ቆላ 3፡8"
+      }
+    ]
+  },
+  {
+    "id": "god-17",
+    "states": [
+      "single"
+    ],
+    "category": "god",
+    "question": {
+      "am": "ስለ እምነት፣ ስለ ቤተ ክርስቲያን፣ ስለ ቅዱሳን ወይም ስለ ቅዱሳት ነገሮች ያለምንም አክብሮት፣ በጥላቻ ወይም በትዕቢት ተናግሬለሁ? (ይህም በማኅበራዊ ሚዲያ ላይ የሚለቀቁትን ጨምሮ ቅዱሳት ቦታዎችን፣ ሰዎችን፣ መዝሙራትን፣ ሥርዓቶችን ወይም የቤተ ክርስቲያን አገልግሎቶችን ማፌዝ፣ ማጣጣል እና በነሱ ላይ \"መቀለድን ያካትታል)",
+      "en": "I have spoken about the faith, the Church, the saints or holy things without reverence, with hatred or with arrogance. (This includes mocking, belittling and joking about holy places, people, hymns, rites or the services of the Church, also on social media.)"
+    },
+    "summary": {
+      "am": "ስለ እምነት፣ ስለ ቤተ ክርስቲያን፣ ስለ ቅዱሳን ወይም ስለ ቅዱሳት ነገሮች ያለምንም አክብሮት፣ በጥላቻ ወይም በትዕቢት ተናግሬለሁ? (ይህም በማኅበራዊ ሚዲያ ላይ የሚለቀቁትን ጨምሮ ቅዱሳት ቦታዎችን፣ ሰዎችን፣ መዝሙራትን፣ ሥርዓቶችን ወይም የቤተ ክርስቲያን አገልግሎቶችን ማፌዝ፣ ማጣጣል እና በነሱ ላይ \"መቀለድን ያካትታል)",
+      "en": "I have spoken about the faith, the Church, the saints or holy things without reverence, with hatred or with arrogance. (This includes mocking, belittling and joking about holy places, people, hymns, rites or the services of the Church, also on social media.)"
+    },
+    "refs": [
+      {
+        "en": "Ephesians 5:4",
+        "am": "ኤፌ 5፡4"
+      },
+      {
+        "en": "Matthew 23:20–22",
+        "am": "ማቴ 23፡20-22"
+      },
+      {
+        "en": "Isaiah 57:4",
+        "am": "ኢሳ 57፡4"
+      },
+      {
+        "en": "Galatians 6:7",
+        "am": "ገላ 6፡7"
+      },
+      {
+        "en": "2 Chronicles 36:16",
+        "am": "2 ዜና 36፡16"
+      }
+    ]
+  },
+  {
+    "id": "god-18",
+    "states": [
+      "single"
+    ],
+    "category": "god",
+    "question": {
+      "am": "ሥራዓተ ቅዳሴ ላይ አርፍጄ ሄጃለው ወይም ሥራዓተ ቅዳሴ አቋርጬ ውጥቻለሁ።",
+      "en": "I have arrived late to the Divine Liturgy, or left the Liturgy before it ended."
+    },
+    "summary": {
+      "am": "ሥራዓተ ቅዳሴ ላይ አርፍጄ ሄጃለው ወይም ሥራዓተ ቅዳሴ አቋርጬ ውጥቻለሁ።",
+      "en": "I have arrived late to the Divine Liturgy, or left the Liturgy before it ended."
+    },
+    "refs": []
+  },
+  {
+    "id": "god-19",
+    "states": [
+      "single"
+    ],
+    "category": "god",
+    "question": {
+      "am": "ሥራዓተ ቅዳሴ ላይ ስቄለሁ (አውርቻለሁ)።",
+      "en": "I have laughed (talked) during the Divine Liturgy."
+    },
+    "note": {
+      "am": "የቅዳሴ ተሰጦዖ ከመመለስ ውጪ ያለ የትኛውም ንግግር ሊሆን ይችላል።",
+      "en": "This can be any talking other than the responses of the Liturgy."
+    },
+    "summary": {
+      "am": "ሥራዓተ ቅዳሴ ላይ ስቄለሁ (አውርቻለሁ)።",
+      "en": "I have laughed (talked) during the Divine Liturgy."
+    },
+    "refs": []
+  },
+  {
+    "id": "god-20",
+    "states": [
+      "single"
+    ],
+    "category": "god",
+    "question": {
+      "am": "ቅዱስ ቁርባንን ያለ አክብሮትና ያለ ፍርሃት ተቀብያለሁ። (ማለትም ለቅዳሴ ዘግይቶ መምጣት? ከ18 ሰዓት ያነሰ በመጾም ወይም የቤተ ክርስቲያን አጽዋማትን ሳይጾሙ ሥጋወ ደሙን መቀበል)",
+      "en": "I have received Holy Communion without reverence and without fear. (For example: arriving late to the Liturgy, fasting for less than 18 hours, or receiving the Body and Blood without keeping the fasts of the Church.)"
+    },
+    "summary": {
+      "am": "ቅዱስ ቁርባንን ያለ አክብሮትና ያለ ፍርሃት ተቀብያለሁ። (ማለትም ለቅዳሴ ዘግይቶ መምጣት? ከ18 ሰዓት ያነሰ በመጾም ወይም የቤተ ክርስቲያን አጽዋማትን ሳይጾሙ ሥጋወ ደሙን መቀበል)",
+      "en": "I have received Holy Communion without reverence and without fear. (For example: arriving late to the Liturgy, fasting for less than 18 hours, or receiving the Body and Blood without keeping the fasts of the Church.)"
+    },
+    "refs": [
+      {
+        "en": "1 Corinthians 11:25",
+        "am": "1ቆር 11፡25"
+      },
+      {
+        "en": "1 Corinthians 10:31",
+        "am": "1ቆሮ 10፡31"
+      },
+      {
+        "en": "1 Corinthians 11:26–29",
+        "am": "1 ቆሮ 11፡26-29"
+      },
+      {
+        "en": "1 Corinthians 11:27",
+        "am": "1 ቆሮ 11፡27"
+      }
+    ]
+  },
+  {
+    "id": "god-21",
+    "states": [
+      "single"
+    ],
+    "category": "god",
+    "question": {
+      "am": "በየ 40 ቀኑ ወይም ከንስሐ አባት ጋር በተስማማሁት መሠረት ንሰሃ መግባትን ቸል ብያልሁ።",
+      "en": "I have neglected to confess every 40 days, or as often as I agreed with my Father of repentance."
+    },
+    "summary": {
+      "am": "በየ 40 ቀኑ ወይም ከንስሐ አባት ጋር በተስማማሁት መሠረት ንሰሃ መግባትን ቸል ብያልሁ።",
+      "en": "I have neglected to confess every 40 days, or as often as I agreed with my Father of repentance."
+    },
+    "refs": [
+      {
+        "en": "Luke 13:3",
+        "am": "ሉቃ 13፡3"
+      },
+      {
+        "en": "Romans 10:9",
+        "am": "ሮሜ 10፡9"
+      },
+      {
+        "en": "Acts 22:16",
+        "am": "ሐዋ 22፡16"
+      }
+    ]
+  },
+  {
+    "id": "god-22",
+    "states": [
+      "single"
+    ],
+    "category": "god",
+    "question": {
+      "am": "ክርስቲያን በመሆኔ አፍሬለሁ? ቤተ ክርስቲያኔን / እምነቴን ከመጠበቅና ከመከላከል ወደኋላ ብያለሁ",
+      "en": "I have been ashamed of being a Christian; I have held back from keeping and defending my Church and my faith."
+    },
+    "summary": {
+      "am": "ክርስቲያን በመሆኔ አፍሬለሁ? ቤተ ክርስቲያኔን / እምነቴን ከመጠበቅና ከመከላከል ወደኋላ ብያለሁ",
+      "en": "I have been ashamed of being a Christian; I have held back from keeping and defending my Church and my faith."
+    },
+    "refs": [
+      {
+        "en": "John 12:48",
+        "am": "ዮሐ 12፡48"
+      },
+      {
+        "en": "James 2:14",
+        "am": "ያዕ 2፡14"
+      },
+      {
+        "en": "Luke 10:16",
+        "am": "ሉቃ 10፡16"
+      },
+      {
+        "en": "1 Thessalonians 4:8",
+        "am": "1 ተሰ 4፡8"
+      }
+    ]
+  },
+  {
+    "id": "god-23",
+    "states": [
+      "single"
+    ],
+    "category": "god",
+    "question": {
+      "am": "እሁድን የጌታ ቀን አድርጌ ያለ ምንም ማስተጓጎል ቅዳሴ ለመካፈልና ለመጸለይ አላዋልኩም።",
+      "en": "I have not kept Sunday as the Lord's day, set apart to take part in the Liturgy and to pray without distraction."
+    },
+    "summary": {
+      "am": "እሁድን የጌታ ቀን አድርጌ ያለ ምንም ማስተጓጎል ቅዳሴ ለመካፈልና ለመጸለይ አላዋልኩም።",
+      "en": "I have not kept Sunday as the Lord's day, set apart to take part in the Liturgy and to pray without distraction."
+    },
+    "refs": [
+      {
+        "en": "Exodus 12:16",
+        "am": "ዘፀ 12፡16"
+      },
+      {
+        "en": "1 Corinthians 16:2",
+        "am": "1 ቆሮ 16፡2"
+      },
+      {
+        "en": "Exodus 35:2",
+        "am": "ዘፀ 35፡2"
+      },
+      {
+        "en": "Exodus 20:8",
+        "am": "ዘፀ 20፡8"
+      }
+    ]
+  },
+  {
+    "id": "god-24",
+    "states": [
+      "single"
+    ],
+    "category": "god",
+    "question": {
+      "am": "ለመንፈሳዊ አባቶች ምክርና ለመንፈሳዊ ምክንያቶች ከተደረጉ ልዩ ሁኔታዎች ውጭ፣ በአካላዊ አለመዘጋጀት (ለወንዶች ሕልመ ሌሊት፣ የሴቶች የወር አበባ ዑደት፣ የወሊድ ደም፣ እና የተለመደ የባልና ሚስት ግንኙነት የመሳሰሉትን ጨምሮ) ባሉ ምክንያቶች ከቅዱስ ቁርባን አልተከለከልኩም።",
+      "en": "Apart from exceptions made on the advice of my spiritual father and for spiritual reasons, I have not kept away from Holy Communion when I was not physically prepared (including a man's night emission, a woman's monthly period, bleeding after childbirth, and ordinary marital relations)."
+    },
+    "summary": {
+      "am": "ለመንፈሳዊ አባቶች ምክርና ለመንፈሳዊ ምክንያቶች ከተደረጉ ልዩ ሁኔታዎች ውጭ፣ በአካላዊ አለመዘጋጀት (ለወንዶች ሕልመ ሌሊት፣ የሴቶች የወር አበባ ዑደት፣ የወሊድ ደም፣ እና የተለመደ የባልና ሚስት ግንኙነት የመሳሰሉትን ጨምሮ) ባሉ ምክንያቶች ከቅዱስ ቁርባን አልተከለከልኩም።",
+      "en": "Apart from exceptions made on the advice of my spiritual father and for spiritual reasons, I have not kept away from Holy Communion when I was not physically prepared (including a man's night emission, a woman's monthly period, bleeding after childbirth, and ordinary marital relations)."
+    },
+    "refs": [
+      {
+        "en": "2 Corinthians 7:1",
+        "am": "2 ቆሮ 7፡1"
+      },
+      {
+        "en": "1 Peter 2:11",
+        "am": "1 ጴጥ 2፡11"
+      },
+      {
+        "en": "Leviticus 12:4",
+        "am": "ዘሌ 12፡4"
+      },
+      {
+        "en": "Leviticus 15:31–33",
+        "am": "ዘሌ 15፡31-33"
+      }
+    ]
+  },
+  {
+    "id": "god-25",
+    "states": [
+      "single"
+    ],
+    "category": "god",
+    "question": {
+      "am": "ያልተናዘዝኩት ኃጥያት እያለ ወደ ሥጋወ ደሙ ቀረብኩ።",
+      "en": "I have come to the Body and Blood with sins I had not confessed."
+    },
+    "summary": {
+      "am": "ያልተናዘዝኩት ኃጥያት እያለ ወደ ሥጋወ ደሙ ቀረብኩ።",
+      "en": "I have come to the Body and Blood with sins I had not confessed."
+    },
+    "refs": [
+      {
+        "en": "1 Corinthians 11:25",
+        "am": "1ቆር 11፡25"
+      },
+      {
+        "en": "1 Corinthians 10:31",
+        "am": "1ቆሮ 10፡31"
+      },
+      {
+        "en": "1 Corinthians 11:26–29",
+        "am": "1 ቆሮ 11፡26-29"
+      },
+      {
+        "en": "1 Corinthians 11:27",
+        "am": "1 ቆሮ 11፡27"
       }
     ]
   },
   {
     "id": "neighbour-01",
     "states": [
-      "single",
-      "married",
-      "servant"
+      "single"
     ],
     "category": "neighbour",
-    "topic": {
-      "am": "ወላጆች",
-      "en": "Parents"
-    },
-    "commandment": {
-      "am": "አባትህንና እናትህን አክብር።",
-      "en": "Honour your father and your mother."
-    },
     "question": {
-      "am": "ወላጆችዎን አቃልለዋል፣ አልታዘዟቸውም ወይም እነርሱን መንከባከብን ቸል ብለዋል?",
-      "en": "Have you disrespected or disobeyed your parents, or neglected to care for them?"
+      "am": "ደግ፣ ገር፣ ታጋሽ እና መልካም ነገርን አድራጊ ከመሆን ተቆጥቤለሁ።",
+      "en": "I have held back from being kind, gentle and patient, and from doing good."
     },
     "summary": {
-      "am": "ወላጆቼን አላከበርኩም።",
-      "en": "I have not honoured my parents."
+      "am": "ደግ፣ ገር፣ ታጋሽ እና መልካም ነገርን አድራጊ ከመሆን ተቆጥቤለሁ።",
+      "en": "I have held back from being kind, gentle and patient, and from doing good."
     },
     "refs": [
       {
-        "en": "Exodus 20:12",
-        "am": "ዘፀ 20፥12"
+        "en": "Ephesians 4:31",
+        "am": "ኤፌ 4፡31"
       },
       {
-        "en": "Ephesians 6:1-3",
-        "am": "ኤፌ 6፥1-3"
+        "en": "Colossians 3:2",
+        "am": "ቆላ 3፡2"
       }
     ]
   },
   {
     "id": "neighbour-02",
     "states": [
-      "single",
-      "married",
-      "servant"
+      "single"
     ],
     "category": "neighbour",
-    "topic": {
-      "am": "ቁጣና ቂም",
-      "en": "Anger and grudges"
-    },
-    "commandment": {
-      "am": "አትግደል።",
-      "en": "You shall not murder."
-    },
     "question": {
-      "am": "በአንድ ሰው ላይ ቁጣ ወይም ቂም ይዘዋል፣ ወይም ይቅር ለማለት እምቢ ብለዋል?",
-      "en": "Have you held anger or a grudge against someone, or refused to forgive?"
+      "am": "የምሕረት ሥራዎችን ከመፈጸም (ይቅር ባይ) ከመሆን ተቆጥቤለሁ።",
+      "en": "I have held back from works of mercy (from being forgiving)."
     },
     "summary": {
-      "am": "ቂም ይዤአለሁ ወይም ይቅር አላልኩም።",
-      "en": "I have held a grudge or refused to forgive."
+      "am": "የምሕረት ሥራዎችን ከመፈጸም (ይቅር ባይ) ከመሆን ተቆጥቤለሁ።",
+      "en": "I have held back from works of mercy (from being forgiving)."
     },
     "refs": [
       {
-        "en": "Matthew 5:21-22",
-        "am": "ማቴ 5፥21-22"
+        "en": "Colossians 3:13",
+        "am": "ቆላ 3፡13"
       },
       {
-        "en": "Ephesians 4:31-32",
-        "am": "ኤፌ 4፥31-32"
+        "en": "Ephesians 4:32",
+        "am": "ኤፌ 4፡32"
+      },
+      {
+        "en": "Matthew 6:14",
+        "am": "ማቴ 6፡14"
+      },
+      {
+        "en": "Luke 6:37",
+        "am": "ሉቃ 6፡37"
+      },
+      {
+        "en": "Luke 17:3",
+        "am": "ሉቃ 17፡3"
       }
     ]
   },
   {
     "id": "neighbour-03",
     "states": [
-      "single",
-      "married",
-      "servant"
+      "single"
     ],
     "category": "neighbour",
-    "topic": {
-      "am": "ታማኝነት",
-      "en": "Honesty"
-    },
-    "commandment": {
-      "am": "አትስረቅ።",
-      "en": "You shall not steal."
-    },
     "question": {
-      "am": "የሌላውን ወስደዋል፣ አታልለዋል ወይም ዕዳዎን ሳይከፍሉ ቀርተዋል?",
-      "en": "Have you taken what isn't yours, cheated someone, or left a debt unpaid?"
+      "am": "የምሕረት ሥራዎችን ከመፈጸም፣ ማለትም ሕመምተኞችን ከመርዳት ተቆጥቤለሁ።",
+      "en": "I have held back from works of mercy, that is, from helping the sick."
     },
     "summary": {
-      "am": "የእኔ ያልሆነውን ወስጃለሁ ወይም አስቀርቻለሁ።",
-      "en": "I have taken or kept what is not mine."
+      "am": "የምሕረት ሥራዎችን ከመፈጸም፣ ማለትም ሕመምተኞችን ከመርዳት ተቆጥቤለሁ።",
+      "en": "I have held back from works of mercy, that is, from helping the sick."
     },
     "refs": [
       {
-        "en": "Exodus 20:15",
-        "am": "ዘፀ 20፥15"
+        "en": "Matthew 25:34–46",
+        "am": "ማቴ 25፡34-46"
       },
       {
-        "en": "Ephesians 4:28",
-        "am": "ኤፌ 4፥28"
+        "en": "Isaiah 58:7",
+        "am": "ኢሳ 58፡7"
+      },
+      {
+        "en": "Luke 12:33",
+        "am": "ሉቃ 12፡33"
+      },
+      {
+        "en": "Proverbs 19:17",
+        "am": "ምሳ 19፡17"
       }
     ]
   },
   {
     "id": "neighbour-04",
     "states": [
-      "single",
-      "married",
-      "servant"
+      "single"
     ],
     "category": "neighbour",
-    "topic": {
-      "am": "አንደበት",
-      "en": "Speech"
-    },
-    "commandment": {
-      "am": "በባልንጀራህ ላይ በሐሰት አትመስክር።",
-      "en": "You shall not bear false witness against your neighbour."
-    },
     "question": {
-      "am": "ዋሽተዋል፣ ሐሜት አውርተዋል ወይም ሰዎችን ከጀርባቸው አምተዋል?",
-      "en": "Have you lied, gossiped, or spoken badly of people behind their backs?"
+      "am": "የምሕረት ሥራዎችን ከመፈጸም፣ ማለትም በኃጢአት ውስጥ ያለንና እርዳታ የሚያስፈልገውን ሰው ከመርዳት ቸል ብያለሁ።",
+      "en": "I have neglected works of mercy, that is, helping someone who is caught in sin and needs help."
     },
     "summary": {
-      "am": "ዋሽቻለሁ ወይም ሰዎችን አምቻለሁ።",
-      "en": "I have lied or spoken badly of others."
+      "am": "የምሕረት ሥራዎችን ከመፈጸም፣ ማለትም በኃጢአት ውስጥ ያለንና እርዳታ የሚያስፈልገውን ሰው ከመርዳት ቸል ብያለሁ።",
+      "en": "I have neglected works of mercy, that is, helping someone who is caught in sin and needs help."
     },
     "refs": [
       {
-        "en": "Exodus 20:16",
-        "am": "ዘፀ 20፥16"
+        "en": "Galatians 6:1",
+        "am": "ገላ 6፡1"
       },
       {
-        "en": "James 4:11",
-        "am": "ያዕ 4፥11"
+        "en": "Matthew 18:15",
+        "am": "ማቴ 18፡15"
+      },
+      {
+        "en": "Romans 15:1",
+        "am": "ሮሜ 15፡1"
       }
     ]
   },
   {
     "id": "neighbour-05",
     "states": [
-      "single",
-      "married",
-      "servant"
+      "single"
     ],
     "category": "neighbour",
-    "topic": {
-      "am": "ምጽዋት",
-      "en": "Helping those in need"
-    },
     "question": {
-      "am": "መርዳት እየቻሉ የተቸገረን ሰው ሳይረዱ አልፈዋል?",
-      "en": "Have you passed by someone in need when you could have helped?"
+      "am": "የምሕረት ሥራዎችን ከመፈጸም፣ ማለትም ድሆችን፣ ችግረኞችን፣ ወላጅ አልባ ሕፃናትንና አረጋውያንን አስጨንቄለሁ፣ በድያለሁ።",
+      "en": "Instead of doing works of mercy, I have distressed and wronged the poor, the needy, orphans and the elderly."
     },
     "summary": {
-      "am": "የተቸገሩትን አልረዳሁም።",
-      "en": "I have not helped those in need."
+      "am": "የምሕረት ሥራዎችን ከመፈጸም፣ ማለትም ድሆችን፣ ችግረኞችን፣ ወላጅ አልባ ሕፃናትንና አረጋውያንን አስጨንቄለሁ፣ በድያለሁ።",
+      "en": "Instead of doing works of mercy, I have distressed and wronged the poor, the needy, orphans and the elderly."
     },
     "refs": [
       {
-        "en": "Matthew 25:35-40",
-        "am": "ማቴ 25፥35-40"
+        "en": "Matthew 25:34–46",
+        "am": "ማቴ 25፡34-46"
       },
       {
-        "en": "1 John 3:17",
-        "am": "1ኛ ዮሐ 3፥17"
+        "en": "Isaiah 58:7",
+        "am": "ኢሳ 58፡7"
+      },
+      {
+        "en": "Luke 12:33",
+        "am": "ሉቃ 12፡33"
+      },
+      {
+        "en": "Proverbs 19:17",
+        "am": "ምሳ 19፡17"
       }
     ]
   },
@@ -435,280 +996,2972 @@ export const QUESTIONS: ConfessionQuestion[] = [
       "single"
     ],
     "category": "neighbour",
-    "topic": {
-      "am": "ጓደኝነት",
-      "en": "Friendship"
-    },
     "question": {
-      "am": "ጓደኛዎን ወደ ኃጢአት መርተዋል ወይም ጓደኞችዎን ተከትለው ኃጢአት ሠርተዋል?",
-      "en": "Have you led a friend into sin, or followed friends into it?"
+      "am": "አባትህን ወይም እናትህን ከማክበር፣ እንዲሁም በእርጅና ዘመናቸው ወይም በሚያስፈልጋቸው ጊዜ ፍላጎቶቻቸውን ከማሟላት ቸል ብያለሁ።",
+      "en": "I have neglected to honour my father and mother, and to meet their needs in their old age or when they needed me."
     },
     "summary": {
-      "am": "ጓደኞቼን ወደ ኃጢአት መርቻለሁ ወይም ተከትያቸዋለሁ።",
-      "en": "I have led friends into sin or followed them into it."
+      "am": "አባትህን ወይም እናትህን ከማክበር፣ እንዲሁም በእርጅና ዘመናቸው ወይም በሚያስፈልጋቸው ጊዜ ፍላጎቶቻቸውን ከማሟላት ቸል ብያለሁ።",
+      "en": "I have neglected to honour my father and mother, and to meet their needs in their old age or when they needed me."
     },
     "refs": [
       {
-        "en": "Proverbs 13:20",
-        "am": "ምሳ 13፥20"
+        "en": "Ephesians 6:1–3",
+        "am": "ኤፌ 6፡1-3"
       },
       {
-        "en": "1 Corinthians 15:33",
-        "am": "1ኛ ቆሮ 15፥33"
+        "en": "Leviticus 19:3",
+        "am": "ዘሌዋ 19፡3"
+      },
+      {
+        "en": "Proverbs 20:20",
+        "am": "ምሳ 20፡20"
+      },
+      {
+        "en": "Colossians 3:20",
+        "am": "ቆላ 3፡20"
+      },
+      {
+        "en": "Exodus 21:15",
+        "am": "ዘጻ 21፡15"
       }
     ]
   },
   {
     "id": "neighbour-07",
     "states": [
-      "married"
+      "single"
     ],
     "category": "neighbour",
-    "topic": {
-      "am": "ትዳር",
-      "en": "Marriage"
-    },
-    "commandment": {
-      "am": "አታመንዝር።",
-      "en": "You shall not commit adultery."
-    },
     "question": {
-      "am": "በሥራ፣ በቃል ወይም በሐሳብ ለትዳር አጋርዎ ሳይታመኑ ቀርተዋል፣ ወይም ፍቅርና አክብሮት ነፍገዋል?",
-      "en": "Have you been unfaithful to your spouse in deed, word or thought, or withheld love and respect?"
+      "am": "ልጄን/ልጆቼን በአካል ወይም በስሜት ጎድቻለሁ። (ማሳሰቢያ፡- ይህ በመጽሐፍ ቅዱስ ላይ የተመሠረተ ተግሣጽ ወይም ሥርዓት ማስያዝ አይደለም፤ ይልቁንም አካላዊ ወይም ስሜታዊ ጉዳት የሚያስከትል በደል ወይም ጥቃት ማለት ነው።)",
+      "en": "I have harmed my child (my children) physically or emotionally. (Note: this does not mean discipline or correction grounded in the Bible, but abuse or violence that causes physical or emotional harm.)"
     },
     "summary": {
-      "am": "ለትዳር አጋሬ ታማኝና አፍቃሪ አልነበርኩም።",
-      "en": "I have not been faithful and loving to my spouse."
+      "am": "ልጄን/ልጆቼን በአካል ወይም በስሜት ጎድቻለሁ። (ማሳሰቢያ፡- ይህ በመጽሐፍ ቅዱስ ላይ የተመሠረተ ተግሣጽ ወይም ሥርዓት ማስያዝ አይደለም፤ ይልቁንም አካላዊ ወይም ስሜታዊ ጉዳት የሚያስከትል በደል ወይም ጥቃት ማለት ነው።)",
+      "en": "I have harmed my child (my children) physically or emotionally. (Note: this does not mean discipline or correction grounded in the Bible, but abuse or violence that causes physical or emotional harm.)"
     },
     "refs": [
       {
-        "en": "Exodus 20:14",
-        "am": "ዘፀ 20፥14"
-      },
-      {
-        "en": "Ephesians 5:22-33",
-        "am": "ኤፌ 5፥22-33"
+        "en": "Ephesians 6:4",
+        "am": "ኤፌ 6፡4"
       }
     ]
   },
   {
     "id": "neighbour-08",
     "states": [
-      "servant"
+      "single"
     ],
     "category": "neighbour",
-    "topic": {
-      "am": "የማገለግላቸው ምእመናን",
-      "en": "The people I serve"
-    },
     "question": {
-      "am": "በሚያገለግሏቸው ሰዎች ላይ ጨክነዋል ወይም አድልዎ አድርገዋል?",
-      "en": "Have you been harsh with the people you serve, or favoured some over others?"
+      "am": "ለቤተሰቤ ለኑሮ አስፈላጊ ከሆኑ ነገሮች (ተገቢ ምግብ፣ አልባሳት፣ መጠለያ፣ ትምህርት፣ ተግሣጽ እና እንክብካቤ) አሳጥቻለሁ።",
+      "en": "I have deprived my family of what they need to live (proper food, clothing, shelter, education, discipline and care)."
     },
     "summary": {
-      "am": "በማገለግላቸው ላይ ጨክኛለሁ ወይም አድልዎ አድርጌአለሁ።",
-      "en": "I have been harsh or partial with those I serve."
+      "am": "ለቤተሰቤ ለኑሮ አስፈላጊ ከሆኑ ነገሮች (ተገቢ ምግብ፣ አልባሳት፣ መጠለያ፣ ትምህርት፣ ተግሣጽ እና እንክብካቤ) አሳጥቻለሁ።",
+      "en": "I have deprived my family of what they need to live (proper food, clothing, shelter, education, discipline and care)."
     },
     "refs": [
       {
-        "en": "1 Peter 5:2-3",
-        "am": "1ኛ ጴጥ 5፥2-3"
+        "en": "1 Timothy 5:8",
+        "am": "1ጢሞ 5፡8"
+      }
+    ]
+  },
+  {
+    "id": "neighbour-09",
+    "states": [
+      "single"
+    ],
+    "category": "neighbour",
+    "question": {
+      "am": "በቤተሰቤ ውስጥ ሰላምን ለማምጣት ቸልተኛ ሆኛለሁ።",
+      "en": "I have been careless about bringing peace to my family."
+    },
+    "summary": {
+      "am": "በቤተሰቤ ውስጥ ሰላምን ለማምጣት ቸልተኛ ሆኛለሁ።",
+      "en": "I have been careless about bringing peace to my family."
+    },
+    "refs": [
+      {
+        "en": "1 Timothy 5:8",
+        "am": "1 ጢሞ 5፡8"
       },
       {
-        "en": "James 2:1",
-        "am": "ያዕ 2፥1"
+        "en": "Proverbs 11:29",
+        "am": "ምሳ 11፡29"
+      },
+      {
+        "en": "2 Thessalonians 3:16",
+        "am": "2 ተሰ 3፡16"
+      },
+      {
+        "en": "Matthew 5:9",
+        "am": "ማቴ 5፡9"
+      }
+    ]
+  },
+  {
+    "id": "neighbour-10",
+    "states": [
+      "single"
+    ],
+    "category": "neighbour",
+    "question": {
+      "am": "ለቤተሰቤ ሃይማኖታዊ/መንፈሳዊ ፍላጎቶች (የቤተሰብ አባላት እንዲጸልዩ፣ መጽሐፍ ቅዱስን እንዲያነቡ፣ እንዲሁም በተደጋጋሚ በንስሐ እና በቅዱስ ቁርባን ተሳታፊ እንዲሆኑ በማበረታታት) እንክብካቤ ለማድረግ ቸልተኛ ሆኛለሁ።",
+      "en": "I have been careless in caring for my family's religious and spiritual needs (encouraging them to pray, to read the Bible, and to take part often in confession and Holy Communion)."
+    },
+    "summary": {
+      "am": "ለቤተሰቤ ሃይማኖታዊ/መንፈሳዊ ፍላጎቶች (የቤተሰብ አባላት እንዲጸልዩ፣ መጽሐፍ ቅዱስን እንዲያነቡ፣ እንዲሁም በተደጋጋሚ በንስሐ እና በቅዱስ ቁርባን ተሳታፊ እንዲሆኑ በማበረታታት) እንክብካቤ ለማድረግ ቸልተኛ ሆኛለሁ።",
+      "en": "I have been careless in caring for my family's religious and spiritual needs (encouraging them to pray, to read the Bible, and to take part often in confession and Holy Communion)."
+    },
+    "refs": [
+      {
+        "en": "1 Timothy 5:8",
+        "am": "1 ጢሞ 5፡8"
+      },
+      {
+        "en": "James 2:10",
+        "am": "ያዕ 2፡10"
+      }
+    ]
+  },
+  {
+    "id": "neighbour-11",
+    "states": [
+      "single"
+    ],
+    "category": "neighbour",
+    "question": {
+      "am": "በቀጥታ ወይም በተዘዋዋሪ፤ አውቄም ወይም ሳላውቅ፤ በቃላቴ ወይም በልዩ ልዩ መንገድ አንድን ሰው ወደ ኃጢአት እንዲገባ (እንዲሠራ) አስተዋፆ አድርጌለሁ። ተስማምቻለሁ (ፈቅጃለሁ)። ደግፌለሁ።",
+      "en": "Directly or indirectly, knowingly or unknowingly, by my words or in other ways, I have helped lead someone into sin. I have agreed to it (allowed it). I have supported it."
+    },
+    "summary": {
+      "am": "በቀጥታ ወይም በተዘዋዋሪ፤ አውቄም ወይም ሳላውቅ፤ በቃላቴ ወይም በልዩ ልዩ መንገድ አንድን ሰው ወደ ኃጢአት እንዲገባ (እንዲሠራ) አስተዋፆ አድርጌለሁ። ተስማምቻለሁ (ፈቅጃለሁ)። ደግፌለሁ።",
+      "en": "Directly or indirectly, knowingly or unknowingly, by my words or in other ways, I have helped lead someone into sin. I have agreed to it (allowed it). I have supported it."
+    },
+    "refs": [
+      {
+        "en": "Ephesians 4:25, 29",
+        "am": "ኤፌ 4፡25፣ 29"
+      }
+    ]
+  },
+  {
+    "id": "neighbour-12",
+    "states": [
+      "single"
+    ],
+    "category": "neighbour",
+    "question": {
+      "am": "ሀ) ስለ ሌሎች ስኬት ስሰማ ሀዘን ተሰማኝ።\nለ) በሌሎች ላይ መጥፎ ነገሮች ሲደርሱ የደስታ ስሜት ተሰማኝ።",
+      "en": "a) I felt sad when I heard of others' success.\nb) I felt glad when bad things happened to others."
+    },
+    "summary": {
+      "am": "ሀ) ስለ ሌሎች ስኬት ስሰማ ሀዘን ተሰማኝ።\nለ) በሌሎች ላይ መጥፎ ነገሮች ሲደርሱ የደስታ ስሜት ተሰማኝ።",
+      "en": "a) I felt sad when I heard of others' success.\nb) I felt glad when bad things happened to others."
+    },
+    "refs": []
+  },
+  {
+    "id": "neighbour-13",
+    "states": [
+      "single"
+    ],
+    "category": "neighbour",
+    "question": {
+      "am": "በቀጥታም ሆነ በተዘዋዋሪ መንገድ በሰው አካል መጉዳት ሂደት ውስጥ ተሳትፌለሁ።",
+      "en": "I have taken part, directly or indirectly, in physically harming someone."
+    },
+    "summary": {
+      "am": "በቀጥታም ሆነ በተዘዋዋሪ መንገድ በሰው አካል መጉዳት ሂደት ውስጥ ተሳትፌለሁ።",
+      "en": "I have taken part, directly or indirectly, in physically harming someone."
+    },
+    "refs": [
+      {
+        "en": "Romans 12:19",
+        "am": "ሮሜ 12፡19"
+      },
+      {
+        "en": "1 Timothy 5:22",
+        "am": "1 ጢሞ 5፡22"
+      },
+      {
+        "en": "Genesis 9:6",
+        "am": "ዘፍ 9፡6"
+      },
+      {
+        "en": "Exodus 21:12",
+        "am": "ዘጸ 21፡12"
+      },
+      {
+        "en": "Exodus 21:14",
+        "am": "ዘጽ 21፡14"
+      }
+    ]
+  },
+  {
+    "id": "neighbour-14",
+    "states": [
+      "single"
+    ],
+    "category": "neighbour",
+    "question": {
+      "am": "ሌላ ሰው ጽንስ እንዲያስወርድ አበረታትቻለሁ ወይም ለማስቆም ጥረት አላደረኩም።",
+      "en": "I have encouraged someone to have an abortion, or did not try to stop it."
+    },
+    "summary": {
+      "am": "ሌላ ሰው ጽንስ እንዲያስወርድ አበረታትቻለሁ ወይም ለማስቆም ጥረት አላደረኩም።",
+      "en": "I have encouraged someone to have an abortion, or did not try to stop it."
+    },
+    "refs": [
+      {
+        "en": "Psalms 127:3",
+        "am": "መዝ 127፡3"
+      },
+      {
+        "en": "Proverbs 6:16–19",
+        "am": "ምሳ 6፡16-19"
+      }
+    ]
+  },
+  {
+    "id": "neighbour-15",
+    "states": [
+      "single"
+    ],
+    "category": "neighbour",
+    "question": {
+      "am": "ፅንስ አስወርጄ አውቃለሁ።",
+      "en": "I have had an abortion."
+    },
+    "summary": {
+      "am": "ፅንስ አስወርጄ አውቃለሁ።",
+      "en": "I have had an abortion."
+    },
+    "refs": []
+  },
+  {
+    "id": "neighbour-16",
+    "states": [
+      "single"
+    ],
+    "category": "neighbour",
+    "question": {
+      "am": "ፅንስ ማቋረጥን ወይም ማስወረድን ለሚደግፉ ፖሊሲዎች ድምጽ ሰጥቼ (ደግፌ) አውቃለሁ።",
+      "en": "I have voted for (supported) policies that support ending a pregnancy or abortion."
+    },
+    "summary": {
+      "am": "ፅንስ ማቋረጥን ወይም ማስወረድን ለሚደግፉ ፖሊሲዎች ድምጽ ሰጥቼ (ደግፌ) አውቃለሁ።",
+      "en": "I have voted for (supported) policies that support ending a pregnancy or abortion."
+    },
+    "refs": []
+  },
+  {
+    "id": "neighbour-17",
+    "states": [
+      "single"
+    ],
+    "category": "neighbour",
+    "question": {
+      "am": "በማንኛውም ሰው ላይ በቀጥታም ሆነ በተዘዋዋሪ የሥነ ልቡና (የስሜት) ጉዳት አድርሻለው (አስተዋጽኦ አድርጌለሁ።)",
+      "en": "I have caused someone psychological (emotional) harm, directly or indirectly (or contributed to it)."
+    },
+    "summary": {
+      "am": "በማንኛውም ሰው ላይ በቀጥታም ሆነ በተዘዋዋሪ የሥነ ልቡና (የስሜት) ጉዳት አድርሻለው (አስተዋጽኦ አድርጌለሁ።)",
+      "en": "I have caused someone psychological (emotional) harm, directly or indirectly (or contributed to it)."
+    },
+    "refs": [
+      {
+        "en": "Leviticus 19:18",
+        "am": "ዘሌ 19፡18"
+      },
+      {
+        "en": "Romans 12:19–20",
+        "am": "ሮሜ 12፡19 -20"
+      },
+      {
+        "en": "1 John 3:15",
+        "am": "1 ዮሐ 3፡15"
+      },
+      {
+        "en": "1 John 2:9",
+        "am": "1 ዮሐ 2፡9"
+      },
+      {
+        "en": "Ephesians 4:29",
+        "am": "ኤፌ 4፡29"
+      }
+    ]
+  },
+  {
+    "id": "neighbour-18",
+    "states": [
+      "single"
+    ],
+    "category": "neighbour",
+    "question": {
+      "am": "በመጥፎ ቀልዶች እና ነውረኛ ንግግሮች ተናግሬለሁ",
+      "en": "I have told bad jokes and said shameful things."
+    },
+    "note": {
+      "am": "ከአክብሮት እና ከሥነ-ምግባር/ሞራል ወሰን ውጭ መቀለድ። አንድን ሰው የመሳቂያ/የመፌዣ ርዕስ ማድረግ።",
+      "en": "Joking beyond the bounds of respect and decency. Making someone the object of laughter or mockery."
+    },
+    "summary": {
+      "am": "በመጥፎ ቀልዶች እና ነውረኛ ንግግሮች ተናግሬለሁ",
+      "en": "I have told bad jokes and said shameful things."
+    },
+    "refs": []
+  },
+  {
+    "id": "neighbour-19",
+    "states": [
+      "single"
+    ],
+    "category": "neighbour",
+    "question": {
+      "am": "በጽብ፣ በማይጠቅም ክርክር፣ በጭቅጭቅ ወስጥ ተሳትፌለሁ።",
+      "en": "I have taken part in quarrels, useless arguments and bickering."
+    },
+    "summary": {
+      "am": "በጽብ፣ በማይጠቅም ክርክር፣ በጭቅጭቅ ወስጥ ተሳትፌለሁ።",
+      "en": "I have taken part in quarrels, useless arguments and bickering."
+    },
+    "refs": []
+  },
+  {
+    "id": "neighbour-20",
+    "states": [
+      "single"
+    ],
+    "category": "neighbour",
+    "question": {
+      "am": "ማንንም ሰው ጽንስ እንዲያስወርድ አበረታትቻለሁ።",
+      "en": "I have encouraged someone to have an abortion."
+    },
+    "summary": {
+      "am": "ማንንም ሰው ጽንስ እንዲያስወርድ አበረታትቻለሁ።",
+      "en": "I have encouraged someone to have an abortion."
+    },
+    "refs": []
+  },
+  {
+    "id": "neighbour-21",
+    "states": [
+      "single"
+    ],
+    "category": "neighbour",
+    "question": {
+      "am": "ቁጣንና ስሜቴን መግዛት አልቻልኩም።",
+      "en": "I have not been able to control my anger and my emotions."
+    },
+    "summary": {
+      "am": "ቁጣንና ስሜቴን መግዛት አልቻልኩም።",
+      "en": "I have not been able to control my anger and my emotions."
+    },
+    "refs": [
+      {
+        "en": "Proverbs 14:17",
+        "am": "ምሳ 14፡17"
+      },
+      {
+        "en": "James 1:19–20",
+        "am": "ያዕ 1፡19-20"
+      },
+      {
+        "en": "Colossians 3:8",
+        "am": "ቆላ 3፡8"
+      },
+      {
+        "en": "Proverbs 25:28",
+        "am": "ምሳ 25፡28"
+      },
+      {
+        "en": "Ephesians 4:32",
+        "am": "ኤፌ 4፡32"
+      }
+    ]
+  },
+  {
+    "id": "neighbour-22",
+    "states": [
+      "single"
+    ],
+    "category": "neighbour",
+    "question": {
+      "am": "በቀትታ ቀይም በተዘዋዋሪ በማንኛውም ሰው ላይ ተንሎል፣ ማንጓጠጥ፣ ሹፈት፣ ተረብ አድርሻለሁ (ተሳትፌለሁ)።",
+      "en": "Directly or indirectly, I have belittled, ridiculed, mocked or teased someone (or taken part in it)."
+    },
+    "summary": {
+      "am": "በቀትታ ቀይም በተዘዋዋሪ በማንኛውም ሰው ላይ ተንሎል፣ ማንጓጠጥ፣ ሹፈት፣ ተረብ አድርሻለሁ (ተሳትፌለሁ)።",
+      "en": "Directly or indirectly, I have belittled, ridiculed, mocked or teased someone (or taken part in it)."
+    },
+    "refs": []
+  },
+  {
+    "id": "neighbour-23",
+    "states": [
+      "single"
+    ],
+    "category": "neighbour",
+    "question": {
+      "am": "መበቀል ፈልጌለሁ ወይም በሰው ላይ መከራና ስቃይ እንዲደርስ ተመኝቻለሁ።",
+      "en": "I have wanted revenge, or wished suffering and pain on someone."
+    },
+    "summary": {
+      "am": "መበቀል ፈልጌለሁ ወይም በሰው ላይ መከራና ስቃይ እንዲደርስ ተመኝቻለሁ።",
+      "en": "I have wanted revenge, or wished suffering and pain on someone."
+    },
+    "refs": [
+      {
+        "en": "Romans 12:17–19",
+        "am": "ሮሜ 12፡17-19"
+      },
+      {
+        "en": "Ephesians 4:31–32",
+        "am": "ኤፌ 4፡31-32"
+      },
+      {
+        "en": "Proverbs 20:22",
+        "am": "ምሳ 20፡22"
+      },
+      {
+        "en": "Mark 11:25",
+        "am": "ማር 11፡25"
+      },
+      {
+        "en": "Proverbs 24:29",
+        "am": "ምሳ 24፡29"
+      }
+    ]
+  },
+  {
+    "id": "neighbour-24",
+    "states": [
+      "single"
+    ],
+    "category": "neighbour",
+    "question": {
+      "am": "በማወቅ (አቅጄ) የሰውን ህይወት አጥፍቼለሁ፤ በግድያ ተሳታፌ ሆኛለሁ።",
+      "en": "I have knowingly (deliberately) taken a human life; I have taken part in killing."
+    },
+    "summary": {
+      "am": "በማወቅ (አቅጄ) የሰውን ህይወት አጥፍቼለሁ፤ በግድያ ተሳታፌ ሆኛለሁ።",
+      "en": "I have knowingly (deliberately) taken a human life; I have taken part in killing."
+    },
+    "refs": [
+      {
+        "en": "Genesis 9:6",
+        "am": "ዘፍ 9፡6"
+      },
+      {
+        "en": "Revelation 21:8",
+        "am": "ራእ 21፡8"
+      },
+      {
+        "en": "Leviticus 24:17",
+        "am": "ዘሌ 24፡17"
+      },
+      {
+        "en": "Exodus 21:12",
+        "am": "ዘጸ 21፡12"
+      },
+      {
+        "en": "Matthew 26:52",
+        "am": "ማቴ 26፡52"
+      }
+    ]
+  },
+  {
+    "id": "neighbour-25",
+    "states": [
+      "single"
+    ],
+    "category": "neighbour",
+    "question": {
+      "am": "በቀጥታም ይሁን በተዘዋዋሪ በማንኛውም ሰው ላይ ዛቻ (ማስፈራሪያ) አድርሻልሁ።",
+      "en": "Directly or indirectly, I have threatened someone."
+    },
+    "summary": {
+      "am": "በቀጥታም ይሁን በተዘዋዋሪ በማንኛውም ሰው ላይ ዛቻ (ማስፈራሪያ) አድርሻልሁ።",
+      "en": "Directly or indirectly, I have threatened someone."
+    },
+    "refs": [
+      {
+        "en": "Matthew 12:36",
+        "am": "ማቴ 12፡36"
+      },
+      {
+        "en": "Matthew 16:27",
+        "am": "ማቴ 16፡27"
+      },
+      {
+        "en": "James 4:11",
+        "am": "ያዕ 4፡11"
+      },
+      {
+        "en": "Romans 12:21",
+        "am": "ሮሜ 12፡21"
+      }
+    ]
+  },
+  {
+    "id": "neighbour-26",
+    "states": [
+      "single"
+    ],
+    "category": "neighbour",
+    "question": {
+      "am": "በቸልተኝነት የራሴን ወይም የሰውን ህይወት (ጤና) አደጋ ላይ ጥያለሁ።",
+      "en": "Through carelessness I have put my own or another person's life (health) in danger."
+    },
+    "summary": {
+      "am": "በቸልተኝነት የራሴን ወይም የሰውን ህይወት (ጤና) አደጋ ላይ ጥያለሁ።",
+      "en": "Through carelessness I have put my own or another person's life (health) in danger."
+    },
+    "refs": [
+      {
+        "en": "Proverbs 14:16",
+        "am": "ምሳ 14፡16"
+      },
+      {
+        "en": "Proverbs 20:1",
+        "am": "ምሳ 20፡1"
+      }
+    ]
+  },
+  {
+    "id": "neighbour-27",
+    "states": [
+      "single"
+    ],
+    "category": "neighbour",
+    "question": {
+      "am": "በቀጥታም ሆነ በተዘዋዋሪ በእንሰሳት ላይ ያለአግባብ መከራ፣ ስቃይ ወይም ሞት እንዲደርስ አድርጌለሁ።",
+      "en": "Directly or indirectly, I have caused animals needless suffering, pain or death."
+    },
+    "summary": {
+      "am": "በቀጥታም ሆነ በተዘዋዋሪ በእንሰሳት ላይ ያለአግባብ መከራ፣ ስቃይ ወይም ሞት እንዲደርስ አድርጌለሁ።",
+      "en": "Directly or indirectly, I have caused animals needless suffering, pain or death."
+    },
+    "refs": [
+      {
+        "en": "Proverbs 12:10",
+        "am": "ምሳ 12፡10"
+      },
+      {
+        "en": "Ecclesiastes 3:19",
+        "am": "መክ 3፡19"
+      },
+      {
+        "en": "Psalms 145:9",
+        "am": "መዝ 145፡9"
+      }
+    ]
+  },
+  {
+    "id": "neighbour-28",
+    "states": [
+      "single"
+    ],
+    "category": "neighbour",
+    "question": {
+      "am": "በንግድ ግንኙነቶች አጋሮቼን ወይም የስራ ባልደረቦቼን ዕለታዊ ግብቶቼ ውስጥ ዋሽቻለሁ ወይም ሰርቄለሁ ወይም ሰራተኞቼን ደሞወዝ ከልክያለሁ።",
+      "en": "In business dealings, or in my daily dealings with colleagues, I have lied or stolen, or withheld my workers' wages."
+    },
+    "summary": {
+      "am": "በንግድ ግንኙነቶች አጋሮቼን ወይም የስራ ባልደረቦቼን ዕለታዊ ግብቶቼ ውስጥ ዋሽቻለሁ ወይም ሰርቄለሁ ወይም ሰራተኞቼን ደሞወዝ ከልክያለሁ።",
+      "en": "In business dealings, or in my daily dealings with colleagues, I have lied or stolen, or withheld my workers' wages."
+    },
+    "refs": [
+      {
+        "en": "Colossians 3:9–10",
+        "am": "ቆላ 3፡9-10"
+      },
+      {
+        "en": "Proverbs 12:19",
+        "am": "ምሳ 12፡19"
+      },
+      {
+        "en": "Psalms 101:7",
+        "am": "መዝ 101፡7"
+      },
+      {
+        "en": "Psalms 31:18",
+        "am": "መዝ 31፡18"
+      }
+    ]
+  },
+  {
+    "id": "neighbour-29",
+    "states": [
+      "single"
+    ],
+    "category": "neighbour",
+    "question": {
+      "am": "ሰነፍ ማጭበርበር (ፎርጂድ) ፈጽሜለሁ።",
+      "en": "I have forged documents."
+    },
+    "summary": {
+      "am": "ሰነፍ ማጭበርበር (ፎርጂድ) ፈጽሜለሁ።",
+      "en": "I have forged documents."
+    },
+    "refs": [
+      {
+        "en": "Psalms 101:7",
+        "am": "መዝ 101፡7"
+      },
+      {
+        "en": "Luke 8:17",
+        "am": "ሉቃ 8፡17"
+      },
+      {
+        "en": "Psalms 59:12",
+        "am": "መዝ 59፡12"
+      },
+      {
+        "en": "Proverbs 19:9",
+        "am": "ምሳ 19፡9"
+      }
+    ]
+  },
+  {
+    "id": "neighbour-30",
+    "states": [
+      "single"
+    ],
+    "category": "neighbour",
+    "question": {
+      "am": "በትምህርት ቤት/ በኮሌጅ / በሰሪዎቼ ዘንድ ፈተና/ የቤት ሥራ ኮርጃለሁ።",
+      "en": "I have cheated on exams or homework at school, college or work."
+    },
+    "summary": {
+      "am": "በትምህርት ቤት/ በኮሌጅ / በሰሪዎቼ ዘንድ ፈተና/ የቤት ሥራ ኮርጃለሁ።",
+      "en": "I have cheated on exams or homework at school, college or work."
+    },
+    "refs": [
+      {
+        "en": "James 4:17",
+        "am": "ያዕ 4፡17"
+      },
+      {
+        "en": "Proverbs 10:9",
+        "am": "ምሳ 10፡9"
+      },
+      {
+        "en": "Proverbs 12:22",
+        "am": "ምሳ 12፡22"
+      },
+      {
+        "en": "Luke 16:10–12",
+        "am": "ሉቃ 16፡10-12"
+      }
+    ]
+  },
+  {
+    "id": "neighbour-31",
+    "states": [
+      "single"
+    ],
+    "category": "neighbour",
+    "question": {
+      "am": "የሌላን ሰው ንብረት ሆን ብዬ አጥፍቻለሁ (አበላሽቻለሁ)።",
+      "en": "I have deliberately destroyed (damaged) someone else's property."
+    },
+    "summary": {
+      "am": "የሌላን ሰው ንብረት ሆን ብዬ አጥፍቻለሁ (አበላሽቻለሁ)።",
+      "en": "I have deliberately destroyed (damaged) someone else's property."
+    },
+    "refs": [
+      {
+        "en": "Deuteronomy 27:17",
+        "am": "ዘዳ 27፡17"
+      },
+      {
+        "en": "Philippians 2:3–4",
+        "am": "ፊሊ 2፡3-4"
+      }
+    ]
+  },
+  {
+    "id": "neighbour-32",
+    "states": [
+      "single"
+    ],
+    "category": "neighbour",
+    "question": {
+      "am": "እዳዬን (ብድሬን) ሳልከፍል ቀርቻሉሁ።",
+      "en": "I have not paid my debts."
+    },
+    "summary": {
+      "am": "እዳዬን (ብድሬን) ሳልከፍል ቀርቻሉሁ።",
+      "en": "I have not paid my debts."
+    },
+    "refs": [
+      {
+        "en": "Psalms 37:21",
+        "am": "መዝ 37፡21"
+      },
+      {
+        "en": "Proverbs 3:27–28",
+        "am": "ምሳ3፡27-28"
+      },
+      {
+        "en": "Ecclesiastes 5:5",
+        "am": "መክ 5፡5"
+      },
+      {
+        "en": "Numbers 30:2",
+        "am": "ዘኁ 30፡2"
+      },
+      {
+        "en": "Romans 13:9",
+        "am": "ሮሜ 13፡9"
+      }
+    ]
+  },
+  {
+    "id": "neighbour-33",
+    "states": [
+      "single"
+    ],
+    "category": "neighbour",
+    "question": {
+      "am": "የሌላውን ሰው ችግር (አለማወቅ) መነሻ አድርጌ ለጥቅሜ እንዲመች አድርጌ ተጠቅሜበታለሁ።",
+      "en": "I have taken advantage of another person's difficulty (or ignorance) for my own gain."
+    },
+    "summary": {
+      "am": "የሌላውን ሰው ችግር (አለማወቅ) መነሻ አድርጌ ለጥቅሜ እንዲመች አድርጌ ተጠቅሜበታለሁ።",
+      "en": "I have taken advantage of another person's difficulty (or ignorance) for my own gain."
+    },
+    "refs": [
+      {
+        "en": "Luke 16:10",
+        "am": "ሉቃ 16፡10"
+      },
+      {
+        "en": "Zechariah 7:10",
+        "am": "ዘካ 7፡10"
+      },
+      {
+        "en": "1 Thessalonians 4:6",
+        "am": "1 ተሰ 4፡6"
+      },
+      {
+        "en": "Proverbs 22:22",
+        "am": "ምሳ 22፡22"
+      },
+      {
+        "en": "Exodus 22:22–23",
+        "am": "ዘጸ 22፡22-23"
+      }
+    ]
+  },
+  {
+    "id": "neighbour-34",
+    "states": [
+      "single"
+    ],
+    "category": "neighbour",
+    "question": {
+      "am": "የራሴ ያልሆነ ንብረትን ወስጃለሁ።",
+      "en": "I have taken property that is not mine."
+    },
+    "summary": {
+      "am": "የራሴ ያልሆነ ንብረትን ወስጃለሁ።",
+      "en": "I have taken property that is not mine."
+    },
+    "refs": [
+      {
+        "en": "Mark 10:19",
+        "am": "ማር 10፡19"
+      },
+      {
+        "en": "Psalms 62:10",
+        "am": "መዝ 62፡10"
+      },
+      {
+        "en": "Ezekiel 18:18",
+        "am": "ሕዝ 18፡18"
+      },
+      {
+        "en": "Mark 7:21–22",
+        "am": "ማር 7፡21-22"
+      },
+      {
+        "en": "Ephesians 4:28",
+        "am": "ኤፌ 4፡28"
+      }
+    ]
+  },
+  {
+    "id": "neighbour-35",
+    "states": [
+      "single"
+    ],
+    "category": "neighbour",
+    "question": {
+      "am": "(በየትኛውም ምክንያት) ሰው ንቄለሁ (ለሰው ልጅ የሚሰጠውን ክብር ሳልሰጥ ቀርቻለሁ።)",
+      "en": "(For whatever reason) I have looked down on someone. (I have not given them the respect due to every human being.)"
+    },
+    "summary": {
+      "am": "(በየትኛውም ምክንያት) ሰው ንቄለሁ (ለሰው ልጅ የሚሰጠውን ክብር ሳልሰጥ ቀርቻለሁ።)",
+      "en": "(For whatever reason) I have looked down on someone. (I have not given them the respect due to every human being.)"
+    },
+    "refs": [
+      {
+        "en": "Romans 12:10",
+        "am": "ሮሜ 12፡10"
+      },
+      {
+        "en": "Matthew 5:43–48",
+        "am": "ማቴ 5:43-48"
+      },
+      {
+        "en": "Matthew 7:12",
+        "am": "ማቴ 7፡12"
+      },
+      {
+        "en": "1 Peter 2:17",
+        "am": "1 ጴጥ 2፡17"
+      },
+      {
+        "en": "Leviticus 19:32",
+        "am": "ዘሌ 19፡32"
+      }
+    ]
+  },
+  {
+    "id": "neighbour-36",
+    "states": [
+      "single"
+    ],
+    "category": "neighbour",
+    "question": {
+      "am": "ምያለሁ። (በእውነትም ሆነ በሐሰት)",
+      "en": "I have sworn oaths (whether truthfully or falsely)."
+    },
+    "note": {
+      "am": "በእግዚአብሔር፣ በቅዱሳኑ፣ በራሴ ወይም በማቃቸው ሰዎች ስም ምያለሁ።",
+      "en": "I have sworn by God, by His saints, by myself, or by people I know."
+    },
+    "summary": {
+      "am": "ምያለሁ። (በእውነትም ሆነ በሐሰት)",
+      "en": "I have sworn oaths (whether truthfully or falsely)."
+    },
+    "refs": []
+  },
+  {
+    "id": "neighbour-37",
+    "states": [
+      "single"
+    ],
+    "category": "neighbour",
+    "question": {
+      "am": "ተሳድቤለሁ፣ የወረደ፣ ነውረኛ፣ የብልግና ወይም ለክርስትያን የማይመጥኑ ንግግሮችን ተናግሬለሁ። ተገቢ ያልሁኑ የእጅ (የአካል) እንቅስቃሴዎችን ተጠቅሜለሁ።",
+      "en": "I have insulted people; I have said low, shameful and vulgar things unworthy of a Christian. I have used improper gestures."
+    },
+    "summary": {
+      "am": "ተሳድቤለሁ፣ የወረደ፣ ነውረኛ፣ የብልግና ወይም ለክርስትያን የማይመጥኑ ንግግሮችን ተናግሬለሁ። ተገቢ ያልሁኑ የእጅ (የአካል) እንቅስቃሴዎችን ተጠቅሜለሁ።",
+      "en": "I have insulted people; I have said low, shameful and vulgar things unworthy of a Christian. I have used improper gestures."
+    },
+    "refs": [
+      {
+        "en": "Colossians 4:6",
+        "am": "ቆላ 4፡6"
+      },
+      {
+        "en": "Ephesians 4:29",
+        "am": "ኤፌ 4፡29"
+      },
+      {
+        "en": "Matthew 12:36–37",
+        "am": "ማቴ 12፡36- 37"
+      },
+      {
+        "en": "Matthew 15:10",
+        "am": "ማቴ 15፡10"
+      },
+      {
+        "en": "Proverbs 13:3",
+        "am": "ምሳ 13፡3"
+      }
+    ]
+  },
+  {
+    "id": "neighbour-38",
+    "states": [
+      "single"
+    ],
+    "category": "neighbour",
+    "question": {
+      "am": "ሐሜት አምቻለሁ፤ ሌሎች ሰዎች አጠገቤ ሰዎችን እንዲያሙ ፈቅጃለሁ። (በሐሜቱ በቀጥታ ተሳታፊ ባልሆንም ለመስማት ፍላጎት አድሮብኛል።)",
+      "en": "I have gossiped; I have let others gossip about people in my presence. (Even when I did not join in, I wanted to listen.)"
+    },
+    "summary": {
+      "am": "ሐሜት አምቻለሁ፤ ሌሎች ሰዎች አጠገቤ ሰዎችን እንዲያሙ ፈቅጃለሁ። (በሐሜቱ በቀጥታ ተሳታፊ ባልሆንም ለመስማት ፍላጎት አድሮብኛል።)",
+      "en": "I have gossiped; I have let others gossip about people in my presence. (Even when I did not join in, I wanted to listen.)"
+    },
+    "refs": [
+      {
+        "en": "Ephesians 4:29",
+        "am": "ኤፌ 4፡29"
+      },
+      {
+        "en": "1 Timothy 5:13",
+        "am": "1 ጢሞ 5፡13"
+      },
+      {
+        "en": "Isaiah 11:3",
+        "am": "ኢሳ 11፡3"
+      }
+    ]
+  },
+  {
+    "id": "neighbour-39",
+    "states": [
+      "single"
+    ],
+    "category": "neighbour",
+    "question": {
+      "am": "እውነት ያልሁነ ነገር ተናግሬለሁ፤ አጋንኛለሁ፣ ዋሽቻለሁ፣ ከእውነቱ ላይ ጨምሬለሁ ወይም አስፈላጊ ዝርዝሮችን ቀንሻለሁ። በሐሰት መስክሬለሁ። ለሬሴ ጥቅም ዋሽቻለሁ።",
+      "en": "I have said things that are not true: I have exaggerated, lied, added to the truth or left out important details. I have given false testimony. I have lied for my own benefit."
+    },
+    "summary": {
+      "am": "እውነት ያልሁነ ነገር ተናግሬለሁ፤ አጋንኛለሁ፣ ዋሽቻለሁ፣ ከእውነቱ ላይ ጨምሬለሁ ወይም አስፈላጊ ዝርዝሮችን ቀንሻለሁ። በሐሰት መስክሬለሁ። ለሬሴ ጥቅም ዋሽቻለሁ።",
+      "en": "I have said things that are not true: I have exaggerated, lied, added to the truth or left out important details. I have given false testimony. I have lied for my own benefit."
+    },
+    "refs": [
+      {
+        "en": "Revelation 21:8",
+        "am": "ራእ 21፡8"
+      },
+      {
+        "en": "Proverbs 12:22",
+        "am": "ምሳ 12፡22"
+      },
+      {
+        "en": "Proverbs 19:9",
+        "am": "ምሳ 19፡9"
+      },
+      {
+        "en": "Psalms 101:7",
+        "am": "መዝ 101፡7"
+      },
+      {
+        "en": "Proverbs 12:19",
+        "am": "ምሳ 12፡19"
+      },
+      {
+        "en": "Luke 8:17",
+        "am": "ሉቃ 8፡17"
+      },
+      {
+        "en": "Psalms 59:2",
+        "am": "መዝ 59፡2"
+      },
+      {
+        "en": "Ephesians 4:25",
+        "am": "ኤፌ 4፡25"
+      },
+      {
+        "en": "Colossians 3:9–10",
+        "am": "ቆላ 3፡9-10"
+      }
+    ]
+  },
+  {
+    "id": "neighbour-40",
+    "states": [
+      "single"
+    ],
+    "category": "neighbour",
+    "question": {
+      "am": "በሌሎች ላይ ፈርጃለሁ።",
+      "en": "I have judged others."
+    },
+    "summary": {
+      "am": "በሌሎች ላይ ፈርጃለሁ።",
+      "en": "I have judged others."
+    },
+    "refs": [
+      {
+        "en": "Luke 6:37",
+        "am": "ሉቃ 6፡37"
+      },
+      {
+        "en": "Matthew 7:1–5",
+        "am": "ማቴ 7፡1-5"
+      },
+      {
+        "en": "James 4:11–12",
+        "am": "ያዕ 4፡11-12"
+      }
+    ]
+  },
+  {
+    "id": "neighbour-41",
+    "states": [
+      "single"
+    ],
+    "category": "neighbour",
+    "question": {
+      "am": "የራሴን ፍላጎት ለማሳካት ሰዎችን አወድሻለሁ (ሸንግያለሁ)። (የራሴን ጥቅም ለማስከበር የሌላን ሰው ጥፋት ወይም ስህተት አበረታትቻለሁ። )",
+      "en": "I have flattered people to get what I wanted. (To protect my own interests, I have encouraged another person's wrongdoing or mistake.)"
+    },
+    "summary": {
+      "am": "የራሴን ፍላጎት ለማሳካት ሰዎችን አወድሻለሁ (ሸንግያለሁ)። (የራሴን ጥቅም ለማስከበር የሌላን ሰው ጥፋት ወይም ስህተት አበረታትቻለሁ። )",
+      "en": "I have flattered people to get what I wanted. (To protect my own interests, I have encouraged another person's wrongdoing or mistake.)"
+    },
+    "refs": [
+      {
+        "en": "1 Timothy 4:1",
+        "am": "1 ጢሞ 4፡1"
+      },
+      {
+        "en": "Colossians 3:9",
+        "am": "ቆላ 3፡9"
+      },
+      {
+        "en": "2 Corinthians 11:13–15",
+        "am": "2ቆሮ 11፡13-15"
+      },
+      {
+        "en": "Psalms 101:7",
+        "am": "መዝ 101፡7"
+      },
+      {
+        "en": "Ephesians 4:25",
+        "am": "ኤፌ 4፡25"
+      }
+    ]
+  },
+  {
+    "id": "neighbour-42",
+    "states": [
+      "single"
+    ],
+    "category": "neighbour",
+    "question": {
+      "am": "ስለሌሎች መጥፎ በመነገር ሰውን በሰው ላይ አነሳስቻለሁ፤ የሰውን ስም ለማጥፈት ወሬ ፈጥሬ አውርቻለሁ ወይም እውነታውን አጋንኜ ተናግሬለሁ። (ይህ ቤተ ክርስትያንንና የተለያዩ ድርጅቶችንም ያካትታል።)",
+      "en": "By speaking badly about others I have turned people against each other; I have made up stories to ruin someone's name, or exaggerated the facts. (This includes the Church and other organizations.)"
+    },
+    "summary": {
+      "am": "ስለሌሎች መጥፎ በመነገር ሰውን በሰው ላይ አነሳስቻለሁ፤ የሰውን ስም ለማጥፈት ወሬ ፈጥሬ አውርቻለሁ ወይም እውነታውን አጋንኜ ተናግሬለሁ። (ይህ ቤተ ክርስትያንንና የተለያዩ ድርጅቶችንም ያካትታል።)",
+      "en": "By speaking badly about others I have turned people against each other; I have made up stories to ruin someone's name, or exaggerated the facts. (This includes the Church and other organizations.)"
+    },
+    "refs": [
+      {
+        "en": "Luke 6:36",
+        "am": "ሉቃ 6፡36"
+      },
+      {
+        "en": "Leviticus 19:16",
+        "am": "ዘሌ 19፡16"
+      },
+      {
+        "en": "Ephesians 4:29",
+        "am": "ኤፌ 4፡29"
+      },
+      {
+        "en": "James 2:8",
+        "am": "ያዕ 2፡8"
+      }
+    ]
+  },
+  {
+    "id": "neighbour-43",
+    "states": [
+      "single"
+    ],
+    "category": "neighbour",
+    "question": {
+      "am": "በዘር፣ በቆዳ ቀለም፣ በሃይማኖት፣ በዜኘት ወይም በጾታ ምክንያት አድሎ ፈጽሜለሁ።",
+      "en": "I have discriminated against people because of their race, skin colour, religion, nationality or sex."
+    },
+    "summary": {
+      "am": "በዘር፣ በቆዳ ቀለም፣ በሃይማኖት፣ በዜኘት ወይም በጾታ ምክንያት አድሎ ፈጽሜለሁ።",
+      "en": "I have discriminated against people because of their race, skin colour, religion, nationality or sex."
+    },
+    "refs": [
+      {
+        "en": "John 7:24",
+        "am": "ዮሐ 7፡24"
+      },
+      {
+        "en": "Acts 17:26",
+        "am": "ሐዋ 17፡26"
+      },
+      {
+        "en": "Acts 10:34–35",
+        "am": "ሐዋ 10፡34-35"
+      },
+      {
+        "en": "John 13:34",
+        "am": "ዮሐ 13፡34"
+      }
+    ]
+  },
+  {
+    "id": "neighbour-44",
+    "states": [
+      "single"
+    ],
+    "category": "neighbour",
+    "question": {
+      "am": "ያለ በቂ ምክን ያት ሰዎችን ተጠራጥሬለሁ።",
+      "en": "I have suspected people without good reason."
+    },
+    "summary": {
+      "am": "ያለ በቂ ምክን ያት ሰዎችን ተጠራጥሬለሁ።",
+      "en": "I have suspected people without good reason."
+    },
+    "refs": [
+      {
+        "en": "John 14:1",
+        "am": "ዮሐ 14፡1"
+      }
+    ]
+  },
+  {
+    "id": "neighbour-45",
+    "states": [
+      "single"
+    ],
+    "category": "neighbour",
+    "question": {
+      "am": "ነቃፊና አሉታዊ ሆኛለሁ።",
+      "en": "I have been critical and negative."
+    },
+    "summary": {
+      "am": "ነቃፊና አሉታዊ ሆኛለሁ።",
+      "en": "I have been critical and negative."
+    },
+    "refs": [
+      {
+        "en": "Ephesians 4:29",
+        "am": "ኤፌ 4፡29"
+      },
+      {
+        "en": "Matthew 7:12",
+        "am": "ማቴ 7፡12"
+      },
+      {
+        "en": "Matthew 7:1",
+        "am": "ማቴ 7፡1"
+      },
+      {
+        "en": "Leviticus 19:18",
+        "am": "ዘሌ 19፡18"
+      }
+    ]
+  },
+  {
+    "id": "neighbour-46",
+    "states": [
+      "single"
+    ],
+    "category": "neighbour",
+    "question": {
+      "am": "ኮንኛለሁ / ሰዎችን መኮነን (Condemning)",
+      "en": "I have condemned people."
+    },
+    "note": {
+      "am": "የሰዎችን የግል ጉዳዮች በማንሳት እና ደስ አለመሰኘትን/ነቀፌታን በመግለጽ መደሰት",
+      "en": "Taking pleasure in bringing up people's private matters and showing disapproval or criticism."
+    },
+    "summary": {
+      "am": "ኮንኛለሁ / ሰዎችን መኮነን (Condemning)",
+      "en": "I have condemned people."
+    },
+    "refs": []
+  },
+  {
+    "id": "neighbour-47",
+    "states": [
+      "single"
+    ],
+    "category": "neighbour",
+    "question": {
+      "am": "በሐሰት ከስሻለሁ።",
+      "en": "I have falsely accused someone."
+    },
+    "summary": {
+      "am": "በሐሰት ከስሻለሁ።",
+      "en": "I have falsely accused someone."
+    },
+    "refs": [
+      {
+        "en": "Exodus 23:1",
+        "am": "ዘጸ 23፡1"
+      },
+      {
+        "en": "Proverbs 19:5",
+        "am": "ምሳ 19፡5"
+      },
+      {
+        "en": "Ephesians 4:25",
+        "am": "ኤፌ 4፡25"
+      }
+    ]
+  },
+  {
+    "id": "neighbour-48",
+    "states": [
+      "single"
+    ],
+    "category": "neighbour",
+    "question": {
+      "am": "ልጠብቀው የሚገባኝን ምስጢር አልጠበኩም። (ምስጢር ነው ተብዬ ተንግሮኝ አሳልፌ ተናግሬለሁ።)",
+      "en": "I have not kept a secret I should have kept. (I was told something in confidence and passed it on.)"
+    },
+    "summary": {
+      "am": "ልጠብቀው የሚገባኝን ምስጢር አልጠበኩም። (ምስጢር ነው ተብዬ ተንግሮኝ አሳልፌ ተናግሬለሁ።)",
+      "en": "I have not kept a secret I should have kept. (I was told something in confidence and passed it on.)"
+    },
+    "refs": [
+      {
+        "en": "Proverbs 11:3",
+        "am": "ምሳ 11፡3"
+      },
+      {
+        "en": "Luke 16:10–12",
+        "am": "ሉቃ 16፡10-12"
+      },
+      {
+        "en": "Luke 6:21",
+        "am": "ሉቃ 6፡21"
+      },
+      {
+        "en": "Ephesians 4:25",
+        "am": "ኤፌ 4፡25"
+      }
+    ]
+  },
+  {
+    "id": "neighbour-49",
+    "states": [
+      "single"
+    ],
+    "category": "neighbour",
+    "question": {
+      "am": "በካህናት ወይም በእግዚአብሔር ላይ ክፉ ተናግሬለሁ፤ ስም አጥፍቻለሁ።",
+      "en": "I have spoken evil against priests or against God; I have defamed them."
+    },
+    "summary": {
+      "am": "በካህናት ወይም በእግዚአብሔር ላይ ክፉ ተናግሬለሁ፤ ስም አጥፍቻለሁ።",
+      "en": "I have spoken evil against priests or against God; I have defamed them."
+    },
+    "refs": [
+      {
+        "en": "Acts 23:5",
+        "am": "ሐዋ 23፡5"
+      },
+      {
+        "en": "Romans 12:9–11",
+        "am": "ሮሜ 12፡9-11"
+      },
+      {
+        "en": "Malachi 2:7",
+        "am": "ሚል 2፡7"
+      }
+    ]
+  },
+  {
+    "id": "neighbour-50",
+    "states": [
+      "single"
+    ],
+    "category": "neighbour",
+    "question": {
+      "am": "በንግግሬ ሰዎችን አናንቄለሁ (ንቄለሁ።)",
+      "en": "I have belittled (looked down on) people with my words."
+    },
+    "summary": {
+      "am": "በንግግሬ ሰዎችን አናንቄለሁ (ንቄለሁ።)",
+      "en": "I have belittled (looked down on) people with my words."
+    },
+    "refs": [
+      {
+        "en": "Proverbs 11:12",
+        "am": "ምሳ 11፡12"
+      },
+      {
+        "en": "Ephesians 4:29",
+        "am": "ኤፌ 4፡29"
+      },
+      {
+        "en": "James 1:26",
+        "am": "ያዕ 1፡26"
+      },
+      {
+        "en": "Romans 12:10",
+        "am": "ሮሜ 12፡10"
+      },
+      {
+        "en": "Matthew 7:12",
+        "am": "ማቴ 7፡12"
+      }
+    ]
+  },
+  {
+    "id": "neighbour-51",
+    "states": [
+      "single"
+    ],
+    "category": "neighbour",
+    "question": {
+      "am": "ሆን ብዬ ሰዎችን ለቁጣ ወይም ለኃጥያት አነሳስቻለሁ።",
+      "en": "I have deliberately provoked people to anger or to sin."
+    },
+    "summary": {
+      "am": "ሆን ብዬ ሰዎችን ለቁጣ ወይም ለኃጥያት አነሳስቻለሁ።",
+      "en": "I have deliberately provoked people to anger or to sin."
+    },
+    "refs": [
+      {
+        "en": "Mark 9:42",
+        "am": "ማር 9፡42"
+      },
+      {
+        "en": "Romans 6:23",
+        "am": "ሮሜ 6፡23"
+      },
+      {
+        "en": "Ephesians 4:31–32",
+        "am": "ኤፌ 4፡31-32"
+      },
+      {
+        "en": "James 1:20",
+        "am": "ያዕ 1፡20"
+      },
+      {
+        "en": "Galatians 5:26",
+        "am": "ገላ 5፡26"
+      }
+    ]
+  },
+  {
+    "id": "neighbour-52",
+    "states": [
+      "single"
+    ],
+    "category": "neighbour",
+    "question": {
+      "am": "ሌሎችን ለኃጥያት የሚጋብዝ በክፉ ሥራና ባልተገባ ሥነ ምግባር መጥፎ አርአያ በመሆን ሌሎችን ለኃጥያት ዳርጌለሁ።",
+      "en": "By bad deeds and improper conduct I have set a bad example that invites others to sin, and led them into sin."
+    },
+    "summary": {
+      "am": "ሌሎችን ለኃጥያት የሚጋብዝ በክፉ ሥራና ባልተገባ ሥነ ምግባር መጥፎ አርአያ በመሆን ሌሎችን ለኃጥያት ዳርጌለሁ።",
+      "en": "By bad deeds and improper conduct I have set a bad example that invites others to sin, and led them into sin."
+    },
+    "refs": [
+      {
+        "en": "Ephesians 4:29",
+        "am": "ኤፌ 4፡29"
+      },
+      {
+        "en": "Leviticus 19:16",
+        "am": "ሌዋ 19፡16"
+      },
+      {
+        "en": "James 3:14",
+        "am": "ያዕ 3፡14"
+      },
+      {
+        "en": "Luke 17:1–2",
+        "am": "ሉቃ 17፡1-2"
+      },
+      {
+        "en": "Matthew 12:36",
+        "am": "ማቴ 12፡36"
+      }
+    ]
+  },
+  {
+    "id": "neighbour-53",
+    "states": [
+      "single"
+    ],
+    "category": "neighbour",
+    "question": {
+      "am": "የሰው እምነት አጉድያለሁ ወይም ሌላ ሰው እምነቱን እንዲያጎድል ምክንያት ሆኛለሁ።",
+      "en": "I have broken someone's trust, or caused someone else to break trust."
+    },
+    "summary": {
+      "am": "የሰው እምነት አጉድያለሁ ወይም ሌላ ሰው እምነቱን እንዲያጎድል ምክንያት ሆኛለሁ።",
+      "en": "I have broken someone's trust, or caused someone else to break trust."
+    },
+    "refs": [
+      {
+        "en": "Proverbs 11:3",
+        "am": "ምሳ 11፡3"
+      },
+      {
+        "en": "Luke 16:10–12",
+        "am": "ሉቃ 16፡10-12"
+      },
+      {
+        "en": "Luke 6:31",
+        "am": "ሉቃ 6፡31"
+      },
+      {
+        "en": "Ephesians 4:25",
+        "am": "ኤፌ4፡25"
+      }
+    ]
+  },
+  {
+    "id": "neighbour-54",
+    "states": [
+      "single"
+    ],
+    "category": "neighbour",
+    "question": {
+      "am": "ሰልያለሁ (spying)፤ ጆሮ ጠብቻለሁ(Eavesdropping)",
+      "en": "I have spied on people; I have eavesdropped."
+    },
+    "note": {
+      "am": "ሌሎች ሰዎች የሚያደርጉትን ነገር፣ የሚናገሩትን ነገር እና የሚፈልጉትን ነገር መከታተል።",
+      "en": "Keeping track of what other people do, say and want."
+    },
+    "summary": {
+      "am": "ሰልያለሁ (spying)፤ ጆሮ ጠብቻለሁ(Eavesdropping)",
+      "en": "I have spied on people; I have eavesdropped."
+    },
+    "refs": []
+  },
+  {
+    "id": "neighbour-55",
+    "states": [
+      "single"
+    ],
+    "category": "neighbour",
+    "question": {
+      "am": "የሰውን ስም የሚያጠፈ እውነት ተናግሬለሁ። (የቤተ ክርስትያንም ወይም የድርጅቶችንም ስም ይመለከታል።)",
+      "en": "I have told the truth in a way that ruined someone's name. (This also applies to the name of the Church or of organizations.)"
+    },
+    "summary": {
+      "am": "የሰውን ስም የሚያጠፈ እውነት ተናግሬለሁ። (የቤተ ክርስትያንም ወይም የድርጅቶችንም ስም ይመለከታል።)",
+      "en": "I have told the truth in a way that ruined someone's name. (This also applies to the name of the Church or of organizations.)"
+    },
+    "refs": [
+      {
+        "en": "Luke 6:38",
+        "am": "ሉቃ 6፡38"
+      },
+      {
+        "en": "Leviticus 19:16",
+        "am": "ሌዋ 19፡16"
+      },
+      {
+        "en": "Ephesians 4:29",
+        "am": "ኤፌ 4፡29"
+      },
+      {
+        "en": "James 2:8",
+        "am": "ያዕ 2፡8"
+      },
+      {
+        "en": "James 4:11–12",
+        "am": "ያዕ 4፡11-12"
+      }
+    ]
+  },
+  {
+    "id": "neighbour-56",
+    "states": [
+      "single"
+    ],
+    "category": "neighbour",
+    "question": {
+      "am": "የሰውን ስም የሚያጠፋ ሐሰት ተናግሬለሁ። (የቤተ ክርስትያንም ወይም የድርጅቶችንም ስም ይመለከታል።)",
+      "en": "I have told lies that ruined someone's name. (This also applies to the name of the Church or of organizations.)"
+    },
+    "summary": {
+      "am": "የሰውን ስም የሚያጠፋ ሐሰት ተናግሬለሁ። (የቤተ ክርስትያንም ወይም የድርጅቶችንም ስም ይመለከታል።)",
+      "en": "I have told lies that ruined someone's name. (This also applies to the name of the Church or of organizations.)"
+    },
+    "refs": [
+      {
+        "en": "Luke 6:38",
+        "am": "ሉቃ 6፡38"
+      },
+      {
+        "en": "Leviticus 19:16",
+        "am": "ሌዋ 19፡16"
+      },
+      {
+        "en": "Ephesians 4:29",
+        "am": "ኤፌ 4፡29"
+      },
+      {
+        "en": "James 2:8",
+        "am": "ያዕ 2፡8"
+      },
+      {
+        "en": "James 4:11–12",
+        "am": "ያዕ 4፡11-12"
+      }
+    ]
+  },
+  {
+    "id": "neighbour-57",
+    "states": [
+      "single"
+    ],
+    "category": "neighbour",
+    "question": {
+      "am": "የሐሰት ምስክርነት ሰጥቻለሁ",
+      "en": "I have given false testimony."
+    },
+    "summary": {
+      "am": "የሐሰት ምስክርነት ሰጥቻለሁ",
+      "en": "I have given false testimony."
+    },
+    "refs": []
+  },
+  {
+    "id": "neighbour-58",
+    "states": [
+      "single"
+    ],
+    "category": "neighbour",
+    "question": {
+      "am": "ፈርጃለሁ።",
+      "en": "I have judged."
+    },
+    "summary": {
+      "am": "ፈርጃለሁ።",
+      "en": "I have judged."
+    },
+    "refs": [
+      {
+        "en": "Matthew 7:1–5",
+        "am": "ማቴ 7፡1-5"
+      },
+      {
+        "en": "James 4:11–12",
+        "am": "ያዕ 4፡11-12"
+      },
+      {
+        "en": "James 1:19",
+        "am": "ያዕ 1 ፡19"
+      },
+      {
+        "en": "Romans 14:10",
+        "am": "ሮሜ 14፡10"
+      },
+      {
+        "en": "Luke 6:37",
+        "am": "ሉቃ 6፡37"
+      }
+    ]
+  },
+  {
+    "id": "neighbour-59",
+    "states": [
+      "single"
+    ],
+    "category": "neighbour",
+    "question": {
+      "am": "ለተናገርኩት ሐሰት ወይም ለጎዳሁት ሰው የሚገባውን ካሳ (እርማት) አላደረኩም።",
+      "en": "I have not made amends (put things right) for a lie I told or for a person I harmed."
+    },
+    "summary": {
+      "am": "ለተናገርኩት ሐሰት ወይም ለጎዳሁት ሰው የሚገባውን ካሳ (እርማት) አላደረኩም።",
+      "en": "I have not made amends (put things right) for a lie I told or for a person I harmed."
+    },
+    "refs": [
+      {
+        "en": "Galatians 6:1",
+        "am": "ገላ 6፡1"
+      },
+      {
+        "en": "Matthew 18:15–17",
+        "am": "ማቴ 18፡15-17"
+      },
+      {
+        "en": "1 Timothy 5:20",
+        "am": "1 ጢሞ 5፡20"
+      },
+      {
+        "en": "Titus 1:13",
+        "am": "ቲቶ 1፡13"
+      }
+    ]
+  },
+  {
+    "id": "neighbour-60",
+    "states": [
+      "single"
+    ],
+    "category": "neighbour",
+    "question": {
+      "am": "በሌሎች እድገት፣ ሀብት፣ እድል ወይም ውበት ቀንቻለሁ (ተበሳጭቻለሁ)። ተመቅኝቻለሁ።",
+      "en": "I have been jealous of (resented) others' progress, wealth, fortune or beauty. I have been envious."
+    },
+    "summary": {
+      "am": "በሌሎች እድገት፣ ሀብት፣ እድል ወይም ውበት ቀንቻለሁ (ተበሳጭቻለሁ)። ተመቅኝቻለሁ።",
+      "en": "I have been jealous of (resented) others' progress, wealth, fortune or beauty. I have been envious."
+    },
+    "refs": [
+      {
+        "en": "James 3:16",
+        "am": "ያዕ 3፡16"
+      },
+      {
+        "en": "Proverbs 6:34",
+        "am": "ምሳ 6፡34"
+      },
+      {
+        "en": "James 3:14–16",
+        "am": "ያዕ 3፡14-16"
+      }
+    ]
+  },
+  {
+    "id": "neighbour-61",
+    "states": [
+      "single"
+    ],
+    "category": "neighbour",
+    "question": {
+      "am": "በጉራ ብዙ ነገር በመግዛት ከሌሎች የተሻልኩ እንደሆንኩ ለማስመስከር ሞክሬለሁ።",
+      "en": "I have tried to show I am better than others by boasting and buying many things."
+    },
+    "summary": {
+      "am": "በጉራ ብዙ ነገር በመግዛት ከሌሎች የተሻልኩ እንደሆንኩ ለማስመስከር ሞክሬለሁ።",
+      "en": "I have tried to show I am better than others by boasting and buying many things."
+    },
+    "refs": [
+      {
+        "en": "Proverbs 11:2",
+        "am": "ምሳ 11፡2"
+      },
+      {
+        "en": "James 4:6",
+        "am": "ያዕ 4፡6"
+      },
+      {
+        "en": "Proverbs 16:5",
+        "am": "ምሳ 16፡5"
+      },
+      {
+        "en": "1 John 2:16",
+        "am": "1 ዮሐ 2፡16"
+      },
+      {
+        "en": "Proverbs 16:18",
+        "am": "ምሳ 16፡18"
+      }
+    ]
+  },
+  {
+    "id": "neighbour-62",
+    "states": [
+      "single"
+    ],
+    "category": "neighbour",
+    "question": {
+      "am": "በቀጥታም ሆነ በተዘዋዋሪ ሰው ከሃይማኖት (ከኦርቶዶክስ ተዋህዶ ክርስቲያን) እንዲወጣ ምክን ያት ሆኛለሁ።",
+      "en": "Directly or indirectly, I have caused someone to leave the faith (the Orthodox Tewahedo Christian faith)."
+    },
+    "summary": {
+      "am": "በቀጥታም ሆነ በተዘዋዋሪ ሰው ከሃይማኖት (ከኦርቶዶክስ ተዋህዶ ክርስቲያን) እንዲወጣ ምክን ያት ሆኛለሁ።",
+      "en": "Directly or indirectly, I have caused someone to leave the faith (the Orthodox Tewahedo Christian faith)."
+    },
+    "refs": [
+      {
+        "en": "2 Peter 2:1",
+        "am": "2 ጴጥ 2፡1"
+      },
+      {
+        "en": "Isaiah 9:16",
+        "am": "ኢሳ 9፡16"
+      },
+      {
+        "en": "2 Timothy 2:15",
+        "am": "2 ጢሞ 2፡15"
+      },
+      {
+        "en": "Matthew 24:11",
+        "am": "ማቴ 24፡11"
+      }
+    ]
+  },
+  {
+    "id": "neighbour-63",
+    "states": [
+      "single"
+    ],
+    "category": "neighbour",
+    "question": {
+      "am": "ለአለቆቼ፣ ለታላላቆቼና በእኔ ላይ ስልጣን ላላቸው ስዎች አልታዘዝኩም።",
+      "en": "I have disobeyed my superiors, my elders and those in authority over me."
+    },
+    "summary": {
+      "am": "ለአለቆቼ፣ ለታላላቆቼና በእኔ ላይ ስልጣን ላላቸው ስዎች አልታዘዝኩም።",
+      "en": "I have disobeyed my superiors, my elders and those in authority over me."
+    },
+    "refs": [
+      {
+        "en": "Hebrews 13:17",
+        "am": "ዕብ 13፡17"
+      },
+      {
+        "en": "1 Peter 3:9",
+        "am": "1 ጴጥ 3፡9"
+      },
+      {
+        "en": "Ephesians 4:31–32",
+        "am": "ኤፌ 4፡31-32"
+      },
+      {
+        "en": "Luke 6:35",
+        "am": "ሉቃ 6፡35"
+      },
+      {
+        "en": "Romans 13:2",
+        "am": "ሮሜ 13፡2"
+      }
+    ]
+  },
+  {
+    "id": "neighbour-64",
+    "states": [
+      "single"
+    ],
+    "category": "neighbour",
+    "question": {
+      "am": "በስሬ ለሚገኙ ሰራተኞች ኢ ፍትሃዊና ጨካኝ ነኝ።",
+      "en": "I am unjust and harsh to those who work under me."
+    },
+    "summary": {
+      "am": "በስሬ ለሚገኙ ሰራተኞች ኢ ፍትሃዊና ጨካኝ ነኝ።",
+      "en": "I am unjust and harsh to those who work under me."
+    },
+    "refs": [
+      {
+        "en": "Ephesians 4:32",
+        "am": "ኤፌ 4፡32"
+      },
+      {
+        "en": "James 4:17",
+        "am": "ያዕ 4፡17"
+      },
+      {
+        "en": "Revelation 21:8",
+        "am": "ራእ 21፡8"
+      },
+      {
+        "en": "Ephesians 4:32",
+        "am": "ኤፌ 4፡32"
+      }
+    ]
+  },
+  {
+    "id": "neighbour-65",
+    "states": [
+      "single"
+    ],
+    "category": "neighbour",
+    "question": {
+      "am": "ሰዎችን በጉልበት አስፈራርቼ ወይም በማቀው ምስጢራቸው አስፈራርቼ ብዝበዛ ፈጽሜለሁ።",
+      "en": "I have exploited people by threatening them with force, or with secrets I know about them."
+    },
+    "summary": {
+      "am": "ሰዎችን በጉልበት አስፈራርቼ ወይም በማቀው ምስጢራቸው አስፈራርቼ ብዝበዛ ፈጽሜለሁ።",
+      "en": "I have exploited people by threatening them with force, or with secrets I know about them."
+    },
+    "refs": [
+      {
+        "en": "3 John 1:10",
+        "am": "3 ዮሐ 1፡10"
+      },
+      {
+        "en": "Luke 3:14",
+        "am": "ሉቃ 3፡14"
+      },
+      {
+        "en": "Ecclesiastes 7:7",
+        "am": "መክ 7፡7"
+      },
+      {
+        "en": "Isaiah 33:15",
+        "am": "ኢሳ 33፡15"
+      },
+      {
+        "en": "Ezekiel 22:12",
+        "am": "ሕዝ 22፡12"
+      }
+    ]
+  },
+  {
+    "id": "neighbour-66",
+    "states": [
+      "single"
+    ],
+    "category": "neighbour",
+    "question": {
+      "am": "ግብር (ታክስ) አጭበርብሬለሁ።",
+      "en": "I have cheated on taxes."
+    },
+    "summary": {
+      "am": "ግብር (ታክስ) አጭበርብሬለሁ።",
+      "en": "I have cheated on taxes."
+    },
+    "refs": [
+      {
+        "en": "Romans 13:6–7",
+        "am": "ሮሜ 13፡6-7"
+      },
+      {
+        "en": "Matthew 22:17–21",
+        "am": "ማቴ 22፡17-21"
+      }
+    ]
+  },
+  {
+    "id": "neighbour-67",
+    "states": [
+      "single"
+    ],
+    "category": "neighbour",
+    "question": {
+      "am": "የሰው (የመንግስት) ገንዘብና ንብረት ምዝበራ (እምንት ማጉደል) ፈጽሜለሁ።",
+      "en": "I have embezzled money or property belonging to others (or to the government), breaking the trust placed in me."
+    },
+    "summary": {
+      "am": "የሰው (የመንግስት) ገንዘብና ንብረት ምዝበራ (እምንት ማጉደል) ፈጽሜለሁ።",
+      "en": "I have embezzled money or property belonging to others (or to the government), breaking the trust placed in me."
+    },
+    "refs": [
+      {
+        "en": "Proverbs 20:17",
+        "am": "ምሳ 20፡17"
+      },
+      {
+        "en": "Luke 16:10–11",
+        "am": "ሉቃ 16፡10-11"
+      },
+      {
+        "en": "Ecclesiastes 7:7",
+        "am": "መክ 7፡7"
+      },
+      {
+        "en": "Isaiah 33:15",
+        "am": "ኢሳ 33፡15"
+      },
+      {
+        "en": "Ezekiel 22:12",
+        "am": "ሕዝ 22፡12"
+      }
+    ]
+  },
+  {
+    "id": "neighbour-68",
+    "states": [
+      "single"
+    ],
+    "category": "neighbour",
+    "question": {
+      "am": "በወላጆቼ፣ በትዳር አጋሬ ወይም በልጆቼ አፍሬለሁ።",
+      "en": "I have been ashamed of my parents, my spouse or my children."
+    },
+    "summary": {
+      "am": "በወላጆቼ፣ በትዳር አጋሬ ወይም በልጆቼ አፍሬለሁ።",
+      "en": "I have been ashamed of my parents, my spouse or my children."
+    },
+    "refs": [
+      {
+        "en": "Ephesians 4:31",
+        "am": "ኤፌ 4፡31"
+      },
+      {
+        "en": "1 Timothy 5:8",
+        "am": "1 ጢሞ 5፡8"
+      },
+      {
+        "en": "Isaiah 61:7",
+        "am": "ኢሳ 61፡7"
+      },
+      {
+        "en": "Proverbs 15:20",
+        "am": "ምሳ 15፡20"
+      }
+    ]
+  },
+  {
+    "id": "neighbour-69",
+    "states": [
+      "single"
+    ],
+    "category": "neighbour",
+    "question": {
+      "am": "የተዋስኩትን እቃ ወይም ገንዘብ ሳልመልስ ቀርቻለሁ።",
+      "en": "I have not returned things or money I borrowed."
+    },
+    "summary": {
+      "am": "የተዋስኩትን እቃ ወይም ገንዘብ ሳልመልስ ቀርቻለሁ።",
+      "en": "I have not returned things or money I borrowed."
+    },
+    "refs": [
+      {
+        "en": "Psalms 37:21",
+        "am": "መዝ 37፡21"
+      },
+      {
+        "en": "Proverbs 10:2",
+        "am": "ምሳ 10፡2"
+      },
+      {
+        "en": "Leviticus 19:11",
+        "am": "ዘሌ 19፡11"
+      },
+      {
+        "en": "Matthew 19:11",
+        "am": "ማቴ 19፡11"
+      },
+      {
+        "en": "1 Corinthians 6:10",
+        "am": "1 ቆሮ 6፡10"
+      }
+    ]
+  },
+  {
+    "id": "neighbour-70",
+    "states": [
+      "single"
+    ],
+    "category": "neighbour",
+    "question": {
+      "am": "ለግል ጥቅሜ ወይም ለትዕቢቴ ብዬ ላቀው የማይገባኝን ነገር ሰልያልው (ተደብቄ ሰምቻለሁ)",
+      "en": "For my own gain or out of pride, I have spied on (secretly listened to) things I had no right to know."
+    },
+    "summary": {
+      "am": "ለግል ጥቅሜ ወይም ለትዕቢቴ ብዬ ላቀው የማይገባኝን ነገር ሰልያልው (ተደብቄ ሰምቻለሁ)",
+      "en": "For my own gain or out of pride, I have spied on (secretly listened to) things I had no right to know."
+    },
+    "refs": [
+      {
+        "en": "Luke 12:3",
+        "am": "ሉቃ 12፡3"
+      },
+      {
+        "en": "Ecclesiastes 7:21",
+        "am": "መክ 7፡21"
+      }
+    ]
+  },
+  {
+    "id": "neighbour-71",
+    "states": [
+      "single"
+    ],
+    "category": "neighbour",
+    "question": {
+      "am": "ጉቦ ተቀብያለሁ። (ሰዎች ያለአስፈላጊ ክፍያ እንዲፈጽሙ አድርጌለሁ።)",
+      "en": "I have taken bribes. (I have made people pay what they should not have had to pay.)"
+    },
+    "summary": {
+      "am": "ጉቦ ተቀብያለሁ። (ሰዎች ያለአስፈላጊ ክፍያ እንዲፈጽሙ አድርጌለሁ።)",
+      "en": "I have taken bribes. (I have made people pay what they should not have had to pay.)"
+    },
+    "refs": [
+      {
+        "en": "1 Corinthians 6:9–10",
+        "am": "1 ቆሮ 6፡9-10"
+      },
+      {
+        "en": "Ezekiel 18:18",
+        "am": "ሕዝ 18፡18"
+      },
+      {
+        "en": "1 Timothy 6:10",
+        "am": "1 ጢሞ 6፡10"
       }
     ]
   },
   {
     "id": "self-01",
     "states": [
-      "single",
-      "married",
-      "servant"
+      "single"
     ],
     "category": "self",
-    "topic": {
-      "am": "ንጽሕና",
-      "en": "Purity"
-    },
-    "commandment": {
-      "am": "አታመንዝር።",
-      "en": "You shall not commit adultery."
-    },
     "question": {
-      "am": "በዝሙት ኃጢአት ወድቀዋል፣ ወይም በሚያዩትና በሚያነቡት ነገር ርኩስ ሐሳብን አሳድገዋል?",
-      "en": "Have you fallen into sexual sin, or fed impure thoughts through what you watch or read?"
+      "am": "ሆዳም ሆኛለሁ። (በሌላ አባባል ለመኖር ከመብላት ይልቅ ለመብላት መኖር። ይህ ኃጢአት አንድ ሰው የጾምን መንፈሳዊ ትርጉም እንዲቸነክር ወይም እንዳይረዳ ያደርገዋል።)",
+      "en": "I have been a glutton. (In other words, living to eat rather than eating to live. This sin keeps a person from grasping or understanding the spiritual meaning of fasting.)"
     },
     "summary": {
-      "am": "ራሴን በንጽሕና አልጠበቅሁም።",
-      "en": "I have not kept myself pure."
+      "am": "ሆዳም ሆኛለሁ። (በሌላ አባባል ለመኖር ከመብላት ይልቅ ለመብላት መኖር። ይህ ኃጢአት አንድ ሰው የጾምን መንፈሳዊ ትርጉም እንዲቸነክር ወይም እንዳይረዳ ያደርገዋል።)",
+      "en": "I have been a glutton. (In other words, living to eat rather than eating to live. This sin keeps a person from grasping or understanding the spiritual meaning of fasting.)"
     },
     "refs": [
       {
-        "en": "Matthew 5:28",
-        "am": "ማቴ 5፥28"
+        "en": "Philippians 3:18–19",
+        "am": "ፊሊ 3፡18-19"
       },
       {
-        "en": "1 Corinthians 6:18-20",
-        "am": "1ኛ ቆሮ 6፥18-20"
+        "en": "Romans 13:14",
+        "am": "ሮሜ 13፡14"
+      },
+      {
+        "en": "1 Corinthians 6:12",
+        "am": "1 ቆሮ 6፡12"
+      },
+      {
+        "en": "Proverbs 23:20–21",
+        "am": "ምሳ 23፡20-21"
+      },
+      {
+        "en": "Titus 1:12",
+        "am": "ቲቶ 1፡12"
       }
     ]
   },
   {
     "id": "self-02",
     "states": [
-      "single",
-      "married",
-      "servant"
+      "single"
     ],
     "category": "self",
-    "topic": {
-      "am": "ስካርና ሱስ",
-      "en": "Drunkenness and addiction"
-    },
     "question": {
-      "am": "ሰክረዋል፣ ወይም በጫት፣ በሲጋራ ወይም በሌላ ሱስ ሰውነትዎን ጎድተዋል?",
-      "en": "Have you been drunk, or harmed your body with khat, smoking or another addiction?"
+      "am": "ሰነፍ ሆኛለሁ፤ ኃላፊነቴን በሙሉ ልብ አልተወጣሁም። በቴሌቪዥን ወይም በማሕበራዊ ሚዲያ ብዙ ጊዜ አባክኛለሁ።",
+      "en": "I have been lazy; I have not carried out my responsibilities wholeheartedly. I have wasted a lot of time on television or social media."
     },
     "summary": {
-      "am": "በስካር ወይም በሱስ ሰውነቴን ጎድቻለሁ።",
-      "en": "I have harmed my body through drunkenness or addiction."
+      "am": "ሰነፍ ሆኛለሁ፤ ኃላፊነቴን በሙሉ ልብ አልተወጣሁም። በቴሌቪዥን ወይም በማሕበራዊ ሚዲያ ብዙ ጊዜ አባክኛለሁ።",
+      "en": "I have been lazy; I have not carried out my responsibilities wholeheartedly. I have wasted a lot of time on television or social media."
     },
     "refs": [
       {
-        "en": "Ephesians 5:18",
-        "am": "ኤፌ 5፥18"
+        "en": "Proverbs 12:4",
+        "am": "ምሳ 12፡4"
       },
       {
-        "en": "Galatians 5:19-21",
-        "am": "ገላ 5፥19-21"
+        "en": "Proverbs 18:9",
+        "am": "ምሳ 18፡9"
+      },
+      {
+        "en": "Proverbs 10:4–5",
+        "am": "ምሳ 10፡4-5"
+      },
+      {
+        "en": "Ephesians 5:16–17",
+        "am": "ኤፌ 5፡16-17"
+      },
+      {
+        "en": "Colossians 3:23",
+        "am": "ቆላ 3፡23"
       }
     ]
   },
   {
     "id": "self-03",
     "states": [
-      "single",
-      "married",
-      "servant"
+      "single"
     ],
     "category": "self",
-    "topic": {
-      "am": "ትዕቢት",
-      "en": "Pride"
-    },
     "question": {
-      "am": "ታብየዋል፣ ሌሎችን ንቀዋል ወይም ስለ ራስዎ ተመክተዋል?",
-      "en": "Have you been proud, looked down on others, or boasted about yourself?"
+      "am": "ስግብግብ ሆኛለሁ፤ ካለኝ ገንዘብ በላይ በሐሳብቤ ተመኝቻለሁ።",
+      "en": "I have been greedy; in my thoughts I have longed for more money than I have."
     },
     "summary": {
-      "am": "ታብያለሁ።",
-      "en": "I have been proud."
+      "am": "ስግብግብ ሆኛለሁ፤ ካለኝ ገንዘብ በላይ በሐሳብቤ ተመኝቻለሁ።",
+      "en": "I have been greedy; in my thoughts I have longed for more money than I have."
     },
     "refs": [
       {
-        "en": "Proverbs 16:18",
-        "am": "ምሳ 16፥18"
+        "en": "Ecclesiastes 5:10",
+        "am": "መክ 5፡10"
       },
       {
-        "en": "James 4:6",
-        "am": "ያዕ 4፥6"
+        "en": "1 Timothy 6:9–10",
+        "am": "1 ጢሞ 6፡9-10"
+      },
+      {
+        "en": "Hebrews 13:5",
+        "am": "ዕብ 13፡5"
+      },
+      {
+        "en": "Ecclesiastes 5:10",
+        "am": "መክ 5፡10"
       }
     ]
   },
   {
     "id": "self-04",
     "states": [
-      "single",
-      "married",
-      "servant"
+      "single"
     ],
     "category": "self",
-    "topic": {
-      "am": "ቅናትና ስግብግብነት",
-      "en": "Envy and greed"
-    },
-    "commandment": {
-      "am": "የባልንጀራህን ቤት አትመኝ።",
-      "en": "You shall not covet your neighbour's house."
-    },
     "question": {
-      "am": "በሌሎች ሀብት ቀንተዋል ወይም የገንዘብ ፍቅር ገዝቶዎታል?",
-      "en": "Have you envied what others have, or let the love of money rule you?"
+      "am": "ቁማር ተጫውቻለሁ።",
+      "en": "I have gambled."
     },
     "summary": {
-      "am": "ቀንቻለሁ ወይም ስግብግብ ሆኛለሁ።",
-      "en": "I have been envious or greedy."
+      "am": "ቁማር ተጫውቻለሁ።",
+      "en": "I have gambled."
     },
     "refs": [
       {
-        "en": "Exodus 20:17",
-        "am": "ዘፀ 20፥17"
+        "en": "1 Timothy 6:10",
+        "am": "1ጢሞ 6፡10"
       },
       {
-        "en": "1 Timothy 6:10",
-        "am": "1ኛ ጢሞ 6፥10"
+        "en": "Hebrews 13:5",
+        "am": "ዕብ 13፡5"
+      },
+      {
+        "en": "1 Timothy 6:9–10",
+        "am": "1 ጢሞ 6፡9-10"
+      },
+      {
+        "en": "Proverbs 13:11",
+        "am": "ምሳ 13፡11"
       }
     ]
   },
   {
     "id": "self-05",
     "states": [
-      "single",
-      "married",
-      "servant"
+      "single"
     ],
     "category": "self",
-    "topic": {
-      "am": "ስንፍና",
-      "en": "Laziness"
-    },
     "question": {
-      "am": "ጊዜዎን በከንቱ አባክነዋል ወይም ሥራዎን፣ ትምህርትዎን ወይም ኃላፊነትዎን ቸል ብለዋል?",
-      "en": "Have you wasted your time, or neglected your work, studies or duties?"
+      "am": "ትሑት አይደለሁም። (ትሕትናን ገንዘብ ማድረግ ትቻልሁ።",
+      "en": "I am not humble. (I have stopped making humility my treasure.)"
     },
     "summary": {
-      "am": "ጊዜዬን አባክኛለሁ ወይም ኃላፊነቴን ቸል ብያለሁ።",
-      "en": "I have wasted my time or neglected my duties."
+      "am": "ትሑት አይደለሁም። (ትሕትናን ገንዘብ ማድረግ ትቻልሁ።",
+      "en": "I am not humble. (I have stopped making humility my treasure.)"
     },
     "refs": [
       {
-        "en": "Proverbs 6:6-11",
-        "am": "ምሳ 6፥6-11"
+        "en": "1 Peter 5:6",
+        "am": "1 ጴጥ 5፡6"
       },
       {
-        "en": "Ephesians 5:15-16",
-        "am": "ኤፌ 5፥15-16"
+        "en": "James 4:6",
+        "am": "ያዕ 4፡6"
+      },
+      {
+        "en": "Matthew 23:12",
+        "am": "ማቴ 23፡12"
+      },
+      {
+        "en": "James 4:6, 10",
+        "am": "ያዕ 4፡6ና 10"
+      },
+      {
+        "en": "Psalms 147:6",
+        "am": "መዝ 147፡6"
       }
     ]
   },
   {
     "id": "self-06",
     "states": [
-      "servant"
+      "single"
     ],
     "category": "self",
-    "topic": {
-      "am": "ምሳሌነት",
-      "en": "Being an example"
-    },
     "question": {
-      "am": "በቤተ ክርስቲያን ከሚያስተምሩት ወይም ከሚዘምሩት ጋር የማይስማማ ኑሮ ኖረዋል?",
-      "en": "Have you lived in a way that doesn't match what you teach or sing in church?"
+      "am": "በመጠጥና በዝሙት ድግሶች (ክርስቲያናዊ ያልሆኑ ስብሰባዎችና ፓርቲዎች) ላይ ተሳታፊለሁ፣ ተገኝቻለሁ፣ ወይም አዘጋጅቻለሁ።",
+      "en": "I have taken part in, attended or organized drinking parties and parties of immorality (gatherings and parties that are not Christian)."
     },
     "summary": {
-      "am": "ኑሮዬ ከማስተምረው ጋር አልተስማማም።",
-      "en": "My life has not matched what I teach."
+      "am": "በመጠጥና በዝሙት ድግሶች (ክርስቲያናዊ ያልሆኑ ስብሰባዎችና ፓርቲዎች) ላይ ተሳታፊለሁ፣ ተገኝቻለሁ፣ ወይም አዘጋጅቻለሁ።",
+      "en": "I have taken part in, attended or organized drinking parties and parties of immorality (gatherings and parties that are not Christian)."
     },
     "refs": [
       {
-        "en": "Romans 2:21",
-        "am": "ሮሜ 2፥21"
+        "en": "Galatians 5:21",
+        "am": "ገላ 5፡21"
       },
       {
-        "en": "1 Timothy 4:12",
-        "am": "1ኛ ጢሞ 4፥12"
+        "en": "Romans 13:13",
+        "am": "ሮሜ 13፡13"
+      },
+      {
+        "en": "James 1:21",
+        "am": "ያዕ 1፡21"
+      },
+      {
+        "en": "Ephesians 5:11",
+        "am": "ኤፌ 5፡11"
+      },
+      {
+        "en": "3 John 1:11",
+        "am": "3 ዮሐ 1፡11"
+      }
+    ]
+  },
+  {
+    "id": "self-07",
+    "states": [
+      "single"
+    ],
+    "category": "self",
+    "question": {
+      "am": "አላስፈላጊ በሆኑ ነገሮች ላይ ገንዘብ አባክኛለሁ፤ ለቁሳዊ ንብረቶቼ ጋር ከመጠን ያለፈ ቁርኝትና ፍቅር አለኝ።",
+      "en": "I have wasted money on unnecessary things; I am too attached to, and in love with, my material possessions."
+    },
+    "summary": {
+      "am": "አላስፈላጊ በሆኑ ነገሮች ላይ ገንዘብ አባክኛለሁ፤ ለቁሳዊ ንብረቶቼ ጋር ከመጠን ያለፈ ቁርኝትና ፍቅር አለኝ።",
+      "en": "I have wasted money on unnecessary things; I am too attached to, and in love with, my material possessions."
+    },
+    "refs": [
+      {
+        "en": "2 Timothy 2:4",
+        "am": "2 ጢሞ 2፡4"
+      },
+      {
+        "en": "1 John 2:15–17",
+        "am": "1 ዮሐ 2፡15-17"
+      },
+      {
+        "en": "2 Timothy 3:2–5",
+        "am": "2 ጢሞ 3፡2-5"
+      }
+    ]
+  },
+  {
+    "id": "self-08",
+    "states": [
+      "single"
+    ],
+    "category": "self",
+    "question": {
+      "am": "ዘፈን አዳምጫለሁ።",
+      "en": "I have listened to secular songs."
+    },
+    "summary": {
+      "am": "ዘፈን አዳምጫለሁ።",
+      "en": "I have listened to secular songs."
+    },
+    "refs": [
+      {
+        "en": "Ecclesiastes 7:5",
+        "am": "መክ 7፡5"
+      },
+      {
+        "en": "Romans 12:1–2",
+        "am": "ሮሜ 12፡1-2"
+      },
+      {
+        "en": "2 Timothy 2:16",
+        "am": "2 ጢሞ 2፡16"
+      }
+    ]
+  },
+  {
+    "id": "self-09",
+    "states": [
+      "single"
+    ],
+    "category": "self",
+    "question": {
+      "am": "በዘፈንና በዳንስ ተሳትፌለሁ።",
+      "en": "I have taken part in secular singing and dancing."
+    },
+    "summary": {
+      "am": "በዘፈንና በዳንስ ተሳትፌለሁ።",
+      "en": "I have taken part in secular singing and dancing."
+    },
+    "refs": [
+      {
+        "en": "1 Peter 4:3",
+        "am": "1 ጴጥ 4፡3"
+      },
+      {
+        "en": "Galatians 5:19–21",
+        "am": "ገላ 5፡19-21"
+      },
+      {
+        "en": "1 Corinthians 3:17",
+        "am": "1 ቆሮ 3፡17"
+      }
+    ]
+  },
+  {
+    "id": "self-10",
+    "states": [
+      "single"
+    ],
+    "category": "self",
+    "question": {
+      "am": "በአልኮል ወይም በሚያሰክር መጠጥ ሰክሬለሁ።",
+      "en": "I have got drunk on alcohol or other intoxicating drink."
+    },
+    "summary": {
+      "am": "በአልኮል ወይም በሚያሰክር መጠጥ ሰክሬለሁ።",
+      "en": "I have got drunk on alcohol or other intoxicating drink."
+    },
+    "refs": [
+      {
+        "en": "Ephesians 5:8",
+        "am": "ኤፌ 5፡8"
+      },
+      {
+        "en": "Isaiah 24:9",
+        "am": "ኢሳ 24፡9"
+      },
+      {
+        "en": "Luke 1:15",
+        "am": "ሉቃ 1፡15"
+      },
+      {
+        "en": "Proverbs 20:1",
+        "am": "ምሳ 20፡1"
+      },
+      {
+        "en": "1 Corinthians 3:17",
+        "am": "1 ቆሮ 3፡17"
+      }
+    ]
+  },
+  {
+    "id": "self-11",
+    "states": [
+      "single"
+    ],
+    "category": "self",
+    "question": {
+      "am": "ማናቸውንም አደንዛዥ ዕፆች/ መድኃኒቶች ወስጃለሁ።",
+      "en": "I have taken narcotic drugs or medicines of any kind (to get high)."
+    },
+    "summary": {
+      "am": "ማናቸውንም አደንዛዥ ዕፆች/ መድኃኒቶች ወስጃለሁ።",
+      "en": "I have taken narcotic drugs or medicines of any kind (to get high)."
+    },
+    "refs": [
+      {
+        "en": "1 Corinthians 3:17",
+        "am": "1 ቆሮ 3፡17"
+      },
+      {
+        "en": "1 Peter 5:8",
+        "am": "1 ጴጥ 5፡8"
+      },
+      {
+        "en": "Ephesians 5:18",
+        "am": "ኤፌ 5፡18"
+      }
+    ]
+  },
+  {
+    "id": "self-12",
+    "states": [
+      "single"
+    ],
+    "category": "self",
+    "question": {
+      "am": "የቀን ቅዠት (daydreaming)",
+      "en": "Daydreaming"
+    },
+    "note": {
+      "am": "ሀ) ታላቅ ስለመሆን ወይም በፍፁም ልደርስበት የማልችልቦት ቦታን በማሰብ መደሰት።\nለ) ሌሎችን ለመበቀል ማሰብ።\nሐ) ተአምራትን ለማድረግ መፈለግ።",
+      "en": "a) Enjoying imagining being great, or being somewhere I can never reach.\nb) Imagining taking revenge on others.\nc) Wanting to perform miracles."
+    },
+    "summary": {
+      "am": "የቀን ቅዠት (daydreaming)",
+      "en": "Daydreaming"
+    },
+    "refs": []
+  },
+  {
+    "id": "self-13",
+    "states": [
+      "single"
+    ],
+    "category": "self",
+    "question": {
+      "am": "ራስን የማጥፋት ሃሳብ አድሮብኛል ወይም ሙከራ አድርጌለሁ።",
+      "en": "I have had thoughts of taking my own life, or have attempted it."
+    },
+    "summary": {
+      "am": "ራስን የማጥፋት ሃሳብ አድሮብኛል ወይም ሙከራ አድርጌለሁ።",
+      "en": "I have had thoughts of taking my own life, or have attempted it."
+    },
+    "refs": [
+      {
+        "en": "1 Corinthians 6:19–20",
+        "am": "1 ቆር 6፡19-20"
+      },
+      {
+        "en": "Revelation 21:8",
+        "am": "ራእ 21፡8"
+      },
+      {
+        "en": "Genesis 9:6",
+        "am": "ዘፍ 9፡6"
+      },
+      {
+        "en": "Ecclesiastes 7:14",
+        "am": "መክ 7፡14"
+      },
+      {
+        "en": "1 Corinthians 3:17",
+        "am": "1 ቆሮ 3፡17"
+      }
+    ]
+  },
+  {
+    "id": "self-14",
+    "states": [
+      "single"
+    ],
+    "category": "self",
+    "question": {
+      "am": "ራስን የመግዛት/የመቆጣጠር መንፈሳዊ ሥርዓትን ከመለማመድ ተግባር ተቆጥቤለሁ።",
+      "en": "I have held back from practising the spiritual discipline of self-control."
+    },
+    "summary": {
+      "am": "ራስን የመግዛት/የመቆጣጠር መንፈሳዊ ሥርዓትን ከመለማመድ ተግባር ተቆጥቤለሁ።",
+      "en": "I have held back from practising the spiritual discipline of self-control."
+    },
+    "refs": [
+      {
+        "en": "2 Peter 1:5–7",
+        "am": "2 ጴጥ 1፡5-7"
+      },
+      {
+        "en": "1 Timothy 2:15",
+        "am": "1 ጢሞ 2፡15"
+      },
+      {
+        "en": "Proverbs 25:28",
+        "am": "ምሳ 25፡28"
+      }
+    ]
+  },
+  {
+    "id": "self-15",
+    "states": [
+      "single"
+    ],
+    "category": "self",
+    "question": {
+      "am": "በልቤ ንጹሕ አልሆንኩም፤ በሃሳብቤ፣ በንግግሬ እና በድርጊቴ ንጽህናዬን አጠበኩም። ሃሳቤንና ምናቤን አልተቆጣጠርኩም።",
+      "en": "I have not been pure in heart; I have not kept myself pure in thought, word and deed. I have not controlled my thoughts and imagination."
+    },
+    "summary": {
+      "am": "በልቤ ንጹሕ አልሆንኩም፤ በሃሳብቤ፣ በንግግሬ እና በድርጊቴ ንጽህናዬን አጠበኩም። ሃሳቤንና ምናቤን አልተቆጣጠርኩም።",
+      "en": "I have not been pure in heart; I have not kept myself pure in thought, word and deed. I have not controlled my thoughts and imagination."
+    },
+    "refs": [
+      {
+        "en": "Matthew 5:8",
+        "am": "ማቴ 5፡8"
+      },
+      {
+        "en": "1 John 3:2",
+        "am": "1 ዮሐ 3፡2"
+      },
+      {
+        "en": "1 Samuel 16:7",
+        "am": "1 ሳሙ 16፡7"
+      },
+      {
+        "en": "Hebrews 12:4",
+        "am": "ዕብ 12፡4"
+      }
+    ]
+  },
+  {
+    "id": "self-16",
+    "states": [
+      "single"
+    ],
+    "category": "self",
+    "question": {
+      "am": "ከጋብቻ በፊት ከፍቅረኛዬ ጋር አብሮ የመኖር (የመቀመጥ) ልማድ ውስጥ ገብቻለሁ።",
+      "en": "Before marriage, I have lived together with my boyfriend or girlfriend."
+    },
+    "summary": {
+      "am": "ከጋብቻ በፊት ከፍቅረኛዬ ጋር አብሮ የመኖር (የመቀመጥ) ልማድ ውስጥ ገብቻለሁ።",
+      "en": "Before marriage, I have lived together with my boyfriend or girlfriend."
+    },
+    "refs": [
+      {
+        "en": "1 Corinthians 7:2",
+        "am": "1 ቆሮ 7፡2"
+      },
+      {
+        "en": "Hebrews 13:4",
+        "am": "ዕብ 13፡4"
+      },
+      {
+        "en": "Genesis 2:24",
+        "am": "ዘፍ 2፡24"
+      }
+    ]
+  },
+  {
+    "id": "self-17",
+    "states": [
+      "single"
+    ],
+    "category": "self",
+    "question": {
+      "am": "ስሜት ቀስቃሽ/ጾታዊ ንግግሮችን አዳምጫለሁ፤ አስቤለሁ።",
+      "en": "I have listened to, and thought about, arousing or sexual talk."
+    },
+    "note": {
+      "am": "ሀ) ወሲባዊ ነገሮችን በአእምሮዬ ውስጥ ማስቀመጥ፣ ማስታወስ እና መደሰት።\nለ)ወዲያውኑ ሊቀሰቅሱ የሚችሉ ወይም በማህደረ ትውስታ (passive memory) ውስጥ ተቀምጠው በኋላ ላይ የስጋ ፍላጎትን/ስሜትን ለመቀስቀስ የሚችሉ ስሜት ቀስቃሽ/ጾታዊ ንግግሮችን በማዳመጥ መደሰት።\nሥጋዊ ምኞትን ሊቀሰቅሱ የሚችሉ ድምፆችን በመስማት መደሰት።",
+      "en": "a) Keeping sexual things in my mind, recalling them and enjoying them.\nb) Enjoying listening to arousing or sexual talk that can stir desire at once, or stay in memory (passive memory) and stir it later.\nEnjoying listening to sounds that can stir carnal desire."
+    },
+    "summary": {
+      "am": "ስሜት ቀስቃሽ/ጾታዊ ንግግሮችን አዳምጫለሁ፤ አስቤለሁ።",
+      "en": "I have listened to, and thought about, arousing or sexual talk."
+    },
+    "refs": [
+      {
+        "en": "1 Corinthians 6:18",
+        "am": "1 ቆሮ 6፡18"
+      },
+      {
+        "en": "1 Thessalonians 4:3–5",
+        "am": "1 ተሰ 4፡3-5"
+      },
+      {
+        "en": "Colossians 3:5",
+        "am": "ቆላ 3፡5"
+      },
+      {
+        "en": "Hebrews 13:4",
+        "am": "ዕብ 13፡4"
+      },
+      {
+        "en": "Jude 1:7",
+        "am": "ይሁ 1፡7"
+      }
+    ]
+  },
+  {
+    "id": "self-18",
+    "states": [
+      "single"
+    ],
+    "category": "self",
+    "question": {
+      "am": "ከጋብቻ በፊት ዝሙት ፈጽሜለሁ።",
+      "en": "I have committed fornication before marriage."
+    },
+    "summary": {
+      "am": "ከጋብቻ በፊት ዝሙት ፈጽሜለሁ።",
+      "en": "I have committed fornication before marriage."
+    },
+    "refs": [
+      {
+        "en": "1 Corinthians 6:18",
+        "am": "1 ቆሮ 6፡18"
+      },
+      {
+        "en": "1 Thessalonians 4:3–5",
+        "am": "1 ተሰ 4፡3-5"
+      },
+      {
+        "en": "Colossians 3:5",
+        "am": "ቆላ 3፡5"
+      },
+      {
+        "en": "Hebrews 13:4",
+        "am": "ዕብ 13፡4"
+      },
+      {
+        "en": "Jude 1:7",
+        "am": "ይሁ 1፡7"
+      }
+    ]
+  },
+  {
+    "id": "self-19",
+    "states": [
+      "single"
+    ],
+    "category": "self",
+    "question": {
+      "am": "ከጋብቻ በፊት ወሲባዊ ይዘት ያላቸውን እንደ መሳሳም፣ ያልተገባ አካላዊ ንክኪ/መዳሰስ፣ በኣፍ የሚደረግ ወሲባዊ ድርጊት ፈጽሜለሁ። (ተዳርቻለሁ።)",
+      "en": "Before marriage, I have engaged in sexual acts such as kissing, improper physical touching or caressing, or oral sex. (Or had them done to me.)"
+    },
+    "summary": {
+      "am": "ከጋብቻ በፊት ወሲባዊ ይዘት ያላቸውን እንደ መሳሳም፣ ያልተገባ አካላዊ ንክኪ/መዳሰስ፣ በኣፍ የሚደረግ ወሲባዊ ድርጊት ፈጽሜለሁ። (ተዳርቻለሁ።)",
+      "en": "Before marriage, I have engaged in sexual acts such as kissing, improper physical touching or caressing, or oral sex. (Or had them done to me.)"
+    },
+    "refs": [
+      {
+        "en": "1 Corinthians 6:18",
+        "am": "1 ቆሮ 6፡18"
+      },
+      {
+        "en": "1 Thessalonians 4:3–5",
+        "am": "1 ተሰ 4፡3-5"
+      },
+      {
+        "en": "Colossians 3:5",
+        "am": "ቆላ 3፡5"
+      },
+      {
+        "en": "Hebrews 13:4",
+        "am": "ዕብ 13፡4"
+      },
+      {
+        "en": "Jude 1:7",
+        "am": "ይሁ 1፡7"
+      }
+    ]
+  },
+  {
+    "id": "self-20",
+    "states": [
+      "single"
+    ],
+    "category": "self",
+    "question": {
+      "am": "አነዋዋሪ የሆኑ ምስሎችን ወይም ፊልሞችን ተመልክቻለሁ። (ይህም ወሲባዊ ይዘት፣ ዕርቃንነት፣ አስፈሪ (horror)፤ አመጽ (violence) የሚያጠቃልል ነው።)",
+      "en": "I have watched obscene images or films. (This includes sexual content, nudity, horror and violence.)"
+    },
+    "summary": {
+      "am": "አነዋዋሪ የሆኑ ምስሎችን ወይም ፊልሞችን ተመልክቻለሁ። (ይህም ወሲባዊ ይዘት፣ ዕርቃንነት፣ አስፈሪ (horror)፤ አመጽ (violence) የሚያጠቃልል ነው።)",
+      "en": "I have watched obscene images or films. (This includes sexual content, nudity, horror and violence.)"
+    },
+    "refs": [
+      {
+        "en": "Hebrews 13:4",
+        "am": "ዕብ 13፡4"
+      },
+      {
+        "en": "Jude 1:7",
+        "am": "ይሁ 1፡7"
+      },
+      {
+        "en": "Colossians 3:5",
+        "am": "ቆላ 3፡5"
+      },
+      {
+        "en": "1 Corinthians 15:33",
+        "am": "1 ቆሮ 15፡33"
+      },
+      {
+        "en": "Matthew 5:27–30",
+        "am": "ማቴ 5፡27-30"
+      }
+    ]
+  },
+  {
+    "id": "self-21",
+    "states": [
+      "single"
+    ],
+    "category": "self",
+    "question": {
+      "am": "ወደ ቤተክርስቲያን ስትሄድ (ስትሄጂ/ሲሄዱ) ወይም በዕለት ተዕለት ሕይወቴ ለኃጢአት የሚጋብዝ አልባሳትን ለብሻለሁ።",
+      "en": "When going to church, or in my daily life, I have worn clothes that invite sin."
+    },
+    "summary": {
+      "am": "ወደ ቤተክርስቲያን ስትሄድ (ስትሄጂ/ሲሄዱ) ወይም በዕለት ተዕለት ሕይወቴ ለኃጢአት የሚጋብዝ አልባሳትን ለብሻለሁ።",
+      "en": "When going to church, or in my daily life, I have worn clothes that invite sin."
+    },
+    "refs": [
+      {
+        "en": "1 Timothy 2:9",
+        "am": "1 ጢሞ 2፡9"
+      },
+      {
+        "en": "1 Peter 3:3–4",
+        "am": "1 ጴጥ 3፡3-4"
+      },
+      {
+        "en": "Romans 12:1–2",
+        "am": "ሮሜ 12፡1-2"
+      }
+    ]
+  },
+  {
+    "id": "self-22",
+    "states": [
+      "single"
+    ],
+    "category": "self",
+    "question": {
+      "am": "ወሲባዊ ይዘት ያላቸውን መልእክቶች ወይም ምስሎች በስልክ/በኢንተርኔት ተላልኬለሁ።",
+      "en": "I have exchanged messages or images with sexual content by phone or online."
+    },
+    "summary": {
+      "am": "ወሲባዊ ይዘት ያላቸውን መልእክቶች ወይም ምስሎች በስልክ/በኢንተርኔት ተላልኬለሁ።",
+      "en": "I have exchanged messages or images with sexual content by phone or online."
+    },
+    "refs": [
+      {
+        "en": "1 Corinthians 3:17",
+        "am": "1ቆሮ 3፡17"
+      },
+      {
+        "en": "Matthew 5:27–30",
+        "am": "ማቴ 5፡27-30"
+      },
+      {
+        "en": "Mark 7:20–23",
+        "am": "ማር 7፡20-23"
+      },
+      {
+        "en": "1 Corinthians 6:18–20",
+        "am": "1 ቆሮ 6፡18-20"
+      },
+      {
+        "en": "Matthew 27:28",
+        "am": "ማቴ 27፡28"
+      }
+    ]
+  },
+  {
+    "id": "self-23",
+    "states": [
+      "single"
+    ],
+    "category": "self",
+    "question": {
+      "am": "በሃሳብ፣ በቃል ወይም በድርጊት፣ መንገድ በሰባተኛው ትእዛዝ (\"አትዘሙ\") ላይ ኃጢአት ፈጽሜለሁ። (ዝሙት ማለት ለርኩስ ሃሳቦች እሺ ማለት፣ አስነዋሪ ንግግሮች፣ ርኩስ የኢንተርኔት ገጾች፣ ግብረ-አውናን (በእጅ የሚደረግ ርኩሰት)፣ አልፎ አልፎ የሚመጡ ወሲባዊ ምናቦች፣ የወሲብ ይዘት ያላቸው የድምጽና የምስል ውጤቶች ሁሉ ያጠቃልላል።)",
+      "en": "I have sinned against the seventh commandment (\"You shall not commit adultery\") in thought, word or deed. (This includes giving in to impure thoughts, obscene talk, impure websites, masturbation, occasional sexual fantasies, and all audio and visual material with sexual content.)"
+    },
+    "summary": {
+      "am": "በሃሳብ፣ በቃል ወይም በድርጊት፣ መንገድ በሰባተኛው ትእዛዝ (\"አትዘሙ\") ላይ ኃጢአት ፈጽሜለሁ። (ዝሙት ማለት ለርኩስ ሃሳቦች እሺ ማለት፣ አስነዋሪ ንግግሮች፣ ርኩስ የኢንተርኔት ገጾች፣ ግብረ-አውናን (በእጅ የሚደረግ ርኩሰት)፣ አልፎ አልፎ የሚመጡ ወሲባዊ ምናቦች፣ የወሲብ ይዘት ያላቸው የድምጽና የምስል ውጤቶች ሁሉ ያጠቃልላል።)",
+      "en": "I have sinned against the seventh commandment (\"You shall not commit adultery\") in thought, word or deed. (This includes giving in to impure thoughts, obscene talk, impure websites, masturbation, occasional sexual fantasies, and all audio and visual material with sexual content.)"
+    },
+    "refs": [
+      {
+        "en": "James 1:14–15",
+        "am": "ያዕ 1፡14-15"
+      },
+      {
+        "en": "Ephesians 5:3",
+        "am": "ኤፌ 5፡3"
+      },
+      {
+        "en": "Proverbs 6:32",
+        "am": "ምሳ 6፡32"
+      },
+      {
+        "en": "Matthew 5:27–30",
+        "am": "ማቴ 5፡27-30"
+      },
+      {
+        "en": "1 Thessalonians 4:3–5",
+        "am": "1 ተሰ 4፡3-5"
+      },
+      {
+        "en": "1 Peter 2:11",
+        "am": "1 ጴጥ 2፡11"
+      },
+      {
+        "en": "Romans 13:14",
+        "am": "ሮሜ 13፡14"
+      },
+      {
+        "en": "Psalms 119:133",
+        "am": "መዝ 119፡133"
+      }
+    ]
+  },
+  {
+    "id": "self-24",
+    "states": [
+      "single"
+    ],
+    "category": "self",
+    "question": {
+      "am": "ተፈጥሯዊ ያልሆኑ ወሲባዊ ድርጊቶችን ፈጽሜለሁ፤ ለምሳሌ፡- ግብረ-ሰዶም (በአፍ ወይም በፊንጢጣ የሚደረግ ወሲባዊ ግንኙነት፣ ከተመሳሳይ ጾታ ጋር የሚደረግ ግንኙነት)",
+      "en": "I have committed unnatural sexual acts, for example sodomy (oral or anal intercourse, or relations with a person of the same sex)."
+    },
+    "summary": {
+      "am": "ተፈጥሯዊ ያልሆኑ ወሲባዊ ድርጊቶችን ፈጽሜለሁ፤ ለምሳሌ፡- ግብረ-ሰዶም (በአፍ ወይም በፊንጢጣ የሚደረግ ወሲባዊ ግንኙነት፣ ከተመሳሳይ ጾታ ጋር የሚደረግ ግንኙነት)",
+      "en": "I have committed unnatural sexual acts, for example sodomy (oral or anal intercourse, or relations with a person of the same sex)."
+    },
+    "refs": [
+      {
+        "en": "Leviticus 20:13",
+        "am": "ዘሌ 20፡13"
+      },
+      {
+        "en": "Leviticus 18:23",
+        "am": "ዘሌ 18፡23"
+      }
+    ]
+  },
+  {
+    "id": "self-25",
+    "states": [
+      "single"
+    ],
+    "category": "self",
+    "question": {
+      "am": "ያልተገቡና አስነዋሪ ንግግሮች ውስጥ ተሳትፌለሁ። (ዝሙትን (ኃጥያትን) መናገር ወይም ማዳመጥ) ይሄ በጫወታ ስም ከወዳጆቻችን ጋር የሚደረጉ ኃጥያታዊ ቀልዶችንም ያጠቃልላል)።",
+      "en": "I have taken part in improper and obscene conversations (talking about or listening to fornication and sin). This includes sinful jokes made with friends in the name of fun."
+    },
+    "summary": {
+      "am": "ያልተገቡና አስነዋሪ ንግግሮች ውስጥ ተሳትፌለሁ። (ዝሙትን (ኃጥያትን) መናገር ወይም ማዳመጥ) ይሄ በጫወታ ስም ከወዳጆቻችን ጋር የሚደረጉ ኃጥያታዊ ቀልዶችንም ያጠቃልላል)።",
+      "en": "I have taken part in improper and obscene conversations (talking about or listening to fornication and sin). This includes sinful jokes made with friends in the name of fun."
+    },
+    "refs": [
+      {
+        "en": "1 Corinthians 3:17",
+        "am": "1 ቆሮ 3፡17"
+      },
+      {
+        "en": "Matthew 5:27–30",
+        "am": "ማቴ 5፡27-30"
+      },
+      {
+        "en": "Mark 7:20–23",
+        "am": "ማር 7፡20-23"
+      },
+      {
+        "en": "1 Corinthians 6:18–20",
+        "am": "1 ቆሮ 6፡18-20"
+      }
+    ]
+  },
+  {
+    "id": "self-26",
+    "states": [
+      "single"
+    ],
+    "category": "self",
+    "question": {
+      "am": "ሰውን ለኃጢአት አታልያለሁ ወይም ሌላ ሰው እንዲያታልለኝ ፈቅጃለሁ።",
+      "en": "I have lured someone into sin, or let someone lure me into it."
+    },
+    "summary": {
+      "am": "ሰውን ለኃጢአት አታልያለሁ ወይም ሌላ ሰው እንዲያታልለኝ ፈቅጃለሁ።",
+      "en": "I have lured someone into sin, or let someone lure me into it."
+    },
+    "refs": [
+      {
+        "en": "Revelation 21:8",
+        "am": "ራእ 21፡8"
+      },
+      {
+        "en": "Hebrews 13:4",
+        "am": "ዕብ 13፡4"
+      },
+      {
+        "en": "1 Corinthians 6:18–20",
+        "am": "1 ቆሮ 6፡18-20"
+      },
+      {
+        "en": "1 Corinthians 7:2",
+        "am": "1 ቆሮ 7፡2"
+      },
+      {
+        "en": "1 Thessalonians 4:3–5",
+        "am": "1 ተሰ 4፡3-5"
+      }
+    ]
+  },
+  {
+    "id": "self-27",
+    "states": [
+      "single"
+    ],
+    "category": "self",
+    "question": {
+      "am": "በክርስቲያናዊ ምግባርና እሴቶች እንደምትኖር አስመስዬ፣ ነገር ግን ከሰዎች ጋር ለመስማማት ወይም \"የቡድኑ አባል\" ለመሆን ስትል ትቻቸዋልውሁ።",
+      "en": "I have pretended to live by Christian conduct and values, but abandoned them to fit in with people or to be \"part of the group\"."
+    },
+    "summary": {
+      "am": "በክርስቲያናዊ ምግባርና እሴቶች እንደምትኖር አስመስዬ፣ ነገር ግን ከሰዎች ጋር ለመስማማት ወይም \"የቡድኑ አባል\" ለመሆን ስትል ትቻቸዋልውሁ።",
+      "en": "I have pretended to live by Christian conduct and values, but abandoned them to fit in with people or to be \"part of the group\"."
+    },
+    "refs": [
+      {
+        "en": "James 1:26",
+        "am": "ያዕ 1፡26"
+      },
+      {
+        "en": "Matthew 6:1",
+        "am": "ማቴ 6፡1"
+      },
+      {
+        "en": "Matthew 15:7–9",
+        "am": "ማቴ 15፡7-9"
+      },
+      {
+        "en": "2 Timothy 3:5",
+        "am": "2 ጢሞ 3፡5"
+      },
+      {
+        "en": "1 John 2:4",
+        "am": "1 ዮሐ 2፡4"
+      }
+    ]
+  },
+  {
+    "id": "self-28",
+    "states": [
+      "single"
+    ],
+    "category": "self",
+    "question": {
+      "am": "በትዕቢት ተሞልቻለሁ በችሎታዬና በስኬትህ ተመክቻለሁ፤ የሰዎችን ሙገሳና ክብር ፈልገሃል ፈልጌለሁ፤ ከሌሎች የተሻልኩ እንደሆንኩ በማሰብ ስለራሴ ከፍተኛ ግምት ነበረኝ።",
+      "en": "I have been full of pride: I have boasted of my abilities and achievements; I have sought people's praise and honour; I have thought highly of myself, believing I am better than others."
+    },
+    "summary": {
+      "am": "በትዕቢት ተሞልቻለሁ በችሎታዬና በስኬትህ ተመክቻለሁ፤ የሰዎችን ሙገሳና ክብር ፈልገሃል ፈልጌለሁ፤ ከሌሎች የተሻልኩ እንደሆንኩ በማሰብ ስለራሴ ከፍተኛ ግምት ነበረኝ።",
+      "en": "I have been full of pride: I have boasted of my abilities and achievements; I have sought people's praise and honour; I have thought highly of myself, believing I am better than others."
+    },
+    "refs": [
+      {
+        "en": "Proverbs 11:2",
+        "am": "ምሳ 11፡2"
+      },
+      {
+        "en": "Proverbs 16:5, 18",
+        "am": "ምሳ 16፡5,18"
+      },
+      {
+        "en": "Proverbs 8:13",
+        "am": "ምሳ 8፡13"
+      },
+      {
+        "en": "Proverbs 5:16–19",
+        "am": "ምሳ 5፡16-19"
+      },
+      {
+        "en": "Galatians 6:3",
+        "am": "ገላ 6፡3"
+      }
+    ]
+  },
+  {
+    "id": "self-29",
+    "states": [
+      "single"
+    ],
+    "category": "self",
+    "question": {
+      "am": "ግብዝ ሆኛለሁ [አስመሳይነት]።",
+      "en": "I have been a hypocrite (a pretender)."
+    },
+    "summary": {
+      "am": "ግብዝ ሆኛለሁ [አስመሳይነት]።",
+      "en": "I have been a hypocrite (a pretender)."
+    },
+    "refs": [
+      {
+        "en": "Matthew 7:1–5",
+        "am": "ማቴ 7፡1-5"
+      },
+      {
+        "en": "Matthew 6:5",
+        "am": "ማቴ 6:5"
+      },
+      {
+        "en": "James 1:26",
+        "am": "ያዕ 1፡26"
       }
     ]
   }

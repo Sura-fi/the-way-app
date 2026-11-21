@@ -15,14 +15,16 @@ export interface ConfessionQuestion {
   /** Which states of life get this question. */
   states: LifeState[];
   category: CategoryId;
-  /** Short heading the report groups by, e.g. "Prayer". */
-  topic: Bilingual;
+  /** Optional heading the list groups by, e.g. "Prayer". Without one, items are listed by part only. */
+  topic?: Bilingual;
   /** The commandment it relates to, if any. */
   commandment?: Bilingual;
-  /** Asked one at a time: "Have you…?" */
+  /** The item, asked one at a time. The client's items read "I have…"; may hold line breaks (ሀ) ለ) ሐ)). */
   question: Bilingual;
-  /** How it reads in the person's list: "I have…" */
+  /** The client's second line under an item: an explanation, shown smaller under the question. */
+  note?: Bilingual;
+  /** How it reads in the person's list. The same as `question` unless the CSV gives one. */
   summary: Bilingual;
-  /** Bible references, e.g. { en: "Exodus 20:3", am: "ዘፀ 20፥3" }. */
+  /** Bible references, e.g. { en: "Galatians 5:20", am: "ገላ 5፡20" }. */
   refs: Bilingual[];
 }

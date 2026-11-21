@@ -8,6 +8,7 @@ import {
   AnswerButtons,
   BackHeader,
   CategoryChecklist,
+  PersonalNotes,
   categoryLabel,
   partLabel,
 } from "@/components/app/confession/parts";
@@ -17,11 +18,10 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Textarea } from "@/components/ui/textarea";
-import { CONFESSION_CONTENT_IS_DRAFT } from "@/data/confession/prayers";
+import { contentStatus } from "@/data/confession/status";
 import type { CategoryId } from "@/data/confession/types";
 import { useConfession } from "@/hooks/useConfession";
-import { type Answer, CATEGORIES, REFLECTION_MAX_CHARS, categoryStarts } from "@/lib/confession";
+import { type Answer, CATEGORIES, categoryStarts } from "@/lib/confession";
 import { cn } from "@/lib/utils";
 
 /**
@@ -69,11 +69,11 @@ export default function ConfessionQuestionsPage() {
 
   const header = (
     <BackHeader href="/confession" title={t("confession.examination")} backLabel={t("confession.back")}>
-      {CONFESSION_CONTENT_IS_DRAFT && <Badge variant="outline">{t("confession.draft_badge")}</Badge>}
+      {contentStatus(lang) !== "approved" && <Badge variant="outline">{t("confession.draft_badge")}</Badge>}
     </BackHeader>
   );
 
-  // ── All answered: the three parts ticked, reflection, create the list ──
+  // ── All answered: the three parts ticked, personal notes, create the list ──
   if (index >= total) {
     return (
       <div className="space-y-5 pb-4">
@@ -83,21 +83,12 @@ export default function ConfessionQuestionsPage() {
         </h2>
         <CategoryChecklist done={new Set(CATEGORIES)} t={t} ethiopic={ethiopic} />
         <Card>
-          <CardContent className="space-y-2 p-4">
-            <label htmlFor="reflection" className={cn("block font-semibold", ethiopic && "font-ethiopic")}>
-              {t("confession.reflection")}
-            </label>
-            <p className={cn("text-xs text-muted-foreground", ethiopic && "font-ethiopic")}>
-              {t("confession.reflection_hint")}
-            </p>
-            <Textarea
-              id="reflection"
-              value={session.reflection}
-              onChange={(e) => dispatch({ type: "reflect", text: e.target.value })}
-              maxLength={REFLECTION_MAX_CHARS}
-              rows={5}
-              autoComplete="off"
-              className={cn(ethiopic && "font-ethiopic")}
+          <CardContent className="p-4">
+            <PersonalNotes
+              session={session}
+              onChange={(field, text) => dispatch({ type: "reflect", field, text })}
+              t={t}
+              ethiopic={ethiopic}
             />
           </CardContent>
         </Card>
@@ -175,20 +166,30 @@ export default function ConfessionQuestionsPage() {
       <div key={question.id} className="space-y-4 duration-200 animate-in fade-in-0 slide-in-from-right-4">
         <Card>
           <CardContent className={cn("space-y-4 p-5", ethiopic && "font-ethiopic")}>
-            <div>
-              <p className="text-xs text-muted-foreground">{t("confession.related_to")}</p>
-              <p className="font-semibold text-destructive">{question.topic[lang]}</p>
-            </div>
+            {question.topic && (
+              <div>
+                <p className="text-xs text-muted-foreground">{t("confession.related_to")}</p>
+                <p className="font-semibold text-destructive">{question.topic[lang]}</p>
+              </div>
+            )}
             {question.commandment && (
               <p className="rounded-lg bg-secondary/60 px-3 py-2 text-sm text-primary">
                 <span className="font-semibold">{t("confession.commandment")}:</span> {question.commandment[lang]}
               </p>
             )}
-            <p className="text-lg font-medium leading-relaxed">{question.question[lang]}</p>
-            <div className="border-t pt-3">
-              <p className="text-xs text-muted-foreground">{t("confession.in_your_list")}</p>
-              <p className="text-sm text-destructive/90">{question.summary[lang]}</p>
-            </div>
+            <p className="whitespace-pre-line text-lg font-medium leading-relaxed">{question.question[lang]}</p>
+            {question.note && (
+              <p className="whitespace-pre-line border-l-2 border-primary/40 pl-3 text-sm text-muted-foreground">
+                {question.note[lang]}
+              </p>
+            )}
+            {/* The client's items already read "I have…": only show the list wording when it differs */}
+            {question.summary[lang] !== question.question[lang] && (
+              <div className="border-t pt-3">
+                <p className="text-xs text-muted-foreground">{t("confession.in_your_list")}</p>
+                <p className="text-sm text-destructive/90">{question.summary[lang]}</p>
+              </div>
+            )}
           </CardContent>
         </Card>
 

@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "next lint",
     "check:bible": "node scripts/check-bible-plan.mjs",
+    "confession:from-doc": "python3 scripts/confession-from-docx.py",
     "import:confession": "node scripts/import-confession.mjs",
     "check:confession": "node scripts/import-confession.mjs --check"
   },

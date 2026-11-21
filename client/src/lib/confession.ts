@@ -13,8 +13,8 @@
 //
 //   • answering: one question at a time; every answer is saved at once, so an
 //     interruption loses nothing and "Continue" resumes at currentIndex.
-//   • reviewing: all answered; the person adds a reflection and reads the
-//     list, and can still go back and change answers.
+//   • reviewing: all answered; the person writes their personal notes and
+//     reads the list, and can still go back and change answers.
 //   • saved: kept for the confession; answers are locked, notes stay editable.
 //   Leaving every state: Delete, or the 7 days run out (the row is removed).
 
@@ -25,10 +25,11 @@ export const CATEGORIES: CategoryId[] = ["god", "neighbour", "self"];
 export const LIFE_STATES: LifeState[] = ["single", "married", "servant"];
 export const KEEP_DAYS = 7;
 export const NOTE_MAX_CHARS = 500;
-export const REFLECTION_MAX_CHARS = 2000;
+export const REFLECTION_MAX_CHARS = 2000; // each personal note
 
 export type Answer = "righteous" | "repenting";
 export type SessionStatus = "answering" | "reviewing" | "saved";
+export type PersonalNote = "reflection" | "forFather";
 
 export interface ConfessionSession {
   id: "current"; // one session per phone
@@ -36,7 +37,9 @@ export interface ConfessionSession {
   state: LifeState;
   answers: Record<string, Answer>; // question id → answer
   notes: Record<string, string>; // question id → note (list items only)
-  reflection: string;
+  // The two personal notes at the end of the client's planner
+  reflection: string; // "What I noticed from the examination"
+  forFather: string; // "What I want to discuss with my Father of repentance"
   currentIndex: number; // 0..questions.length (= length when all answered)
   status: SessionStatus;
   createdAt: string; // ISO
@@ -47,13 +50,18 @@ export interface ConfessionSession {
 export type SessionEvent =
   | { type: "answer"; questionId: string; answer: Answer }
   | { type: "previous" }
-  | { type: "reflect"; text: string }
+  | { type: "reflect"; field: PersonalNote; text: string }
   | { type: "note"; questionId: string; text: string }
   | { type: "save" };
 
 /** The questions for a state of life, in the order they're asked. */
 export function questionsFor(state: LifeState): ConfessionQuestion[] {
   return QUESTIONS.filter((q) => q.states.includes(state));
+}
+
+/** A state of life with no questions yet is shown as "coming soon". */
+export function hasQuestions(state: LifeState): boolean {
+  return QUESTIONS.some((q) => q.states.includes(state));
 }
 
 export function newSession(state: LifeState, now = new Date()): ConfessionSession {
@@ -64,11 +72,20 @@ export function newSession(state: LifeState, now = new Date()): ConfessionSessio
     answers: {},
     notes: {},
     reflection: "",
+    forFather: "",
     currentIndex: 0,
     status: "answering",
     createdAt: now.toISOString(),
     expiresAt: new Date(now.getTime() + KEEP_DAYS * 86_400_000).toISOString(),
   };
+}
+
+/**
+ * A session as stored may predate a field: lists saved before the personal
+ * notes were split in two have no forFather. Fill in what's missing on load.
+ */
+export function upgradeSession(stored: ConfessionSession): ConfessionSession {
+  return { ...stored, reflection: stored.reflection ?? "", forFather: stored.forFather ?? "" };
 }
 
 /** Expired, or answered against questions that have since changed. */
@@ -106,7 +123,7 @@ export function reduce(session: ConfessionSession, event: SessionEvent): Confess
     }
     case "reflect": {
       if (session.status === "answering") return session;
-      return { ...session, reflection: event.text.slice(0, REFLECTION_MAX_CHARS) };
+      return { ...session, [event.field]: event.text.slice(0, REFLECTION_MAX_CHARS) };
     }
     case "note": {
       if (session.status === "answering") return session;
@@ -133,19 +150,29 @@ export function categoryStarts(questions: ConfessionQuestion[]): Map<number, Cat
 }
 
 export interface TopicGroup {
-  topic: Bilingual;
+  /** Stable React key: the topic's English name, or "" for items without a topic. */
+  key: string;
+  topic?: Bilingual;
   questions: ConfessionQuestion[];
 }
 
-/** Questions grouped by topic, in the order topics first appear. */
+/**
+ * Questions grouped by topic, in the order topics first appear. Items without
+ * a topic (the client's list has none) make one group with no heading.
+ */
 export function groupByTopic(questions: ConfessionQuestion[]): TopicGroup[] {
   const groups = new Map<string, TopicGroup>();
   for (const q of questions) {
-    const key = q.topic.en;
-    if (!groups.has(key)) groups.set(key, { topic: q.topic, questions: [] });
+    const key = q.topic?.en ?? "";
+    if (!groups.has(key)) groups.set(key, { key, topic: q.topic, questions: [] });
     groups.get(key)!.questions.push(q);
   }
   return Array.from(groups.values());
+}
+
+/** Whether the personal notes have anything in them (reading mode shows them as a page). */
+export function hasPersonalNotes(session: ConfessionSession): boolean {
+  return Boolean(session.reflection.trim() || session.forFather.trim());
 }
 
 /** The person's list for one category: the items they are repenting of, by topic. */

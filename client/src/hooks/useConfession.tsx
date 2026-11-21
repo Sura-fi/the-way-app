@@ -9,6 +9,7 @@ import {
   newSession,
   questionsFor,
   reduce,
+  upgradeSession,
 } from "@/lib/confession";
 import { createSession, deleteSession, loadSession, purgeExpiredConfession, updateSession } from "@/lib/confessionStore";
 
@@ -102,6 +103,7 @@ export function ConfessionProvider({ children }: { children: ReactNode }) {
     (async () => {
       await purgeExpiredConfession();
       let stored = await loadSession().catch(() => null);
+      if (stored) stored = upgradeSession(stored);
       // Expired, or answered against questions that have since changed
       if (stored && !isUsable(stored)) {
         await deleteSession().catch(() => {});

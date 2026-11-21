@@ -1,47 +1,49 @@
+import am from "./prose.am.json";
+import en from "./prose.en.json";
 import type { Bilingual } from "./types";
 
-// The "Confessional prayers" card on the planner's home screen.
-// DRAFT: short prayers from Scripture until the client sends the real ones.
+// The prayers of the client's confession planner. The Amharic comes from their
+// document (prose.am.json, written by scripts/confession-from-docx.py); the
+// English is our translation (prose.en.json), a draft until they approve it.
+// `npm run check:confession` makes sure the two files have the same shape.
 
-/** true until the client's real questions and prayers replace the drafts */
-export const CONFESSION_CONTENT_IS_DRAFT = true;
+const pair = (amText: string, enText: string): Bilingual => ({ am: amText, en: enText });
 
 export interface ConfessionPrayer {
+  /** Anchor on the prayers page. */
+  id: string;
   title: Bilingual;
-  text: Bilingual;
-  ref?: Bilingual;
+  /** A prayer is one paragraph; a Psalm has one line per verse (as in the document). */
+  lines: Bilingual[];
+  psalm: boolean;
 }
 
-export const PRAYERS: ConfessionPrayer[] = [
+/** Before confession: the prayer, then Psalms 6, 25 and 51 (24 and 50 in the Ethiopian Bible). */
+export const PRAYERS_BEFORE: ConfessionPrayer[] = [
   {
-    title: { en: "Before you begin", am: "ከመጀመርዎ በፊት" },
-    text: {
-      en: "Lord, open my eyes to see my sins as You see them, and give me true repentance.",
-      am: "አቤቱ፥ ኃጢአቴን አንተ እንደምታየው አይ ዘንድ ዓይኖቼን ክፈት፤ እውነተኛ ንስሐንም ስጠኝ።",
-    },
+    id: "prayer-before",
+    title: pair(am.prayerBefore.title, en.prayerBefore.title),
+    lines: [pair(am.prayerBefore.text, en.prayerBefore.text)],
+    psalm: false,
   },
-  {
-    title: { en: "The tax collector's prayer", am: "የቀራጩ ጸሎት" },
-    text: {
-      en: "God, be merciful to me, a sinner.",
-      am: "አምላክ ሆይ፥ እኔን ኃጢአተኛውን ማረኝ።",
-    },
-    ref: { en: "Luke 18:13", am: "ሉቃ 18፥13" },
-  },
-  {
-    title: { en: "The prodigal son's return", am: "የጠፋው ልጅ መመለስ" },
-    text: {
-      en: "Father, I have sinned against heaven and before you, and I am no longer worthy to be called your son.",
-      am: "አባት ሆይ፥ በሰማይና በፊትህ በደልሁ፤ ወደ ፊትም ልጅህ ልባል አይገባኝም።",
-    },
-    ref: { en: "Luke 15:18-19", am: "ሉቃ 15፥18-19" },
-  },
-  {
-    title: { en: "A clean heart", am: "ንጹሕ ልብ" },
-    text: {
-      en: "Create in me a clean heart, O God, and renew a right spirit within me.",
-      am: "አቤቱ፥ ንጹሕ ልብን ፍጠርልኝ፥ የቀናውንም መንፈስ በውስጤ አድስ።",
-    },
-    ref: { en: "Psalm 51:10 (50:10 in the Ethiopian Bible)", am: "መዝ 50፥10" },
-  },
+  ...am.psalms.map((psalm, i) => ({
+    id: `psalm-${i + 1}`,
+    title: pair(psalm.title, en.psalms[i].title),
+    lines: psalm.verses.map((verse, k) => pair(verse, en.psalms[i].verses[k])),
+    psalm: true,
+  })),
 ];
+
+/** After confession: a prayer of thanksgiving. */
+export const PRAYER_AFTER: ConfessionPrayer = {
+  id: "prayer-after",
+  title: pair(am.prayerAfter.title, en.prayerAfter.title),
+  lines: [pair(am.prayerAfter.text, en.prayerAfter.text)],
+  psalm: false,
+};
+
+/** "Pray the Psalms of David, chapters 30, 32 and 66." */
+export const PSALMS_AFTER: Bilingual = pair(am.psalmsAfter, en.psalmsAfter);
+
+/** "Glory be to God", the document's last line. */
+export const CLOSING: Bilingual = pair(am.closing, en.closing);

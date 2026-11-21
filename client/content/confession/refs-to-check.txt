@@ -1,0 +1,27 @@
+Bible references in the confession document that can't be right.
+They are left out of the app until corrected in the document.
+
+item 8 (god): "ኤፌ 6፡26": Ephesians 6 has 24 verses
+    በእግዚአብሔር ላይ ባለ ጠንካራ እምነትና በቅዱሳን አማላጅነት ላይ የተመሰረተ ሕይወት የለኝም።
+item 11 (god): "ማቴ 8፡38": Matthew 8 has 34 verses
+    የእግዚአብሔርን መኖር ተጠራጥሬ ወይም ክጄ አውቃለው።
+item 36 (neighbour): "ማር 2፡42": Mark 2 has 28 verses
+    በቀጥታ ወይም በተዘዋዋሪ፤ አውቄም ወይም ሳላውቅ፤ በቃላቴ ወይም በልዩ ልዩ መንገድ አንድን ሰው ወደ ኃጢአት እ
+item 56 (neighbour): "ዘጸ 22፡ማቴ 14": not a reference I can read
+    የሌላን ሰው ንብረት ሆን ብዬ አጥፍቻለሁ (አበላሽቻለሁ)።
+item 56 (neighbour): "7፡12": not a reference I can read
+    የሌላን ሰው ንብረት ሆን ብዬ አጥፍቻለሁ (አበላሽቻለሁ)።
+item 63 (neighbour): "ያዕ 12፡20": James has 5 chapters
+    ሐሜት አምቻለሁ፤ ሌሎች ሰዎች አጠገቤ ሰዎችን እንዲያሙ ፈቅጃለሁ። (በሐሜቱ በቀጥታ ተሳታፊ ባልሆንም ለመስማት 
+item 68 (neighbour): "ገላ 2፡28": Galatians 2 has 21 verses
+    በዘር፣ በቆዳ ቀለም፣ በሃይማኖት፣ በዜኘት ወይም በጾታ ምክንያት አድሎ ፈጽሜለሁ።
+item 89 (neighbour): "ያዕ 11፡17": James has 5 chapters
+    በስሬ ለሚገኙ ሰራተኞች ኢ ፍትሃዊና ጨካኝ ነኝ።
+item 93 (neighbour): "ቆላ 3፡!3": not a reference I can read
+    በወላጆቼ፣ በትዳር አጋሬ ወይም በልጆቼ አፍሬለሁ።
+item 110 (self): "ገላ 5፡22-28": Galatians 5 has 26 verses
+    ራስን የመግዛት/የመቆጣጠር መንፈሳዊ ሥርዓትን ከመለማመድ ተግባር ተቆጥቤለሁ።
+item 120 (self): "1 ቆላ 3፡5": unknown book "1 ቆላ"
+    ተፈጥሯዊ ያልሆኑ ወሲባዊ ድርጊቶችን ፈጽሜለሁ፤ ለምሳሌ፡- ግብረ-ሰዶም (በአፍ ወይም በፊንጢጣ የሚደረግ ወሲባዊ
+item 121 (self): "ማቴ 3፡27-28": Matthew 3 has 17 verses
+    ያልተገቡና አስነዋሪ ንግግሮች ውስጥ ተሳትፌለሁ። (ዝሙትን (ኃጥያትን) መናገር ወይም ማዳመጥ) ይሄ በጫወታ ስም

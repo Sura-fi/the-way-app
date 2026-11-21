@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ChevronRight, Lock, RotateCcw } from "lucide-react";
+import { ChevronRight, Info, Lock, RotateCcw } from "lucide-react";
 import { useLocale } from "@/components/providers/LocaleProvider";
 import { ConfessionListIcon, ExaminationIcon, IconMedallion, PrayerIcon } from "@/components/app/confession/icons";
 import { expiryText } from "@/components/app/confession/parts";
@@ -21,7 +21,8 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
-import { CONFESSION_CONTENT_IS_DRAFT } from "@/data/confession/prayers";
+import { ABSOLUTION_NOTE } from "@/data/confession/intro";
+import { contentStatus } from "@/data/confession/status";
 import { useConfession } from "@/hooks/useConfession";
 import { daysLeft } from "@/lib/confession";
 import { cn } from "@/lib/utils";
@@ -29,7 +30,9 @@ import { cn } from "@/lib/utils";
 /** Confession tab home: prayers · start/continue · the saved list. */
 export default function ConfessionHomePage() {
   const { t, locale } = useLocale();
-  const ethiopic = locale === "am" && "font-ethiopic";
+  const lang = locale === "am" ? "am" : "en";
+  const ethiopic = lang === "am" && "font-ethiopic";
+  const status = contentStatus(lang);
   const router = useRouter();
   const { session, questions, loading, remove } = useConfession();
   const [confirmNew, setConfirmNew] = useState(false);
@@ -81,7 +84,15 @@ export default function ConfessionHomePage() {
     <div className="space-y-5 pb-4">
       <div className="flex items-center justify-between gap-3">
         <h1 className="font-ethiopic text-2xl font-bold">{t("confession.title")}</h1>
-        {CONFESSION_CONTENT_IS_DRAFT && <Badge variant="outline">{t("confession.draft_badge")}</Badge>}
+        <div className="flex shrink-0 items-center gap-1">
+          {status !== "approved" && <Badge variant="outline">{t("confession.draft_badge")}</Badge>}
+          <Button asChild variant="ghost" size="sm" className="text-muted-foreground">
+            <Link href="/confession/about">
+              <Info />
+              {t("confession.about")}
+            </Link>
+          </Button>
+        </div>
       </div>
 
       <Card className="border-primary/30 bg-primary/5 shadow-none">
@@ -90,6 +101,9 @@ export default function ConfessionHomePage() {
           <div className={cn("space-y-0.5", ethiopic)}>
             <p className="text-sm font-semibold">{t("confession.privacy_title")}</p>
             <p className="text-xs leading-relaxed text-muted-foreground">{t("confession.privacy_body")}</p>
+            {ABSOLUTION_NOTE && (
+              <p className="pt-1 text-xs font-medium leading-relaxed text-foreground">{ABSOLUTION_NOTE[lang]}</p>
+            )}
           </div>
         </CardContent>
       </Card>
@@ -143,9 +157,17 @@ export default function ConfessionHomePage() {
         </>
       )}
 
-      {CONFESSION_CONTENT_IS_DRAFT && (
+      <Link
+        href="/confession/about"
+        className="flex items-center justify-between rounded-xl border bg-card p-4 text-sm font-medium transition-colors hover:bg-secondary/40"
+      >
+        <span className={cn(ethiopic)}>{t("confession.about_link")}</span>
+        <ChevronRight className="h-4 w-4 text-muted-foreground" />
+      </Link>
+
+      {status !== "approved" && (
         <p className={cn("rounded-lg border border-dashed p-3 text-xs leading-relaxed text-muted-foreground", ethiopic)}>
-          {t("confession.draft_note")}
+          {t(status === "translation" ? "confession.draft_note_translation" : "confession.draft_note")}
         </p>
       )}
 
