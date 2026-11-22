@@ -6,6 +6,7 @@ import { useAuth } from "@/components/providers/AuthProvider";
 import { useLocale } from "@/components/providers/LocaleProvider";
 import { ArrowLeft, UserCircle, BookOpen, Mail, Phone, Edit3, Check, X } from "lucide-react";
 import NoteSection from "@/components/app/NoteSection";
+import { NotificationSettingsCard } from "@/components/app/NotificationSettingsCard";
 import { AvatarUploader } from "@/components/app/AvatarUploader";
 import { APP_VERSION } from "@/lib/version";
 import en from "@/locales/en.json";
@@ -217,6 +218,12 @@ export default function PriestProfilePage() {
           </div>
         </div>
       </div>
+
+      {/* Notifications (Phase 5) */}
+      <section className="space-y-2">
+        <h2 className="flex items-center gap-2 text-sm font-semibold text-umber-deep">{t("notify.title")}</h2>
+        <NotificationSettingsCard />
+      </section>
 
       {/* Notes Section with John 21 card */}
       <NoteSection scriptureCard={scriptureCard} />

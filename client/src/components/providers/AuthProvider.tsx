@@ -11,6 +11,7 @@ import {
 import { useRouter } from "next/navigation";
 import { AuthUser, saveAuth, getStoredUser, clearAuth, isTokenExpired, validateTokenWithServer, getUserIdFromToken } from "@/lib/auth";
 import { clearLocalData, prepareLocalDataFor, purgeExpiredLocalData } from "@/lib/localData";
+import { forgetPushOnServer } from "@/lib/push";
 import { apiFetch } from "@/lib/api";
 import { db } from "@/lib/db";
 import { syncPendingLogs } from "@/lib/sync";
@@ -163,8 +164,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         if (!proceed) return; // stay logged in, cache intact
       }
 
-      // 3. Erase everything personal on this device (all local tables, caches
-      //    and the session) so the next person can't read or sync it.
+      // 3. Tell the server to stop sending notifications to this phone (while
+      //    we still have a session), then erase everything personal on this
+      //    device (all local tables, caches and the session) so the next
+      //    person can't read or sync it.
+      await forgetPushOnServer();
       await clearLocalData();
       setUser(null);
       router.push("/login");

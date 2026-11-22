@@ -7,7 +7,7 @@ import { useLocale } from "@/components/providers/LocaleProvider";
 import { useOnline } from "@/components/providers/OnlineStatusProvider";
 import { db } from "@/lib/db";
 import { apiFetch } from "@/lib/api";
-import { Flame, BookOpen, CalendarDays, Phone, Edit3, Check, X, CloudOff, History, ChevronRight } from "lucide-react";
+import { Flame, BookOpen, CalendarDays, Phone, Edit3, Check, X, CloudOff, History, ChevronRight, Bell } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import type { LocalDailyLog } from "@/lib/db";
 import NoteSection from "@/components/app/NoteSection";
@@ -256,6 +256,22 @@ export default function ProfilePage() {
             <div className="min-w-0 flex-1">
               <p className="font-ethiopic font-bold leading-snug">{t("me.history_title")}</p>
               <p className="text-sm text-muted-foreground">{t("me.history_desc")}</p>
+            </div>
+            <ChevronRight className="h-5 w-5 text-muted-foreground" />
+          </CardContent>
+        </Card>
+      </Link>
+
+      {/* Notifications (Phase 5) */}
+      <Link href="/me/settings" className="block rounded-xl focus-visible:ring-2 focus-visible:ring-ring">
+        <Card className="transition-shadow hover:shadow-md">
+          <CardContent className="flex items-center gap-4 p-4">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary/15 text-primary">
+              <Bell className="h-5 w-5" />
+            </span>
+            <div className="min-w-0 flex-1">
+              <p className="font-ethiopic font-bold leading-snug">{t("notify.title")}</p>
+              <p className="text-sm text-muted-foreground">{t("notify.desc")}</p>
             </div>
             <ChevronRight className="h-5 w-5 text-muted-foreground" />
           </CardContent>

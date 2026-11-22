@@ -12,6 +12,7 @@ import ProtectedRoute from "@/components/providers/ProtectedRoute";
 import { Avatar } from "@/components/app/Avatar";
 import { Logo } from "@/components/app/Logo";
 import CommentNotifier from "@/components/app/CommentNotifier";
+import { NotificationListener } from "@/components/app/NotificationListener";
 import { LogoutConfirmDialog, useLogoutConfirm } from "@/components/app/LogoutConfirm";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
@@ -170,6 +171,7 @@ export default function GodChildLayout({ children }: { children: ReactNode }) {
 
         {/* "You received a comment from …" pop-up */}
         <CommentNotifier />
+        <NotificationListener />
 
         {/* ── Page content ────────────────────────── */}
         <motion.main

@@ -1,6 +1,7 @@
 import { db } from "@/lib/db";
 import { clearAuth } from "@/lib/auth";
 import { purgeExpiredConfession } from "@/lib/confessionStore";
+import { forgetPushOnDevice } from "@/lib/push";
 
 // ── Who owns the data on this phone? ────────────
 // Local data (offline logs, caches, and later the confession planner) belongs
@@ -27,6 +28,8 @@ const PER_USER_KEYS = [
  * to PER_USER_KEYS, and logout will erase it automatically.
  */
 export async function clearLocalData(): Promise<void> {
+  // This phone stops receiving the previous person's notifications
+  await forgetPushOnDevice();
   await Promise.all(db.tables.map((table) => table.clear()));
   if (typeof window !== "undefined") {
     PER_USER_KEYS.forEach((key) => localStorage.removeItem(key));
