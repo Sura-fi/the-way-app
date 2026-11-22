@@ -7,6 +7,7 @@ using Microsoft.EntityFrameworkCore;
 using TheWay.Api.Data;
 using TheWay.Api.Services;
 using TheWay.Api.Services.Notifications;
+using TheWay.Api.Services.Telegram;
 using TheWay.Api.Models.Domain;
 
 
@@ -174,6 +175,23 @@ builder.Services.AddHttpClient("webpush", client => client.Timeout = TimeSpan.Fr
 builder.Services.AddScoped<INotificationChannel, InAppChannel>();
 builder.Services.AddScoped<INotificationChannel, WebPushChannel>();
 builder.Services.AddScoped<NotificationService>();
+
+// ── Telegram ──
+builder.Services.Configure<TelegramSettings>(builder.Configuration.GetSection(TelegramSettings.SectionName));
+builder.Services.Configure<AppLinks>(builder.Configuration.GetSection(AppLinks.SectionName));
+builder.Services
+    .AddHttpClient<TelegramApi>(client =>
+    {
+        client.BaseAddress = new Uri("https://api.telegram.org/");
+        client.Timeout = TimeSpan.FromSeconds(90); // above getUpdates' 50 s wait; each call sets its own limit
+    })
+    // The bot token is part of every Telegram URL, and HttpClient logs each
+    // request's URL: without this line the token would end up in the logs.
+    .RemoveAllLoggers();
+builder.Services.AddScoped<TelegramLinkService>();
+builder.Services.AddScoped<TelegramUpdateHandler>();
+builder.Services.AddScoped<INotificationChannel, TelegramChannel>();
+builder.Services.AddHostedService<TelegramPollingService>(); // only polls when Telegram:Polling is true
 // builder.Services.AddHostedService<DataPurgeService>();
 
 // ──────────────────────────────────────────────

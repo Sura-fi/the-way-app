@@ -157,6 +157,9 @@ namespace TheWay.Api.Migrations
 
                     b.HasKey("UserId");
 
+                    b.HasIndex("TelegramChatId")
+                        .IsUnique();
+
                     b.HasIndex("TelegramLinkToken")
                         .IsUnique();
 

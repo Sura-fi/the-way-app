@@ -35,6 +35,10 @@ public class NotificationSettingsResponse
     /// <summary>Whether the server can send phone notifications at all (VAPID keys set).</summary>
     public bool PushAvailable { get; set; }
     public bool TelegramLinked { get; set; }
+    /// <summary>Whether this server has a Telegram bot at all.</summary>
+    public bool TelegramAvailable { get; set; }
+    /// <summary>The bot's username (no @), so people can check messages come from the real bot.</summary>
+    public string? TelegramBot { get; set; }
 }
 
 public class UpdateNotificationSettingsRequest

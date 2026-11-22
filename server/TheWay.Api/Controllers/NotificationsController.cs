@@ -5,11 +5,12 @@ using Microsoft.Extensions.Options;
 using TheWay.Api.Configuration;
 using TheWay.Api.Models.Dtos.Notifications;
 using TheWay.Api.Services.Notifications;
+using TheWay.Api.Services.Telegram;
 
 namespace TheWay.Api.Controllers;
 
 /// <summary>
-/// A person's notification setup: phone subscriptions, settings, and a test.
+/// A person's notification setup: phone subscriptions, Telegram, settings, and a test.
 /// Used by God Children and the priest alike.
 /// </summary>
 [ApiController]
@@ -18,12 +19,23 @@ namespace TheWay.Api.Controllers;
 public class NotificationsController : ControllerBase
 {
     private readonly NotificationService _notifications;
+    private readonly TelegramLinkService _telegramLinks;
+    private readonly TelegramApi _telegram;
     private readonly VapidSettings _vapid;
+    private readonly TelegramSettings _telegramSettings;
 
-    public NotificationsController(NotificationService notifications, IOptions<VapidSettings> vapid)
+    public NotificationsController(
+        NotificationService notifications,
+        TelegramLinkService telegramLinks,
+        TelegramApi telegram,
+        IOptions<VapidSettings> vapid,
+        IOptions<TelegramSettings> telegramSettings)
     {
         _notifications = notifications;
+        _telegramLinks = telegramLinks;
+        _telegram = telegram;
         _vapid = vapid.Value;
+        _telegramSettings = telegramSettings.Value;
     }
 
     // GET /api/notifications/vapid-key
@@ -48,6 +60,31 @@ public class NotificationsController : ControllerBase
     public async Task<IActionResult> Unsubscribe([FromBody] PushUnsubscribeRequest request)
     {
         await _notifications.RemoveSubscriptionAsync(UserId, request.Endpoint);
+        return NoContent();
+    }
+
+    // POST /api/notifications/telegram/link
+    // A one-time link (10 minutes) that opens the bot; tapping Start there links this account.
+    // 404 = Telegram isn't set up on this server.
+    [HttpPost("telegram/link")]
+    public async Task<IActionResult> CreateTelegramLink()
+    {
+        if (!_telegramSettings.IsConfigured) return NotFound(new { message = "Telegram isn't set up on this server." });
+        var (url, expiresAt) = await _telegramLinks.CreateLinkAsync(UserId);
+        return Ok(new { url, expiresAt });
+    }
+
+    // DELETE /api/notifications/telegram
+    // Unlinks Telegram; the bot says so in the chat, so nobody wonders why messages stopped.
+    [HttpDelete("telegram")]
+    public async Task<IActionResult> UnlinkTelegram()
+    {
+        var chatId = await _telegramLinks.UnlinkUserAsync(UserId);
+        if (chatId != null)
+        {
+            var locale = await _telegramLinks.LocaleOfUserAsync(UserId);
+            await _telegram.SendMessageAsync(chatId.Value, TelegramApi.Html(TelegramTexts.DisconnectedInApp.For(locale)));
+        }
         return NoContent();
     }
 
@@ -90,6 +127,8 @@ public class NotificationsController : ControllerBase
             PushDevices = await _notifications.CountSubscriptionsAsync(UserId),
             PushAvailable = _vapid.IsConfigured,
             TelegramLinked = settings.TelegramChatId != null,
+            TelegramAvailable = _telegramSettings.IsConfigured,
+            TelegramBot = _telegramSettings.IsConfigured ? _telegramSettings.BotUsername : null,
         };
     }
 

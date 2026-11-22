@@ -197,6 +197,8 @@ public class AppDbContext : DbContext
         {
             entity.HasKey(s => s.UserId);
             entity.HasIndex(s => s.TelegramLinkToken).IsUnique();
+            // One Telegram chat belongs to one account (and /stop finds it fast)
+            entity.HasIndex(s => s.TelegramChatId).IsUnique();
             entity.Property(s => s.TelegramLinkToken).HasMaxLength(64);
             entity.HasOne(s => s.User).WithOne().HasForeignKey<NotificationSettings>(s => s.UserId).OnDelete(DeleteBehavior.Cascade);
         });
