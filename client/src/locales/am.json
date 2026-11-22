@@ -216,7 +216,19 @@
       "test": "የሙከራ ማሳወቂያ ላክ",
       "test_sent_push": "ወደ {count} መሣሪያ ተልኳል።",
       "test_sent_app": "በመተግበሪያው ውስጥ ተልኳል። መተግበሪያው ሲዘጋም እንዲደርስዎ የስልክ ማሳወቂያዎችን ያብሩ።",
-      "test_failed": "ሙከራውን መላክ አልተቻለም።"
+      "test_failed": "ሙከራውን መላክ አልተቻለም።",
+      "telegram_title": "ቴሌግራም",
+      "telegram_desc": "መልእክቶችን ከመንገዱ ቦት በቴሌግራም ያግኙ። የስልክ ማሳወቂያ በማይሠራበት ስልክም ይሠራል።",
+      "telegram_connect": "ቴሌግራም አገናኝ",
+      "telegram_open": "ቴሌግራም ክፈት",
+      "telegram_waiting": "«ቴሌግራም ክፈት»ን ይንኩ፤ ከዚያ በቻቱ ውስጥ Start የሚለውን ይንኩ። ሊንኩ ለ10 ደቂቃ ይሠራል።",
+      "telegram_expired": "ሊንኩ ጊዜው አልፏል። አዲስ ለማግኘት «ቴሌግራም አገናኝ»ን ይንኩ።",
+      "telegram_linked": "መልእክቶች ከ@{bot} ይመጣሉ።",
+      "telegram_on": "ተገናኝቷል",
+      "telegram_disconnect": "አቋርጥ",
+      "telegram_failed": "ከአገልጋዩ ጋር መገናኘት አልተቻለም። ግንኙነትዎን አረጋግጠው እንደገና ይሞክሩ።",
+      "telegram_connected_toast": "ቴሌግራም ተገናኝቷል።",
+      "test_sent_telegram": "ወደ ቴሌግራም ተልኳል።"
     },
     "presence": {
       "online_now": "አሁን በመስመር ላይ",

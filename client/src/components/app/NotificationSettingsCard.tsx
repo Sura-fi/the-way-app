@@ -1,12 +1,13 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { Bell, Send } from "lucide-react";
+import { Bell, BellRing } from "lucide-react";
 import { useLocale } from "@/components/providers/LocaleProvider";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
+import { TelegramConnect } from "@/components/app/TelegramConnect";
 import { apiFetch } from "@/lib/api";
 import { type PushStatus, disablePush, enablePush, pushStatus } from "@/lib/push";
 import { cn } from "@/lib/utils";
@@ -17,13 +18,15 @@ interface NotificationSettings {
   pushDevices: number;
   pushAvailable: boolean;
   telegramLinked: boolean;
+  telegramAvailable: boolean;
+  telegramBot: string | null;
 }
 
 type Status = PushStatus | "unavailable" | "failed" | "loading";
 
 /**
  * Notification settings for God Children (Me → Notifications) and the priest
- * (profile): phone notifications on this device, and a test button.
+ * (profile): phone notifications on this device, Telegram, and a test button.
  * The switch is about THIS phone or browser; the same person can turn them on
  * on several devices.
  */
@@ -75,11 +78,10 @@ export function NotificationSettingsCard() {
     try {
       const reached = await apiFetch<Record<string, number>>("/api/notifications/test", { method: "POST" });
       const devices = reached.push ?? 0;
-      setTestResult(
-        devices > 0
-          ? t("notify.test_sent_push").replace("{count}", String(devices))
-          : t("notify.test_sent_app")
-      );
+      const parts: string[] = [];
+      if (devices > 0) parts.push(t("notify.test_sent_push").replace("{count}", String(devices)));
+      if ((reached.telegram ?? 0) > 0) parts.push(t("notify.test_sent_telegram"));
+      setTestResult(parts.length > 0 ? parts.join(" ") : t("notify.test_sent_app"));
     } catch {
       setTestResult(t("notify.test_failed"));
     } finally {
@@ -137,9 +139,15 @@ export function NotificationSettingsCard() {
           </div>
         </div>
 
+        {settings?.telegramAvailable && settings.telegramBot && (
+          <div className="border-t pt-4">
+            <TelegramConnect linked={settings.telegramLinked} bot={settings.telegramBot} onChange={refresh} />
+          </div>
+        )}
+
         <div className="space-y-2 border-t pt-4">
           <Button variant="outline" className="w-full" disabled={busy} onClick={() => void sendTest()}>
-            <Send />
+            <BellRing />
             {t("notify.test")}
           </Button>
           {testResult && (

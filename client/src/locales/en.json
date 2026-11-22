@@ -216,7 +216,19 @@
       "test": "Send a test notification",
       "test_sent_push": "Sent to {count} device(s).",
       "test_sent_app": "Sent in the app. Turn on phone notifications to get them when the app is closed.",
-      "test_failed": "Couldn't send the test."
+      "test_failed": "Couldn't send the test.",
+      "telegram_title": "Telegram",
+      "telegram_desc": "Get messages from our bot in Telegram. Works on any phone, even where phone notifications don't.",
+      "telegram_connect": "Connect Telegram",
+      "telegram_open": "Open Telegram",
+      "telegram_waiting": "Tap Open Telegram, then Start in the chat. The link works for 10 minutes.",
+      "telegram_expired": "The link expired. Tap Connect Telegram to get a new one.",
+      "telegram_linked": "Messages come from @{bot}.",
+      "telegram_on": "Connected",
+      "telegram_disconnect": "Disconnect",
+      "telegram_failed": "Couldn't reach the server. Check your connection and try again.",
+      "telegram_connected_toast": "Telegram connected.",
+      "test_sent_telegram": "Sent to Telegram."
     },
     "presence": {
       "online_now": "Online now",
