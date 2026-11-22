@@ -16,6 +16,9 @@ public class AppDbContext : DbContext
     public DbSet<PriestReview> PriestReviews => Set<PriestReview>();
     public DbSet<UserNote> UserNotes => Set<UserNote>();
     public DbSet<BibleReading> BibleReadings => Set<BibleReading>();
+    public DbSet<PushSubscription> PushSubscriptions => Set<PushSubscription>();
+    public DbSet<NotificationSettings> NotificationSettings => Set<NotificationSettings>();
+    public DbSet<NotificationLog> NotificationLogs => Set<NotificationLog>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -173,6 +176,38 @@ public class AppDbContext : DbContext
                   .WithMany()
                   .HasForeignKey(r => r.UserId)
                   .OnDelete(DeleteBehavior.Cascade);
+        });
+
+        // ─────────────────────────────────────
+        // NOTIFICATIONS (Phase 5)
+        // ─────────────────────────────────────
+        modelBuilder.Entity<PushSubscription>(entity =>
+        {
+            entity.HasKey(s => s.Id);
+            // A push address belongs to one browser: a second sign-in on that phone moves the row
+            entity.HasIndex(s => s.Endpoint).IsUnique();
+            entity.HasIndex(s => s.UserId);
+            entity.Property(s => s.Endpoint).HasMaxLength(1000).IsRequired();
+            entity.Property(s => s.P256dh).HasMaxLength(200).IsRequired();
+            entity.Property(s => s.Auth).HasMaxLength(100).IsRequired();
+            entity.HasOne(s => s.User).WithMany().HasForeignKey(s => s.UserId).OnDelete(DeleteBehavior.Cascade);
+        });
+
+        modelBuilder.Entity<NotificationSettings>(entity =>
+        {
+            entity.HasKey(s => s.UserId);
+            entity.HasIndex(s => s.TelegramLinkToken).IsUnique();
+            entity.Property(s => s.TelegramLinkToken).HasMaxLength(64);
+            entity.HasOne(s => s.User).WithOne().HasForeignKey<NotificationSettings>(s => s.UserId).OnDelete(DeleteBehavior.Cascade);
+        });
+
+        modelBuilder.Entity<NotificationLog>(entity =>
+        {
+            entity.HasKey(l => l.Id);
+            // At most once: inserting the same (user, key) twice fails
+            entity.HasIndex(l => new { l.UserId, l.Key }).IsUnique();
+            entity.Property(l => l.Key).HasMaxLength(100).IsRequired();
+            entity.HasOne(l => l.User).WithMany().HasForeignKey(l => l.UserId).OnDelete(DeleteBehavior.Cascade);
         });
     }
 }

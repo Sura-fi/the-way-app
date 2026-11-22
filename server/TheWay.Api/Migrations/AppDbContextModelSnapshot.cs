@@ -100,6 +100,69 @@ namespace TheWay.Api.Migrations
                     b.ToTable("DailyLogs");
                 });
 
+            modelBuilder.Entity("TheWay.Api.Models.Domain.NotificationLog", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Key")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<DateTime>("SentAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserId", "Key")
+                        .IsUnique();
+
+                    b.ToTable("NotificationLogs");
+                });
+
+            modelBuilder.Entity("TheWay.Api.Models.Domain.NotificationSettings", b =>
+                {
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uuid");
+
+                    b.Property<bool>("EveningEnabled")
+                        .HasColumnType("boolean");
+
+                    b.Property<TimeOnly>("EveningTime")
+                        .HasColumnType("time without time zone");
+
+                    b.Property<bool>("MorningEnabled")
+                        .HasColumnType("boolean");
+
+                    b.Property<TimeOnly>("MorningTime")
+                        .HasColumnType("time without time zone");
+
+                    b.Property<bool>("PushEnabled")
+                        .HasColumnType("boolean");
+
+                    b.Property<long?>("TelegramChatId")
+                        .HasColumnType("bigint");
+
+                    b.Property<DateTime?>("TelegramLinkExpiresAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("TelegramLinkToken")
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)");
+
+                    b.HasKey("UserId");
+
+                    b.HasIndex("TelegramLinkToken")
+                        .IsUnique();
+
+                    b.ToTable("NotificationSettings");
+                });
+
             modelBuilder.Entity("TheWay.Api.Models.Domain.PriestQuote", b =>
                 {
                     b.Property<Guid>("Id")
@@ -171,6 +234,46 @@ namespace TheWay.Api.Migrations
                     b.HasIndex("PriestId");
 
                     b.ToTable("PriestReviews");
+                });
+
+            modelBuilder.Entity("TheWay.Api.Models.Domain.PushSubscription", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Auth")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Endpoint")
+                        .IsRequired()
+                        .HasMaxLength(1000)
+                        .HasColumnType("character varying(1000)");
+
+                    b.Property<DateTime?>("LastSuccessAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("P256dh")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)");
+
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Endpoint")
+                        .IsUnique();
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("PushSubscriptions");
                 });
 
             modelBuilder.Entity("TheWay.Api.Models.Domain.User", b =>
@@ -294,6 +397,28 @@ namespace TheWay.Api.Migrations
                     b.Navigation("User");
                 });
 
+            modelBuilder.Entity("TheWay.Api.Models.Domain.NotificationLog", b =>
+                {
+                    b.HasOne("TheWay.Api.Models.Domain.User", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("User");
+                });
+
+            modelBuilder.Entity("TheWay.Api.Models.Domain.NotificationSettings", b =>
+                {
+                    b.HasOne("TheWay.Api.Models.Domain.User", "User")
+                        .WithOne()
+                        .HasForeignKey("TheWay.Api.Models.Domain.NotificationSettings", "UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("User");
+                });
+
             modelBuilder.Entity("TheWay.Api.Models.Domain.PriestQuote", b =>
                 {
                     b.HasOne("TheWay.Api.Models.Domain.User", "Publisher")
@@ -322,6 +447,17 @@ namespace TheWay.Api.Migrations
                     b.Navigation("GodChild");
 
                     b.Navigation("Priest");
+                });
+
+            modelBuilder.Entity("TheWay.Api.Models.Domain.PushSubscription", b =>
+                {
+                    b.HasOne("TheWay.Api.Models.Domain.User", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("TheWay.Api.Models.Domain.UserNote", b =>

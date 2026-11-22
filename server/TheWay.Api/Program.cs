@@ -6,6 +6,7 @@ using TheWay.Api.Hubs;
 using Microsoft.EntityFrameworkCore;
 using TheWay.Api.Data;
 using TheWay.Api.Services;
+using TheWay.Api.Services.Notifications;
 using TheWay.Api.Models.Domain;
 
 
@@ -163,6 +164,16 @@ builder.Services.AddScoped<BiblePlanService>();
 builder.Services.AddSingleton<BiblePlanProvider>(); // the 366-day plan, read once into memory
 builder.Services.AddSingleton<PresenceTracker>();
 builder.Services.AddHostedService<ReviewCleanupService>();
+
+// ── Notifications (Phase 5) ──
+// One NotificationService; each way of reaching a person is a channel. Every
+// registered INotificationChannel is handed to the service as a list, so a new
+// channel (Telegram) is one more line here and nothing else changes.
+builder.Services.Configure<VapidSettings>(builder.Configuration.GetSection(VapidSettings.SectionName));
+builder.Services.AddHttpClient("webpush", client => client.Timeout = TimeSpan.FromSeconds(15));
+builder.Services.AddScoped<INotificationChannel, InAppChannel>();
+builder.Services.AddScoped<INotificationChannel, WebPushChannel>();
+builder.Services.AddScoped<NotificationService>();
 // builder.Services.AddHostedService<DataPurgeService>();
 
 // ──────────────────────────────────────────────
