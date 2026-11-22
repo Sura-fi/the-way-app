@@ -3,7 +3,7 @@
 import type { ConfessionQuestion } from "./types";
 
 /** Changes whenever the questions change; older sessions on phones are then discarded. */
-export const CONTENT_VERSION = "860a9d7ac6de";
+export const CONTENT_VERSION = "a84380ea2809";
 
 export const QUESTIONS: ConfessionQuestion[] = [
   {
@@ -50,15 +50,15 @@ export const QUESTIONS: ConfessionQuestion[] = [
     ],
     "category": "god",
     "question": {
-      "am": "ለግል ጽሎት ሰዓት አልመደብኩም (ጠዋት ወይም ማታ፣ ከምግብ በፊትና ከምግብ በኋላ)",
+      "am": "ለግል ጸሎት ሰዓት አልመደብኩም (ጠዋት ወይም ማታ፣ ከምግብ በፊትና ከምግብ በኋላ)",
       "en": "I have not set aside times for personal prayer (morning or evening, before and after meals)."
     },
     "note": {
-      "am": "ከእግዚአብሔር ጋር ላለኝ ኝኙነት እንደተገባው ትኩረት አልሰጠሁም።",
+      "am": "ከእግዚአብሔር ጋር ላለኝ ግንኙነት እንደተገባው ትኩረት አልሰጠሁም።",
       "en": "I have not given my relationship with God the attention it deserves."
     },
     "summary": {
-      "am": "ለግል ጽሎት ሰዓት አልመደብኩም (ጠዋት ወይም ማታ፣ ከምግብ በፊትና ከምግብ በኋላ)",
+      "am": "ለግል ጸሎት ሰዓት አልመደብኩም (ጠዋት ወይም ማታ፣ ከምግብ በፊትና ከምግብ በኋላ)",
       "en": "I have not set aside times for personal prayer (morning or evening, before and after meals)."
     },
     "refs": [
@@ -87,15 +87,15 @@ export const QUESTIONS: ConfessionQuestion[] = [
     ],
     "category": "god",
     "question": {
-      "am": "በምጸልይ ወቅት ሃሳቤ እንዲበተን ፈቅጃለው፤ ከመጠን ባለፈ ፍጥነት ጽሎት ለማድረስ ሞክሬላው",
+      "am": "በምጸልይ ወቅት ሃሳቤ እንዲበተን ፈቅጃለው፤ ከመጠን ባለፈ ፍጥነት ጸሎት ለማድረስ ሞክሬላው",
       "en": "I have let my thoughts wander while praying; I have rushed through my prayers just to finish them."
     },
     "note": {
-      "am": "ከእግዚአብሔር ጋር ላለኝ ኝኙነት እንደተገባው ትኩረት አልሰጠሁም።",
+      "am": "ከእግዚአብሔር ጋር ላለኝ ግንኙነት እንደተገባው ትኩረት አልሰጠሁም።",
       "en": "I have not given my relationship with God the attention it deserves."
     },
     "summary": {
-      "am": "በምጸልይ ወቅት ሃሳቤ እንዲበተን ፈቅጃለው፤ ከመጠን ባለፈ ፍጥነት ጽሎት ለማድረስ ሞክሬላው",
+      "am": "በምጸልይ ወቅት ሃሳቤ እንዲበተን ፈቅጃለው፤ ከመጠን ባለፈ ፍጥነት ጸሎት ለማድረስ ሞክሬላው",
       "en": "I have let my thoughts wander while praying; I have rushed through my prayers just to finish them."
     },
     "refs": [
@@ -124,7 +124,7 @@ export const QUESTIONS: ConfessionQuestion[] = [
       "en": "I do not read the Bible every day."
     },
     "note": {
-      "am": "ከእግዚአብሔር ጋር ላለኝ ኝኙነት እንደተገባው ትኩረት አልሰጠሁም።",
+      "am": "ከእግዚአብሔር ጋር ላለኝ ግንኙነት እንደተገባው ትኩረት አልሰጠሁም።",
       "en": "I have not given my relationship with God the attention it deserves."
     },
     "summary": {
@@ -161,7 +161,7 @@ export const QUESTIONS: ConfessionQuestion[] = [
       "en": "I do not keep God in mind in every part of my life."
     },
     "note": {
-      "am": "ከእግዚአብሔር ጋር ላለኝ ኝኙነት እንደተገባው ትኩረት አልሰጠሁም።",
+      "am": "ከእግዚአብሔር ጋር ላለኝ ግንኙነት እንደተገባው ትኩረት አልሰጠሁም።",
       "en": "I have not given my relationship with God the attention it deserves."
     },
     "summary": {
@@ -264,7 +264,7 @@ export const QUESTIONS: ConfessionQuestion[] = [
       "en": "My life is not built on a strong faith in God and on the intercession of the saints."
     },
     "note": {
-      "am": "ከእግዚአብሔር ጋር ላለኝ ኝኙነት እንደተገባው ትኩረት አልሰጠሁም።",
+      "am": "ከእግዚአብሔር ጋር ላለኝ ግንኙነት እንደተገባው ትኩረት አልሰጠሁም።",
       "en": "I have not given my relationship with God the attention it deserves."
     },
     "summary": {
@@ -342,7 +342,7 @@ export const QUESTIONS: ConfessionQuestion[] = [
       "en": "I have loved others more than God. (I spend more time focused on and anxious about other things than I spend with God.)"
     },
     "note": {
-      "am": "ከእግዚአብሔር ጋር ላለኝ ኝኙነት እንደተገባው ትኩረት አልሰጠሁም።",
+      "am": "ከእግዚአብሔር ጋር ላለኝ ግንኙነት እንደተገባው ትኩረት አልሰጠሁም።",
       "en": "I have not given my relationship with God the attention it deserves."
     },
     "summary": {
@@ -1338,22 +1338,6 @@ export const QUESTIONS: ConfessionQuestion[] = [
     ],
     "category": "neighbour",
     "question": {
-      "am": "ማንንም ሰው ጽንስ እንዲያስወርድ አበረታትቻለሁ።",
-      "en": "I have encouraged someone to have an abortion."
-    },
-    "summary": {
-      "am": "ማንንም ሰው ጽንስ እንዲያስወርድ አበረታትቻለሁ።",
-      "en": "I have encouraged someone to have an abortion."
-    },
-    "refs": []
-  },
-  {
-    "id": "neighbour-21",
-    "states": [
-      "single"
-    ],
-    "category": "neighbour",
-    "question": {
       "am": "ቁጣንና ስሜቴን መግዛት አልቻልኩም።",
       "en": "I have not been able to control my anger and my emotions."
     },
@@ -1385,23 +1369,23 @@ export const QUESTIONS: ConfessionQuestion[] = [
     ]
   },
   {
-    "id": "neighbour-22",
+    "id": "neighbour-21",
     "states": [
       "single"
     ],
     "category": "neighbour",
     "question": {
-      "am": "በቀትታ ቀይም በተዘዋዋሪ በማንኛውም ሰው ላይ ተንሎል፣ ማንጓጠጥ፣ ሹፈት፣ ተረብ አድርሻለሁ (ተሳትፌለሁ)።",
+      "am": "በቀጥታ ወይም በተዘዋዋሪ በማንኛውም ሰው ላይ ተንሎል፣ ማንጓጠጥ፣ ሹፈት፣ ተረብ አድርሻለሁ (ተሳትፌለሁ)።",
       "en": "Directly or indirectly, I have belittled, ridiculed, mocked or teased someone (or taken part in it)."
     },
     "summary": {
-      "am": "በቀትታ ቀይም በተዘዋዋሪ በማንኛውም ሰው ላይ ተንሎል፣ ማንጓጠጥ፣ ሹፈት፣ ተረብ አድርሻለሁ (ተሳትፌለሁ)።",
+      "am": "በቀጥታ ወይም በተዘዋዋሪ በማንኛውም ሰው ላይ ተንሎል፣ ማንጓጠጥ፣ ሹፈት፣ ተረብ አድርሻለሁ (ተሳትፌለሁ)።",
       "en": "Directly or indirectly, I have belittled, ridiculed, mocked or teased someone (or taken part in it)."
     },
     "refs": []
   },
   {
-    "id": "neighbour-23",
+    "id": "neighbour-22",
     "states": [
       "single"
     ],
@@ -1438,7 +1422,7 @@ export const QUESTIONS: ConfessionQuestion[] = [
     ]
   },
   {
-    "id": "neighbour-24",
+    "id": "neighbour-23",
     "states": [
       "single"
     ],
@@ -1475,7 +1459,7 @@ export const QUESTIONS: ConfessionQuestion[] = [
     ]
   },
   {
-    "id": "neighbour-25",
+    "id": "neighbour-24",
     "states": [
       "single"
     ],
@@ -1508,7 +1492,7 @@ export const QUESTIONS: ConfessionQuestion[] = [
     ]
   },
   {
-    "id": "neighbour-26",
+    "id": "neighbour-25",
     "states": [
       "single"
     ],
@@ -1533,7 +1517,7 @@ export const QUESTIONS: ConfessionQuestion[] = [
     ]
   },
   {
-    "id": "neighbour-27",
+    "id": "neighbour-26",
     "states": [
       "single"
     ],
@@ -1562,7 +1546,7 @@ export const QUESTIONS: ConfessionQuestion[] = [
     ]
   },
   {
-    "id": "neighbour-28",
+    "id": "neighbour-27",
     "states": [
       "single"
     ],
@@ -1595,17 +1579,17 @@ export const QUESTIONS: ConfessionQuestion[] = [
     ]
   },
   {
-    "id": "neighbour-29",
+    "id": "neighbour-28",
     "states": [
       "single"
     ],
     "category": "neighbour",
     "question": {
-      "am": "ሰነፍ ማጭበርበር (ፎርጂድ) ፈጽሜለሁ።",
+      "am": "ሰነድ ማጭበርበር (ፎርጂድ) ፈጽሜለሁ።",
       "en": "I have forged documents."
     },
     "summary": {
-      "am": "ሰነፍ ማጭበርበር (ፎርጂድ) ፈጽሜለሁ።",
+      "am": "ሰነድ ማጭበርበር (ፎርጂድ) ፈጽሜለሁ።",
       "en": "I have forged documents."
     },
     "refs": [
@@ -1628,7 +1612,7 @@ export const QUESTIONS: ConfessionQuestion[] = [
     ]
   },
   {
-    "id": "neighbour-30",
+    "id": "neighbour-29",
     "states": [
       "single"
     ],
@@ -1661,7 +1645,7 @@ export const QUESTIONS: ConfessionQuestion[] = [
     ]
   },
   {
-    "id": "neighbour-31",
+    "id": "neighbour-30",
     "states": [
       "single"
     ],
@@ -1686,7 +1670,7 @@ export const QUESTIONS: ConfessionQuestion[] = [
     ]
   },
   {
-    "id": "neighbour-32",
+    "id": "neighbour-31",
     "states": [
       "single"
     ],
@@ -1723,7 +1707,7 @@ export const QUESTIONS: ConfessionQuestion[] = [
     ]
   },
   {
-    "id": "neighbour-33",
+    "id": "neighbour-32",
     "states": [
       "single"
     ],
@@ -1760,7 +1744,7 @@ export const QUESTIONS: ConfessionQuestion[] = [
     ]
   },
   {
-    "id": "neighbour-34",
+    "id": "neighbour-33",
     "states": [
       "single"
     ],
@@ -1797,7 +1781,7 @@ export const QUESTIONS: ConfessionQuestion[] = [
     ]
   },
   {
-    "id": "neighbour-35",
+    "id": "neighbour-34",
     "states": [
       "single"
     ],
@@ -1834,7 +1818,7 @@ export const QUESTIONS: ConfessionQuestion[] = [
     ]
   },
   {
-    "id": "neighbour-36",
+    "id": "neighbour-35",
     "states": [
       "single"
     ],
@@ -1854,7 +1838,7 @@ export const QUESTIONS: ConfessionQuestion[] = [
     "refs": []
   },
   {
-    "id": "neighbour-37",
+    "id": "neighbour-36",
     "states": [
       "single"
     ],
@@ -1891,7 +1875,7 @@ export const QUESTIONS: ConfessionQuestion[] = [
     ]
   },
   {
-    "id": "neighbour-38",
+    "id": "neighbour-37",
     "states": [
       "single"
     ],
@@ -1920,17 +1904,17 @@ export const QUESTIONS: ConfessionQuestion[] = [
     ]
   },
   {
-    "id": "neighbour-39",
+    "id": "neighbour-38",
     "states": [
       "single"
     ],
     "category": "neighbour",
     "question": {
-      "am": "እውነት ያልሁነ ነገር ተናግሬለሁ፤ አጋንኛለሁ፣ ዋሽቻለሁ፣ ከእውነቱ ላይ ጨምሬለሁ ወይም አስፈላጊ ዝርዝሮችን ቀንሻለሁ። በሐሰት መስክሬለሁ። ለሬሴ ጥቅም ዋሽቻለሁ።",
+      "am": "እውነት ያልሁነ ነገር ተናግሬለሁ፤ አጋንኛለሁ፣ ዋሽቻለሁ፣ ከእውነቱ ላይ ጨምሬለሁ ወይም አስፈላጊ ዝርዝሮችን ቀንሻለሁ። በሐሰት መስክሬለሁ። ለራሴ ጥቅም ዋሽቻለሁ።",
       "en": "I have said things that are not true: I have exaggerated, lied, added to the truth or left out important details. I have given false testimony. I have lied for my own benefit."
     },
     "summary": {
-      "am": "እውነት ያልሁነ ነገር ተናግሬለሁ፤ አጋንኛለሁ፣ ዋሽቻለሁ፣ ከእውነቱ ላይ ጨምሬለሁ ወይም አስፈላጊ ዝርዝሮችን ቀንሻለሁ። በሐሰት መስክሬለሁ። ለሬሴ ጥቅም ዋሽቻለሁ።",
+      "am": "እውነት ያልሁነ ነገር ተናግሬለሁ፤ አጋንኛለሁ፣ ዋሽቻለሁ፣ ከእውነቱ ላይ ጨምሬለሁ ወይም አስፈላጊ ዝርዝሮችን ቀንሻለሁ። በሐሰት መስክሬለሁ። ለራሴ ጥቅም ዋሽቻለሁ።",
       "en": "I have said things that are not true: I have exaggerated, lied, added to the truth or left out important details. I have given false testimony. I have lied for my own benefit."
     },
     "refs": [
@@ -1973,7 +1957,7 @@ export const QUESTIONS: ConfessionQuestion[] = [
     ]
   },
   {
-    "id": "neighbour-40",
+    "id": "neighbour-39",
     "states": [
       "single"
     ],
@@ -2002,7 +1986,7 @@ export const QUESTIONS: ConfessionQuestion[] = [
     ]
   },
   {
-    "id": "neighbour-41",
+    "id": "neighbour-40",
     "states": [
       "single"
     ],
@@ -2039,7 +2023,7 @@ export const QUESTIONS: ConfessionQuestion[] = [
     ]
   },
   {
-    "id": "neighbour-42",
+    "id": "neighbour-41",
     "states": [
       "single"
     ],
@@ -2072,17 +2056,17 @@ export const QUESTIONS: ConfessionQuestion[] = [
     ]
   },
   {
-    "id": "neighbour-43",
+    "id": "neighbour-42",
     "states": [
       "single"
     ],
     "category": "neighbour",
     "question": {
-      "am": "በዘር፣ በቆዳ ቀለም፣ በሃይማኖት፣ በዜኘት ወይም በጾታ ምክንያት አድሎ ፈጽሜለሁ።",
+      "am": "በዘር፣ በቆዳ ቀለም፣ በሃይማኖት፣ በዜግነት ወይም በጾታ ምክንያት አድሎ ፈጽሜለሁ።",
       "en": "I have discriminated against people because of their race, skin colour, religion, nationality or sex."
     },
     "summary": {
-      "am": "በዘር፣ በቆዳ ቀለም፣ በሃይማኖት፣ በዜኘት ወይም በጾታ ምክንያት አድሎ ፈጽሜለሁ።",
+      "am": "በዘር፣ በቆዳ ቀለም፣ በሃይማኖት፣ በዜግነት ወይም በጾታ ምክንያት አድሎ ፈጽሜለሁ።",
       "en": "I have discriminated against people because of their race, skin colour, religion, nationality or sex."
     },
     "refs": [
@@ -2105,17 +2089,17 @@ export const QUESTIONS: ConfessionQuestion[] = [
     ]
   },
   {
-    "id": "neighbour-44",
+    "id": "neighbour-43",
     "states": [
       "single"
     ],
     "category": "neighbour",
     "question": {
-      "am": "ያለ በቂ ምክን ያት ሰዎችን ተጠራጥሬለሁ።",
+      "am": "ያለ በቂ ምክንያት ሰዎችን ተጠራጥሬለሁ።",
       "en": "I have suspected people without good reason."
     },
     "summary": {
-      "am": "ያለ በቂ ምክን ያት ሰዎችን ተጠራጥሬለሁ።",
+      "am": "ያለ በቂ ምክንያት ሰዎችን ተጠራጥሬለሁ።",
       "en": "I have suspected people without good reason."
     },
     "refs": [
@@ -2126,7 +2110,7 @@ export const QUESTIONS: ConfessionQuestion[] = [
     ]
   },
   {
-    "id": "neighbour-45",
+    "id": "neighbour-44",
     "states": [
       "single"
     ],
@@ -2159,7 +2143,7 @@ export const QUESTIONS: ConfessionQuestion[] = [
     ]
   },
   {
-    "id": "neighbour-46",
+    "id": "neighbour-45",
     "states": [
       "single"
     ],
@@ -2179,7 +2163,7 @@ export const QUESTIONS: ConfessionQuestion[] = [
     "refs": []
   },
   {
-    "id": "neighbour-47",
+    "id": "neighbour-46",
     "states": [
       "single"
     ],
@@ -2208,7 +2192,7 @@ export const QUESTIONS: ConfessionQuestion[] = [
     ]
   },
   {
-    "id": "neighbour-48",
+    "id": "neighbour-47",
     "states": [
       "single"
     ],
@@ -2241,7 +2225,7 @@ export const QUESTIONS: ConfessionQuestion[] = [
     ]
   },
   {
-    "id": "neighbour-49",
+    "id": "neighbour-48",
     "states": [
       "single"
     ],
@@ -2270,7 +2254,7 @@ export const QUESTIONS: ConfessionQuestion[] = [
     ]
   },
   {
-    "id": "neighbour-50",
+    "id": "neighbour-49",
     "states": [
       "single"
     ],
@@ -2307,7 +2291,7 @@ export const QUESTIONS: ConfessionQuestion[] = [
     ]
   },
   {
-    "id": "neighbour-51",
+    "id": "neighbour-50",
     "states": [
       "single"
     ],
@@ -2344,7 +2328,7 @@ export const QUESTIONS: ConfessionQuestion[] = [
     ]
   },
   {
-    "id": "neighbour-52",
+    "id": "neighbour-51",
     "states": [
       "single"
     ],
@@ -2381,7 +2365,7 @@ export const QUESTIONS: ConfessionQuestion[] = [
     ]
   },
   {
-    "id": "neighbour-53",
+    "id": "neighbour-52",
     "states": [
       "single"
     ],
@@ -2414,7 +2398,7 @@ export const QUESTIONS: ConfessionQuestion[] = [
     ]
   },
   {
-    "id": "neighbour-54",
+    "id": "neighbour-53",
     "states": [
       "single"
     ],
@@ -2434,7 +2418,7 @@ export const QUESTIONS: ConfessionQuestion[] = [
     "refs": []
   },
   {
-    "id": "neighbour-55",
+    "id": "neighbour-54",
     "states": [
       "single"
     ],
@@ -2446,6 +2430,43 @@ export const QUESTIONS: ConfessionQuestion[] = [
     "summary": {
       "am": "የሰውን ስም የሚያጠፈ እውነት ተናግሬለሁ። (የቤተ ክርስትያንም ወይም የድርጅቶችንም ስም ይመለከታል።)",
       "en": "I have told the truth in a way that ruined someone's name. (This also applies to the name of the Church or of organizations.)"
+    },
+    "refs": [
+      {
+        "en": "Luke 6:38",
+        "am": "ሉቃ 6፡38"
+      },
+      {
+        "en": "Leviticus 19:16",
+        "am": "ሌዋ 19፡16"
+      },
+      {
+        "en": "Ephesians 4:29",
+        "am": "ኤፌ 4፡29"
+      },
+      {
+        "en": "James 2:8",
+        "am": "ያዕ 2፡8"
+      },
+      {
+        "en": "James 4:11–12",
+        "am": "ያዕ 4፡11-12"
+      }
+    ]
+  },
+  {
+    "id": "neighbour-55",
+    "states": [
+      "single"
+    ],
+    "category": "neighbour",
+    "question": {
+      "am": "የሰውን ስም የሚያጠፋ ሐሰት ተናግሬለሁ። (የቤተ ክርስትያንም ወይም የድርጅቶችንም ስም ይመለከታል።)",
+      "en": "I have told lies that ruined someone's name. (This also applies to the name of the Church or of organizations.)"
+    },
+    "summary": {
+      "am": "የሰውን ስም የሚያጠፋ ሐሰት ተናግሬለሁ። (የቤተ ክርስትያንም ወይም የድርጅቶችንም ስም ይመለከታል።)",
+      "en": "I have told lies that ruined someone's name. (This also applies to the name of the Church or of organizations.)"
     },
     "refs": [
       {
@@ -2472,96 +2493,6 @@ export const QUESTIONS: ConfessionQuestion[] = [
   },
   {
     "id": "neighbour-56",
-    "states": [
-      "single"
-    ],
-    "category": "neighbour",
-    "question": {
-      "am": "የሰውን ስም የሚያጠፋ ሐሰት ተናግሬለሁ። (የቤተ ክርስትያንም ወይም የድርጅቶችንም ስም ይመለከታል።)",
-      "en": "I have told lies that ruined someone's name. (This also applies to the name of the Church or of organizations.)"
-    },
-    "summary": {
-      "am": "የሰውን ስም የሚያጠፋ ሐሰት ተናግሬለሁ። (የቤተ ክርስትያንም ወይም የድርጅቶችንም ስም ይመለከታል።)",
-      "en": "I have told lies that ruined someone's name. (This also applies to the name of the Church or of organizations.)"
-    },
-    "refs": [
-      {
-        "en": "Luke 6:38",
-        "am": "ሉቃ 6፡38"
-      },
-      {
-        "en": "Leviticus 19:16",
-        "am": "ሌዋ 19፡16"
-      },
-      {
-        "en": "Ephesians 4:29",
-        "am": "ኤፌ 4፡29"
-      },
-      {
-        "en": "James 2:8",
-        "am": "ያዕ 2፡8"
-      },
-      {
-        "en": "James 4:11–12",
-        "am": "ያዕ 4፡11-12"
-      }
-    ]
-  },
-  {
-    "id": "neighbour-57",
-    "states": [
-      "single"
-    ],
-    "category": "neighbour",
-    "question": {
-      "am": "የሐሰት ምስክርነት ሰጥቻለሁ",
-      "en": "I have given false testimony."
-    },
-    "summary": {
-      "am": "የሐሰት ምስክርነት ሰጥቻለሁ",
-      "en": "I have given false testimony."
-    },
-    "refs": []
-  },
-  {
-    "id": "neighbour-58",
-    "states": [
-      "single"
-    ],
-    "category": "neighbour",
-    "question": {
-      "am": "ፈርጃለሁ።",
-      "en": "I have judged."
-    },
-    "summary": {
-      "am": "ፈርጃለሁ።",
-      "en": "I have judged."
-    },
-    "refs": [
-      {
-        "en": "Matthew 7:1–5",
-        "am": "ማቴ 7፡1-5"
-      },
-      {
-        "en": "James 4:11–12",
-        "am": "ያዕ 4፡11-12"
-      },
-      {
-        "en": "James 1:19",
-        "am": "ያዕ 1 ፡19"
-      },
-      {
-        "en": "Romans 14:10",
-        "am": "ሮሜ 14፡10"
-      },
-      {
-        "en": "Luke 6:37",
-        "am": "ሉቃ 6፡37"
-      }
-    ]
-  },
-  {
-    "id": "neighbour-59",
     "states": [
       "single"
     ],
@@ -2594,7 +2525,7 @@ export const QUESTIONS: ConfessionQuestion[] = [
     ]
   },
   {
-    "id": "neighbour-60",
+    "id": "neighbour-57",
     "states": [
       "single"
     ],
@@ -2623,7 +2554,7 @@ export const QUESTIONS: ConfessionQuestion[] = [
     ]
   },
   {
-    "id": "neighbour-61",
+    "id": "neighbour-58",
     "states": [
       "single"
     ],
@@ -2660,17 +2591,17 @@ export const QUESTIONS: ConfessionQuestion[] = [
     ]
   },
   {
-    "id": "neighbour-62",
+    "id": "neighbour-59",
     "states": [
       "single"
     ],
     "category": "neighbour",
     "question": {
-      "am": "በቀጥታም ሆነ በተዘዋዋሪ ሰው ከሃይማኖት (ከኦርቶዶክስ ተዋህዶ ክርስቲያን) እንዲወጣ ምክን ያት ሆኛለሁ።",
+      "am": "በቀጥታም ሆነ በተዘዋዋሪ ሰው ከሃይማኖት (ከኦርቶዶክስ ተዋህዶ ክርስቲያን) እንዲወጣ ምክንያት ሆኛለሁ።",
       "en": "Directly or indirectly, I have caused someone to leave the faith (the Orthodox Tewahedo Christian faith)."
     },
     "summary": {
-      "am": "በቀጥታም ሆነ በተዘዋዋሪ ሰው ከሃይማኖት (ከኦርቶዶክስ ተዋህዶ ክርስቲያን) እንዲወጣ ምክን ያት ሆኛለሁ።",
+      "am": "በቀጥታም ሆነ በተዘዋዋሪ ሰው ከሃይማኖት (ከኦርቶዶክስ ተዋህዶ ክርስቲያን) እንዲወጣ ምክንያት ሆኛለሁ።",
       "en": "Directly or indirectly, I have caused someone to leave the faith (the Orthodox Tewahedo Christian faith)."
     },
     "refs": [
@@ -2693,17 +2624,17 @@ export const QUESTIONS: ConfessionQuestion[] = [
     ]
   },
   {
-    "id": "neighbour-63",
+    "id": "neighbour-60",
     "states": [
       "single"
     ],
     "category": "neighbour",
     "question": {
-      "am": "ለአለቆቼ፣ ለታላላቆቼና በእኔ ላይ ስልጣን ላላቸው ስዎች አልታዘዝኩም።",
+      "am": "ለአለቆቼ፣ ለታላላቆቼና በእኔ ላይ ስልጣን ላላቸው ሰዎች አልታዘዝኩም።",
       "en": "I have disobeyed my superiors, my elders and those in authority over me."
     },
     "summary": {
-      "am": "ለአለቆቼ፣ ለታላላቆቼና በእኔ ላይ ስልጣን ላላቸው ስዎች አልታዘዝኩም።",
+      "am": "ለአለቆቼ፣ ለታላላቆቼና በእኔ ላይ ስልጣን ላላቸው ሰዎች አልታዘዝኩም።",
       "en": "I have disobeyed my superiors, my elders and those in authority over me."
     },
     "refs": [
@@ -2730,7 +2661,7 @@ export const QUESTIONS: ConfessionQuestion[] = [
     ]
   },
   {
-    "id": "neighbour-64",
+    "id": "neighbour-61",
     "states": [
       "single"
     ],
@@ -2763,7 +2694,7 @@ export const QUESTIONS: ConfessionQuestion[] = [
     ]
   },
   {
-    "id": "neighbour-65",
+    "id": "neighbour-62",
     "states": [
       "single"
     ],
@@ -2800,7 +2731,7 @@ export const QUESTIONS: ConfessionQuestion[] = [
     ]
   },
   {
-    "id": "neighbour-66",
+    "id": "neighbour-63",
     "states": [
       "single"
     ],
@@ -2825,17 +2756,17 @@ export const QUESTIONS: ConfessionQuestion[] = [
     ]
   },
   {
-    "id": "neighbour-67",
+    "id": "neighbour-64",
     "states": [
       "single"
     ],
     "category": "neighbour",
     "question": {
-      "am": "የሰው (የመንግስት) ገንዘብና ንብረት ምዝበራ (እምንት ማጉደል) ፈጽሜለሁ።",
+      "am": "የሰው (የመንግስት) ገንዘብና ንብረት ምዝበራ (እምነት ማጉደል) ፈጽሜለሁ።",
       "en": "I have embezzled money or property belonging to others (or to the government), breaking the trust placed in me."
     },
     "summary": {
-      "am": "የሰው (የመንግስት) ገንዘብና ንብረት ምዝበራ (እምንት ማጉደል) ፈጽሜለሁ።",
+      "am": "የሰው (የመንግስት) ገንዘብና ንብረት ምዝበራ (እምነት ማጉደል) ፈጽሜለሁ።",
       "en": "I have embezzled money or property belonging to others (or to the government), breaking the trust placed in me."
     },
     "refs": [
@@ -2862,7 +2793,7 @@ export const QUESTIONS: ConfessionQuestion[] = [
     ]
   },
   {
-    "id": "neighbour-68",
+    "id": "neighbour-65",
     "states": [
       "single"
     ],
@@ -2895,7 +2826,7 @@ export const QUESTIONS: ConfessionQuestion[] = [
     ]
   },
   {
-    "id": "neighbour-69",
+    "id": "neighbour-66",
     "states": [
       "single"
     ],
@@ -2932,7 +2863,7 @@ export const QUESTIONS: ConfessionQuestion[] = [
     ]
   },
   {
-    "id": "neighbour-70",
+    "id": "neighbour-67",
     "states": [
       "single"
     ],
@@ -2957,7 +2888,7 @@ export const QUESTIONS: ConfessionQuestion[] = [
     ]
   },
   {
-    "id": "neighbour-71",
+    "id": "neighbour-68",
     "states": [
       "single"
     ],
@@ -3133,11 +3064,11 @@ export const QUESTIONS: ConfessionQuestion[] = [
     "category": "self",
     "question": {
       "am": "ትሑት አይደለሁም። (ትሕትናን ገንዘብ ማድረግ ትቻልሁ።",
-      "en": "I am not humble. (I have stopped making humility my treasure.)"
+      "en": "I am not humble. (I have given up making humility my own.)"
     },
     "summary": {
       "am": "ትሑት አይደለሁም። (ትሕትናን ገንዘብ ማድረግ ትቻልሁ።",
-      "en": "I am not humble. (I have stopped making humility my treasure.)"
+      "en": "I am not humble. (I have given up making humility my own.)"
     },
     "refs": [
       {
@@ -3331,11 +3262,11 @@ export const QUESTIONS: ConfessionQuestion[] = [
     "category": "self",
     "question": {
       "am": "ማናቸውንም አደንዛዥ ዕፆች/ መድኃኒቶች ወስጃለሁ።",
-      "en": "I have taken narcotic drugs or medicines of any kind (to get high)."
+      "en": "I have taken narcotic drugs of any kind."
     },
     "summary": {
       "am": "ማናቸውንም አደንዛዥ ዕፆች/ መድኃኒቶች ወስጃለሁ።",
-      "en": "I have taken narcotic drugs or medicines of any kind (to get high)."
+      "en": "I have taken narcotic drugs of any kind."
     },
     "refs": [
       {
@@ -3381,6 +3312,10 @@ export const QUESTIONS: ConfessionQuestion[] = [
     "question": {
       "am": "ራስን የማጥፋት ሃሳብ አድሮብኛል ወይም ሙከራ አድርጌለሁ።",
       "en": "I have had thoughts of taking my own life, or have attempted it."
+    },
+    "support": {
+      "am": "እነዚህ ሐሳቦች አሁን ካሉብዎ፣ ብቻዎን አይሸከሟቸው። ዛሬውኑ ከንስሐ አባትዎ፣ ከቤተሰብዎ ወይም ከሐኪም ጋር ይነጋገሩ።",
+      "en": "If these thoughts are with you now, please don't carry them alone. Talk today with your Father of repentance, your family or a doctor."
     },
     "summary": {
       "am": "ራስን የማጥፋት ሃሳብ አድሮብኛል ወይም ሙከራ አድርጌለሁ።",
@@ -3659,11 +3594,11 @@ export const QUESTIONS: ConfessionQuestion[] = [
     ],
     "category": "self",
     "question": {
-      "am": "ወደ ቤተክርስቲያን ስትሄድ (ስትሄጂ/ሲሄዱ) ወይም በዕለት ተዕለት ሕይወቴ ለኃጢአት የሚጋብዝ አልባሳትን ለብሻለሁ።",
+      "am": "ወደ ቤተክርስቲያን ስሄድ ወይም በዕለት ተዕለት ሕይወቴ ለኃጢአት የሚጋብዝ አልባሳትን ለብሻለሁ።",
       "en": "When going to church, or in my daily life, I have worn clothes that invite sin."
     },
     "summary": {
-      "am": "ወደ ቤተክርስቲያን ስትሄድ (ስትሄጂ/ሲሄዱ) ወይም በዕለት ተዕለት ሕይወቴ ለኃጢአት የሚጋብዝ አልባሳትን ለብሻለሁ።",
+      "am": "ወደ ቤተክርስቲያን ስሄድ ወይም በዕለት ተዕለት ሕይወቴ ለኃጢአት የሚጋብዝ አልባሳትን ለብሻለሁ።",
       "en": "When going to church, or in my daily life, I have worn clothes that invite sin."
     },
     "refs": [
@@ -3869,11 +3804,11 @@ export const QUESTIONS: ConfessionQuestion[] = [
     ],
     "category": "self",
     "question": {
-      "am": "በክርስቲያናዊ ምግባርና እሴቶች እንደምትኖር አስመስዬ፣ ነገር ግን ከሰዎች ጋር ለመስማማት ወይም \"የቡድኑ አባል\" ለመሆን ስትል ትቻቸዋልውሁ።",
+      "am": "በክርስቲያናዊ ምግባርና እሴቶች እንደምኖር አስመስዬ፣ ነገር ግን ከሰዎች ጋር ለመስማማት ወይም \"የቡድኑ አባል\" ለመሆን ስል ትቻቸዋለሁ።",
       "en": "I have pretended to live by Christian conduct and values, but abandoned them to fit in with people or to be \"part of the group\"."
     },
     "summary": {
-      "am": "በክርስቲያናዊ ምግባርና እሴቶች እንደምትኖር አስመስዬ፣ ነገር ግን ከሰዎች ጋር ለመስማማት ወይም \"የቡድኑ አባል\" ለመሆን ስትል ትቻቸዋልውሁ።",
+      "am": "በክርስቲያናዊ ምግባርና እሴቶች እንደምኖር አስመስዬ፣ ነገር ግን ከሰዎች ጋር ለመስማማት ወይም \"የቡድኑ አባል\" ለመሆን ስል ትቻቸዋለሁ።",
       "en": "I have pretended to live by Christian conduct and values, but abandoned them to fit in with people or to be \"part of the group\"."
     },
     "refs": [
@@ -3906,11 +3841,11 @@ export const QUESTIONS: ConfessionQuestion[] = [
     ],
     "category": "self",
     "question": {
-      "am": "በትዕቢት ተሞልቻለሁ በችሎታዬና በስኬትህ ተመክቻለሁ፤ የሰዎችን ሙገሳና ክብር ፈልገሃል ፈልጌለሁ፤ ከሌሎች የተሻልኩ እንደሆንኩ በማሰብ ስለራሴ ከፍተኛ ግምት ነበረኝ።",
+      "am": "በትዕቢት ተሞልቻለሁ በችሎታዬና በስኬቴ ተመክቻለሁ፤ የሰዎችን ሙገሳና ክብር ፈልጌለሁ፤ ከሌሎች የተሻልኩ እንደሆንኩ በማሰብ ስለራሴ ከፍተኛ ግምት ነበረኝ።",
       "en": "I have been full of pride: I have boasted of my abilities and achievements; I have sought people's praise and honour; I have thought highly of myself, believing I am better than others."
     },
     "summary": {
-      "am": "በትዕቢት ተሞልቻለሁ በችሎታዬና በስኬትህ ተመክቻለሁ፤ የሰዎችን ሙገሳና ክብር ፈልገሃል ፈልጌለሁ፤ ከሌሎች የተሻልኩ እንደሆንኩ በማሰብ ስለራሴ ከፍተኛ ግምት ነበረኝ።",
+      "am": "በትዕቢት ተሞልቻለሁ በችሎታዬና በስኬቴ ተመክቻለሁ፤ የሰዎችን ሙገሳና ክብር ፈልጌለሁ፤ ከሌሎች የተሻልኩ እንደሆንኩ በማሰብ ስለራሴ ከፍተኛ ግምት ነበረኝ።",
       "en": "I have been full of pride: I have boasted of my abilities and achievements; I have sought people's praise and honour; I have thought highly of myself, believing I am better than others."
     },
     "refs": [

@@ -24,7 +24,11 @@ Writes:
   src/data/confession/prose.am.json  the prose, by section (notice, steps, rules, prayers,
                                      Psalms); prose.en.json beside it is the hand-written
                                      English with the same shape
-  content/confession/refs-to-check.txt   references that can't be right (for the client)
+  content/confession/refs-to-check.txt   references that can't be right, with their item (for the client)
+
+Before writing, the changes the client approved on top of their document are
+applied from content/confession/corrections.json (typo fixes, removed repeats,
+a removed line, support lines). The document snapshot itself is never edited.
 Then run `npm run import:confession` to regenerate src/data/confession/questions.ts.
 
 Standard library only (a .docx is a zip of XML files).
@@ -43,6 +47,7 @@ SOURCE = ROOT / "content/confession/source/confession.docx"
 CSV_PATH = ROOT / "content/confession/questions.csv"
 PROSE_PATH = ROOT / "src/data/confession/prose.am.json"
 REFS_REPORT = ROOT / "content/confession/refs-to-check.txt"
+CORRECTIONS = ROOT / "content/confession/corrections.json"
 
 W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
 CATEGORIES = ["god", "neighbour", "self"]
@@ -221,7 +226,9 @@ def read(path):
         note = "\n".join(left[1:])
         if question.startswith("ሀ)"):  # an item in lettered parts: ሀ) … ለ) … stay together
             question, note = "\n".join([question, *left[1:]]), ""
-        items.append({"category": category, "question": question, "note": note, "refs": split_refs(right)})
+        position = sum(1 for i in items if i["category"] == category) + 1
+        items.append({"category": category, "position": position, "question": question, "note": note,
+                      "refs": split_refs(right), "refs_cell": " ".join(right.replace(REFS_HEADING, "").split())})
 
     counts = {c: sum(1 for i in items if i["category"] == c) for c in CATEGORIES}
     if counts != EXPECTED:
@@ -288,6 +295,59 @@ def load_english():
     return {r.get("question_am", ""): r for r in rows if r.get("question_am")}
 
 
+def apply_corrections(items, prose):
+    """The client's approved changes. Returns (items, prose, notices about corrections that no longer apply)."""
+    fixes = json.loads(CORRECTIONS.read_text(encoding="utf-8")) if CORRECTIONS.exists() else {}
+    notices = []
+
+    # Typo fixes, everywhere: items, notes and prose
+    for fix in fixes.get("replace", []):
+        found = 0
+        for item in items:
+            for key in ("question", "note"):
+                found += item[key].count(fix["find"])
+                item[key] = item[key].replace(fix["find"], fix["with"])
+
+        def walk(node):
+            nonlocal found
+            if isinstance(node, str):
+                found += node.count(fix["find"])
+                return node.replace(fix["find"], fix["with"])
+            if isinstance(node, list):
+                return [walk(x) for x in node]
+            if isinstance(node, dict):
+                return {k: walk(v) for k, v in node.items()}
+            return node
+
+        prose = walk(prose)
+        if not found:
+            notices.append(f'"{fix["find"]}" is no longer in the document: remove that correction')
+
+    # Repeated items, removed (matched by their exact text in the document)
+    for removal in fixes.get("remove_items", []):
+        before = len(items)
+        items = [i for i in items if i["original"] != removal["item"]]
+        if len(items) == before:
+            notices.append(f'item to remove not found: "{removal["item"][:50]}"')
+
+    # Paragraphs of the notice, removed
+    for removal in fixes.get("remove_paragraphs", []):
+        paragraphs = prose["notice"]["paragraphs"]
+        kept = [p for p in paragraphs if p != removal["paragraph"]]
+        if len(kept) == len(paragraphs):
+            notices.append(f'paragraph to remove not found: "{removal["paragraph"][:50]}"')
+        prose["notice"]["paragraphs"] = kept
+
+    # Support lines under an item
+    for support in fixes.get("support", []):
+        target = next((i for i in items if i["original"] == support["item"]), None)
+        if target is None:
+            notices.append(f'item for a support line not found: "{support["item"][:50]}"')
+        else:
+            target["support"] = {"am": support["am"], "en": support["en"]}
+    return items, prose, notices
+
+
 def main():
     items, before, after, errors = read(SOURCE)
     prose = structure_prose(before, after, errors)
@@ -302,23 +362,36 @@ def main():
     if "--dump" in sys.argv:
         return
 
+    for item in items:
+        item["original"] = item["question"]  # the document's own text, before corrections
+    items, prose, notices = apply_corrections(items, prose)
+
     english = load_english()
-    problems = []
+    report = []
     out = io.StringIO()
-    columns = ["states", "category", "question_am", "question_en", "note_am", "note_en", "refs_am", "refs_en"]
+    columns = ["states", "category", "question_am", "question_en", "note_am", "note_en",
+               "refs_am", "refs_en", "support_am", "support_en"]
     writer = csv.DictWriter(out, fieldnames=columns, lineterminator="\r\n")
     writer.writeheader()
-    for n, item in enumerate(items, 1):
-        refs_en = []
-        kept_refs = []
+    missing = 0
+    for item in items:
+        refs_en, kept_refs, wrong = [], [], []
         for ref in item["refs"]:
             en, why = english_ref(ref)
             if en:
                 refs_en.append(en)
                 kept_refs.append(ref)
             else:
-                problems.append(f'item {n} ({item["category"]}): "{ref}": {why}\n    {item["question"][:70]}')
-        old = english.get(item["question"], {})
+                wrong.append(f'      "{ref}": {why}')
+        if wrong:
+            part = CATEGORIES.index(item["category"]) + 1
+            report.append(f'Part {part}, item {item["position"]} of {EXPECTED[item["category"]]}\n'
+                          f'  {item["question"]}\n'
+                          f'  references: {item["refs_cell"]}\n' + "\n".join(wrong) + "\n")
+        # English already written: found by the corrected text, or by the document's own text
+        old = english.get(item["question"]) or english.get(item["original"]) or {}
+        missing += not old.get("question_en")
+        support = item.get("support", {})
         writer.writerow({
             "states": "single",
             "category": item["category"],
@@ -329,18 +402,25 @@ def main():
             # A reference that can't be read stays out of the app until the client corrects it
             "refs_am": "; ".join(kept_refs),
             "refs_en": "; ".join(refs_en),
+            "support_am": support.get("am", ""),
+            "support_en": support.get("en", ""),
         })
 
     CSV_PATH.write_text("﻿" + out.getvalue(), encoding="utf-8")  # BOM: Excel opens it as UTF-8
     PROSE_PATH.write_text(json.dumps(prose, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     REFS_REPORT.write_text(
         "Bible references in the confession document that can't be right.\n"
-        "They are left out of the app until corrected in the document.\n\n" + "\n".join(problems) + "\n",
+        "Each is shown with its item; the app leaves the reference out until the document is corrected.\n"
+        "Item numbers count the items in each part of the document.\n\n" + "\n".join(report),
         encoding="utf-8",
     )
-    missing = sum(1 for i in items if not english.get(i["question"], {}).get("question_en"))
-    print(f"Read {len(items)} items ({', '.join(f'{c} {n}' for c, n in EXPECTED.items())}), "
-          f"{len(problems)} reference(s) to check, {missing} item(s) still without English.")
+    counts = {c: sum(1 for i in items if i["category"] == c) for c in CATEGORIES}
+    print(f"Read {sum(EXPECTED.values())} items, {len(items)} after corrections "
+          f"({', '.join(f'{c} {n}' for c, n in counts.items())}); "
+          f"{sum(r.count(chr(10) + '      ') for r in report)} reference(s) to check in {len(report)} item(s); "
+          f"{missing} item(s) still without English.")
+    for notice in notices:
+        print("  note: " + notice)
 
 
 if __name__ == "__main__":

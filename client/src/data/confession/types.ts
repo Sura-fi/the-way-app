@@ -23,6 +23,8 @@ export interface ConfessionQuestion {
   question: Bilingual;
   /** The client's second line under an item: an explanation, shown smaller under the question. */
   note?: Bilingual;
+  /** A caring line for a hard item (e.g. thoughts of suicide): where to find help. Approved by the client. */
+  support?: Bilingual;
   /** How it reads in the person's list. The same as `question` unless the CSV gives one. */
   summary: Bilingual;
   /** Bible references, e.g. { en: "Galatians 5:20", am: "ገላ 5፡20" }. */

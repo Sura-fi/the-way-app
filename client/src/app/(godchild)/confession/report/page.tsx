@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
-import { Check, ChevronRight, Expand, Pencil, Save, Trash2 } from "lucide-react";
+import { Check, ChevronRight, Expand, HeartHandshake, Pencil, Save, Trash2 } from "lucide-react";
 import Link from "next/link";
 import { useLocale } from "@/components/providers/LocaleProvider";
 import { IconMedallion, PrayerIcon } from "@/components/app/confession/icons";
@@ -152,6 +152,12 @@ export default function ConfessionReportPage() {
                                       </span>
                                       <span className="whitespace-pre-line">{q.summary[lang]}</span>
                                     </p>
+                                    {q.support && (
+                                      <p className="ml-4 flex gap-2 rounded-lg bg-primary/10 p-2.5 text-xs leading-relaxed">
+                                        <HeartHandshake className="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary" aria-hidden />
+                                        <span>{q.support[lang]}</span>
+                                      </p>
+                                    )}
                                     <div className="pl-4">
                                       <ItemNote
                                         note={session.notes[q.id] ?? ""}

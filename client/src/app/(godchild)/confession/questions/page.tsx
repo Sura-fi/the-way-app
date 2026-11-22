@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
-import { ChevronLeft, ScrollText } from "lucide-react";
+import { ChevronLeft, HeartHandshake, ScrollText } from "lucide-react";
 import { useLocale } from "@/components/providers/LocaleProvider";
 import {
   AnswerButtons,
@@ -181,6 +181,12 @@ export default function ConfessionQuestionsPage() {
             {question.note && (
               <p className="whitespace-pre-line border-l-2 border-primary/40 pl-3 text-sm text-muted-foreground">
                 {question.note[lang]}
+              </p>
+            )}
+            {question.support && (
+              <p className="flex gap-2.5 rounded-lg bg-primary/10 p-3 text-sm leading-relaxed">
+                <HeartHandshake className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden />
+                <span>{question.support[lang]}</span>
               </p>
             )}
             {/* The client's items already read "I have…": only show the list wording when it differs */}

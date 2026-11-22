@@ -1,0 +1,42 @@
+{
+  "_about": [
+    "Changes the client approved (2026-11-22) on top of their confession document.",
+    "scripts/confession-from-docx.py applies them after reading source/confession.docx,",
+    "so the document snapshot stays exactly as the client wrote it.",
+    "If the client fixes something in their own Doc, the script says that correction",
+    "is no longer needed: then delete it here."
+  ],
+  "replace": [
+    { "find": "ኝኙነት", "with": "ግንኙነት", "why": "typo (items 2-5, 8, 10)" },
+    { "find": "ጽሎት", "with": "ጸሎት", "why": "typo (items 2, 3)" },
+    { "find": "ሰነፍ ማጭበርበር", "with": "ሰነድ ማጭበርበር", "why": "typo: document fraud" },
+    { "find": "በቀትታ ቀይም", "with": "በቀጥታ ወይም", "why": "typo" },
+    { "find": "ምክን ያት", "with": "ምክንያት", "why": "typo (items 69, 87)" },
+    { "find": "ዜኘት", "with": "ዜግነት", "why": "typo" },
+    { "find": "ለሬሴ", "with": "ለራሴ", "why": "typo" },
+    { "find": "ስዎች", "with": "ሰዎች", "why": "typo" },
+    { "find": "እምንት", "with": "እምነት", "why": "typo" },
+    { "find": "ፌትህን", "with": "ፊትህን", "why": "typo in the prayer before confession" },
+    { "find": "ስትሄድ (ስትሄጂ/ሲሄዱ)", "with": "ስሄድ", "why": "the list speaks as \"I\"" },
+    { "find": "እንደምትኖር አስመስዬ", "with": "እንደምኖር አስመስዬ", "why": "the list speaks as \"I\"" },
+    { "find": "ለመሆን ስትል ትቻቸዋልውሁ", "with": "ለመሆን ስል ትቻቸዋለሁ", "why": "the list speaks as \"I\"" },
+    { "find": "በስኬትህ", "with": "በስኬቴ", "why": "the list speaks as \"I\"" },
+    { "find": "ፈልገሃል ፈልጌለሁ", "with": "ፈልጌለሁ", "why": "the list speaks as \"I\"" }
+  ],
+  "remove_items": [
+    { "item": "ማንንም ሰው ጽንስ እንዲያስወርድ አበረታትቻለሁ።", "why": "repeats \"ሌላ ሰው ጽንስ እንዲያስወርድ አበረታትቻለሁ…\"" },
+    { "item": "የሐሰት ምስክርነት ሰጥቻለሁ", "why": "repeats \"…በሐሰት መስክሬለሁ…\" in the item on lying" },
+    { "item": "ፈርጃለሁ።", "why": "repeats \"በሌሎች ላይ ፈርጃለሁ።\"" }
+  ],
+  "remove_paragraphs": [
+    { "paragraph": "ይህ የንስሐ ማዘጋጃ (Confession Planner) ዕድሜያቸው ከ13 ዓመት በላይ ለሆኑ ሰዎች የተዘጋጀ ነው።", "why": "the planner is for 18 and over, as the heading says" }
+  ],
+  "support": [
+    {
+      "item": "ራስን የማጥፋት ሃሳብ አድሮብኛል ወይም ሙከራ አድርጌለሁ።",
+      "am": "እነዚህ ሐሳቦች አሁን ካሉብዎ፣ ብቻዎን አይሸከሟቸው። ዛሬውኑ ከንስሐ አባትዎ፣ ከቤተሰብዎ ወይም ከሐኪም ጋር ይነጋገሩ።",
+      "en": "If these thoughts are with you now, please don't carry them alone. Talk today with your Father of repentance, your family or a doctor.",
+      "why": "a support line the client approved"
+    }
+  ]
+}

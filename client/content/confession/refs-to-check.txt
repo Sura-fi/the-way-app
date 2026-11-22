@@ -1,27 +1,59 @@
 Bible references in the confession document that can't be right.
-They are left out of the app until corrected in the document.
+Each is shown with its item; the app leaves the reference out until the document is corrected.
+Item numbers count the items in each part of the document.
 
-item 8 (god): "ኤፌ 6፡26": Ephesians 6 has 24 verses
-    በእግዚአብሔር ላይ ባለ ጠንካራ እምነትና በቅዱሳን አማላጅነት ላይ የተመሰረተ ሕይወት የለኝም።
-item 11 (god): "ማቴ 8፡38": Matthew 8 has 34 verses
-    የእግዚአብሔርን መኖር ተጠራጥሬ ወይም ክጄ አውቃለው።
-item 36 (neighbour): "ማር 2፡42": Mark 2 has 28 verses
-    በቀጥታ ወይም በተዘዋዋሪ፤ አውቄም ወይም ሳላውቅ፤ በቃላቴ ወይም በልዩ ልዩ መንገድ አንድን ሰው ወደ ኃጢአት እ
-item 56 (neighbour): "ዘጸ 22፡ማቴ 14": not a reference I can read
-    የሌላን ሰው ንብረት ሆን ብዬ አጥፍቻለሁ (አበላሽቻለሁ)።
-item 56 (neighbour): "7፡12": not a reference I can read
-    የሌላን ሰው ንብረት ሆን ብዬ አጥፍቻለሁ (አበላሽቻለሁ)።
-item 63 (neighbour): "ያዕ 12፡20": James has 5 chapters
-    ሐሜት አምቻለሁ፤ ሌሎች ሰዎች አጠገቤ ሰዎችን እንዲያሙ ፈቅጃለሁ። (በሐሜቱ በቀጥታ ተሳታፊ ባልሆንም ለመስማት 
-item 68 (neighbour): "ገላ 2፡28": Galatians 2 has 21 verses
-    በዘር፣ በቆዳ ቀለም፣ በሃይማኖት፣ በዜኘት ወይም በጾታ ምክንያት አድሎ ፈጽሜለሁ።
-item 89 (neighbour): "ያዕ 11፡17": James has 5 chapters
-    በስሬ ለሚገኙ ሰራተኞች ኢ ፍትሃዊና ጨካኝ ነኝ።
-item 93 (neighbour): "ቆላ 3፡!3": not a reference I can read
-    በወላጆቼ፣ በትዳር አጋሬ ወይም በልጆቼ አፍሬለሁ።
-item 110 (self): "ገላ 5፡22-28": Galatians 5 has 26 verses
-    ራስን የመግዛት/የመቆጣጠር መንፈሳዊ ሥርዓትን ከመለማመድ ተግባር ተቆጥቤለሁ።
-item 120 (self): "1 ቆላ 3፡5": unknown book "1 ቆላ"
-    ተፈጥሯዊ ያልሆኑ ወሲባዊ ድርጊቶችን ፈጽሜለሁ፤ ለምሳሌ፡- ግብረ-ሰዶም (በአፍ ወይም በፊንጢጣ የሚደረግ ወሲባዊ
-item 121 (self): "ማቴ 3፡27-28": Matthew 3 has 17 verses
-    ያልተገቡና አስነዋሪ ንግግሮች ውስጥ ተሳትፌለሁ። (ዝሙትን (ኃጥያትን) መናገር ወይም ማዳመጥ) ይሄ በጫወታ ስም
+Part 1, item 8 of 25
+  በእግዚአብሔር ላይ ባለ ጠንካራ እምነትና በቅዱሳን አማላጅነት ላይ የተመሰረተ ሕይወት የለኝም።
+  references: ዕብ 11፡6፣ ምሳ 3፡5፣ ሉቃ 1፡37፣ ማቴ 17፡20፣ ኤፌ 6፤26
+      "ኤፌ 6፡26": Ephesians 6 has 24 verses
+
+Part 1, item 11 of 25
+  የእግዚአብሔርን መኖር ተጠራጥሬ ወይም ክጄ አውቃለው።
+  references: ያዕ 1፡6፣ ሉቃ 8፡25፣ ማር 11፡22፣ ማቴ 10፡33፣ ማቴ 8፡38
+      "ማቴ 8፡38": Matthew 8 has 34 verses
+
+Part 2, item 11 of 71
+  በቀጥታ ወይም በተዘዋዋሪ፤ አውቄም ወይም ሳላውቅ፤ በቃላቴ ወይም በልዩ ልዩ መንገድ አንድን ሰው ወደ ኃጢአት እንዲገባ (እንዲሠራ) አስተዋፆ አድርጌለሁ። ተስማምቻለሁ (ፈቅጃለሁ)። ደግፌለሁ።
+  references: ኤፌ 4፡25፣ 29 ማር 2፡42
+      "ማር 2፡42": Mark 2 has 28 verses
+
+Part 2, item 31 of 71
+  የሌላን ሰው ንብረት ሆን ብዬ አጥፍቻለሁ (አበላሽቻለሁ)።
+  references: ዘጸ 22፡ማቴ 14፣ 7፡12፣ ዘዳ 27፡17፣ ፊሊ 2፤3-4
+      "ዘጸ 22፡ማቴ 14": not a reference I can read
+      "7፡12": not a reference I can read
+
+Part 2, item 38 of 71
+  ሐሜት አምቻለሁ፤ ሌሎች ሰዎች አጠገቤ ሰዎችን እንዲያሙ ፈቅጃለሁ። (በሐሜቱ በቀጥታ ተሳታፊ ባልሆንም ለመስማት ፍላጎት አድሮብኛል።)
+  references: ኤፌ 4፡29፣ 1 ጢሞ 5፡13፣ ኢሳ 11፡3፣ ያዕ 12፡20
+      "ያዕ 12፡20": James has 5 chapters
+
+Part 2, item 43 of 71
+  በዘር፣ በቆዳ ቀለም፣ በሃይማኖት፣ በዜግነት ወይም በጾታ ምክንያት አድሎ ፈጽሜለሁ።
+  references: ገላ 2፡28፣ ዮሐ 7፡24፣ ሐዋ 17፡26፣ ሐዋ 10፡34-35፣ ዮሐ 13፡34
+      "ገላ 2፡28": Galatians 2 has 21 verses
+
+Part 2, item 64 of 71
+  በስሬ ለሚገኙ ሰራተኞች ኢ ፍትሃዊና ጨካኝ ነኝ።
+  references: ኤፌ 4፡32፣ ያዕ 4፡17፣ ራእ 21፡8፣ ኤፌ 4፡32፣ ያዕ 11፡17
+      "ያዕ 11፡17": James has 5 chapters
+
+Part 2, item 68 of 71
+  በወላጆቼ፣ በትዳር አጋሬ ወይም በልጆቼ አፍሬለሁ።
+  references: ኤፌ 4፡31፣ ቆላ 3፡!3፣ 1 ጢሞ 5፡8፣ ኢሳ 61፡7፣ ምሳ 15፡20
+      "ቆላ 3፡!3": not a reference I can read
+
+Part 3, item 14 of 29
+  ራስን የመግዛት/የመቆጣጠር መንፈሳዊ ሥርዓትን ከመለማመድ ተግባር ተቆጥቤለሁ።
+  references: 2 ጴጥ 1፡5-7፣ 1 ጢሞ 2፡15፣ ምሳ 25፡28፣ ገላ 5፡22-28
+      "ገላ 5፡22-28": Galatians 5 has 26 verses
+
+Part 3, item 24 of 29
+  ተፈጥሯዊ ያልሆኑ ወሲባዊ ድርጊቶችን ፈጽሜለሁ፤ ለምሳሌ፡- ግብረ-ሰዶም (በአፍ ወይም በፊንጢጣ የሚደረግ ወሲባዊ ግንኙነት፣ ከተመሳሳይ ጾታ ጋር የሚደረግ ግንኙነት)
+  references: 1 ቆላ 3፡5፤ ዘሌ 20፡13፤ ዘሌ 18፡23
+      "1 ቆላ 3፡5": unknown book "1 ቆላ"
+
+Part 3, item 25 of 29
+  ያልተገቡና አስነዋሪ ንግግሮች ውስጥ ተሳትፌለሁ። (ዝሙትን (ኃጥያትን) መናገር ወይም ማዳመጥ) ይሄ በጫወታ ስም ከወዳጆቻችን ጋር የሚደረጉ ኃጥያታዊ ቀልዶችንም ያጠቃልላል)።
+  references: 1 ቆሮ 3፡17፤ ማቴ 5፡27-30፤ ማር 7፡20-23፤ 1 ቆሮ 6፡18-20፤ ማቴ 3፡27-28
+      "ማቴ 3፡27-28": Matthew 3 has 17 verses

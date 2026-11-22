@@ -16,6 +16,7 @@
 //   refs_am/_en     Bible references separated by ";", the same number in both languages
 // Optional columns (fill both languages or neither):
 //   note_am/_en     a second line shown smaller under the question
+//   support_am/_en  a caring line for a hard item, shown in a callout (where to find help)
 //   summary_am/_en  how it reads in the person's list (default: the question itself)
 //   topic_am/_en    a heading the list groups by
 //   commandment_am/_en   the commandment it relates to
@@ -101,6 +102,7 @@ rows.forEach((cells, i) => {
   };
   const question = pair("question");
   const note = pair("note", false);
+  const support = pair("support", false);
   const summary = pair("summary", false);
   const topic = pair("topic", false);
   const commandment = pair("commandment", false);
@@ -122,6 +124,7 @@ rows.forEach((cells, i) => {
     ...(commandment.en ? { commandment } : {}),
     question,
     ...(note.en ? { note } : {}),
+    ...(support.en ? { support } : {}),
     summary: summary.en ? summary : question,
     refs: refsEn.map((en, k) => ({ en, am: refsAm[k] ?? "" })),
   });
