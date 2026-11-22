@@ -3,7 +3,7 @@
 import type { ConfessionQuestion } from "./types";
 
 /** Changes whenever the questions change; older sessions on phones are then discarded. */
-export const CONTENT_VERSION = "a84380ea2809";
+export const CONTENT_VERSION = "1518991d27af";
 
 export const QUESTIONS: ConfessionQuestion[] = [
   {
@@ -236,8 +236,8 @@ export const QUESTIONS: ConfessionQuestion[] = [
     },
     "refs": [
       {
-        "en": "Ephesians 5:21",
-        "am": "ኤፌ 5፡21"
+        "en": "Ephesians 5:20",
+        "am": "ኤፌ 5፡20"
       },
       {
         "en": "1 Chronicles 23:30",
@@ -287,6 +287,10 @@ export const QUESTIONS: ConfessionQuestion[] = [
       {
         "en": "Matthew 17:20",
         "am": "ማቴ 17፡20"
+      },
+      {
+        "en": "Ephesians 6:16",
+        "am": "ኤፌ 6፡16"
       }
     ]
   },
@@ -398,6 +402,10 @@ export const QUESTIONS: ConfessionQuestion[] = [
       {
         "en": "Matthew 10:33",
         "am": "ማቴ 10፡33"
+      },
+      {
+        "en": "Mark 8:38",
+        "am": "ማር 8፡38"
       }
     ]
   },
@@ -462,8 +470,8 @@ export const QUESTIONS: ConfessionQuestion[] = [
         "am": "ማቴ 23፡23"
       },
       {
-        "en": "Leviticus 27:27",
-        "am": "ዘሌ 27፡27"
+        "en": "Leviticus 27:30",
+        "am": "ዘሌ 27፡30"
       }
     ]
   },
@@ -545,8 +553,8 @@ export const QUESTIONS: ConfessionQuestion[] = [
     },
     "refs": [
       {
-        "en": "James 5:2",
-        "am": "ያዕ 5፡2"
+        "en": "James 5:12",
+        "am": "ያዕ 5፡12"
       },
       {
         "en": "Mark 3:29",
@@ -1145,6 +1153,10 @@ export const QUESTIONS: ConfessionQuestion[] = [
       {
         "en": "Ephesians 4:25, 29",
         "am": "ኤፌ 4፡25፣ 29"
+      },
+      {
+        "en": "Mark 9:42",
+        "am": "ማር 9፡42"
       }
     ]
   },
@@ -1660,6 +1672,14 @@ export const QUESTIONS: ConfessionQuestion[] = [
     },
     "refs": [
       {
+        "en": "Exodus 22:14",
+        "am": "ዘጸ 22፡14"
+      },
+      {
+        "en": "Matthew 7:12",
+        "am": "ማቴ 7፡12"
+      },
+      {
         "en": "Deuteronomy 27:17",
         "am": "ዘዳ 27፡17"
       },
@@ -1900,6 +1920,10 @@ export const QUESTIONS: ConfessionQuestion[] = [
       {
         "en": "Isaiah 11:3",
         "am": "ኢሳ 11፡3"
+      },
+      {
+        "en": "James 4:11",
+        "am": "ያዕ 4፡11"
       }
     ]
   },
@@ -2070,6 +2094,10 @@ export const QUESTIONS: ConfessionQuestion[] = [
       "en": "I have discriminated against people because of their race, skin colour, religion, nationality or sex."
     },
     "refs": [
+      {
+        "en": "Galatians 3:28",
+        "am": "ገላ 3፡28"
+      },
       {
         "en": "John 7:24",
         "am": "ዮሐ 7፡24"
@@ -2686,10 +2714,6 @@ export const QUESTIONS: ConfessionQuestion[] = [
       {
         "en": "Revelation 21:8",
         "am": "ራእ 21፡8"
-      },
-      {
-        "en": "Ephesians 4:32",
-        "am": "ኤፌ 4፡32"
       }
     ]
   },
@@ -2810,6 +2834,10 @@ export const QUESTIONS: ConfessionQuestion[] = [
       {
         "en": "Ephesians 4:31",
         "am": "ኤፌ 4፡31"
+      },
+      {
+        "en": "Colossians 3:13",
+        "am": "ቆላ 3፡13"
       },
       {
         "en": "1 Timothy 5:8",
@@ -3016,10 +3044,6 @@ export const QUESTIONS: ConfessionQuestion[] = [
       {
         "en": "Hebrews 13:5",
         "am": "ዕብ 13፡5"
-      },
-      {
-        "en": "Ecclesiastes 5:10",
-        "am": "መክ 5፡10"
       }
     ]
   },
@@ -3233,8 +3257,8 @@ export const QUESTIONS: ConfessionQuestion[] = [
     },
     "refs": [
       {
-        "en": "Ephesians 5:8",
-        "am": "ኤፌ 5፡8"
+        "en": "Ephesians 5:18",
+        "am": "ኤፌ 5፡18"
       },
       {
         "en": "Isaiah 24:9",
@@ -3370,6 +3394,10 @@ export const QUESTIONS: ConfessionQuestion[] = [
       {
         "en": "Proverbs 25:28",
         "am": "ምሳ 25፡28"
+      },
+      {
+        "en": "Galatians 5:22–26",
+        "am": "ገላ 5፡22-26"
       }
     ]
   },
@@ -3648,8 +3676,8 @@ export const QUESTIONS: ConfessionQuestion[] = [
         "am": "1 ቆሮ 6፡18-20"
       },
       {
-        "en": "Matthew 27:28",
-        "am": "ማቴ 27፡28"
+        "en": "Matthew 5:28",
+        "am": "ማቴ 5፡28"
       }
     ]
   },
@@ -3718,6 +3746,10 @@ export const QUESTIONS: ConfessionQuestion[] = [
     },
     "refs": [
       {
+        "en": "Colossians 3:5",
+        "am": "ቆላ 3፡5"
+      },
+      {
         "en": "Leviticus 20:13",
         "am": "ዘሌ 20፡13"
       },
@@ -3757,6 +3789,10 @@ export const QUESTIONS: ConfessionQuestion[] = [
       {
         "en": "1 Corinthians 6:18–20",
         "am": "1 ቆሮ 6፡18-20"
+      },
+      {
+        "en": "Matthew 5:27–28",
+        "am": "ማቴ 5፡27-28"
       }
     ]
   },

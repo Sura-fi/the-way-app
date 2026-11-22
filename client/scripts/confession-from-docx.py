@@ -345,6 +345,25 @@ def apply_corrections(items, prose):
             notices.append(f'item for a support line not found: "{support["item"][:50]}"')
         else:
             target["support"] = {"am": support["am"], "en": support["en"]}
+
+    # Bible references corrected (or left out, "with": ""), per item
+    for fix in fixes.get("refs", []):
+        targets = [i for i in items if fix["item"] in i["original"] or fix["item"] in i["question"]]
+        if len(targets) != 1:
+            notices.append(f'reference fix: {len(targets)} items match "{fix["item"]}"')
+            continue
+        refs = targets[0]["refs"]
+        if fix["find"] not in refs:
+            notices.append(f'"{fix["find"]}" is no longer in "{fix["item"]}": remove that correction')
+            continue
+        if fix["with"]:
+            refs[refs.index(fix["find"])] = fix["with"]
+        else:
+            refs.remove(fix["find"])
+
+    # The same reference twice in one item: keep it once
+    for item in items:
+        item["refs"] = list(dict.fromkeys(item["refs"]))
     return items, prose, notices
 
 
@@ -411,7 +430,8 @@ def main():
     REFS_REPORT.write_text(
         "Bible references in the confession document that can't be right.\n"
         "Each is shown with its item; the app leaves the reference out until the document is corrected.\n"
-        "Item numbers count the items in each part of the document.\n\n" + "\n".join(report),
+        "Item numbers count the items in each part of the document.\n\n"
+        + ("\n".join(report) if report else "None: every reference can be read.\n"),
         encoding="utf-8",
     )
     counts = {c: sum(1 for i in items if i["category"] == c) for c in CATEGORIES}
