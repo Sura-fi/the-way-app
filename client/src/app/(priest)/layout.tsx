@@ -21,12 +21,14 @@ import { useOnline } from "@/components/providers/OnlineStatusProvider";
 import { useLocale } from "@/components/providers/LocaleProvider";
 import { useHubEvent } from "@/components/providers/QuoteProvider";
 import { NotificationListener } from "@/components/app/NotificationListener";
+import { UrgentAlert } from "@/components/app/urgent/UrgentAlert";
 import ProtectedRoute from "@/components/providers/ProtectedRoute";
 import { Logo } from "@/components/app/Logo";
 import { LogoutConfirmDialog, useLogoutConfirm } from "@/components/app/LogoutConfirm";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetDescription, SheetTitle } from "@/components/ui/sheet";
 import type { ReviewReplied } from "@/lib/reviews";
+import { useUrgentUnread } from "@/lib/urgent";
 import { cn } from "@/lib/utils";
 
 // ── The five priest sections ────────────────────
@@ -60,6 +62,7 @@ export default function PriestLayout({ children }: { children: ReactNode }) {
   const router = useRouter();
   const [menuOpen, setMenuOpen] = useState(false);
   const { confirmDiscard, dialogProps } = useLogoutConfirm();
+  const urgentUnread = useUrgentUnread();
 
   // A god child replied to a comment. On that child's page the reply appears
   // in place (ReviewSection listens too), so only toast everywhere else.
@@ -108,6 +111,14 @@ export default function PriestLayout({ children }: { children: ReactNode }) {
           >
             <Icon className="h-4 w-4" />
             <span>{t(labelKey)}</span>
+            {href === "/urgent" && urgentUnread > 0 && (
+              <span
+                className="ml-auto rounded-full bg-destructive px-2 py-0.5 text-xs font-bold text-destructive-foreground"
+                aria-label={t("urgent.unread_count").replace("{count}", String(urgentUnread))}
+              >
+                {urgentUnread}
+              </span>
+            )}
           </Link>
         );
       })}
@@ -155,6 +166,7 @@ export default function PriestLayout({ children }: { children: ReactNode }) {
   return (
     <ProtectedRoute allowedRoles={["Priest"]}>
       <NotificationListener />
+      <UrgentAlert />
       <div className="flex min-h-screen bg-background">
         {/* ── Desktop sidebar ─────────────────────── */}
         <aside className="hidden w-64 flex-col bg-sidebar text-sidebar-foreground md:flex">
@@ -174,9 +186,12 @@ export default function PriestLayout({ children }: { children: ReactNode }) {
             size="icon"
             onClick={() => setMenuOpen(true)}
             aria-label={t("nav.menu")}
-            className="text-muted-foreground"
+            className="relative text-muted-foreground"
           >
             <Menu className="h-5 w-5" />
+            {urgentUnread > 0 && (
+              <span className="absolute right-1.5 top-1.5 h-2.5 w-2.5 rounded-full bg-destructive" aria-hidden />
+            )}
           </Button>
         </header>
 

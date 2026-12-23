@@ -3,13 +3,14 @@
 import { Suspense, useCallback, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { toast } from "sonner";
-import { CalendarClock, CheckCircle2, Clock, Cross, MessageSquare, Phone, Reply, Siren } from "lucide-react";
+import { CalendarClock, CheckCircle2, Clock, Cross, MessageSquare, Phone, Reply } from "lucide-react";
 import { useLocale } from "@/components/providers/LocaleProvider";
 import { useHubEvent } from "@/components/providers/QuoteProvider";
 import { Avatar } from "@/components/app/Avatar";
 import { ComingSoon } from "@/components/app/ComingSoon";
 import { PresenceIndicator, type PresenceChange } from "@/components/app/PresenceIndicator";
 import { ReplyBubble, ReplyForm } from "@/components/app/ReviewReply";
+import { UrgentSection } from "@/components/app/urgent/UrgentSection";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -47,7 +48,10 @@ function FatherSkeleton() {
 function FatherContent() {
   const { t } = useLocale();
   // ?review=<id> comes from the "new comment" pop-up (and old /history links)
-  const focusReviewId = useSearchParams().get("review");
+  const searchParams = useSearchParams();
+  const focusReviewId = searchParams.get("review");
+  // ?urgent=<id> comes from an urgent message's notification
+  const focusUrgentId = searchParams.get("urgent");
 
   const [priest, setPriest] = useState<PriestInfo | null>(null);
   const [reviews, setReviews] = useState<ReviewResponse[]>([]);
@@ -198,13 +202,15 @@ function FatherContent() {
         )}
       </section>
 
-      {/* ── Coming in later phases ────────────── */}
+      {/* ── Urgent messages ───────────────────── */}
+      <UrgentSection highlightId={focusUrgentId} />
+
+      {/* ── Coming in Phase 8 ─────────────────── */}
       <ComingSoon
         icon={CalendarClock}
         title={t("father.appointments_title")}
         description={t("father.appointments_soon")}
       />
-      <ComingSoon icon={Siren} title={t("father.urgent_title")} description={t("father.urgent_soon")} />
     </div>
   );
 }

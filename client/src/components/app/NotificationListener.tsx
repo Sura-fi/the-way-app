@@ -24,6 +24,7 @@ export function NotificationListener() {
   const router = useRouter();
 
   useHubEvent<InAppNotification>("Notification", (n) => {
+    if (n.kind === "urgent") return; // UrgentAlert shows these full screen
     const lang = locale === "am" ? "am" : "en";
     const show = n.urgent ? toast.error : toast;
     show(n.title[lang], {

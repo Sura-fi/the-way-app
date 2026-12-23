@@ -13,6 +13,8 @@ import { Avatar } from "@/components/app/Avatar";
 import { Logo } from "@/components/app/Logo";
 import CommentNotifier from "@/components/app/CommentNotifier";
 import { NotificationListener } from "@/components/app/NotificationListener";
+import { UrgentAlert } from "@/components/app/urgent/UrgentAlert";
+import { useUrgentUnread } from "@/lib/urgent";
 import { LogoutConfirmDialog, useLogoutConfirm } from "@/components/app/LogoutConfirm";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
@@ -48,6 +50,7 @@ export default function GodChildLayout({ children }: { children: ReactNode }) {
   const { t, locale, switchLocale } = useLocale();
   const [accountOpen, setAccountOpen] = useState(false);
   const { confirmDiscard, dialogProps } = useLogoutConfirm();
+  const urgentUnread = useUrgentUnread();
 
   const handleSignOut = () => {
     setAccountOpen(false); // close the sheet so the confirm dialog isn't stacked on it
@@ -172,6 +175,7 @@ export default function GodChildLayout({ children }: { children: ReactNode }) {
         {/* "You received a comment from …" pop-up */}
         <CommentNotifier />
         <NotificationListener />
+        <UrgentAlert />
 
         {/* ── Page content ────────────────────────── */}
         <motion.main
@@ -199,7 +203,17 @@ export default function GodChildLayout({ children }: { children: ReactNode }) {
                     active ? "text-success" : "text-muted-foreground hover:text-foreground"
                   )}
                 >
-                  <Icon className="h-6 w-6" strokeWidth={active ? 2.25 : 2} />
+                  <span className="relative">
+                    <Icon className="h-6 w-6" strokeWidth={active ? 2.25 : 2} />
+                    {href === "/father" && urgentUnread > 0 && (
+                      <span
+                        className="absolute -right-1.5 -top-1 min-w-[16px] rounded-full bg-destructive px-1 text-center text-[10px] font-bold leading-4 text-destructive-foreground"
+                        aria-label={t("urgent.unread_count").replace("{count}", String(urgentUnread))}
+                      >
+                        {urgentUnread}
+                      </span>
+                    )}
+                  </span>
                   <span
                     className={cn(
                       "max-w-full truncate px-0.5 text-[10px] font-bold leading-none",
