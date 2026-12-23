@@ -1,3 +1,5 @@
+using TheWay.Api.Services.Appointments;
+
 namespace TheWay.Api.Services.Reminders;
 
 /// <summary>
@@ -46,7 +48,8 @@ public sealed class ReminderSchedulerService : BackgroundService
             {
                 await RunAsync<DailyReminders>(
                     "daily reminders", (job, ct) => job.RunAsync(DateTime.UtcNow, ct), stoppingToken);
-                // Phase 8 adds appointment reminders here, as one more line.
+                await RunAsync<AppointmentReminders>(
+                    "appointment reminders", (job, ct) => job.RunAsync(DateTime.UtcNow, ct), stoppingToken);
             }
         }
         catch (OperationCanceledException) when (stoppingToken.IsCancellationRequested)

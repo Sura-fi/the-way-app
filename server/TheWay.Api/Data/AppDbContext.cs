@@ -20,6 +20,8 @@ public class AppDbContext : DbContext
     public DbSet<NotificationSettings> NotificationSettings => Set<NotificationSettings>();
     public DbSet<NotificationLog> NotificationLogs => Set<NotificationLog>();
     public DbSet<UrgentMessage> UrgentMessages => Set<UrgentMessage>();
+    public DbSet<AvailabilitySlot> AvailabilitySlots => Set<AvailabilitySlot>();
+    public DbSet<Appointment> Appointments => Set<Appointment>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -226,6 +228,38 @@ public class AppDbContext : DbContext
             // Deleting either person deletes their urgent messages
             entity.HasOne(m => m.Sender).WithMany().HasForeignKey(m => m.SenderId).OnDelete(DeleteBehavior.Cascade);
             entity.HasOne(m => m.Recipient).WithMany().HasForeignKey(m => m.RecipientId).OnDelete(DeleteBehavior.Cascade);
+        });
+
+        // ─────────────────────────────────────
+        // APPOINTMENTS (Phase 8)
+        // ─────────────────────────────────────
+        modelBuilder.Entity<AvailabilitySlot>(entity =>
+        {
+            entity.HasKey(s => s.Id);
+            entity.Property(s => s.Mode).HasConversion<string>().HasMaxLength(20);
+            entity.Property(s => s.Location).HasMaxLength(AvailabilitySlot.LocationMaxLength);
+            entity.HasIndex(s => new { s.PriestId, s.StartUtc });
+            entity.HasOne(s => s.Priest).WithMany().HasForeignKey(s => s.PriestId).OnDelete(DeleteBehavior.Cascade);
+        });
+
+        modelBuilder.Entity<Appointment>(entity =>
+        {
+            entity.HasKey(a => a.Id);
+            entity.Property(a => a.Mode).HasConversion<string>().HasMaxLength(20);
+            entity.Property(a => a.Purpose).HasConversion<string>().HasMaxLength(20);
+            entity.Property(a => a.Status).HasConversion<string>().HasMaxLength(20);
+            entity.Property(a => a.Location).HasMaxLength(AvailabilitySlot.LocationMaxLength);
+            entity.Property(a => a.Note).HasMaxLength(Appointment.NoteMaxLength);
+            entity.Property(a => a.CancelReason).HasMaxLength(Appointment.NoteMaxLength);
+            entity.HasIndex(a => new { a.GodChildId, a.StartUtc });
+            entity.HasIndex(a => new { a.PriestId, a.StartUtc });
+            // One booking per slot, enforced by the database (cancelled ones don't count)
+            entity.HasIndex(a => a.SlotId)
+                  .IsUnique()
+                  .HasFilter("\"Status\" = 'Booked'");
+            entity.HasOne(a => a.Slot).WithMany().HasForeignKey(a => a.SlotId).OnDelete(DeleteBehavior.SetNull);
+            entity.HasOne(a => a.Priest).WithMany().HasForeignKey(a => a.PriestId).OnDelete(DeleteBehavior.Cascade);
+            entity.HasOne(a => a.GodChild).WithMany().HasForeignKey(a => a.GodChildId).OnDelete(DeleteBehavior.Cascade);
         });
     }
 }

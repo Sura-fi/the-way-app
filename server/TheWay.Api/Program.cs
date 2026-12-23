@@ -10,6 +10,7 @@ using TheWay.Api.Services.Notifications;
 using TheWay.Api.Services.Telegram;
 using TheWay.Api.Services.Reminders;
 using TheWay.Api.Services.Urgent;
+using TheWay.Api.Services.Appointments;
 using TheWay.Api.Models.Domain;
 
 
@@ -181,6 +182,8 @@ builder.Services.AddScoped<DailyReminders>();
 builder.Services.AddScoped<NudgeService>();
 builder.Services.Configure<UrgentSettings>(builder.Configuration.GetSection(UrgentSettings.SectionName));
 builder.Services.AddScoped<UrgentService>();
+builder.Services.AddScoped<AppointmentService>();
+builder.Services.AddScoped<AppointmentReminders>();
 builder.Services.AddHostedService<ReminderSchedulerService>(); // once a minute; Reminders:Enabled=false turns it off
 
 // ── Telegram ──
