@@ -8,6 +8,7 @@ using TheWay.Api.Data;
 using TheWay.Api.Services;
 using TheWay.Api.Services.Notifications;
 using TheWay.Api.Services.Telegram;
+using TheWay.Api.Services.Reminders;
 using TheWay.Api.Models.Domain;
 
 
@@ -175,6 +176,9 @@ builder.Services.AddHttpClient("webpush", client => client.Timeout = TimeSpan.Fr
 builder.Services.AddScoped<INotificationChannel, InAppChannel>();
 builder.Services.AddScoped<INotificationChannel, WebPushChannel>();
 builder.Services.AddScoped<NotificationService>();
+builder.Services.AddScoped<DailyReminders>();
+builder.Services.AddScoped<NudgeService>();
+builder.Services.AddHostedService<ReminderSchedulerService>(); // once a minute; Reminders:Enabled=false turns it off
 
 // ── Telegram ──
 builder.Services.Configure<TelegramSettings>(builder.Configuration.GetSection(TelegramSettings.SectionName));

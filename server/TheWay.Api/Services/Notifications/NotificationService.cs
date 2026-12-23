@@ -71,6 +71,25 @@ public class NotificationService
         return result;
     }
 
+    /// <summary>
+    /// Claims a once-only notification (e.g. "evening:2026-12-24" for this person):
+    /// true the first time, false ever after. The unique (UserId, Key) index makes
+    /// the database the referee, so two scheduler ticks, a restart, or two servers
+    /// can't both win. Claim first, then send: at most once (a send that fails after
+    /// the claim is not retried), never twice.
+    /// </summary>
+    public async Task<bool> TryClaimAsync(Guid userId, string key, CancellationToken cancellationToken = default)
+    {
+        var rows = await _db.Database.ExecuteSqlInterpolatedAsync(
+            $"""
+             INSERT INTO "NotificationLogs" ("Id", "UserId", "Key", "SentAt")
+             VALUES ({Guid.NewGuid()}, {userId}, {key}, {DateTime.UtcNow})
+             ON CONFLICT ("UserId", "Key") DO NOTHING
+             """,
+            cancellationToken);
+        return rows == 1;
+    }
+
     // ── Phone subscriptions ────────────────────────────
 
     /// <summary>

@@ -39,9 +39,29 @@ public class NotificationSettingsResponse
     public bool TelegramAvailable { get; set; }
     /// <summary>The bot's username (no @), so people can check messages come from the real bot.</summary>
     public string? TelegramBot { get; set; }
+
+    // Daily reminders (god children), in the person's own local time, "HH:mm".
+    public bool MorningEnabled { get; set; }
+    public string MorningTime { get; set; } = "07:00";
+    public bool EveningEnabled { get; set; }
+    public string EveningTime { get; set; } = "20:00";
 }
 
+/// <summary>Only the fields that are sent change.</summary>
 public class UpdateNotificationSettingsRequest
 {
+    public const string TimePattern = @"^([01]\d|2[0-3]):[0-5]\d$";
+
     public bool? PushEnabled { get; set; }
+    public bool? MorningEnabled { get; set; }
+
+    /// <summary>"HH:mm", before 12:00.</summary>
+    [RegularExpression(TimePattern, ErrorMessage = "Use HH:mm, e.g. 07:00.")]
+    public string? MorningTime { get; set; }
+
+    public bool? EveningEnabled { get; set; }
+
+    /// <summary>"HH:mm", from 12:00.</summary>
+    [RegularExpression(TimePattern, ErrorMessage = "Use HH:mm, e.g. 20:00.")]
+    public string? EveningTime { get; set; }
 }

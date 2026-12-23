@@ -21,4 +21,8 @@ public class UserSummaryResponse
     // ── Presence ────────────────────────────────
     public bool IsOnline { get; set; }            // has the app open right now
     public DateTime? LastSeenAt { get; set; }
+
+    // ── Today, in the child's own time zone ─────
+    public int TodayToggles { get; set; }         // 0–5 activities ticked
+    public bool NudgedToday { get; set; }         // Father already sent a reminder today
 }

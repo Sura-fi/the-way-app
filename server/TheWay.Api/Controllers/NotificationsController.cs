@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Security.Claims;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -96,12 +97,39 @@ public class NotificationsController : ControllerBase
     [HttpPut("settings")]
     public async Task<IActionResult> UpdateSettings([FromBody] UpdateNotificationSettingsRequest request)
     {
+        // The morning window is 3 hours and the evening one runs to midnight, so
+        // morning stays before noon and evening after it: no window crosses midnight.
+        TimeOnly? morning = null, evening = null;
+        if (request.MorningTime != null)
+        {
+            morning = ParseTime(request.MorningTime);
+            if (morning >= Noon) return BadRequest(new { message = "The morning reminder must be before 12:00." });
+        }
+        if (request.EveningTime != null)
+        {
+            evening = ParseTime(request.EveningTime);
+            if (evening < Noon) return BadRequest(new { message = "The evening reminder must be at 12:00 or later." });
+        }
+
         await _notifications.UpdateSettingsAsync(UserId, s =>
         {
             if (request.PushEnabled.HasValue) s.PushEnabled = request.PushEnabled.Value;
+            if (request.MorningEnabled.HasValue) s.MorningEnabled = request.MorningEnabled.Value;
+            if (morning.HasValue) s.MorningTime = morning.Value;
+            if (request.EveningEnabled.HasValue) s.EveningEnabled = request.EveningEnabled.Value;
+            if (evening.HasValue) s.EveningTime = evening.Value;
         });
         return Ok(await BuildSettingsAsync());
     }
+
+    private static readonly TimeOnly Noon = new(12, 0);
+
+    // [RegularExpression] on the request already guarantees "HH:mm".
+    private static TimeOnly ParseTime(string hhmm) =>
+        TimeOnly.ParseExact(hhmm, "HH:mm", CultureInfo.InvariantCulture);
+
+    private static string FormatTime(TimeOnly time) =>
+        time.ToString("HH:mm", CultureInfo.InvariantCulture);
 
     // POST /api/notifications/test
     // Sends a test to every channel this person turned on, even while the app is open.
@@ -129,6 +157,10 @@ public class NotificationsController : ControllerBase
             TelegramLinked = settings.TelegramChatId != null,
             TelegramAvailable = _telegramSettings.IsConfigured,
             TelegramBot = _telegramSettings.IsConfigured ? _telegramSettings.BotUsername : null,
+            MorningEnabled = settings.MorningEnabled,
+            MorningTime = FormatTime(settings.MorningTime),
+            EveningEnabled = settings.EveningEnabled,
+            EveningTime = FormatTime(settings.EveningTime),
         };
     }
 
