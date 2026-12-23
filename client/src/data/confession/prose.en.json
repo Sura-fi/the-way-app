@@ -2,94 +2,209 @@
   "opening": "In the name of the Father, and of the Son, and of the Holy Spirit, one God. Amen.",
   "notice": {
     "title": "Please note",
-    "subtitle": [
-      "For those over 18 and not married",
-      "For personal self-examination and preparing for confession"
-    ],
     "paragraphs": [
-      "This app has no way of collecting any kind of information, such as your name, email or location, and it respects all privacy rules. Everything is kept only on your phone or device.",
-      "The purpose of this app is to make easier, and to support, the confession a penitent makes with their Father of repentance.",
-      "In no way does this app replace the prayer of absolution (fitat) that you receive from the priest.",
-      "This examination is a tool to help a person look at themselves honestly and prepare for confession. Use it with prayer and humility, not in haste."
+      "This app has no way of collecting any kind of information, such as your name, email address or location, and it respects all privacy laws. Everything is kept only on your phone or device.",
+      "The purpose of this app is to help a penitent examine themselves before going to their Father of repentance, and to help their time of confession with him go well.",
+      "In no way does this app replace the absolution of sins that you receive through the priest.",
+      "This examination is a tool to help a person look at themselves honestly and prepare for confession. You are advised to use it in a calm place, with prayer and humility."
     ]
   },
   "steps": {
     "title": "Introduction",
-    "lead": "There are four steps that a person who repents should go through.",
+    "lead": "There are four steps of confession that a person who repents should go through. They are:",
     "items": [
-      "Examining yourself",
-      "Holding yourself accountable",
-      "Confessing and repenting before God: asking His forgiveness, and praying for His grace to support you in the spiritual struggle ahead.",
-      "Going to church (to your Father of repentance): going to church with the words \"I have sinned against heaven and before you\" in mind. Finally, confessing your sins and wrongs before the priest, and asking for guidance and counsel."
+      {
+        "title": "Confessing to your own conscience",
+        "text": "After asking God in prayer, alone and in a calm place, you examine yourself: you reflect on the wrongs you have done, and on the good you should have done but did not, and you write them down."
+      },
+      {
+        "title": "Confessing before God",
+        "text": "After the first step, you take what you have written down and stand in prayer before the Most High to ask His forgiveness, and you confess to Him. Although He is the God who knows all that has been done, in this step you lay open before Him what is hidden from people (accusing yourself), and show that you long to be saved (to be healed)."
+      },
+      {
+        "title": "Confessing before your Father of repentance",
+        "text": "For the sins your soul committed together with your body, you accept, through the shame of confessing before the priest, the penance by which it is healed. You receive forgiveness from God through the priest, ask the priest's counsel and guidance on leaving sin behind, and pray for support and grace for the spiritual struggle ahead of you."
+      },
+      {
+        "title": "Confessing to the person you wronged",
+        "text": "After going through all the steps above, if anyone was hurt (wronged) by what you did, you ask their forgiveness as needed, following your Father of repentance's guidance, make amends to those you wronged, and give back anything you took."
+      }
     ]
   },
   "rules": {
-    "title": "The rules of confession",
+    "title": "When you confess before the priest, keep these in mind:",
     "items": [
-      "Always make sure you are paying attention while you confess.",
-      "Name your sins one by one, unless the priest asks for more details about a particular sin.",
-      "During confession, do not justify yourself by blaming anyone other than yourself (do not accuse anyone).",
-      "Confession, and the priest's counsel, are kept secret forever.",
-      "Before confession, it is important to ask in prayer that God would speak to us through the priest and give us guidance that helps our spiritual life."
+      "Before you go to the priest to confess, ask God in prayer to speak to you through the priest and to give you guidance that helps you towards salvation.",
+      "The one you see beside you is the priest, a human being, but remember that you are confessing before God, who sees and knows all: hide nothing, and say only what is true.",
+      "Make sure you give your full attention to the rite and the course of confession.",
+      "Thinking of God's mercy and love, confess the wrongs you have done without hiding anything and without fear, with remorse and tears.",
+      "Name your sins only in general, unless the priest asks for more details about a particular sin.",
+      "You are the one who came to repent, and no one else answers for the sins you committed: take care not to name or blame anyone but yourself.",
+      "Do not forget that your confession, and any counsel you receive from the priest, are kept secret forever."
     ]
   },
   "prayerBefore": {
     "title": "Prayer before confession",
-    "text": "Our Father, who desires the return of sinners and has promised to receive those who repent: look upon my soul, which has gone down into the valley by not keeping Your commandments, for I have tasted how bitter it is to be far from the fountain of Your salvation. Now I have come to be cleansed of my sin. Look on me with the eyes of Your mercy and love and receive me; do not cast me away. For if You turn Your face from me, I am frail and broken. O Lord my God, grant me Your blessing, so that having confessed my sins I may be given strength not to return to them again. May Your Holy Spirit help me, so that I do not remain in vain. O Lord my God, enlighten the eyes of my heart, that I may see the weight of my sin; strengthen me to worship Your holy name and to keep Your law. Amen."
+    "text": "Our Father, who desires the return of sinners and has promised to receive those who repent: look upon my soul, which has gone down into the valley by not keeping Your commandments, for I have tasted how bitter it is to be far from the fountain of Your salvation. Now I have come to be cleansed of my sin. Look on me with the eyes of Your mercy and love and receive me; do not cast me away. For if You turn Your face from me, I am perishable and decaying. O Lord my God, grant me Your blessing, so that having confessed my sins I may be given strength not to return to them again. May Your Holy Spirit help me, so that I do not remain in vain. O Lord my God, enlighten the eyes of my heart, that I may see the weight of my sin; strengthen me to worship Your holy name and to keep Your law. Amen."
   },
   "psalms": [
     {
       "title": "Psalm 6",
       "verses": [
-        "O Lord, do not rebuke me in Your anger, nor chasten me in Your wrath, for I am weak.",
-        "Have mercy on me, O Lord, and heal me, for my bones are troubled.",
-        "My soul also is greatly troubled; but You, O Lord, how long?",
+        "O Lord, do not rebuke me in Your anger, nor discipline me in Your wrath.",
+        "Have mercy on me, O Lord, for I am sick; heal me, for my bones are troubled.",
+        "My soul also is greatly troubled; and You, O Lord, how long?",
         "Return, O Lord, and deliver my soul.",
-        "Save me for Your mercy's sake. For in death there is no remembrance of You; in Sheol who will give You thanks?",
-        "I am weary with my groaning; all night I flood my bed, I drench my couch with my tears.",
-        "My eye is troubled because of grief; it grows old because of all my enemies.",
-        "Depart from me, all you who do iniquity, for the Lord has heard the voice of my weeping; the Lord has heard my supplication; the Lord has received my prayer.",
+        "Save me for Your mercy's sake.",
+        "For in death no one remembers You; in Sheol who will give You thanks?",
+        "I am weary with my groaning; all night I flood my bed; I drench my couch with my tears.",
+        "My eye is troubled because of grief; I have grown old because of all my enemies.",
+        "Depart from me, all you who do evil, for the Lord has heard the voice of my weeping.",
+        "The Lord has heard my supplication; the Lord has received my prayer.",
         "Let all my enemies be ashamed and greatly troubled; let them turn back and be ashamed suddenly."
       ]
     },
     {
       "title": "Psalm 25 (24 in the Ethiopian Bible)",
       "verses": [
-        "To You, O Lord, I lift up my soul. O my God, I trust in You; let me not be ashamed.",
-        "Let not my enemies triumph over me, for none who hope in You shall be ashamed; but those who boast in vain shall be ashamed.",
-        "Show me Your ways, O Lord; lead me in Your righteousness and teach me; make Your paths known to me, for You are the God of my salvation.",
-        "Remember, O Lord, Your mercies and Your loving-kindness, for they are from of old. Do not remember the sins of my youth or my transgressions, for I have hoped in You all the day.",
+        "To You, O Lord, I lift up my soul.",
+        "My God, I have trusted in You; let me not be ashamed.",
+        "Do not let my enemies laugh at me, for those who hope in You will not be ashamed.",
+        "But those who boast in vain will be ashamed.",
+        "Show me Your way, O Lord.",
+        "Lead me in Your righteousness, and teach me.",
+        "Make Your paths known to me,",
+        "for You are the God of my salvation.",
+        "Remember, O Lord, Your mercy and Your goodness, which have been from of old.",
+        "Do not remember the sins and transgressions of my youth,",
+        "for I have hoped in You all my days.",
         "For the greatness of Your goodness, O Lord, remember me according to Your mercy.",
-        "Good and upright is the Lord; therefore He guides sinners in the way. He reveals wisdom to the gentle, and teaches justice to the upright.",
-        "To those who keep His covenant and His commandments, all the ways of the Lord are mercy and truth.",
-        "O Lord, my sin is very great: forgive me for Your name's sake.",
-        "Who is the man that fears the Lord? He will guide him in the way that He chooses. His soul shall dwell in goodness, and his descendants shall inherit the earth.",
-        "The Lord is the strength of those who fear Him, and of those who call on His name; He will make His covenant known to them. For He will bring my feet out of the snare.",
-        "My eyes are ever toward the Lord, for I am alone and afflicted. Turn Your face to me and have mercy on me. The troubles of my heart are many; bring me out of my distress. Look on my weakness and my affliction, and forgive all my sins. See how many my enemies are, and how cruelly they hate me. Keep my soul and deliver me.",
-        "Let me not be ashamed, for I trust in You; I have hoped in You. Let integrity and uprightness preserve me. O Lord, deliver Israel out of all its troubles."
+        "The Lord is good and upright;",
+        "therefore He guides sinners in the way.",
+        "He reveals wisdom to the gentle,",
+        "and teaches justice to the upright.",
+        "To those who keep His covenant and His commandments,",
+        "all the ways of the Lord are goodness and truth.",
+        "O Lord, forgive my sin for Your name's sake, for it is very great.",
+        "Who is the man that fears the Lord?",
+        "He will guide him in the way that He chooses.",
+        "His soul will dwell in goodness, and his descendants will inherit the earth.",
+        "The Lord is the strength of those who fear Him,",
+        "and He makes His covenant known to those who call on His name.",
+        "For He will bring my feet out of the snare.",
+        "My eyes are always toward the Lord,",
+        "for I am alone and afflicted.",
+        "Turn Your face to me, and have mercy on me.",
+        "The troubles of my heart are many; bring me out of my distress.",
+        "Look on my weakness and my affliction,",
+        "and forgive all my sins.",
+        "See how many my enemies are,",
+        "and how cruelly they hate me.",
+        "Keep my soul and deliver me.",
+        "Let me not be ashamed, for I trust in You.",
+        "Because I have hoped in You,",
+        "let innocence and uprightness preserve me.",
+        "O Lord, deliver Israel out of all its troubles."
       ]
     },
     {
       "title": "Psalm 51 (50 in the Ethiopian Bible)",
       "verses": [
-        "Have mercy on me, O Lord, according to Your loving-kindness; according to the multitude of Your mercies blot out my transgressions.",
-        "Wash me thoroughly from my iniquity, and cleanse me from my sin. For I know my transgressions, and my sin is always before me.",
-        "Against You only have I sinned, and done evil in Your sight, that You may be justified in Your words and blameless in Your judgment. Behold, I was conceived in iniquity, and in sin my mother bore me. Behold, You love truth; You have made known to me hidden wisdom.",
-        "Sprinkle me with hyssop, and I shall be clean; wash me, and I shall be whiter than snow. Make me hear joy and gladness,",
-        "and the bones You have broken will rejoice. Hide Your face from my sins, and blot out all my iniquities.",
-        "Create in me a clean heart, O Lord, and renew a right spirit within me. Do not cast me away from Your presence, and do not take Your Holy Spirit from me.",
+        "Have mercy on me, O Lord, according to Your goodness.",
+        "According to the multitude of Your mercies, blot out my transgressions.",
+        "Wash me thoroughly from my iniquity, and cleanse me from my sin.",
+        "For I know my transgressions,",
+        "and my sin is always before me.",
+        "Against You only have I sinned, and done evil in Your sight,",
+        "that You may be justified in Your words, and blameless in Your judgement.",
+        "Behold, I was conceived in iniquity, and in sin my mother bore me.",
+        "Behold, You love truth; You have made known to me unseen and hidden wisdom.",
+        "Sprinkle me with hyssop, and I shall be clean;",
+        "wash me, and I shall be whiter than snow.",
+        "Let me hear joy and gladness, and the bones You have broken will rejoice.",
+        "Hide Your face from my sins, and blot out all my iniquities.",
+        "Create in me a clean heart, O Lord, and renew a right spirit within me.",
+        "Do not cast me away from Your presence, and do not take Your Holy Spirit from me.",
         "Give me the joy of Your salvation, and uphold me with a steadfast spirit.",
-        "I will teach transgressors Your ways, and sinners shall return to You.",
+        "I will teach transgressors Your ways, and sinners will return to You.",
         "O Lord, God of my salvation, deliver me from bloodguilt,",
-        "and my tongue shall rejoice in Your righteousness. O Lord, open my lips, that my mouth may declare Your praise. Had You desired sacrifice, I would have given it; You take no delight in burnt offering. The sacrifice of God is a broken spirit; a broken and humbled heart God will not despise.",
-        "Do good to Zion in Your good pleasure; build the walls of Jerusalem. Then You will delight in the sacrifice of righteousness, in offerings and whole burnt offerings; then they will offer young bulls on Your altar."
+        "and my tongue will rejoice in Your righteousness.",
+        "O Lord, open my lips, that my mouth may declare Your praise.",
+        "Had You desired sacrifice, I would have given it;",
+        "You take no delight in burnt offering.",
+        "The sacrifice of God is a broken spirit;",
+        "a broken and humbled heart God will not despise.",
+        "Do good to Zion in Your good pleasure, O Lord;",
+        "build the walls of Jerusalem.",
+        "When You delight in the sacrifices of righteousness, in offerings and whole burnt offerings,",
+        "then they will offer young bulls on Your altar."
       ]
     }
   ],
   "prayerAfter": {
     "title": "Prayer after confession",
-    "text": "Father, we thank You for Your goodness and for Your love for mankind. It is not Your will that I should perish; rather, You woke me from my sleep and led me to Your way. You rescued me from the valley of death and brought me into the strong shelter of life. Now fill my heart with hope and faith for Your house. I, Your servant, come as the sick to be healed, as the hungry to be filled, as the poor to the source of riches, as a sinner for redemption, and as the dead to the fountain of life. O Lord, You are my salvation, my health, my life and my strength. In Your comfort I find joy and peace. Help me, keep me, and shelter me in Your goodness. Teach me to put my will in You and to live according to Your will and Your pleasure. Take away my weakness, that I may be steadfast and true. Amen."
+    "text": "Father, thank You for Your goodness and for Your love for mankind! It is not Your will that I should perish; rather, You woke me from my sleep and led me to Your way. You rescued me from the valley of death and brought me into the strong shelter of life. And now, O Lord, fill my heart with hope and faith. I, Your servant, come as the sick to be healed, as the hungry to be filled, as the poor to the source of riches, as a sinner for redemption, and as the dead to the fountain of life. O Lord, You are my salvation, my health, my life and my strength. In Your comfort I find joy and peace. Help me, keep me, and shelter me in Your goodness. Teach me to put my will in You and to live according to Your will and Your pleasure. Take away my weakness, that I may be steadfast and true. Amen."
   },
-  "psalmsAfter": "Pray the Psalms of David, chapters 30, 32 and 66.",
+  "psalmsAfter": [
+    {
+      "title": "Psalm 30",
+      "verses": [
+        "I will exalt You, O Lord, for You have kept me, and have not let my enemies rejoice over me.",
+        "O Lord my God, I cried to You; show me mercy.",
+        "O Lord, You brought my soul up from Sheol; You kept me from going down to the pit.",
+        "Sing praise to the Lord, you saints, and give thanks in remembrance of His holiness.",
+        "For His anger is but for a moment; His favour is for a lifetime.",
+        "Weeping may come in the evening, but joy comes in the morning.",
+        "As for me, in my joy I said, \"I shall never be moved.\"",
+        "O Lord, by Your favour You gave strength to my life; You turned Your face away, and I was troubled.",
+        "To You, O Lord, I called; and to my God I made supplication."
+      ]
+    },
+    {
+      "title": "Psalm 32",
+      "verses": [
+        "Blessed is he whose transgression is forgiven, whose sin is covered.",
+        "Blessed is the man to whom the Lord does not count iniquity, and in whose spirit there is no deceit.",
+        "When I kept silent, my bones wasted away through my crying out all day long.",
+        "For day and night Your hand was heavy on me; my moisture was turned into the drought of summer.",
+        "I made my sin known to You, and I did not hide my iniquity.",
+        "I said, \"I will confess my transgressions to the Lord,\" and You forgave the sin of my heart.",
+        "Therefore let every holy one pray to You in a time when You may be found;",
+        "surely the great floods of water will not reach him.",
+        "You are my hiding place; You will keep me from trouble.",
+        "You are my joy, to deliver me from those who surround me.",
+        "I will instruct you and teach you in the way you should go; I will fix my eyes upon you.",
+        "Do not be like the horse or the mule, which have no understanding, whose jaws must be held with bit and bridle, or they will not come near you.",
+        "Many are the plagues of the sinner, but mercy surrounds the one who trusts in the Lord.",
+        "Be glad in the Lord, and rejoice, you righteous!",
+        "Shout for joy, all you who are upright in heart!"
+      ]
+    },
+    {
+      "title": "Psalm 66",
+      "verses": [
+        "Shout for joy to God, all you on the earth!",
+        "Sing to His name; give glory to His praise.",
+        "Say to God: How awesome are Your works!",
+        "Your power is so great that Your enemies cringe before You.",
+        "All the earth will worship You, and will sing to You; they will sing to Your name.",
+        "Come and see the works of God; He is more awesome in counsel than the children of men.",
+        "He turned the sea into dry land; they went through the river on foot. There we rejoiced in Him.",
+        "He rules by His power forever. His eyes watch the nations. Let the rebellious not exalt themselves.",
+        "Bless our God, you nations, and make the sound of His praise heard.",
+        "He keeps my soul alive, and has not allowed my feet to be moved.",
+        "For You, O Lord, have tested us; You have refined us as silver is refined.",
+        "You brought us into the net; You laid affliction on our backs.",
+        "You let men ride over our heads; we went through fire and through water, but You brought us out to a place of rest.",
+        "I will come into Your house with burnt offerings; I will pay You my vows, which my mouth spoke and my lips uttered when I was in distress.",
+        "With incense and rams I will offer fatlings as burnt offerings; I will sacrifice cattle and goats to You.",
+        "Come and hear, all you who fear God, and I will tell what He has done for my soul.",
+        "I cried to Him with my mouth; I praised Him with my tongue.",
+        "If I had regarded iniquity in my heart, the Lord would not have heard me.",
+        "Therefore God has heard me; He has listened to the voice of my supplication.",
+        "Blessed be God, who has not turned away my prayer, nor His mercy from me."
+      ]
+    }
+  ],
   "closing": "Glory be to God."
 }

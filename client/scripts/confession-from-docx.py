@@ -12,10 +12,16 @@ re-run: git then shows exactly what changed. Nothing here fetches from the netwo
 The document's shape (checked below, so a changed document can't import silently wrong):
   * prose first: the notice, the four steps, the rules of confession, the
     prayer before confession and three Psalms;
-  * three "Heading 2" parts (God, neighbour, self), each item a one-row table:
+  * three parts (God, neighbour, self), found by their heading's text, each
+    item a one-row table:
       left cell   "☐ statement", then optionally a second paragraph (a note)
       right cell  "መጽሐፍ ቅዱስ" and the Bible references (may be empty);
-  * prose last: the personal-note prompts and the prayer after confession.
+  * prose last: the personal-note prompts, the prayer after confession, three
+    Psalms and the closing line.
+
+The list is for Single and Married alike. Married people also get their own
+part first, from content/confession/married.csv (the client sent those items
+separately; source/married.jpg is the record of what they sent).
 
 Writes:
   content/confession/questions.csv   one row per item (Amharic from the document;
@@ -28,7 +34,7 @@ Writes:
 
 Before writing, the changes the client approved on top of their document are
 applied from content/confession/corrections.json (typo fixes, removed repeats,
-a removed line, support lines). The document snapshot itself is never edited.
+support lines, Bible references). The document snapshot itself is never edited.
 Then run `npm run import:confession` to regenerate src/data/confession/questions.ts.
 
 Standard library only (a .docx is a zip of XML files).
@@ -48,10 +54,15 @@ CSV_PATH = ROOT / "content/confession/questions.csv"
 PROSE_PATH = ROOT / "src/data/confession/prose.am.json"
 REFS_REPORT = ROOT / "content/confession/refs-to-check.txt"
 CORRECTIONS = ROOT / "content/confession/corrections.json"
+MARRIED = ROOT / "content/confession/married.csv"
 
 W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
-CATEGORIES = ["god", "neighbour", "self"]
-EXPECTED = {"god": 25, "neighbour": 71, "self": 29}  # the document received 2026-11-21
+CATEGORIES = ["god", "neighbour", "self"]  # the document's parts, in order
+# A part heading: its style (Word's "Heading 2", or "3" in the revised document)
+# and the start of its text
+HEADING_STYLES = {"Heading2", "3"}
+PART_TITLES = {"god": "በእግዚአብሔር ላይ", "neighbour": "በባልንጀራ ላይ", "self": "በራስ ላይ"}
+EXPECTED = {"god": 25, "neighbour": 69, "self": 29}  # the revised document received 2026-12-22
 REFS_HEADING = "መጽሐፍ ቅዱስ"
 
 
@@ -112,15 +123,16 @@ def blocks(path):
 BOOKS = {
     "ዘፍ": ("Genesis", 50), "ዘፀ": ("Exodus", 40), "ዘጸ": ("Exodus", 40), "ዘጻ": ("Exodus", 40), "ዘጽ": ("Exodus", 40),
     "ዘሌ": ("Leviticus", 27), "ሌዋ": ("Leviticus", 27), "ዘሌዋ": ("Leviticus", 27),
-    "ዘኁ": ("Numbers", 36), "ዘዳ": ("Deuteronomy", 34), "ኢያ": ("Joshua", 24),
+    "ዘኁ": ("Numbers", 36), "ዘኊ": ("Numbers", 36), "ዘዳ": ("Deuteronomy", 34), "ኢያ": ("Joshua", 24),
     "1 ሳሙ": ("1 Samuel", 31), "1 ዜና": ("1 Chronicles", 29), "2 ዜና": ("2 Chronicles", 36),
     "ዕዝ": ("Ezra", 10), "መዝ": ("Psalms", 150), "ምሳ": ("Proverbs", 31), "መክ": ("Ecclesiastes", 12),
-    "ኢሳ": ("Isaiah", 66), "ኤር": ("Jeremiah", 52), "ሕዝ": ("Ezekiel", 48), "ኢል": ("Joel", 3),
+    "ኢሳ": ("Isaiah", 66), "ኤር": ("Jeremiah", 52), "ሕዝ": ("Ezekiel", 48), "ኢል": ("Joel", 3), "ኢዩ": ("Joel", 3),
     "ዘካ": ("Zechariah", 14), "ሚል": ("Malachi", 4),
     "ማቴ": ("Matthew", 28), "ማር": ("Mark", 16), "ሉቃ": ("Luke", 24), "ዮሐ": ("John", 21),
     "ሐዋ": ("Acts", 28), "ሮሜ": ("Romans", 16), "1 ቆሮ": ("1 Corinthians", 16), "2 ቆሮ": ("2 Corinthians", 13),
     "1 ቆር": ("1 Corinthians", 16), "2 ቆር": ("2 Corinthians", 13),
-    "ገላ": ("Galatians", 6), "ኤፌ": ("Ephesians", 6), "ፊሊ": ("Philippians", 4), "ቆላ": ("Colossians", 4),
+    "ገላ": ("Galatians", 6), "ኤፌ": ("Ephesians", 6), "ፊሊ": ("Philippians", 4), "ፊልጵ": ("Philippians", 4),
+    "ቆላ": ("Colossians", 4),
     "1 ተሰ": ("1 Thessalonians", 5), "2 ተሰ": ("2 Thessalonians", 3), "1 ጢሞ": ("1 Timothy", 6),
     "2 ጢሞ": ("2 Timothy", 4), "ቲቶ": ("Titus", 3), "ዕብ": ("Hebrews", 13), "ያዕ": ("James", 5),
     "1 ጴጥ": ("1 Peter", 5), "2 ጴጥ": ("2 Peter", 3), "1 ዮሐ": ("1 John", 5), "3 ዮሐ": ("3 John", 1),
@@ -200,10 +212,17 @@ def read(path):
     for kind, block in blocks(path):
         if kind == "p":
             p = block
-            if p["style"] == "Heading2" and p["text"]:
-                if len([c for c in [category] if c]) and category == CATEGORIES[-1]:
-                    errors.append(f'a fourth part heading: "{p["text"]}"')
-                category = CATEGORIES[CATEGORIES.index(category) + 1] if category else CATEGORIES[0]
+            if p["style"] in HEADING_STYLES and p["text"]:
+                found = [c for c, title in PART_TITLES.items() if p["text"].startswith(title)]
+                if category is None:
+                    expected = CATEGORIES[0]
+                elif category == CATEGORIES[-1]:
+                    expected = None  # a fourth part
+                else:
+                    expected = CATEGORIES[CATEGORIES.index(category) + 1]
+                if found != [expected]:
+                    errors.append(f'a part heading that isn\'t the next part ({expected}): "{p["text"]}"')
+                category = found[0] if found else category
                 continue
             if not p["text"] or set(p["text"]) <= {"_"}:  # blank lines and "____" writing lines
                 continue
@@ -247,44 +266,85 @@ def structure_prose(before, after, errors):
             return None
         return hits[0]
 
+    def psalms_from(lines, starts, end):
+        """Each Psalm: its title and its verses (a paragraph may hold several lines)."""
+        return [
+            {"title": lines[start], "verses": [v for t in lines[start + 1 : stop] for v in t.split("\n")]}
+            for start, stop in zip(starts, starts[1:] + [end])
+        ]
+
+    planner = at(lambda t: t.startswith("የንስሐ ማዘጋጃ"), 'title "የንስሐ ማዘጋጃ"')  # the planner's name (the app has its own)
     notice = at(lambda t: t == "ማሳሰቢያ", 'title "ማሳሰቢያ"')
     intro = at(lambda t: t == "መግቢያ", 'title "መግቢያ"')
-    rules = at(lambda t: t == "የኑዛዜ ሥርዓቶች", 'title "የኑዛዜ ሥርዓቶች"')
+    rules = at(lambda t: t.startswith("በካህኑ ፊት ሲናዘዙ"), 'title "በካህኑ ፊት ሲናዘዙ…"')
     prayer = at(lambda t: t.startswith("ንስሐ ከመግባት በፊት የሚጸለይ ጸሎት"), "prayer before confession")
     psalms = [i for i, t in enumerate(texts) if re.fullmatch(r"መዝሙር \d+( \(\d+\))?", t)]
     if len(psalms) != 3:
         errors.append(f"expected 3 Psalm titles before the items, found {len(psalms)}")
-    if None in (notice, intro, rules, prayer) or len(psalms) != 3 or not notice < intro < rules < prayer < psalms[0]:
+    if (None in (planner, notice, intro, rules, prayer) or len(psalms) != 3
+            or not 0 < planner < notice < intro < rules < prayer < psalms[0]):
         errors.append("the prose before the items isn't in the expected order")
         return None
 
-    steps = texts[intro + 2 : rules]
+    # "ለራስ ሕሊና መናዘዝ - እግዚአብሔርን በጸሎት…": a step's name, then what it means
+    steps = []
+    for t in texts[intro + 2 : rules]:
+        name, dash, text = t.partition(" - ")
+        if not dash:
+            errors.append(f'a step without " - " between its name and its meaning: "{t[:40]}"')
+        steps.append({"title": name.strip(), "text": text.strip()})
     rule_items = [re.sub(r"^\d+\.\s*", "", t) for t in texts[rules + 1 : prayer]]
+    # The prayer's title, with its text on the next line or in the next paragraph
     title, _, prayer_text = texts[prayer].partition("\n")
+    if not prayer_text and prayer + 1 < psalms[0]:
+        prayer_text = texts[prayer + 1]
+    if not prayer_text or psalms[0] - prayer > 2:
+        errors.append("expected the prayer before confession as one paragraph after its title")
     out = {
-        "opening": texts[0] if notice == 1 else errors.append("expected one line before the notice"),
-        "notice": {"title": texts[notice], "subtitle": texts[notice + 1 : notice + 3], "paragraphs": texts[notice + 3 : intro]},
+        "opening": texts[0] if planner == 1 else errors.append("expected one line before the planner's name"),
+        "notice": {"title": texts[notice], "paragraphs": texts[notice + 1 : intro]},
         "steps": {"title": texts[intro], "lead": texts[intro + 1], "items": steps},
         "rules": {"title": texts[rules], "items": rule_items},
         "prayerBefore": {"title": title, "text": prayer_text},
-        "psalms": [
-            {"title": texts[start], "verses": [v for t in texts[start + 1 : end] for v in t.split("\n")]}
-            for start, end in zip(psalms, psalms[1:] + [len(texts)])
-        ],
+        "psalms": psalms_from(texts, psalms, len(texts)),
     }
-    if len(out["notice"]["paragraphs"]) != 5 or len(steps) != 4 or len(rule_items) != 5:
-        errors.append(f"expected 5 notice paragraphs, 4 steps and 5 rules; found "
+    if len(out["notice"]["paragraphs"]) != 4 or len(steps) != 4 or len(rule_items) != 7:
+        errors.append(f"expected 4 notice paragraphs, 4 steps and 7 rules; found "
                       f"{len(out['notice']['paragraphs'])}, {len(steps)}, {len(rule_items)}")
 
+    # After the items: the personal-note prompts (the app has its own), the
+    # prayer after confession, three Psalms, and the closing line
     tail = [p["text"] for p in after]
-    after_title = next((i for i, t in enumerate(tail) if t.startswith("ንሰሐ ከተገባ በኋላ")), None)
-    if after_title is None or after_title + 3 >= len(tail) + 1 or len(tail) != after_title + 4:
-        errors.append(f"expected the prayer after confession, the Psalms line and the closing at the end; found {tail}")
+    after_title = next((i for i, t in enumerate(tail) if re.match(r"ን[ሰስ]ሐ ከተገባ በኋላ", t)), None)
+    psalms_after = [i for i, t in enumerate(tail) if re.fullmatch(r"መዝሙረ ዳዊት \d+", t)]
+    if (after_title is None or after_title > 3 or len(psalms_after) != 3
+            or psalms_after[0] != after_title + 2 or tail[-1] != "ወስብሐት ለእግዚአብሔር"):
+        errors.append("expected the note prompts, the prayer after confession, 3 Psalms and "
+                      f"\"ወስብሐት ለእግዚአብሔር\" at the end; found {[t[:30] for t in tail]}")
         return None
     out["prayerAfter"] = {"title": tail[after_title], "text": tail[after_title + 1]}
-    out["psalmsAfter"] = tail[after_title + 2]
-    out["closing"] = tail[after_title + 3]
+    out["psalmsAfter"] = psalms_from(tail, psalms_after, len(tail) - 1)
+    out["closing"] = tail[-1]
     return out
+
+
+def read_married():
+    """
+    Married people's own part, from content/confession/married.csv (columns
+    question_am, question_en, refs_am; the client sent these items apart from the
+    document, as source/married.jpg). Typo fixes in corrections.json apply to them too.
+    """
+    rows = list(csv.DictReader(io.StringIO(MARRIED.read_text(encoding="utf-8-sig"))))
+    items = []
+    for n, row in enumerate(rows, start=1):
+        question = tidy(row["question_am"])
+        refs = split_refs(row["refs_am"])
+        items.append({"category": "marriage", "position": n, "question": question, "note": "",
+                      "refs": refs, "refs_cell": "; ".join(refs),
+                      "english": {"question_en": tidy(row["question_en"])}})
+    if not items:
+        sys.exit(f"{MARRIED.relative_to(ROOT)}: no items")
+    return items
 
 
 def load_english():
@@ -381,8 +441,10 @@ def main():
     if "--dump" in sys.argv:
         return
 
+    married = read_married()
+    items = married + items  # Married people's own part comes first
     for item in items:
-        item["original"] = item["question"]  # the document's own text, before corrections
+        item["original"] = item["question"]  # the client's own text, before corrections
     items, prose, notices = apply_corrections(items, prose)
 
     english = load_english()
@@ -403,16 +465,20 @@ def main():
             else:
                 wrong.append(f'      "{ref}": {why}')
         if wrong:
-            part = CATEGORIES.index(item["category"]) + 1
-            report.append(f'Part {part}, item {item["position"]} of {EXPECTED[item["category"]]}\n'
+            where = ("Married part (sent separately), item {} of {}".format(item["position"], len(married))
+                     if item["category"] == "marriage" else
+                     "Part {}, item {} of {}".format(CATEGORIES.index(item["category"]) + 1, item["position"],
+                                                     EXPECTED[item["category"]]))
+            report.append(f'{where}\n'
                           f'  {item["question"]}\n'
                           f'  references: {item["refs_cell"]}\n' + "\n".join(wrong) + "\n")
-        # English already written: found by the corrected text, or by the document's own text
-        old = english.get(item["question"]) or english.get(item["original"]) or {}
+        # English already written: the married file's own, or found by the corrected
+        # text, or by the client's own text
+        old = item.get("english") or english.get(item["question"]) or english.get(item["original"]) or {}
         missing += not old.get("question_en")
         support = item.get("support", {})
         writer.writerow({
-            "states": "single",
+            "states": "married" if item["category"] == "marriage" else "single married",
             "category": item["category"],
             "question_am": item["question"],
             "question_en": old.get("question_en", ""),
@@ -434,8 +500,8 @@ def main():
         + ("\n".join(report) if report else "None: every reference can be read.\n"),
         encoding="utf-8",
     )
-    counts = {c: sum(1 for i in items if i["category"] == c) for c in CATEGORIES}
-    print(f"Read {sum(EXPECTED.values())} items, {len(items)} after corrections "
+    counts = {c: sum(1 for i in items if i["category"] == c) for c in ["marriage", *CATEGORIES]}
+    print(f"Read {sum(EXPECTED.values())} + {len(married)} married items, {len(items)} after corrections "
           f"({', '.join(f'{c} {n}' for c, n in counts.items())}); "
           f"{sum(r.count(chr(10) + '      ') for r in report)} reference(s) to check in {len(report)} item(s); "
           f"{missing} item(s) still without English.")

@@ -34,7 +34,7 @@ export const PRAYERS_BEFORE: ConfessionPrayer[] = [
   })),
 ];
 
-/** After confession: a prayer of thanksgiving. */
+/** After confession: a prayer of thanksgiving, then Psalms 30, 32 and 66. */
 export const PRAYER_AFTER: ConfessionPrayer = {
   id: "prayer-after",
   title: pair(am.prayerAfter.title, en.prayerAfter.title),
@@ -42,8 +42,13 @@ export const PRAYER_AFTER: ConfessionPrayer = {
   psalm: false,
 };
 
-/** "Pray the Psalms of David, chapters 30, 32 and 66." */
-export const PSALMS_AFTER: Bilingual = pair(am.psalmsAfter, en.psalmsAfter);
+/** Psalms 30, 32 and 66, prayed after confession (in full, one line per verse as in the document). */
+export const PSALMS_AFTER: ConfessionPrayer[] = am.psalmsAfter.map((psalm, i) => ({
+  id: `psalm-after-${i + 1}`,
+  title: pair(psalm.title, en.psalmsAfter[i].title),
+  lines: psalm.verses.map((verse, k) => pair(verse, en.psalmsAfter[i].verses[k])),
+  psalm: true,
+}));
 
 /** "Glory be to God", the document's last line. */
 export const CLOSING: Bilingual = pair(am.closing, en.closing);

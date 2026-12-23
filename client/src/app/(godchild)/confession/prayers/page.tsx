@@ -10,7 +10,7 @@ import { CLOSING, type ConfessionPrayer, PRAYERS_BEFORE, PRAYER_AFTER, PSALMS_AF
 import { contentStatus } from "@/data/confession/status";
 import { cn } from "@/lib/utils";
 
-/** The client's prayers: before confession (a prayer and three Psalms) and after it. */
+/** The client's prayers: before confession and after it, each a prayer and three Psalms. */
 export default function ConfessionPrayersPage() {
   const { t, locale } = useLocale();
   const lang = locale === "am" ? "am" : "en";
@@ -28,6 +28,26 @@ export default function ConfessionPrayersPage() {
             {line[lang]}
           </p>
         ))}
+      </CardContent>
+    </Card>
+  );
+
+  // Psalms fold away, one verse per line
+  const psalmList = (list: ConfessionPrayer[]) => (
+    <Card>
+      <CardContent className="px-5 py-1">
+        <Accordion type="multiple">
+          {list.map((psalm, i) => (
+            <AccordionItem key={psalm.id} value={psalm.id} id={psalm.id} className={i === list.length - 1 ? "border-b-0" : ""}>
+              <AccordionTrigger className={cn("font-semibold hover:no-underline", ethiopic)}>{psalm.title[lang]}</AccordionTrigger>
+              <AccordionContent className={cn("space-y-2 text-[0.95rem] leading-relaxed", ethiopic)}>
+                {psalm.lines.map((verse, k) => (
+                  <p key={k}>{verse[lang]}</p>
+                ))}
+              </AccordionContent>
+            </AccordionItem>
+          ))}
+        </Accordion>
       </CardContent>
     </Card>
   );
@@ -51,22 +71,7 @@ export default function ConfessionPrayersPage() {
           {t("confession.before_title")}
         </h2>
         {prayers.map(prayerCard)}
-        <Card>
-          <CardContent className="px-5 py-1">
-            <Accordion type="multiple">
-              {psalms.map((psalm, i) => (
-                <AccordionItem key={psalm.id} value={psalm.id} id={psalm.id} className={i === psalms.length - 1 ? "border-b-0" : ""}>
-                  <AccordionTrigger className={cn("font-semibold hover:no-underline", ethiopic)}>{psalm.title[lang]}</AccordionTrigger>
-                  <AccordionContent className={cn("space-y-2 text-[0.95rem] leading-relaxed", ethiopic)}>
-                    {psalm.lines.map((verse, k) => (
-                      <p key={k}>{verse[lang]}</p>
-                    ))}
-                  </AccordionContent>
-                </AccordionItem>
-              ))}
-            </Accordion>
-          </CardContent>
-        </Card>
+        {psalmList(psalms)}
       </section>
 
       {/* ── After confession (the saved list links here) ── */}
@@ -75,7 +80,7 @@ export default function ConfessionPrayersPage() {
           {t("confession.after_title")}
         </h2>
         {prayerCard(PRAYER_AFTER)}
-        <p className={cn("rounded-lg bg-secondary/50 p-3 text-center text-sm font-medium", ethiopic)}>{PSALMS_AFTER[lang]}</p>
+        {psalmList(PSALMS_AFTER)}
         <p className={cn("text-center text-sm font-semibold text-primary", ethiopic)}>{CLOSING[lang]}</p>
       </section>
     </div>

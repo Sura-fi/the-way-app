@@ -14,13 +14,16 @@ export const CONFESSION_INTRO = {
   opening: pair(am.opening, en.opening),
   notice: {
     title: pair(am.notice.title, en.notice.title),
-    subtitle: pairs(am.notice.subtitle, en.notice.subtitle),
     paragraphs: pairs(am.notice.paragraphs, en.notice.paragraphs),
   },
   steps: {
     title: pair(am.steps.title, en.steps.title),
     lead: pair(am.steps.lead, en.steps.lead),
-    items: pairs(am.steps.items, en.steps.items),
+    /** Each step: a short name ("Confessing before God") and what it means. */
+    items: am.steps.items.map((step, i) => ({
+      title: pair(step.title, en.steps.items[i].title),
+      text: pair(step.text, en.steps.items[i].text),
+    })),
   },
   rules: {
     title: pair(am.rules.title, en.rules.title),
@@ -29,7 +32,7 @@ export const CONFESSION_INTRO = {
 };
 
 /**
- * The notice's line that the planner does not replace the priest's prayer of
- * absolution (ፍታት). Shown on the planner's home screen too.
+ * The notice's line that the planner does not replace ("የሚተካ አይደለም") the
+ * absolution received through the priest. Shown on the planner's home screen too.
  */
-export const ABSOLUTION_NOTE: Bilingual | undefined = CONFESSION_INTRO.notice.paragraphs.find((p) => p.am.includes("ፍታት"));
+export const ABSOLUTION_NOTE: Bilingual | undefined = CONFESSION_INTRO.notice.paragraphs.find((p) => p.am.includes("የሚተካ"));

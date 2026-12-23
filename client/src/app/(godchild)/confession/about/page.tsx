@@ -17,12 +17,16 @@ export default function ConfessionAboutPage() {
   const ethiopic = lang === "am" && "font-ethiopic";
   const intro = CONFESSION_INTRO;
 
-  const numbered = (items: Bilingual[]) => (
+  // A numbered list; an item with a title (the four steps) shows it in bold above its text
+  const numbered = (items: { title?: Bilingual; text: Bilingual }[]) => (
     <ol className="space-y-2">
       {items.map((item, i) => (
         <li key={i} className="flex gap-3 rounded-lg bg-secondary/50 p-3">
           <span className="shrink-0 font-bold text-primary">{i + 1}.</span>
-          <span>{item[lang]}</span>
+          <span className="space-y-1">
+            {item.title && <span className="block font-semibold">{item.title[lang]}</span>}
+            <span className="block">{item.text[lang]}</span>
+          </span>
         </li>
       ))}
     </ol>
@@ -39,7 +43,7 @@ export default function ConfessionAboutPage() {
       title: intro.steps.title,
       body: [<p key="lead">{intro.steps.lead[lang]}</p>, <div key="list">{numbered(intro.steps.items)}</div>],
     },
-    { id: "rules", title: intro.rules.title, body: numbered(intro.rules.items) },
+    { id: "rules", title: intro.rules.title, body: numbered(intro.rules.items.map((text) => ({ text }))) },
   ];
 
   return (
@@ -49,13 +53,8 @@ export default function ConfessionAboutPage() {
       </BackHeader>
 
       <Card>
-        <CardContent className={cn("space-y-1.5 p-5 text-center", ethiopic)}>
-          <p className="text-sm text-muted-foreground">{intro.opening[lang]}</p>
-          {intro.notice.subtitle.map((line, i) => (
-            <p key={i} className={cn(i === 0 ? "text-lg font-bold leading-snug text-primary" : "font-semibold")}>
-              {line[lang]}
-            </p>
-          ))}
+        <CardContent className={cn("p-5 text-center", ethiopic)}>
+          <p className="font-semibold leading-snug text-primary">{intro.opening[lang]}</p>
         </CardContent>
       </Card>
 

@@ -3,21 +3,174 @@
 import type { ConfessionQuestion } from "./types";
 
 /** Changes whenever the questions change; older sessions on phones are then discarded. */
-export const CONTENT_VERSION = "1518991d27af";
+export const CONTENT_VERSION = "a0c060bfabfb";
 
 export const QUESTIONS: ConfessionQuestion[] = [
   {
+    "id": "marriage-01",
+    "states": [
+      "married"
+    ],
+    "category": "marriage",
+    "question": {
+      "am": "ለትዳር አጋሬ የማሳየውን ፍቅር፣ እንክብካቤና ትኩረት ቀንሻለሁ።",
+      "en": "I have lessened the love, care and attention I show my spouse."
+    },
+    "summary": {
+      "am": "ለትዳር አጋሬ የማሳየውን ፍቅር፣ እንክብካቤና ትኩረት ቀንሻለሁ።",
+      "en": "I have lessened the love, care and attention I show my spouse."
+    },
+    "refs": [
+      {
+        "en": "Exodus 20:12",
+        "am": "ዘጸ 20፡12"
+      },
+      {
+        "en": "1 Timothy 5:8",
+        "am": "1 ጢሞ 5፡8"
+      },
+      {
+        "en": "Ephesians 5:33",
+        "am": "ኤፌ 5፡33"
+      },
+      {
+        "en": "1 Peter 4:8",
+        "am": "1 ጴጥ 4፡8"
+      },
+      {
+        "en": "1 John 3:17",
+        "am": "1 ዮሐ 3፡17"
+      },
+      {
+        "en": "Ephesians 5:28",
+        "am": "ኤፌ 5፡28"
+      }
+    ]
+  },
+  {
+    "id": "marriage-02",
+    "states": [
+      "married"
+    ],
+    "category": "marriage",
+    "question": {
+      "am": "የትዳር ኃላፊነቶቻችንን በተመለከተ ራስ ወዳድ ነኝ። (ኃላፊነቶቼን በአግባቡ አልወጣም።)",
+      "en": "I am selfish about our responsibilities in marriage. (I don't carry out my responsibilities properly.)"
+    },
+    "summary": {
+      "am": "የትዳር ኃላፊነቶቻችንን በተመለከተ ራስ ወዳድ ነኝ። (ኃላፊነቶቼን በአግባቡ አልወጣም።)",
+      "en": "I am selfish about our responsibilities in marriage. (I don't carry out my responsibilities properly.)"
+    },
+    "refs": [
+      {
+        "en": "Exodus 20:12",
+        "am": "ዘጸ 20፡12"
+      },
+      {
+        "en": "1 Peter 3:7",
+        "am": "1 ጴጥ 3፡7"
+      },
+      {
+        "en": "Colossians 3:19",
+        "am": "ቆላ 3፡19"
+      },
+      {
+        "en": "Colossians 3:18",
+        "am": "ቆላ 3፡18"
+      },
+      {
+        "en": "Ephesians 5:28",
+        "am": "ኤፌ 5፡28"
+      }
+    ]
+  },
+  {
+    "id": "marriage-03",
+    "states": [
+      "married"
+    ],
+    "category": "marriage",
+    "question": {
+      "am": "ቂም በመያዜ ወይም ስህተት ሠርቼ ይቅርታ ባለመጠየቄ ምክንያት ከትዳር አጋሬ ጋር አለመግባባቶች ረዘም ላለ ጊዜ ቆይተዋል።",
+      "en": "Because I held a grudge, or did wrong and didn't ask for forgiveness, disagreements with my spouse have gone on for a long time."
+    },
+    "summary": {
+      "am": "ቂም በመያዜ ወይም ስህተት ሠርቼ ይቅርታ ባለመጠየቄ ምክንያት ከትዳር አጋሬ ጋር አለመግባባቶች ረዘም ላለ ጊዜ ቆይተዋል።",
+      "en": "Because I held a grudge, or did wrong and didn't ask for forgiveness, disagreements with my spouse have gone on for a long time."
+    },
+    "refs": [
+      {
+        "en": "Exodus 20:12",
+        "am": "ዘጸ 20፡12"
+      },
+      {
+        "en": "Mark 11:25",
+        "am": "ማር 11፡25"
+      },
+      {
+        "en": "Ephesians 4:31",
+        "am": "ኤፌ 4፡31"
+      },
+      {
+        "en": "Luke 6:35",
+        "am": "ሉቃ 6፡35"
+      },
+      {
+        "en": "Matthew 6:15",
+        "am": "ማቴ 6፡15"
+      }
+    ]
+  },
+  {
+    "id": "marriage-04",
+    "states": [
+      "married"
+    ],
+    "category": "marriage",
+    "question": {
+      "am": "የትዳር አጋሬ ላይ አካላዊ፣ ስሜታዊ ወይም በንግግር በደል ፈጽሜለሁ። (ይህ ተገቢውን አካላዊ፣ ስሜታዊ ወይም ቃላዊ እንክብካቤን ካለመስጠት እስከ የታቀደበት ጉዳት እስከማድረስ ድረስ የሚያካትት ነው።)",
+      "en": "I have wronged my spouse physically, emotionally or with words. (This covers everything from not giving the physical, emotional or spoken care they need to deliberately causing harm.)"
+    },
+    "summary": {
+      "am": "የትዳር አጋሬ ላይ አካላዊ፣ ስሜታዊ ወይም በንግግር በደል ፈጽሜለሁ። (ይህ ተገቢውን አካላዊ፣ ስሜታዊ ወይም ቃላዊ እንክብካቤን ካለመስጠት እስከ የታቀደበት ጉዳት እስከማድረስ ድረስ የሚያካትት ነው።)",
+      "en": "I have wronged my spouse physically, emotionally or with words. (This covers everything from not giving the physical, emotional or spoken care they need to deliberately causing harm.)"
+    },
+    "refs": [
+      {
+        "en": "Exodus 20:12",
+        "am": "ዘጸ 20፡12"
+      },
+      {
+        "en": "1 Peter 3:7",
+        "am": "1 ጴጥ 3፡7"
+      },
+      {
+        "en": "Colossians 3:19",
+        "am": "ቆላ 3፡19"
+      },
+      {
+        "en": "Ephesians 5:28",
+        "am": "ኤፌ 5፡28"
+      },
+      {
+        "en": "1 Peter 4:8",
+        "am": "1 ጴጥ 4፡8"
+      }
+    ]
+  },
+  {
     "id": "god-01",
     "states": [
-      "single"
+      "single",
+      "married"
     ],
     "category": "god",
     "question": {
-      "am": "በጥንቆላ፣ በኮከብ ቆጠራ፣ አስማት፣ ድግምት ወይም ጣዖጥን በማምላክ ተሳትፌ አውቃለው",
+      "am": "በጥንቆላ፣ በኮከብ ቆጠራ፣ አስማት፣ ድግምት ወይም ጣዖትን በማምላክ ተሳትፌ አውቃለሁ",
       "en": "I have taken part in fortune-telling, astrology, magic, sorcery, or the worship of idols."
     },
     "summary": {
-      "am": "በጥንቆላ፣ በኮከብ ቆጠራ፣ አስማት፣ ድግምት ወይም ጣዖጥን በማምላክ ተሳትፌ አውቃለው",
+      "am": "በጥንቆላ፣ በኮከብ ቆጠራ፣ አስማት፣ ድግምት ወይም ጣዖትን በማምላክ ተሳትፌ አውቃለሁ",
       "en": "I have taken part in fortune-telling, astrology, magic, sorcery, or the worship of idols."
     },
     "refs": [
@@ -46,7 +199,8 @@ export const QUESTIONS: ConfessionQuestion[] = [
   {
     "id": "god-02",
     "states": [
-      "single"
+      "single",
+      "married"
     ],
     "category": "god",
     "question": {
@@ -54,7 +208,7 @@ export const QUESTIONS: ConfessionQuestion[] = [
       "en": "I have not set aside times for personal prayer (morning or evening, before and after meals)."
     },
     "note": {
-      "am": "ከእግዚአብሔር ጋር ላለኝ ግንኙነት እንደተገባው ትኩረት አልሰጠሁም።",
+      "am": "ከእግዚአብሔር ጋር ላለኝ ግንኙነት እንደሚገባው ትኩረት አልሰጠሁም።",
       "en": "I have not given my relationship with God the attention it deserves."
     },
     "summary": {
@@ -83,20 +237,17 @@ export const QUESTIONS: ConfessionQuestion[] = [
   {
     "id": "god-03",
     "states": [
-      "single"
+      "single",
+      "married"
     ],
     "category": "god",
     "question": {
-      "am": "በምጸልይ ወቅት ሃሳቤ እንዲበተን ፈቅጃለው፤ ከመጠን ባለፈ ፍጥነት ጸሎት ለማድረስ ሞክሬላው",
-      "en": "I have let my thoughts wander while praying; I have rushed through my prayers just to finish them."
-    },
-    "note": {
-      "am": "ከእግዚአብሔር ጋር ላለኝ ግንኙነት እንደተገባው ትኩረት አልሰጠሁም።",
-      "en": "I have not given my relationship with God the attention it deserves."
+      "am": "በምጸልይ ወቅት አሳቤ እንዲበተን ፈቅጃለሁ፤ ከመጠን ባለፈ ፍጥነት ጸሎት ለማድረስ ሞክሬአለሁ፤ ከእግዚአብሔር ጋር ላለኝ ግንኙነት እንደሚገባው ትኩረት አልሰጠሁም።",
+      "en": "I have let my thoughts wander while praying; I have rushed through my prayers just to finish them; I have not given my relationship with God the attention it deserves."
     },
     "summary": {
-      "am": "በምጸልይ ወቅት ሃሳቤ እንዲበተን ፈቅጃለው፤ ከመጠን ባለፈ ፍጥነት ጸሎት ለማድረስ ሞክሬላው",
-      "en": "I have let my thoughts wander while praying; I have rushed through my prayers just to finish them."
+      "am": "በምጸልይ ወቅት አሳቤ እንዲበተን ፈቅጃለሁ፤ ከመጠን ባለፈ ፍጥነት ጸሎት ለማድረስ ሞክሬአለሁ፤ ከእግዚአብሔር ጋር ላለኝ ግንኙነት እንደሚገባው ትኩረት አልሰጠሁም።",
+      "en": "I have let my thoughts wander while praying; I have rushed through my prayers just to finish them; I have not given my relationship with God the attention it deserves."
     },
     "refs": [
       {
@@ -116,20 +267,17 @@ export const QUESTIONS: ConfessionQuestion[] = [
   {
     "id": "god-04",
     "states": [
-      "single"
+      "single",
+      "married"
     ],
     "category": "god",
     "question": {
-      "am": "ዕለት ዕለት መጻሕፍ ቅዱስ አላነብም።",
-      "en": "I do not read the Bible every day."
-    },
-    "note": {
-      "am": "ከእግዚአብሔር ጋር ላለኝ ግንኙነት እንደተገባው ትኩረት አልሰጠሁም።",
-      "en": "I have not given my relationship with God the attention it deserves."
+      "am": "ዕለት ዕለት መጽሐፍ ቅዱስ አላነበብኩም። ከእግዚአብሔር ጋር ላለኝ ግንኙነት እንደሚገባው ትኩረት አልሰጠሁም።",
+      "en": "I have not read the Bible every day. I have not given my relationship with God the attention it deserves."
     },
     "summary": {
-      "am": "ዕለት ዕለት መጻሕፍ ቅዱስ አላነብም።",
-      "en": "I do not read the Bible every day."
+      "am": "ዕለት ዕለት መጽሐፍ ቅዱስ አላነበብኩም። ከእግዚአብሔር ጋር ላለኝ ግንኙነት እንደሚገባው ትኩረት አልሰጠሁም።",
+      "en": "I have not read the Bible every day. I have not given my relationship with God the attention it deserves."
     },
     "refs": [
       {
@@ -146,27 +294,24 @@ export const QUESTIONS: ConfessionQuestion[] = [
       },
       {
         "en": "Revelation 1:3",
-        "am": "ራዕ 1፡3"
+        "am": "ራእ 1፡3"
       }
     ]
   },
   {
     "id": "god-05",
     "states": [
-      "single"
+      "single",
+      "married"
     ],
     "category": "god",
     "question": {
-      "am": "በሁሉም የሕይወቴ ዘርፍ እግዚአብሔርን አላስብም።",
-      "en": "I do not keep God in mind in every part of my life."
-    },
-    "note": {
-      "am": "ከእግዚአብሔር ጋር ላለኝ ግንኙነት እንደተገባው ትኩረት አልሰጠሁም።",
-      "en": "I have not given my relationship with God the attention it deserves."
+      "am": "በሁሉም የሕይወቴ ዘርፍ እግዚአብሔርን አላሰብኩም። ከእግዚአብሔር ጋር ላለኝ ግንኙነት እንደሚገባው ትኩረት አልሰጠሁም።",
+      "en": "I have not kept God in mind in every part of my life. I have not given my relationship with God the attention it deserves."
     },
     "summary": {
-      "am": "በሁሉም የሕይወቴ ዘርፍ እግዚአብሔርን አላስብም።",
-      "en": "I do not keep God in mind in every part of my life."
+      "am": "በሁሉም የሕይወቴ ዘርፍ እግዚአብሔርን አላሰብኩም። ከእግዚአብሔር ጋር ላለኝ ግንኙነት እንደሚገባው ትኩረት አልሰጠሁም።",
+      "en": "I have not kept God in mind in every part of my life. I have not given my relationship with God the attention it deserves."
     },
     "refs": [
       {
@@ -190,20 +335,17 @@ export const QUESTIONS: ConfessionQuestion[] = [
   {
     "id": "god-06",
     "states": [
-      "single"
+      "single",
+      "married"
     ],
     "category": "god",
     "question": {
-      "am": "የቤተ ክርስቲያን የአዋጅ አጽዋማትን አልጾምኩም (ዐብይ ጾም፣ ሮብ እና አርብ (ጾመ ድኅነት)...)",
-      "en": "I have not kept the fasts proclaimed by the Church (the Great Lent, Wednesdays and Fridays (the Fast of Salvation)…)."
-    },
-    "note": {
-      "am": "አልጾምም።",
-      "en": "I do not fast."
+      "am": "የቤተ ክርስቲያን የአዋጅ አጽዋማትን አልጾምኩም (ዐቢይ ጾም፣ ጾመ ፍልሰታ፣ ጾመ ድኅነት - ረቡዕ እና ዓርብ፣ ጾመ ነቢያት፣ ጾመ ሐዋርያት፣ ጾመ ነነዌ፣ ጾመ ጋድ) አልጾምም።",
+      "en": "I have not kept the fasts proclaimed by the Church (the Great Lent, the Fast of the Dormition (Filseta), the Fast of Salvation on Wednesdays and Fridays, the Fast of the Prophets, the Fast of the Apostles, the Fast of Nineveh, and the Fast of Gahad)."
     },
     "summary": {
-      "am": "የቤተ ክርስቲያን የአዋጅ አጽዋማትን አልጾምኩም (ዐብይ ጾም፣ ሮብ እና አርብ (ጾመ ድኅነት)...)",
-      "en": "I have not kept the fasts proclaimed by the Church (the Great Lent, Wednesdays and Fridays (the Fast of Salvation)…)."
+      "am": "የቤተ ክርስቲያን የአዋጅ አጽዋማትን አልጾምኩም (ዐቢይ ጾም፣ ጾመ ፍልሰታ፣ ጾመ ድኅነት - ረቡዕ እና ዓርብ፣ ጾመ ነቢያት፣ ጾመ ሐዋርያት፣ ጾመ ነነዌ፣ ጾመ ጋድ) አልጾምም።",
+      "en": "I have not kept the fasts proclaimed by the Church (the Great Lent, the Fast of the Dormition (Filseta), the Fast of Salvation on Wednesdays and Fridays, the Fast of the Prophets, the Fast of the Apostles, the Fast of Nineveh, and the Fast of Gahad)."
     },
     "refs": [
       {
@@ -212,7 +354,7 @@ export const QUESTIONS: ConfessionQuestion[] = [
       },
       {
         "en": "Joel 2:12",
-        "am": "ኢል 2፡12"
+        "am": "ኢዩ 2፡12"
       },
       {
         "en": "Isaiah 58:6",
@@ -223,16 +365,17 @@ export const QUESTIONS: ConfessionQuestion[] = [
   {
     "id": "god-07",
     "states": [
-      "single"
+      "single",
+      "married"
     ],
     "category": "god",
     "question": {
-      "am": "እግዚአብሔርን በነገር ሁሉ አላመሰግውም፤",
-      "en": "I do not thank God in all things."
+      "am": "እግዚአብሔርን በነገር ሁሉ አላመሰገንኩትም",
+      "en": "I have not thanked God in all things."
     },
     "summary": {
-      "am": "እግዚአብሔርን በነገር ሁሉ አላመሰግውም፤",
-      "en": "I do not thank God in all things."
+      "am": "እግዚአብሔርን በነገር ሁሉ አላመሰገንኩትም",
+      "en": "I have not thanked God in all things."
     },
     "refs": [
       {
@@ -256,20 +399,17 @@ export const QUESTIONS: ConfessionQuestion[] = [
   {
     "id": "god-08",
     "states": [
-      "single"
+      "single",
+      "married"
     ],
     "category": "god",
     "question": {
-      "am": "በእግዚአብሔር ላይ ባለ ጠንካራ እምነትና በቅዱሳን አማላጅነት ላይ የተመሰረተ ሕይወት የለኝም።",
-      "en": "My life is not built on a strong faith in God and on the intercession of the saints."
-    },
-    "note": {
-      "am": "ከእግዚአብሔር ጋር ላለኝ ግንኙነት እንደተገባው ትኩረት አልሰጠሁም።",
-      "en": "I have not given my relationship with God the attention it deserves."
+      "am": "በእግዚአብሔር ላይ ባለ ጠንካራ እምነትና በቅዱሳን አማላጅነት ላይ የተመሠረተ ሕይወት የለኝም። ከእግዚአብሔር ጋር ላለኝ ግንኙነት እንደሚገባው ትኩረት አልሰጠሁም።",
+      "en": "My life is not built on a strong faith in God and on the intercession of the saints. I have not given my relationship with God the attention it deserves."
     },
     "summary": {
-      "am": "በእግዚአብሔር ላይ ባለ ጠንካራ እምነትና በቅዱሳን አማላጅነት ላይ የተመሰረተ ሕይወት የለኝም።",
-      "en": "My life is not built on a strong faith in God and on the intercession of the saints."
+      "am": "በእግዚአብሔር ላይ ባለ ጠንካራ እምነትና በቅዱሳን አማላጅነት ላይ የተመሠረተ ሕይወት የለኝም። ከእግዚአብሔር ጋር ላለኝ ግንኙነት እንደሚገባው ትኩረት አልሰጠሁም።",
+      "en": "My life is not built on a strong faith in God and on the intercession of the saints. I have not given my relationship with God the attention it deserves."
     },
     "refs": [
       {
@@ -297,20 +437,17 @@ export const QUESTIONS: ConfessionQuestion[] = [
   {
     "id": "god-09",
     "states": [
-      "single"
+      "single",
+      "married"
     ],
     "category": "god",
     "question": {
-      "am": "ከእግዚአብሔር ይልቅ ሙሉ ለሙሉ በራሴ ላይ ተማምኛለው። (ማንኛውንም ነገር ከመጀመሬ በፊት እግዚአብሔርን በጸሎት አልጥይቅም)",
-      "en": "I have relied completely on myself rather than on God. (I do not ask God in prayer before I begin anything.)"
-    },
-    "note": {
-      "am": "ትዕቢተኛ ሆኛለው፤ እንደሚገባኝ መጠን ትሁት አልነበርኩም",
-      "en": "I have been proud; I have not been as humble as I should be."
+      "am": "ከእግዚአብሔር ይልቅ ሙሉ ለሙሉ በራሴ ላይ ተማምኛለሁ። (ማንኛውንም ነገር ከመጀመሬ በፊት እግዚአብሔርን በጸሎት አልጠይቅም) ፤ ትዕቢተኛ ሆኛለሁ፤ እንደሚገባኝ መጠን ትሑት አልሆንኩም፡፡",
+      "en": "I have relied completely on myself rather than on God (I do not ask God in prayer before I begin anything); I have been proud; I have not been as humble as I should be."
     },
     "summary": {
-      "am": "ከእግዚአብሔር ይልቅ ሙሉ ለሙሉ በራሴ ላይ ተማምኛለው። (ማንኛውንም ነገር ከመጀመሬ በፊት እግዚአብሔርን በጸሎት አልጥይቅም)",
-      "en": "I have relied completely on myself rather than on God. (I do not ask God in prayer before I begin anything.)"
+      "am": "ከእግዚአብሔር ይልቅ ሙሉ ለሙሉ በራሴ ላይ ተማምኛለሁ። (ማንኛውንም ነገር ከመጀመሬ በፊት እግዚአብሔርን በጸሎት አልጠይቅም) ፤ ትዕቢተኛ ሆኛለሁ፤ እንደሚገባኝ መጠን ትሑት አልሆንኩም፡፡",
+      "en": "I have relied completely on myself rather than on God (I do not ask God in prayer before I begin anything); I have been proud; I have not been as humble as I should be."
     },
     "refs": [
       {
@@ -338,20 +475,17 @@ export const QUESTIONS: ConfessionQuestion[] = [
   {
     "id": "god-10",
     "states": [
-      "single"
+      "single",
+      "married"
     ],
     "category": "god",
     "question": {
-      "am": "ከእግዚአብሔር ይልቅ ሌሎችን አስቀድሜ ወድጃለሁ (ከእግዚአብሔር ጋር ጊዜ ከማሳለፍ ይልቅ በሌሎች ነገሮች ላይ በማተኮርና በመጨነቅ የበለጠ ጊዜ አሳልፌለሁ)",
-      "en": "I have loved others more than God. (I spend more time focused on and anxious about other things than I spend with God.)"
-    },
-    "note": {
-      "am": "ከእግዚአብሔር ጋር ላለኝ ግንኙነት እንደተገባው ትኩረት አልሰጠሁም።",
-      "en": "I have not given my relationship with God the attention it deserves."
+      "am": "ከእግዚአብሔር ይልቅ ሌሎችን አስቀድሜ ወድጄአለሁ (ከእግዚአብሔር ጋር ጊዜ ከማሳለፍ ይልቅ በሌሎች ነገሮች ላይ በማተኮርና በመጨነቅ የበለጠ ጊዜ አሳልፌለሁ) ከእግዚአብሔር ጋር ላለኝ ግንኙነት እንደሚገባው ትኩረት አልሰጠሁም።",
+      "en": "I have loved others more than God (I have spent more time focused on and anxious about other things than spending time with God). I have not given my relationship with God the attention it deserves."
     },
     "summary": {
-      "am": "ከእግዚአብሔር ይልቅ ሌሎችን አስቀድሜ ወድጃለሁ (ከእግዚአብሔር ጋር ጊዜ ከማሳለፍ ይልቅ በሌሎች ነገሮች ላይ በማተኮርና በመጨነቅ የበለጠ ጊዜ አሳልፌለሁ)",
-      "en": "I have loved others more than God. (I spend more time focused on and anxious about other things than I spend with God.)"
+      "am": "ከእግዚአብሔር ይልቅ ሌሎችን አስቀድሜ ወድጄአለሁ (ከእግዚአብሔር ጋር ጊዜ ከማሳለፍ ይልቅ በሌሎች ነገሮች ላይ በማተኮርና በመጨነቅ የበለጠ ጊዜ አሳልፌለሁ) ከእግዚአብሔር ጋር ላለኝ ግንኙነት እንደሚገባው ትኩረት አልሰጠሁም።",
+      "en": "I have loved others more than God (I have spent more time focused on and anxious about other things than spending time with God). I have not given my relationship with God the attention it deserves."
     },
     "refs": [
       {
@@ -371,20 +505,17 @@ export const QUESTIONS: ConfessionQuestion[] = [
   {
     "id": "god-11",
     "states": [
-      "single"
+      "single",
+      "married"
     ],
     "category": "god",
     "question": {
-      "am": "የእግዚአብሔርን መኖር ተጠራጥሬ ወይም ክጄ አውቃለው።",
-      "en": "I have doubted or denied that God exists."
-    },
-    "note": {
-      "am": "ሐልዎተ እግዚአብሔርን ክጃለው",
-      "en": "I have denied the existence of God."
+      "am": "የእግዚአብሔርን መኖር (ሀልዎተ እግዚአብሔርን) ተጠራጥሬ ወይም ክጄ አውቃለሁ።",
+      "en": "I have doubted or denied the existence of God."
     },
     "summary": {
-      "am": "የእግዚአብሔርን መኖር ተጠራጥሬ ወይም ክጄ አውቃለው።",
-      "en": "I have doubted or denied that God exists."
+      "am": "የእግዚአብሔርን መኖር (ሀልዎተ እግዚአብሔርን) ተጠራጥሬ ወይም ክጄ አውቃለሁ።",
+      "en": "I have doubted or denied the existence of God."
     },
     "refs": [
       {
@@ -412,25 +543,22 @@ export const QUESTIONS: ConfessionQuestion[] = [
   {
     "id": "god-12",
     "states": [
-      "single"
+      "single",
+      "married"
     ],
     "category": "god",
     "question": {
-      "am": "ለእግዚአብሔር ወይም ለቅዱሳን ወይም ለሰዎች የገባሁትን ቃል (ውል) አፍርሻለው፤ ወይም ሌሎች ቃላቸውን እንዲያፈርሱ አስገድጃለው።",
-      "en": "I have broken a promise (a vow) I made to God, to the saints or to people, or I have forced others to break theirs."
-    },
-    "note": {
-      "am": "የገባኋቸውን ቃላት ሳልጠብቅ ቀርቻለውሁ።",
-      "en": "I have not kept the promises I made."
+      "am": "ለእግዚአብሔር ወይም ለቅዱሳን ወይም ለሰዎች የገባሁትን ቃል (ውል) አፍርሻለሁ፤ ወይም ሌሎች ቃላቸውን እንዲያፈርሱ አስገድጃለሁ። የገባኋቸውን ቃላት ሳልጠብቅ ቀርቼአለሁ።",
+      "en": "I have broken a promise (a vow) I made to God, to the saints or to people, or I have forced others to break theirs. I have not kept the promises I made."
     },
     "summary": {
-      "am": "ለእግዚአብሔር ወይም ለቅዱሳን ወይም ለሰዎች የገባሁትን ቃል (ውል) አፍርሻለው፤ ወይም ሌሎች ቃላቸውን እንዲያፈርሱ አስገድጃለው።",
-      "en": "I have broken a promise (a vow) I made to God, to the saints or to people, or I have forced others to break theirs."
+      "am": "ለእግዚአብሔር ወይም ለቅዱሳን ወይም ለሰዎች የገባሁትን ቃል (ውል) አፍርሻለሁ፤ ወይም ሌሎች ቃላቸውን እንዲያፈርሱ አስገድጃለሁ። የገባኋቸውን ቃላት ሳልጠብቅ ቀርቼአለሁ።",
+      "en": "I have broken a promise (a vow) I made to God, to the saints or to people, or I have forced others to break theirs. I have not kept the promises I made."
     },
     "refs": [
       {
         "en": "Numbers 30:2",
-        "am": "ዘኁ 30፡2"
+        "am": "ዘኊ 30፡2"
       },
       {
         "en": "Ecclesiastes 5:4",
@@ -445,15 +573,16 @@ export const QUESTIONS: ConfessionQuestion[] = [
   {
     "id": "god-13",
     "states": [
-      "single"
+      "single",
+      "married"
     ],
     "category": "god",
     "question": {
-      "am": "አስራቴን በአግባቡ አላወጣም።",
+      "am": "ዓሥራቴን በአግባቡ አላወጣም።",
       "en": "I do not give my tithe properly."
     },
     "summary": {
-      "am": "አስራቴን በአግባቡ አላወጣም።",
+      "am": "ዓሥራቴን በአግባቡ አላወጣም።",
       "en": "I do not give my tithe properly."
     },
     "refs": [
@@ -478,20 +607,17 @@ export const QUESTIONS: ConfessionQuestion[] = [
   {
     "id": "god-14",
     "states": [
-      "single"
+      "single",
+      "married"
     ],
     "category": "god",
     "question": {
-      "am": "በኋላ እናዘዛለው ብዬ እያወኩኝ ኃጥያት ሰርቻለው።",
-      "en": "I have sinned knowingly, telling myself I would confess it later."
-    },
-    "note": {
-      "am": "በእግዚአብሔር መሐሪነት ላይ ተዘባብቻለው።",
-      "en": "I have made light of God's mercy."
+      "am": "በኋላ እናዘዛለሁ ብዬ እያወኩኝ ኀጢአት ሰርቻለሁ። በእግዚአብሔር መሐሪነት ላይ ተዘባብቼአለሁ።",
+      "en": "I have sinned knowingly, telling myself I would confess it later. I have made light of God's mercy."
     },
     "summary": {
-      "am": "በኋላ እናዘዛለው ብዬ እያወኩኝ ኃጥያት ሰርቻለው።",
-      "en": "I have sinned knowingly, telling myself I would confess it later."
+      "am": "በኋላ እናዘዛለሁ ብዬ እያወኩኝ ኀጢአት ሰርቻለሁ። በእግዚአብሔር መሐሪነት ላይ ተዘባብቼአለሁ።",
+      "en": "I have sinned knowingly, telling myself I would confess it later. I have made light of God's mercy."
     },
     "refs": [
       {
@@ -507,15 +633,16 @@ export const QUESTIONS: ConfessionQuestion[] = [
   {
     "id": "god-15",
     "states": [
-      "single"
+      "single",
+      "married"
     ],
     "category": "god",
     "question": {
-      "am": "በችግር፣ በፈተና በማጣትና በህመም ወቅት እግዚአብሔርን አማርሬዋለው። በእሱም ላይ አጉረምርሜለሁ።",
+      "am": "በችግር በፈተና፣ በማጣትና በሕመም ወቅት እግዚአብሔርን አማርሬዋለሁ። በእርሱም ላይ አጉረምርሜለሁ።",
       "en": "In hardship, temptation, need or illness I have complained against God, and grumbled at Him."
     },
     "summary": {
-      "am": "በችግር፣ በፈተና በማጣትና በህመም ወቅት እግዚአብሔርን አማርሬዋለው። በእሱም ላይ አጉረምርሜለሁ።",
+      "am": "በችግር በፈተና፣ በማጣትና በሕመም ወቅት እግዚአብሔርን አማርሬዋለሁ። በእርሱም ላይ አጉረምርሜለሁ።",
       "en": "In hardship, temptation, need or illness I have complained against God, and grumbled at Him."
     },
     "refs": [
@@ -540,16 +667,17 @@ export const QUESTIONS: ConfessionQuestion[] = [
   {
     "id": "god-16",
     "states": [
-      "single"
+      "single",
+      "married"
     ],
     "category": "god",
     "question": {
-      "am": "በእግዚአብሔር ስም ምያለሁ፣ በከንቱ ወይም በቸልተኝነት ጠርቻለሁ",
-      "en": "I have sworn by God's name, or called on it in vain or carelessly."
+      "am": "በእግዚአብሔር ስም ምዬአለሁ፣ በከንቱ ወይም በቸልተኝነት ቅዱስ ስሙን ጠርቼአለሁ",
+      "en": "I have sworn by God's name; I have called on His holy name in vain or carelessly."
     },
     "summary": {
-      "am": "በእግዚአብሔር ስም ምያለሁ፣ በከንቱ ወይም በቸልተኝነት ጠርቻለሁ",
-      "en": "I have sworn by God's name, or called on it in vain or carelessly."
+      "am": "በእግዚአብሔር ስም ምዬአለሁ፣ በከንቱ ወይም በቸልተኝነት ቅዱስ ስሙን ጠርቼአለሁ",
+      "en": "I have sworn by God's name; I have called on His holy name in vain or carelessly."
     },
     "refs": [
       {
@@ -577,16 +705,17 @@ export const QUESTIONS: ConfessionQuestion[] = [
   {
     "id": "god-17",
     "states": [
-      "single"
+      "single",
+      "married"
     ],
     "category": "god",
     "question": {
-      "am": "ስለ እምነት፣ ስለ ቤተ ክርስቲያን፣ ስለ ቅዱሳን ወይም ስለ ቅዱሳት ነገሮች ያለምንም አክብሮት፣ በጥላቻ ወይም በትዕቢት ተናግሬለሁ? (ይህም በማኅበራዊ ሚዲያ ላይ የሚለቀቁትን ጨምሮ ቅዱሳት ቦታዎችን፣ ሰዎችን፣ መዝሙራትን፣ ሥርዓቶችን ወይም የቤተ ክርስቲያን አገልግሎቶችን ማፌዝ፣ ማጣጣል እና በነሱ ላይ \"መቀለድን ያካትታል)",
-      "en": "I have spoken about the faith, the Church, the saints or holy things without reverence, with hatred or with arrogance. (This includes mocking, belittling and joking about holy places, people, hymns, rites or the services of the Church, also on social media.)"
+      "am": "ስለ እምነት፣ ስለ ቤተ ክርስቲያን፣ ስለ ቅዱሳን ወይም ስለ ቅዱሳት ነገሮች ያለ ምንም አክብሮት፣ በጥላቻ ወይም በትዕቢት ተናግሬአለሁ? (ይህም በማኅበራዊ ሚዲያ ላይ የሚለቀቁትን ጨምሮ ቅዱሳት ቦታዎችን፣ ሰዎችን፣ መዝሙራትን፣ ሥርዓቶችን ወይም የቤተ ክርስቲያን አገልግሎቶችን ማፌዝ፣ ማጣጣል እና በእነርሱ ላይ ማፌዝን ያካትታል)",
+      "en": "I have spoken about the faith, the Church, the saints or holy things without reverence, with hatred or with arrogance. (This includes mocking and belittling holy places, people, hymns, rites or the services of the Church, including in posts on social media.)"
     },
     "summary": {
-      "am": "ስለ እምነት፣ ስለ ቤተ ክርስቲያን፣ ስለ ቅዱሳን ወይም ስለ ቅዱሳት ነገሮች ያለምንም አክብሮት፣ በጥላቻ ወይም በትዕቢት ተናግሬለሁ? (ይህም በማኅበራዊ ሚዲያ ላይ የሚለቀቁትን ጨምሮ ቅዱሳት ቦታዎችን፣ ሰዎችን፣ መዝሙራትን፣ ሥርዓቶችን ወይም የቤተ ክርስቲያን አገልግሎቶችን ማፌዝ፣ ማጣጣል እና በነሱ ላይ \"መቀለድን ያካትታል)",
-      "en": "I have spoken about the faith, the Church, the saints or holy things without reverence, with hatred or with arrogance. (This includes mocking, belittling and joking about holy places, people, hymns, rites or the services of the Church, also on social media.)"
+      "am": "ስለ እምነት፣ ስለ ቤተ ክርስቲያን፣ ስለ ቅዱሳን ወይም ስለ ቅዱሳት ነገሮች ያለ ምንም አክብሮት፣ በጥላቻ ወይም በትዕቢት ተናግሬአለሁ? (ይህም በማኅበራዊ ሚዲያ ላይ የሚለቀቁትን ጨምሮ ቅዱሳት ቦታዎችን፣ ሰዎችን፣ መዝሙራትን፣ ሥርዓቶችን ወይም የቤተ ክርስቲያን አገልግሎቶችን ማፌዝ፣ ማጣጣል እና በእነርሱ ላይ ማፌዝን ያካትታል)",
+      "en": "I have spoken about the faith, the Church, the saints or holy things without reverence, with hatred or with arrogance. (This includes mocking and belittling holy places, people, hymns, rites or the services of the Church, including in posts on social media.)"
     },
     "refs": [
       {
@@ -614,15 +743,16 @@ export const QUESTIONS: ConfessionQuestion[] = [
   {
     "id": "god-18",
     "states": [
-      "single"
+      "single",
+      "married"
     ],
     "category": "god",
     "question": {
-      "am": "ሥራዓተ ቅዳሴ ላይ አርፍጄ ሄጃለው ወይም ሥራዓተ ቅዳሴ አቋርጬ ውጥቻለሁ።",
+      "am": "ሥርዓተ ቅዳሴ ላይ አርፍጄ ሄጄአለሁ ወይም ሥርዓተ ቅዳሴ አቋርጬ ወጥቼአለሁ።",
       "en": "I have arrived late to the Divine Liturgy, or left the Liturgy before it ended."
     },
     "summary": {
-      "am": "ሥራዓተ ቅዳሴ ላይ አርፍጄ ሄጃለው ወይም ሥራዓተ ቅዳሴ አቋርጬ ውጥቻለሁ።",
+      "am": "ሥርዓተ ቅዳሴ ላይ አርፍጄ ሄጄአለሁ ወይም ሥርዓተ ቅዳሴ አቋርጬ ወጥቼአለሁ።",
       "en": "I have arrived late to the Divine Liturgy, or left the Liturgy before it ended."
     },
     "refs": []
@@ -630,19 +760,20 @@ export const QUESTIONS: ConfessionQuestion[] = [
   {
     "id": "god-19",
     "states": [
-      "single"
+      "single",
+      "married"
     ],
     "category": "god",
     "question": {
-      "am": "ሥራዓተ ቅዳሴ ላይ ስቄለሁ (አውርቻለሁ)።",
+      "am": "ሥርዓተ ቅዳሴ ላይ ስቄአለሁ (አውርቼአለሁ)።",
       "en": "I have laughed (talked) during the Divine Liturgy."
     },
     "note": {
-      "am": "የቅዳሴ ተሰጦዖ ከመመለስ ውጪ ያለ የትኛውም ንግግር ሊሆን ይችላል።",
+      "am": "የቅዳሴ ተሰጥዎ ከመመለስ ውጪ ያለ የትኛውም ንግግር ሊሆን ይችላል።",
       "en": "This can be any talking other than the responses of the Liturgy."
     },
     "summary": {
-      "am": "ሥራዓተ ቅዳሴ ላይ ስቄለሁ (አውርቻለሁ)።",
+      "am": "ሥርዓተ ቅዳሴ ላይ ስቄአለሁ (አውርቼአለሁ)።",
       "en": "I have laughed (talked) during the Divine Liturgy."
     },
     "refs": []
@@ -650,16 +781,17 @@ export const QUESTIONS: ConfessionQuestion[] = [
   {
     "id": "god-20",
     "states": [
-      "single"
+      "single",
+      "married"
     ],
     "category": "god",
     "question": {
-      "am": "ቅዱስ ቁርባንን ያለ አክብሮትና ያለ ፍርሃት ተቀብያለሁ። (ማለትም ለቅዳሴ ዘግይቶ መምጣት? ከ18 ሰዓት ያነሰ በመጾም ወይም የቤተ ክርስቲያን አጽዋማትን ሳይጾሙ ሥጋወ ደሙን መቀበል)",
-      "en": "I have received Holy Communion without reverence and without fear. (For example: arriving late to the Liturgy, fasting for less than 18 hours, or receiving the Body and Blood without keeping the fasts of the Church.)"
+      "am": "ቅዱስ ቁርባንን ያለ አክብሮትና ያለ ፍርሃት ተቀብዬአለሁ። (ለቅዳሴ ዘግይቶ መምጣት፤ ከ18 ሰዓት ያነሰ በመጾም ወይም የቤተ ክርስቲያን የታዘዙትን አጽዋማት ሳይጾሙ ሥጋወ ደሙን መቀበል)",
+      "en": "I have received Holy Communion without reverence and without fear. (Arriving late to the Liturgy, fasting for less than 18 hours, or receiving the Body and Blood without keeping the fasts the Church commands.)"
     },
     "summary": {
-      "am": "ቅዱስ ቁርባንን ያለ አክብሮትና ያለ ፍርሃት ተቀብያለሁ። (ማለትም ለቅዳሴ ዘግይቶ መምጣት? ከ18 ሰዓት ያነሰ በመጾም ወይም የቤተ ክርስቲያን አጽዋማትን ሳይጾሙ ሥጋወ ደሙን መቀበል)",
-      "en": "I have received Holy Communion without reverence and without fear. (For example: arriving late to the Liturgy, fasting for less than 18 hours, or receiving the Body and Blood without keeping the fasts of the Church.)"
+      "am": "ቅዱስ ቁርባንን ያለ አክብሮትና ያለ ፍርሃት ተቀብዬአለሁ። (ለቅዳሴ ዘግይቶ መምጣት፤ ከ18 ሰዓት ያነሰ በመጾም ወይም የቤተ ክርስቲያን የታዘዙትን አጽዋማት ሳይጾሙ ሥጋወ ደሙን መቀበል)",
+      "en": "I have received Holy Communion without reverence and without fear. (Arriving late to the Liturgy, fasting for less than 18 hours, or receiving the Body and Blood without keeping the fasts the Church commands.)"
     },
     "refs": [
       {
@@ -683,15 +815,16 @@ export const QUESTIONS: ConfessionQuestion[] = [
   {
     "id": "god-21",
     "states": [
-      "single"
+      "single",
+      "married"
     ],
     "category": "god",
     "question": {
-      "am": "በየ 40 ቀኑ ወይም ከንስሐ አባት ጋር በተስማማሁት መሠረት ንሰሃ መግባትን ቸል ብያልሁ።",
+      "am": "በየ40 ቀኑ ወይም ከንስሐ አባት ጋር በተስማማሁት መሠረት ንሰሐ መግባትን ቸል ብዬአለሁ።",
       "en": "I have neglected to confess every 40 days, or as often as I agreed with my Father of repentance."
     },
     "summary": {
-      "am": "በየ 40 ቀኑ ወይም ከንስሐ አባት ጋር በተስማማሁት መሠረት ንሰሃ መግባትን ቸል ብያልሁ።",
+      "am": "በየ40 ቀኑ ወይም ከንስሐ አባት ጋር በተስማማሁት መሠረት ንሰሐ መግባትን ቸል ብዬአለሁ።",
       "en": "I have neglected to confess every 40 days, or as often as I agreed with my Father of repentance."
     },
     "refs": [
@@ -712,15 +845,16 @@ export const QUESTIONS: ConfessionQuestion[] = [
   {
     "id": "god-22",
     "states": [
-      "single"
+      "single",
+      "married"
     ],
     "category": "god",
     "question": {
-      "am": "ክርስቲያን በመሆኔ አፍሬለሁ? ቤተ ክርስቲያኔን / እምነቴን ከመጠበቅና ከመከላከል ወደኋላ ብያለሁ",
+      "am": "ክርስቲያን በመሆኔ አፍሬአለሁ? ቤተ ክርስቲያኔን / እምነቴን ከመጠበቅና ከመከላከል ወደ ኋላ ብያለሁ",
       "en": "I have been ashamed of being a Christian; I have held back from keeping and defending my Church and my faith."
     },
     "summary": {
-      "am": "ክርስቲያን በመሆኔ አፍሬለሁ? ቤተ ክርስቲያኔን / እምነቴን ከመጠበቅና ከመከላከል ወደኋላ ብያለሁ",
+      "am": "ክርስቲያን በመሆኔ አፍሬአለሁ? ቤተ ክርስቲያኔን / እምነቴን ከመጠበቅና ከመከላከል ወደ ኋላ ብያለሁ",
       "en": "I have been ashamed of being a Christian; I have held back from keeping and defending my Church and my faith."
     },
     "refs": [
@@ -745,21 +879,22 @@ export const QUESTIONS: ConfessionQuestion[] = [
   {
     "id": "god-23",
     "states": [
-      "single"
+      "single",
+      "married"
     ],
     "category": "god",
     "question": {
-      "am": "እሁድን የጌታ ቀን አድርጌ ያለ ምንም ማስተጓጎል ቅዳሴ ለመካፈልና ለመጸለይ አላዋልኩም።",
+      "am": "እሑድን የጌታ ቀን አድርጌ ያለ ምንም ማስተጓጎል ቅዳሴ ለመካፈልና ለመጸለይ አላዋልኩም።",
       "en": "I have not kept Sunday as the Lord's day, set apart to take part in the Liturgy and to pray without distraction."
     },
     "summary": {
-      "am": "እሁድን የጌታ ቀን አድርጌ ያለ ምንም ማስተጓጎል ቅዳሴ ለመካፈልና ለመጸለይ አላዋልኩም።",
+      "am": "እሑድን የጌታ ቀን አድርጌ ያለ ምንም ማስተጓጎል ቅዳሴ ለመካፈልና ለመጸለይ አላዋልኩም።",
       "en": "I have not kept Sunday as the Lord's day, set apart to take part in the Liturgy and to pray without distraction."
     },
     "refs": [
       {
         "en": "Exodus 12:16",
-        "am": "ዘፀ 12፡16"
+        "am": "ዘጸ 12፡16"
       },
       {
         "en": "1 Corinthians 16:2",
@@ -767,18 +902,19 @@ export const QUESTIONS: ConfessionQuestion[] = [
       },
       {
         "en": "Exodus 35:2",
-        "am": "ዘፀ 35፡2"
+        "am": "ዘጸ 35፡2"
       },
       {
         "en": "Exodus 20:8",
-        "am": "ዘፀ 20፡8"
+        "am": "ዘጸ 20፡8"
       }
     ]
   },
   {
     "id": "god-24",
     "states": [
-      "single"
+      "single",
+      "married"
     ],
     "category": "god",
     "question": {
@@ -811,15 +947,16 @@ export const QUESTIONS: ConfessionQuestion[] = [
   {
     "id": "god-25",
     "states": [
-      "single"
+      "single",
+      "married"
     ],
     "category": "god",
     "question": {
-      "am": "ያልተናዘዝኩት ኃጥያት እያለ ወደ ሥጋወ ደሙ ቀረብኩ።",
+      "am": "ያልተናዘዝኩት ኀጢአት እያለ ወደ ሥጋወ ደሙ ቀርቤአለሁ።",
       "en": "I have come to the Body and Blood with sins I had not confessed."
     },
     "summary": {
-      "am": "ያልተናዘዝኩት ኃጥያት እያለ ወደ ሥጋወ ደሙ ቀረብኩ።",
+      "am": "ያልተናዘዝኩት ኀጢአት እያለ ወደ ሥጋወ ደሙ ቀርቤአለሁ።",
       "en": "I have come to the Body and Blood with sins I had not confessed."
     },
     "refs": [
@@ -844,15 +981,16 @@ export const QUESTIONS: ConfessionQuestion[] = [
   {
     "id": "neighbour-01",
     "states": [
-      "single"
+      "single",
+      "married"
     ],
     "category": "neighbour",
     "question": {
-      "am": "ደግ፣ ገር፣ ታጋሽ እና መልካም ነገርን አድራጊ ከመሆን ተቆጥቤለሁ።",
+      "am": "ደግ፣ ገር፣ ታጋሽ እና መልካም ነገርን አድራጊ ከመሆን ተቆጥቤአለሁ።",
       "en": "I have held back from being kind, gentle and patient, and from doing good."
     },
     "summary": {
-      "am": "ደግ፣ ገር፣ ታጋሽ እና መልካም ነገርን አድራጊ ከመሆን ተቆጥቤለሁ።",
+      "am": "ደግ፣ ገር፣ ታጋሽ እና መልካም ነገርን አድራጊ ከመሆን ተቆጥቤአለሁ።",
       "en": "I have held back from being kind, gentle and patient, and from doing good."
     },
     "refs": [
@@ -869,15 +1007,16 @@ export const QUESTIONS: ConfessionQuestion[] = [
   {
     "id": "neighbour-02",
     "states": [
-      "single"
+      "single",
+      "married"
     ],
     "category": "neighbour",
     "question": {
-      "am": "የምሕረት ሥራዎችን ከመፈጸም (ይቅር ባይ) ከመሆን ተቆጥቤለሁ።",
+      "am": "የምሕረት ሥራዎችን ከመፈጸም (ይቅር ባይ) ከመሆን ተቆጥቤአለሁ።",
       "en": "I have held back from works of mercy (from being forgiving)."
     },
     "summary": {
-      "am": "የምሕረት ሥራዎችን ከመፈጸም (ይቅር ባይ) ከመሆን ተቆጥቤለሁ።",
+      "am": "የምሕረት ሥራዎችን ከመፈጸም (ይቅር ባይ) ከመሆን ተቆጥቤአለሁ።",
       "en": "I have held back from works of mercy (from being forgiving)."
     },
     "refs": [
@@ -906,15 +1045,16 @@ export const QUESTIONS: ConfessionQuestion[] = [
   {
     "id": "neighbour-03",
     "states": [
-      "single"
+      "single",
+      "married"
     ],
     "category": "neighbour",
     "question": {
-      "am": "የምሕረት ሥራዎችን ከመፈጸም፣ ማለትም ሕመምተኞችን ከመርዳት ተቆጥቤለሁ።",
+      "am": "የምሕረት ሥራዎችን ከመፈጸም፣ ማለትም ሕመምተኞችን ከመርዳት ተቆጥቤአለሁ።",
       "en": "I have held back from works of mercy, that is, from helping the sick."
     },
     "summary": {
-      "am": "የምሕረት ሥራዎችን ከመፈጸም፣ ማለትም ሕመምተኞችን ከመርዳት ተቆጥቤለሁ።",
+      "am": "የምሕረት ሥራዎችን ከመፈጸም፣ ማለትም ሕመምተኞችን ከመርዳት ተቆጥቤአለሁ።",
       "en": "I have held back from works of mercy, that is, from helping the sick."
     },
     "refs": [
@@ -939,15 +1079,16 @@ export const QUESTIONS: ConfessionQuestion[] = [
   {
     "id": "neighbour-04",
     "states": [
-      "single"
+      "single",
+      "married"
     ],
     "category": "neighbour",
     "question": {
-      "am": "የምሕረት ሥራዎችን ከመፈጸም፣ ማለትም በኃጢአት ውስጥ ያለንና እርዳታ የሚያስፈልገውን ሰው ከመርዳት ቸል ብያለሁ።",
+      "am": "የምሕረት ሥራዎችን ከመፈጸም፣ ማለትም በኃጢአት ውስጥ ያለንና እርዳታ የሚያስፈልገውን ሰው ከመርዳት ቸል ብዬአለሁ።",
       "en": "I have neglected works of mercy, that is, helping someone who is caught in sin and needs help."
     },
     "summary": {
-      "am": "የምሕረት ሥራዎችን ከመፈጸም፣ ማለትም በኃጢአት ውስጥ ያለንና እርዳታ የሚያስፈልገውን ሰው ከመርዳት ቸል ብያለሁ።",
+      "am": "የምሕረት ሥራዎችን ከመፈጸም፣ ማለትም በኃጢአት ውስጥ ያለንና እርዳታ የሚያስፈልገውን ሰው ከመርዳት ቸል ብዬአለሁ።",
       "en": "I have neglected works of mercy, that is, helping someone who is caught in sin and needs help."
     },
     "refs": [
@@ -968,15 +1109,16 @@ export const QUESTIONS: ConfessionQuestion[] = [
   {
     "id": "neighbour-05",
     "states": [
-      "single"
+      "single",
+      "married"
     ],
     "category": "neighbour",
     "question": {
-      "am": "የምሕረት ሥራዎችን ከመፈጸም፣ ማለትም ድሆችን፣ ችግረኞችን፣ ወላጅ አልባ ሕፃናትንና አረጋውያንን አስጨንቄለሁ፣ በድያለሁ።",
+      "am": "የምሕረት ሥራዎችን ከመፈጸም፣ ማለትም ድሆችን፣ ችግረኞችን፣ ወላጅ አልባ ሕፃናትንና አረጋውያንን አስጨንቄአለሁ፣ በድዬአለሁ።",
       "en": "Instead of doing works of mercy, I have distressed and wronged the poor, the needy, orphans and the elderly."
     },
     "summary": {
-      "am": "የምሕረት ሥራዎችን ከመፈጸም፣ ማለትም ድሆችን፣ ችግረኞችን፣ ወላጅ አልባ ሕፃናትንና አረጋውያንን አስጨንቄለሁ፣ በድያለሁ።",
+      "am": "የምሕረት ሥራዎችን ከመፈጸም፣ ማለትም ድሆችን፣ ችግረኞችን፣ ወላጅ አልባ ሕፃናትንና አረጋውያንን አስጨንቄአለሁ፣ በድዬአለሁ።",
       "en": "Instead of doing works of mercy, I have distressed and wronged the poor, the needy, orphans and the elderly."
     },
     "refs": [
@@ -1001,15 +1143,16 @@ export const QUESTIONS: ConfessionQuestion[] = [
   {
     "id": "neighbour-06",
     "states": [
-      "single"
+      "single",
+      "married"
     ],
     "category": "neighbour",
     "question": {
-      "am": "አባትህን ወይም እናትህን ከማክበር፣ እንዲሁም በእርጅና ዘመናቸው ወይም በሚያስፈልጋቸው ጊዜ ፍላጎቶቻቸውን ከማሟላት ቸል ብያለሁ።",
+      "am": "አባትን ወይም እናትን ከማክበር፣ እንዲሁም በእርጅና ዘመናቸው ወይም በሚያስፈልጋቸው ጊዜ ፍላጎቶቻቸውን ከማሟላት ቸል ብዬአለሁ።",
       "en": "I have neglected to honour my father and mother, and to meet their needs in their old age or when they needed me."
     },
     "summary": {
-      "am": "አባትህን ወይም እናትህን ከማክበር፣ እንዲሁም በእርጅና ዘመናቸው ወይም በሚያስፈልጋቸው ጊዜ ፍላጎቶቻቸውን ከማሟላት ቸል ብያለሁ።",
+      "am": "አባትን ወይም እናትን ከማክበር፣ እንዲሁም በእርጅና ዘመናቸው ወይም በሚያስፈልጋቸው ጊዜ ፍላጎቶቻቸውን ከማሟላት ቸል ብዬአለሁ።",
       "en": "I have neglected to honour my father and mother, and to meet their needs in their old age or when they needed me."
     },
     "refs": [
@@ -1031,22 +1174,23 @@ export const QUESTIONS: ConfessionQuestion[] = [
       },
       {
         "en": "Exodus 21:15",
-        "am": "ዘጻ 21፡15"
+        "am": "ዘጸ 21፡15"
       }
     ]
   },
   {
     "id": "neighbour-07",
     "states": [
-      "single"
+      "single",
+      "married"
     ],
     "category": "neighbour",
     "question": {
-      "am": "ልጄን/ልጆቼን በአካል ወይም በስሜት ጎድቻለሁ። (ማሳሰቢያ፡- ይህ በመጽሐፍ ቅዱስ ላይ የተመሠረተ ተግሣጽ ወይም ሥርዓት ማስያዝ አይደለም፤ ይልቁንም አካላዊ ወይም ስሜታዊ ጉዳት የሚያስከትል በደል ወይም ጥቃት ማለት ነው።)",
+      "am": "ልጄን/ልጆቼን በአካል ወይም በስሜት ጎድቼአለሁ። (ማሳሰቢያ፡- ይህ በመጽሐፍ ቅዱስ ላይ የተመሠረተ ተግሣጽ ወይም ሥርዓት ማስያዝ አይደለም፤ ይልቁንም አካላዊ ወይም ስሜታዊ ጉዳት የሚያስከትል በደል ወይም ጥቃት ማለት ነው።)",
       "en": "I have harmed my child (my children) physically or emotionally. (Note: this does not mean discipline or correction grounded in the Bible, but abuse or violence that causes physical or emotional harm.)"
     },
     "summary": {
-      "am": "ልጄን/ልጆቼን በአካል ወይም በስሜት ጎድቻለሁ። (ማሳሰቢያ፡- ይህ በመጽሐፍ ቅዱስ ላይ የተመሠረተ ተግሣጽ ወይም ሥርዓት ማስያዝ አይደለም፤ ይልቁንም አካላዊ ወይም ስሜታዊ ጉዳት የሚያስከትል በደል ወይም ጥቃት ማለት ነው።)",
+      "am": "ልጄን/ልጆቼን በአካል ወይም በስሜት ጎድቼአለሁ። (ማሳሰቢያ፡- ይህ በመጽሐፍ ቅዱስ ላይ የተመሠረተ ተግሣጽ ወይም ሥርዓት ማስያዝ አይደለም፤ ይልቁንም አካላዊ ወይም ስሜታዊ ጉዳት የሚያስከትል በደል ወይም ጥቃት ማለት ነው።)",
       "en": "I have harmed my child (my children) physically or emotionally. (Note: this does not mean discipline or correction grounded in the Bible, but abuse or violence that causes physical or emotional harm.)"
     },
     "refs": [
@@ -1059,36 +1203,38 @@ export const QUESTIONS: ConfessionQuestion[] = [
   {
     "id": "neighbour-08",
     "states": [
-      "single"
+      "single",
+      "married"
     ],
     "category": "neighbour",
     "question": {
-      "am": "ለቤተሰቤ ለኑሮ አስፈላጊ ከሆኑ ነገሮች (ተገቢ ምግብ፣ አልባሳት፣ መጠለያ፣ ትምህርት፣ ተግሣጽ እና እንክብካቤ) አሳጥቻለሁ።",
+      "am": "ለቤተሰቤ ለኑሮ አስፈላጊ ከሆኑ ነገሮች (ተገቢ ምግብ፣ አልባሳት፣ መጠለያ፣ ትምህርት፣ ተግሣጽ እና እንክብካቤ) አሳጥቼአለሁ።",
       "en": "I have deprived my family of what they need to live (proper food, clothing, shelter, education, discipline and care)."
     },
     "summary": {
-      "am": "ለቤተሰቤ ለኑሮ አስፈላጊ ከሆኑ ነገሮች (ተገቢ ምግብ፣ አልባሳት፣ መጠለያ፣ ትምህርት፣ ተግሣጽ እና እንክብካቤ) አሳጥቻለሁ።",
+      "am": "ለቤተሰቤ ለኑሮ አስፈላጊ ከሆኑ ነገሮች (ተገቢ ምግብ፣ አልባሳት፣ መጠለያ፣ ትምህርት፣ ተግሣጽ እና እንክብካቤ) አሳጥቼአለሁ።",
       "en": "I have deprived my family of what they need to live (proper food, clothing, shelter, education, discipline and care)."
     },
     "refs": [
       {
         "en": "1 Timothy 5:8",
-        "am": "1ጢሞ 5፡8"
+        "am": "1 ጢሞ 5፡8"
       }
     ]
   },
   {
     "id": "neighbour-09",
     "states": [
-      "single"
+      "single",
+      "married"
     ],
     "category": "neighbour",
     "question": {
-      "am": "በቤተሰቤ ውስጥ ሰላምን ለማምጣት ቸልተኛ ሆኛለሁ።",
+      "am": "በቤተሰቤ ውስጥ ሰላምን ለማምጣት ቸልተኛ ሆኜአለሁ።",
       "en": "I have been careless about bringing peace to my family."
     },
     "summary": {
-      "am": "በቤተሰቤ ውስጥ ሰላምን ለማምጣት ቸልተኛ ሆኛለሁ።",
+      "am": "በቤተሰቤ ውስጥ ሰላምን ለማምጣት ቸልተኛ ሆኜአለሁ።",
       "en": "I have been careless about bringing peace to my family."
     },
     "refs": [
@@ -1113,15 +1259,16 @@ export const QUESTIONS: ConfessionQuestion[] = [
   {
     "id": "neighbour-10",
     "states": [
-      "single"
+      "single",
+      "married"
     ],
     "category": "neighbour",
     "question": {
-      "am": "ለቤተሰቤ ሃይማኖታዊ/መንፈሳዊ ፍላጎቶች (የቤተሰብ አባላት እንዲጸልዩ፣ መጽሐፍ ቅዱስን እንዲያነቡ፣ እንዲሁም በተደጋጋሚ በንስሐ እና በቅዱስ ቁርባን ተሳታፊ እንዲሆኑ በማበረታታት) እንክብካቤ ለማድረግ ቸልተኛ ሆኛለሁ።",
+      "am": "ለቤተሰቤ ሃይማኖታዊ/መንፈሳዊ ፍላጎቶች (የቤተሰብ አባላት እንዲጸልዩ፣ መጽሐፍ ቅዱስን እንዲያነብቡ፣ እንዲሁም በተደጋጋሚ በንስሐ እና በቅዱስ ቁርባን ተሳታፊ እንዲሆኑ በማበረታታት) እንክብካቤ ለማድረግ ቸልተኛ ሆኜአለሁ።",
       "en": "I have been careless in caring for my family's religious and spiritual needs (encouraging them to pray, to read the Bible, and to take part often in confession and Holy Communion)."
     },
     "summary": {
-      "am": "ለቤተሰቤ ሃይማኖታዊ/መንፈሳዊ ፍላጎቶች (የቤተሰብ አባላት እንዲጸልዩ፣ መጽሐፍ ቅዱስን እንዲያነቡ፣ እንዲሁም በተደጋጋሚ በንስሐ እና በቅዱስ ቁርባን ተሳታፊ እንዲሆኑ በማበረታታት) እንክብካቤ ለማድረግ ቸልተኛ ሆኛለሁ።",
+      "am": "ለቤተሰቤ ሃይማኖታዊ/መንፈሳዊ ፍላጎቶች (የቤተሰብ አባላት እንዲጸልዩ፣ መጽሐፍ ቅዱስን እንዲያነብቡ፣ እንዲሁም በተደጋጋሚ በንስሐ እና በቅዱስ ቁርባን ተሳታፊ እንዲሆኑ በማበረታታት) እንክብካቤ ለማድረግ ቸልተኛ ሆኜአለሁ።",
       "en": "I have been careless in caring for my family's religious and spiritual needs (encouraging them to pray, to read the Bible, and to take part often in confession and Holy Communion)."
     },
     "refs": [
@@ -1138,15 +1285,16 @@ export const QUESTIONS: ConfessionQuestion[] = [
   {
     "id": "neighbour-11",
     "states": [
-      "single"
+      "single",
+      "married"
     ],
     "category": "neighbour",
     "question": {
-      "am": "በቀጥታ ወይም በተዘዋዋሪ፤ አውቄም ወይም ሳላውቅ፤ በቃላቴ ወይም በልዩ ልዩ መንገድ አንድን ሰው ወደ ኃጢአት እንዲገባ (እንዲሠራ) አስተዋፆ አድርጌለሁ። ተስማምቻለሁ (ፈቅጃለሁ)። ደግፌለሁ።",
+      "am": "በቀጥታ ወይም በተዘዋዋሪ፤ አውቄም ወይም ሳላውቅ፤ በቃላቴ ወይም በልዩ ልዩ መንገድ አንድን ሰው ወደ ኃጢአት እንዲገባ (እንዲሠራ) አስተዋጽዖ አድርጌለሁ። ተስማምቼአለሁ (ፈቅጄአለሁ)። ደግፌአለሁ።",
       "en": "Directly or indirectly, knowingly or unknowingly, by my words or in other ways, I have helped lead someone into sin. I have agreed to it (allowed it). I have supported it."
     },
     "summary": {
-      "am": "በቀጥታ ወይም በተዘዋዋሪ፤ አውቄም ወይም ሳላውቅ፤ በቃላቴ ወይም በልዩ ልዩ መንገድ አንድን ሰው ወደ ኃጢአት እንዲገባ (እንዲሠራ) አስተዋፆ አድርጌለሁ። ተስማምቻለሁ (ፈቅጃለሁ)። ደግፌለሁ።",
+      "am": "በቀጥታ ወይም በተዘዋዋሪ፤ አውቄም ወይም ሳላውቅ፤ በቃላቴ ወይም በልዩ ልዩ መንገድ አንድን ሰው ወደ ኃጢአት እንዲገባ (እንዲሠራ) አስተዋጽዖ አድርጌለሁ። ተስማምቼአለሁ (ፈቅጄአለሁ)። ደግፌአለሁ።",
       "en": "Directly or indirectly, knowingly or unknowingly, by my words or in other ways, I have helped lead someone into sin. I have agreed to it (allowed it). I have supported it."
     },
     "refs": [
@@ -1163,31 +1311,33 @@ export const QUESTIONS: ConfessionQuestion[] = [
   {
     "id": "neighbour-12",
     "states": [
-      "single"
+      "single",
+      "married"
     ],
     "category": "neighbour",
     "question": {
-      "am": "ሀ) ስለ ሌሎች ስኬት ስሰማ ሀዘን ተሰማኝ።\nለ) በሌሎች ላይ መጥፎ ነገሮች ሲደርሱ የደስታ ስሜት ተሰማኝ።",
-      "en": "a) I felt sad when I heard of others' success.\nb) I felt glad when bad things happened to others."
+      "am": "ሀ) ስለ ሌሎች ስኬት ስሰማ ሐዘን ተሰምቶኛል።\nለ) በሌሎች ላይ መጥፎ ነገሮች ሲደርሱ የደስታ ስሜት ተሰምቶኛል።",
+      "en": "a) I have felt sad when I heard of others' success.\nb) I have felt glad when bad things happened to others."
     },
     "summary": {
-      "am": "ሀ) ስለ ሌሎች ስኬት ስሰማ ሀዘን ተሰማኝ።\nለ) በሌሎች ላይ መጥፎ ነገሮች ሲደርሱ የደስታ ስሜት ተሰማኝ።",
-      "en": "a) I felt sad when I heard of others' success.\nb) I felt glad when bad things happened to others."
+      "am": "ሀ) ስለ ሌሎች ስኬት ስሰማ ሐዘን ተሰምቶኛል።\nለ) በሌሎች ላይ መጥፎ ነገሮች ሲደርሱ የደስታ ስሜት ተሰምቶኛል።",
+      "en": "a) I have felt sad when I heard of others' success.\nb) I have felt glad when bad things happened to others."
     },
     "refs": []
   },
   {
     "id": "neighbour-13",
     "states": [
-      "single"
+      "single",
+      "married"
     ],
     "category": "neighbour",
     "question": {
-      "am": "በቀጥታም ሆነ በተዘዋዋሪ መንገድ በሰው አካል መጉዳት ሂደት ውስጥ ተሳትፌለሁ።",
+      "am": "በቀጥታም ሆነ በተዘዋዋሪ መንገድ በሰው አካል መጉዳት ሂደት ውስጥ ተሳትፌአለሁ።",
       "en": "I have taken part, directly or indirectly, in physically harming someone."
     },
     "summary": {
-      "am": "በቀጥታም ሆነ በተዘዋዋሪ መንገድ በሰው አካል መጉዳት ሂደት ውስጥ ተሳትፌለሁ።",
+      "am": "በቀጥታም ሆነ በተዘዋዋሪ መንገድ በሰው አካል መጉዳት ሂደት ውስጥ ተሳትፌአለሁ።",
       "en": "I have taken part, directly or indirectly, in physically harming someone."
     },
     "refs": [
@@ -1209,22 +1359,23 @@ export const QUESTIONS: ConfessionQuestion[] = [
       },
       {
         "en": "Exodus 21:14",
-        "am": "ዘጽ 21፡14"
+        "am": "ዘጸ 21፡14"
       }
     ]
   },
   {
     "id": "neighbour-14",
     "states": [
-      "single"
+      "single",
+      "married"
     ],
     "category": "neighbour",
     "question": {
-      "am": "ሌላ ሰው ጽንስ እንዲያስወርድ አበረታትቻለሁ ወይም ለማስቆም ጥረት አላደረኩም።",
+      "am": "ሌላ ሰው ፅንስ እንዲያስወርድ አበረታትቼአለሁ ወይም ለማስቆም ጥረት አላደረግሁም።",
       "en": "I have encouraged someone to have an abortion, or did not try to stop it."
     },
     "summary": {
-      "am": "ሌላ ሰው ጽንስ እንዲያስወርድ አበረታትቻለሁ ወይም ለማስቆም ጥረት አላደረኩም።",
+      "am": "ሌላ ሰው ፅንስ እንዲያስወርድ አበረታትቼአለሁ ወይም ለማስቆም ጥረት አላደረግሁም።",
       "en": "I have encouraged someone to have an abortion, or did not try to stop it."
     },
     "refs": [
@@ -1241,7 +1392,8 @@ export const QUESTIONS: ConfessionQuestion[] = [
   {
     "id": "neighbour-15",
     "states": [
-      "single"
+      "single",
+      "married"
     ],
     "category": "neighbour",
     "question": {
@@ -1257,7 +1409,8 @@ export const QUESTIONS: ConfessionQuestion[] = [
   {
     "id": "neighbour-16",
     "states": [
-      "single"
+      "single",
+      "married"
     ],
     "category": "neighbour",
     "question": {
@@ -1273,15 +1426,16 @@ export const QUESTIONS: ConfessionQuestion[] = [
   {
     "id": "neighbour-17",
     "states": [
-      "single"
+      "single",
+      "married"
     ],
     "category": "neighbour",
     "question": {
-      "am": "በማንኛውም ሰው ላይ በቀጥታም ሆነ በተዘዋዋሪ የሥነ ልቡና (የስሜት) ጉዳት አድርሻለው (አስተዋጽኦ አድርጌለሁ።)",
+      "am": "በማንኛውም ሰው ላይ በቀጥታም ሆነ በተዘዋዋሪ የሥነ ልቡና (የስሜት) ጉዳት አድርሻለሁ (አስተዋጽዖ አድርጌለሁ።)",
       "en": "I have caused someone psychological (emotional) harm, directly or indirectly (or contributed to it)."
     },
     "summary": {
-      "am": "በማንኛውም ሰው ላይ በቀጥታም ሆነ በተዘዋዋሪ የሥነ ልቡና (የስሜት) ጉዳት አድርሻለው (አስተዋጽኦ አድርጌለሁ።)",
+      "am": "በማንኛውም ሰው ላይ በቀጥታም ሆነ በተዘዋዋሪ የሥነ ልቡና (የስሜት) ጉዳት አድርሻለሁ (አስተዋጽዖ አድርጌለሁ።)",
       "en": "I have caused someone psychological (emotional) harm, directly or indirectly (or contributed to it)."
     },
     "refs": [
@@ -1310,11 +1464,12 @@ export const QUESTIONS: ConfessionQuestion[] = [
   {
     "id": "neighbour-18",
     "states": [
-      "single"
+      "single",
+      "married"
     ],
     "category": "neighbour",
     "question": {
-      "am": "በመጥፎ ቀልዶች እና ነውረኛ ንግግሮች ተናግሬለሁ",
+      "am": "መጥፎ ቀልዶችን እና ነውረኛ ንግግሮችን ተናግሬአለሁ",
       "en": "I have told bad jokes and said shameful things."
     },
     "note": {
@@ -1322,7 +1477,7 @@ export const QUESTIONS: ConfessionQuestion[] = [
       "en": "Joking beyond the bounds of respect and decency. Making someone the object of laughter or mockery."
     },
     "summary": {
-      "am": "በመጥፎ ቀልዶች እና ነውረኛ ንግግሮች ተናግሬለሁ",
+      "am": "መጥፎ ቀልዶችን እና ነውረኛ ንግግሮችን ተናግሬአለሁ",
       "en": "I have told bad jokes and said shameful things."
     },
     "refs": []
@@ -1330,15 +1485,16 @@ export const QUESTIONS: ConfessionQuestion[] = [
   {
     "id": "neighbour-19",
     "states": [
-      "single"
+      "single",
+      "married"
     ],
     "category": "neighbour",
     "question": {
-      "am": "በጽብ፣ በማይጠቅም ክርክር፣ በጭቅጭቅ ወስጥ ተሳትፌለሁ።",
+      "am": "በጠብ፣ በማይጠቅም ክርክር፣ በጭቅጭቅ ውስጥ ተሳትፌአለሁ።",
       "en": "I have taken part in quarrels, useless arguments and bickering."
     },
     "summary": {
-      "am": "በጽብ፣ በማይጠቅም ክርክር፣ በጭቅጭቅ ወስጥ ተሳትፌለሁ።",
+      "am": "በጠብ፣ በማይጠቅም ክርክር፣ በጭቅጭቅ ውስጥ ተሳትፌአለሁ።",
       "en": "I have taken part in quarrels, useless arguments and bickering."
     },
     "refs": []
@@ -1346,7 +1502,8 @@ export const QUESTIONS: ConfessionQuestion[] = [
   {
     "id": "neighbour-20",
     "states": [
-      "single"
+      "single",
+      "married"
     ],
     "category": "neighbour",
     "question": {
@@ -1383,31 +1540,33 @@ export const QUESTIONS: ConfessionQuestion[] = [
   {
     "id": "neighbour-21",
     "states": [
-      "single"
+      "single",
+      "married"
     ],
     "category": "neighbour",
     "question": {
-      "am": "በቀጥታ ወይም በተዘዋዋሪ በማንኛውም ሰው ላይ ተንሎል፣ ማንጓጠጥ፣ ሹፈት፣ ተረብ አድርሻለሁ (ተሳትፌለሁ)።",
-      "en": "Directly or indirectly, I have belittled, ridiculed, mocked or teased someone (or taken part in it)."
+      "am": "በቀጥታ ወይም በተዘዋዋሪ በማንኛውም ሰው ላይ ተንኮል፣ ማንጓጠጥ፣ ሹፈት፣ ተረብ አድርሼአለሁ (ተሳትፌአለሁ)።",
+      "en": "Directly or indirectly, I have plotted against, belittled, mocked or teased someone (or taken part in it)."
     },
     "summary": {
-      "am": "በቀጥታ ወይም በተዘዋዋሪ በማንኛውም ሰው ላይ ተንሎል፣ ማንጓጠጥ፣ ሹፈት፣ ተረብ አድርሻለሁ (ተሳትፌለሁ)።",
-      "en": "Directly or indirectly, I have belittled, ridiculed, mocked or teased someone (or taken part in it)."
+      "am": "በቀጥታ ወይም በተዘዋዋሪ በማንኛውም ሰው ላይ ተንኮል፣ ማንጓጠጥ፣ ሹፈት፣ ተረብ አድርሼአለሁ (ተሳትፌአለሁ)።",
+      "en": "Directly or indirectly, I have plotted against, belittled, mocked or teased someone (or taken part in it)."
     },
     "refs": []
   },
   {
     "id": "neighbour-22",
     "states": [
-      "single"
+      "single",
+      "married"
     ],
     "category": "neighbour",
     "question": {
-      "am": "መበቀል ፈልጌለሁ ወይም በሰው ላይ መከራና ስቃይ እንዲደርስ ተመኝቻለሁ።",
+      "am": "መበቀል ፈልጌአለሁ ወይም በሰው ላይ መከራና ስቃይ እንዲደርስ ተመኝቼአለሁ።",
       "en": "I have wanted revenge, or wished suffering and pain on someone."
     },
     "summary": {
-      "am": "መበቀል ፈልጌለሁ ወይም በሰው ላይ መከራና ስቃይ እንዲደርስ ተመኝቻለሁ።",
+      "am": "መበቀል ፈልጌአለሁ ወይም በሰው ላይ መከራና ስቃይ እንዲደርስ ተመኝቼአለሁ።",
       "en": "I have wanted revenge, or wished suffering and pain on someone."
     },
     "refs": [
@@ -1436,15 +1595,16 @@ export const QUESTIONS: ConfessionQuestion[] = [
   {
     "id": "neighbour-23",
     "states": [
-      "single"
+      "single",
+      "married"
     ],
     "category": "neighbour",
     "question": {
-      "am": "በማወቅ (አቅጄ) የሰውን ህይወት አጥፍቼለሁ፤ በግድያ ተሳታፌ ሆኛለሁ።",
+      "am": "በማወቅ (አቅጄ) የሰውን ሕይወት አጥፍቼአለሁ፤ በግድያ ተሳታፊ ሆኜአለሁ።",
       "en": "I have knowingly (deliberately) taken a human life; I have taken part in killing."
     },
     "summary": {
-      "am": "በማወቅ (አቅጄ) የሰውን ህይወት አጥፍቼለሁ፤ በግድያ ተሳታፌ ሆኛለሁ።",
+      "am": "በማወቅ (አቅጄ) የሰውን ሕይወት አጥፍቼአለሁ፤ በግድያ ተሳታፊ ሆኜአለሁ።",
       "en": "I have knowingly (deliberately) taken a human life; I have taken part in killing."
     },
     "refs": [
@@ -1473,15 +1633,16 @@ export const QUESTIONS: ConfessionQuestion[] = [
   {
     "id": "neighbour-24",
     "states": [
-      "single"
+      "single",
+      "married"
     ],
     "category": "neighbour",
     "question": {
-      "am": "በቀጥታም ይሁን በተዘዋዋሪ በማንኛውም ሰው ላይ ዛቻ (ማስፈራሪያ) አድርሻልሁ።",
+      "am": "በቀጥታም ይሁን በተዘዋዋሪ በማንኛውም ሰው ላይ ዛቻ (ማስፈራሪያ) አድርሼአለሁ።",
       "en": "Directly or indirectly, I have threatened someone."
     },
     "summary": {
-      "am": "በቀጥታም ይሁን በተዘዋዋሪ በማንኛውም ሰው ላይ ዛቻ (ማስፈራሪያ) አድርሻልሁ።",
+      "am": "በቀጥታም ይሁን በተዘዋዋሪ በማንኛውም ሰው ላይ ዛቻ (ማስፈራሪያ) አድርሼአለሁ።",
       "en": "Directly or indirectly, I have threatened someone."
     },
     "refs": [
@@ -1506,15 +1667,16 @@ export const QUESTIONS: ConfessionQuestion[] = [
   {
     "id": "neighbour-25",
     "states": [
-      "single"
+      "single",
+      "married"
     ],
     "category": "neighbour",
     "question": {
-      "am": "በቸልተኝነት የራሴን ወይም የሰውን ህይወት (ጤና) አደጋ ላይ ጥያለሁ።",
+      "am": "በቸልተኝነት የራሴን ወይም የሰውን ሕይወት (ጤና) አደጋ ላይ ጥዬአለሁ።",
       "en": "Through carelessness I have put my own or another person's life (health) in danger."
     },
     "summary": {
-      "am": "በቸልተኝነት የራሴን ወይም የሰውን ህይወት (ጤና) አደጋ ላይ ጥያለሁ።",
+      "am": "በቸልተኝነት የራሴን ወይም የሰውን ሕይወት (ጤና) አደጋ ላይ ጥዬአለሁ።",
       "en": "Through carelessness I have put my own or another person's life (health) in danger."
     },
     "refs": [
@@ -1531,15 +1693,16 @@ export const QUESTIONS: ConfessionQuestion[] = [
   {
     "id": "neighbour-26",
     "states": [
-      "single"
+      "single",
+      "married"
     ],
     "category": "neighbour",
     "question": {
-      "am": "በቀጥታም ሆነ በተዘዋዋሪ በእንሰሳት ላይ ያለአግባብ መከራ፣ ስቃይ ወይም ሞት እንዲደርስ አድርጌለሁ።",
+      "am": "በቀጥታም ሆነ በተዘዋዋሪ በእንሰሳት ላይ ያለ አግባብ መከራ፣ ስቃይ ወይም ሞት እንዲደርስ አድርጌአለሁ።",
       "en": "Directly or indirectly, I have caused animals needless suffering, pain or death."
     },
     "summary": {
-      "am": "በቀጥታም ሆነ በተዘዋዋሪ በእንሰሳት ላይ ያለአግባብ መከራ፣ ስቃይ ወይም ሞት እንዲደርስ አድርጌለሁ።",
+      "am": "በቀጥታም ሆነ በተዘዋዋሪ በእንሰሳት ላይ ያለ አግባብ መከራ፣ ስቃይ ወይም ሞት እንዲደርስ አድርጌአለሁ።",
       "en": "Directly or indirectly, I have caused animals needless suffering, pain or death."
     },
     "refs": [
@@ -1560,15 +1723,16 @@ export const QUESTIONS: ConfessionQuestion[] = [
   {
     "id": "neighbour-27",
     "states": [
-      "single"
+      "single",
+      "married"
     ],
     "category": "neighbour",
     "question": {
-      "am": "በንግድ ግንኙነቶች አጋሮቼን ወይም የስራ ባልደረቦቼን ዕለታዊ ግብቶቼ ውስጥ ዋሽቻለሁ ወይም ሰርቄለሁ ወይም ሰራተኞቼን ደሞወዝ ከልክያለሁ።",
+      "am": "በንግድ ግንኙነቶች አጋሮቼን ወይም የሥራ ባልደረቦቼን ዕለታዊ ግብይቶቼ ውስጥ ዋሽቻለሁ ወይም ሰርቄለሁ ወይም ሠራተኞቼን ደሞወዝ ከልክዬአለሁ።",
       "en": "In business dealings, or in my daily dealings with colleagues, I have lied or stolen, or withheld my workers' wages."
     },
     "summary": {
-      "am": "በንግድ ግንኙነቶች አጋሮቼን ወይም የስራ ባልደረቦቼን ዕለታዊ ግብቶቼ ውስጥ ዋሽቻለሁ ወይም ሰርቄለሁ ወይም ሰራተኞቼን ደሞወዝ ከልክያለሁ።",
+      "am": "በንግድ ግንኙነቶች አጋሮቼን ወይም የሥራ ባልደረቦቼን ዕለታዊ ግብይቶቼ ውስጥ ዋሽቻለሁ ወይም ሰርቄለሁ ወይም ሠራተኞቼን ደሞወዝ ከልክዬአለሁ።",
       "en": "In business dealings, or in my daily dealings with colleagues, I have lied or stolen, or withheld my workers' wages."
     },
     "refs": [
@@ -1593,7 +1757,8 @@ export const QUESTIONS: ConfessionQuestion[] = [
   {
     "id": "neighbour-28",
     "states": [
-      "single"
+      "single",
+      "married"
     ],
     "category": "neighbour",
     "question": {
@@ -1626,15 +1791,16 @@ export const QUESTIONS: ConfessionQuestion[] = [
   {
     "id": "neighbour-29",
     "states": [
-      "single"
+      "single",
+      "married"
     ],
     "category": "neighbour",
     "question": {
-      "am": "በትምህርት ቤት/ በኮሌጅ / በሰሪዎቼ ዘንድ ፈተና/ የቤት ሥራ ኮርጃለሁ።",
+      "am": "በትምህርት ቤት/ በኮሌጅ / በአሠሪዎቼ ዘንድ ፈተና/ የቤት ሥራ ኮርጃለሁ።",
       "en": "I have cheated on exams or homework at school, college or work."
     },
     "summary": {
-      "am": "በትምህርት ቤት/ በኮሌጅ / በሰሪዎቼ ዘንድ ፈተና/ የቤት ሥራ ኮርጃለሁ።",
+      "am": "በትምህርት ቤት/ በኮሌጅ / በአሠሪዎቼ ዘንድ ፈተና/ የቤት ሥራ ኮርጃለሁ።",
       "en": "I have cheated on exams or homework at school, college or work."
     },
     "refs": [
@@ -1659,15 +1825,16 @@ export const QUESTIONS: ConfessionQuestion[] = [
   {
     "id": "neighbour-30",
     "states": [
-      "single"
+      "single",
+      "married"
     ],
     "category": "neighbour",
     "question": {
-      "am": "የሌላን ሰው ንብረት ሆን ብዬ አጥፍቻለሁ (አበላሽቻለሁ)።",
+      "am": "የሌላን ሰው ንብረት ሆን ብዬ አጥፍቼአለሁ (አበላሽቼአለሁ)።",
       "en": "I have deliberately destroyed (damaged) someone else's property."
     },
     "summary": {
-      "am": "የሌላን ሰው ንብረት ሆን ብዬ አጥፍቻለሁ (አበላሽቻለሁ)።",
+      "am": "የሌላን ሰው ንብረት ሆን ብዬ አጥፍቼአለሁ (አበላሽቼአለሁ)።",
       "en": "I have deliberately destroyed (damaged) someone else's property."
     },
     "refs": [
@@ -1685,22 +1852,23 @@ export const QUESTIONS: ConfessionQuestion[] = [
       },
       {
         "en": "Philippians 2:3–4",
-        "am": "ፊሊ 2፡3-4"
+        "am": "ፊልጵ 2፡3-4"
       }
     ]
   },
   {
     "id": "neighbour-31",
     "states": [
-      "single"
+      "single",
+      "married"
     ],
     "category": "neighbour",
     "question": {
-      "am": "እዳዬን (ብድሬን) ሳልከፍል ቀርቻሉሁ።",
+      "am": "ዕዳዬን (ብድሬን) ሳልከፍል ቀርቼአለሁ።",
       "en": "I have not paid my debts."
     },
     "summary": {
-      "am": "እዳዬን (ብድሬን) ሳልከፍል ቀርቻሉሁ።",
+      "am": "ዕዳዬን (ብድሬን) ሳልከፍል ቀርቼአለሁ።",
       "en": "I have not paid my debts."
     },
     "refs": [
@@ -1718,7 +1886,7 @@ export const QUESTIONS: ConfessionQuestion[] = [
       },
       {
         "en": "Numbers 30:2",
-        "am": "ዘኁ 30፡2"
+        "am": "ዘኊ 30፡2"
       },
       {
         "en": "Romans 13:9",
@@ -1729,7 +1897,8 @@ export const QUESTIONS: ConfessionQuestion[] = [
   {
     "id": "neighbour-32",
     "states": [
-      "single"
+      "single",
+      "married"
     ],
     "category": "neighbour",
     "question": {
@@ -1766,15 +1935,16 @@ export const QUESTIONS: ConfessionQuestion[] = [
   {
     "id": "neighbour-33",
     "states": [
-      "single"
+      "single",
+      "married"
     ],
     "category": "neighbour",
     "question": {
-      "am": "የራሴ ያልሆነ ንብረትን ወስጃለሁ።",
+      "am": "የራሴ ያልሆነ ንብረትን ወስጄአለሁ።",
       "en": "I have taken property that is not mine."
     },
     "summary": {
-      "am": "የራሴ ያልሆነ ንብረትን ወስጃለሁ።",
+      "am": "የራሴ ያልሆነ ንብረትን ወስጄአለሁ።",
       "en": "I have taken property that is not mine."
     },
     "refs": [
@@ -1803,15 +1973,16 @@ export const QUESTIONS: ConfessionQuestion[] = [
   {
     "id": "neighbour-34",
     "states": [
-      "single"
+      "single",
+      "married"
     ],
     "category": "neighbour",
     "question": {
-      "am": "(በየትኛውም ምክንያት) ሰው ንቄለሁ (ለሰው ልጅ የሚሰጠውን ክብር ሳልሰጥ ቀርቻለሁ።)",
+      "am": "(በየትኛውም ምክንያት) ሰው ንቄለሁ (ለሰው ልጅ የሚሰጠውን ክብር ሳልሰጥ ቀርቼአለሁ።)",
       "en": "(For whatever reason) I have looked down on someone. (I have not given them the respect due to every human being.)"
     },
     "summary": {
-      "am": "(በየትኛውም ምክንያት) ሰው ንቄለሁ (ለሰው ልጅ የሚሰጠውን ክብር ሳልሰጥ ቀርቻለሁ።)",
+      "am": "(በየትኛውም ምክንያት) ሰው ንቄለሁ (ለሰው ልጅ የሚሰጠውን ክብር ሳልሰጥ ቀርቼአለሁ።)",
       "en": "(For whatever reason) I have looked down on someone. (I have not given them the respect due to every human being.)"
     },
     "refs": [
@@ -1840,36 +2011,34 @@ export const QUESTIONS: ConfessionQuestion[] = [
   {
     "id": "neighbour-35",
     "states": [
-      "single"
+      "single",
+      "married"
     ],
     "category": "neighbour",
     "question": {
-      "am": "ምያለሁ። (በእውነትም ሆነ በሐሰት)",
-      "en": "I have sworn oaths (whether truthfully or falsely)."
-    },
-    "note": {
-      "am": "በእግዚአብሔር፣ በቅዱሳኑ፣ በራሴ ወይም በማቃቸው ሰዎች ስም ምያለሁ።",
-      "en": "I have sworn by God, by His saints, by myself, or by people I know."
+      "am": "ምዬአለሁ። (በእውነትም ሆነ በሐሰት)፤ በእግዚአብሔር፣ በቅዱሳኑ፣ በራሴ ወይም በማውቃቸው ሰዎች ስም ምዬአለሁ።",
+      "en": "I have sworn oaths (whether truthfully or falsely); I have sworn by God, by His saints, by myself, or by people I know."
     },
     "summary": {
-      "am": "ምያለሁ። (በእውነትም ሆነ በሐሰት)",
-      "en": "I have sworn oaths (whether truthfully or falsely)."
+      "am": "ምዬአለሁ። (በእውነትም ሆነ በሐሰት)፤ በእግዚአብሔር፣ በቅዱሳኑ፣ በራሴ ወይም በማውቃቸው ሰዎች ስም ምዬአለሁ።",
+      "en": "I have sworn oaths (whether truthfully or falsely); I have sworn by God, by His saints, by myself, or by people I know."
     },
     "refs": []
   },
   {
     "id": "neighbour-36",
     "states": [
-      "single"
+      "single",
+      "married"
     ],
     "category": "neighbour",
     "question": {
-      "am": "ተሳድቤለሁ፣ የወረደ፣ ነውረኛ፣ የብልግና ወይም ለክርስትያን የማይመጥኑ ንግግሮችን ተናግሬለሁ። ተገቢ ያልሁኑ የእጅ (የአካል) እንቅስቃሴዎችን ተጠቅሜለሁ።",
-      "en": "I have insulted people; I have said low, shameful and vulgar things unworthy of a Christian. I have used improper gestures."
+      "am": "ተሳድቤአለሁ፣ የማይመጥን፣ ነውረኛ፣ የብልግና ወይም ለክርስትያን የማይገቡ ንግግሮችን ተናግሬአለሁ። ተገቢ ያልሆኑ የእጅ (የአካል) እንቅስቃሴዎችን ተጠቅሜአለሁ።",
+      "en": "I have insulted people; I have said unfitting, shameful and vulgar things that do not befit a Christian. I have used improper gestures."
     },
     "summary": {
-      "am": "ተሳድቤለሁ፣ የወረደ፣ ነውረኛ፣ የብልግና ወይም ለክርስትያን የማይመጥኑ ንግግሮችን ተናግሬለሁ። ተገቢ ያልሁኑ የእጅ (የአካል) እንቅስቃሴዎችን ተጠቅሜለሁ።",
-      "en": "I have insulted people; I have said low, shameful and vulgar things unworthy of a Christian. I have used improper gestures."
+      "am": "ተሳድቤአለሁ፣ የማይመጥን፣ ነውረኛ፣ የብልግና ወይም ለክርስትያን የማይገቡ ንግግሮችን ተናግሬአለሁ። ተገቢ ያልሆኑ የእጅ (የአካል) እንቅስቃሴዎችን ተጠቅሜአለሁ።",
+      "en": "I have insulted people; I have said unfitting, shameful and vulgar things that do not befit a Christian. I have used improper gestures."
     },
     "refs": [
       {
@@ -1897,15 +2066,16 @@ export const QUESTIONS: ConfessionQuestion[] = [
   {
     "id": "neighbour-37",
     "states": [
-      "single"
+      "single",
+      "married"
     ],
     "category": "neighbour",
     "question": {
-      "am": "ሐሜት አምቻለሁ፤ ሌሎች ሰዎች አጠገቤ ሰዎችን እንዲያሙ ፈቅጃለሁ። (በሐሜቱ በቀጥታ ተሳታፊ ባልሆንም ለመስማት ፍላጎት አድሮብኛል።)",
+      "am": "ሐሜት አምቼአለሁ፤ ሌሎች ሰዎች አጠገቤ ሰዎችን እንዲያሙ ፈቅጄአለሁ። (በሐሜቱ በቀጥታ ተሳታፊ ባልሆንም ለመስማት ፍላጎት አድሮብኛል።)",
       "en": "I have gossiped; I have let others gossip about people in my presence. (Even when I did not join in, I wanted to listen.)"
     },
     "summary": {
-      "am": "ሐሜት አምቻለሁ፤ ሌሎች ሰዎች አጠገቤ ሰዎችን እንዲያሙ ፈቅጃለሁ። (በሐሜቱ በቀጥታ ተሳታፊ ባልሆንም ለመስማት ፍላጎት አድሮብኛል።)",
+      "am": "ሐሜት አምቼአለሁ፤ ሌሎች ሰዎች አጠገቤ ሰዎችን እንዲያሙ ፈቅጄአለሁ። (በሐሜቱ በቀጥታ ተሳታፊ ባልሆንም ለመስማት ፍላጎት አድሮብኛል።)",
       "en": "I have gossiped; I have let others gossip about people in my presence. (Even when I did not join in, I wanted to listen.)"
     },
     "refs": [
@@ -1930,15 +2100,16 @@ export const QUESTIONS: ConfessionQuestion[] = [
   {
     "id": "neighbour-38",
     "states": [
-      "single"
+      "single",
+      "married"
     ],
     "category": "neighbour",
     "question": {
-      "am": "እውነት ያልሁነ ነገር ተናግሬለሁ፤ አጋንኛለሁ፣ ዋሽቻለሁ፣ ከእውነቱ ላይ ጨምሬለሁ ወይም አስፈላጊ ዝርዝሮችን ቀንሻለሁ። በሐሰት መስክሬለሁ። ለራሴ ጥቅም ዋሽቻለሁ።",
+      "am": "እውነት ያልሆነ ነገር ተናግሬአለሁ፤ አጋንኜአለሁ፣ ዋሽቼአለሁ፣ ከእውነቱ ላይ ጨምሬአለሁ ወይም አስፈላጊ ዝርዝሮችን ቀንሼአለሁ። በሐሰት መስክሬአለሁ። ለራሴ ጥቅም ዋሽቼአለሁ።",
       "en": "I have said things that are not true: I have exaggerated, lied, added to the truth or left out important details. I have given false testimony. I have lied for my own benefit."
     },
     "summary": {
-      "am": "እውነት ያልሁነ ነገር ተናግሬለሁ፤ አጋንኛለሁ፣ ዋሽቻለሁ፣ ከእውነቱ ላይ ጨምሬለሁ ወይም አስፈላጊ ዝርዝሮችን ቀንሻለሁ። በሐሰት መስክሬለሁ። ለራሴ ጥቅም ዋሽቻለሁ።",
+      "am": "እውነት ያልሆነ ነገር ተናግሬአለሁ፤ አጋንኜአለሁ፣ ዋሽቼአለሁ፣ ከእውነቱ ላይ ጨምሬአለሁ ወይም አስፈላጊ ዝርዝሮችን ቀንሼአለሁ። በሐሰት መስክሬአለሁ። ለራሴ ጥቅም ዋሽቼአለሁ።",
       "en": "I have said things that are not true: I have exaggerated, lied, added to the truth or left out important details. I have given false testimony. I have lied for my own benefit."
     },
     "refs": [
@@ -1983,15 +2154,16 @@ export const QUESTIONS: ConfessionQuestion[] = [
   {
     "id": "neighbour-39",
     "states": [
-      "single"
+      "single",
+      "married"
     ],
     "category": "neighbour",
     "question": {
-      "am": "በሌሎች ላይ ፈርጃለሁ።",
+      "am": "በሌሎች ላይ ፈርጄአለሁ።",
       "en": "I have judged others."
     },
     "summary": {
-      "am": "በሌሎች ላይ ፈርጃለሁ።",
+      "am": "በሌሎች ላይ ፈርጄአለሁ።",
       "en": "I have judged others."
     },
     "refs": [
@@ -2012,15 +2184,16 @@ export const QUESTIONS: ConfessionQuestion[] = [
   {
     "id": "neighbour-40",
     "states": [
-      "single"
+      "single",
+      "married"
     ],
     "category": "neighbour",
     "question": {
-      "am": "የራሴን ፍላጎት ለማሳካት ሰዎችን አወድሻለሁ (ሸንግያለሁ)። (የራሴን ጥቅም ለማስከበር የሌላን ሰው ጥፋት ወይም ስህተት አበረታትቻለሁ። )",
+      "am": "የራሴን ፍላጎት ለማሳካት ሰዎችን አወድሼአለሁ (ሸንግዬአለሁ)። (የራሴን ጥቅም ለማስከበር የሌላን ሰው ጥፋት ወይም ስህተት አበረታትቼአለሁ። )",
       "en": "I have flattered people to get what I wanted. (To protect my own interests, I have encouraged another person's wrongdoing or mistake.)"
     },
     "summary": {
-      "am": "የራሴን ፍላጎት ለማሳካት ሰዎችን አወድሻለሁ (ሸንግያለሁ)። (የራሴን ጥቅም ለማስከበር የሌላን ሰው ጥፋት ወይም ስህተት አበረታትቻለሁ። )",
+      "am": "የራሴን ፍላጎት ለማሳካት ሰዎችን አወድሼአለሁ (ሸንግዬአለሁ)። (የራሴን ጥቅም ለማስከበር የሌላን ሰው ጥፋት ወይም ስህተት አበረታትቼአለሁ። )",
       "en": "I have flattered people to get what I wanted. (To protect my own interests, I have encouraged another person's wrongdoing or mistake.)"
     },
     "refs": [
@@ -2049,15 +2222,16 @@ export const QUESTIONS: ConfessionQuestion[] = [
   {
     "id": "neighbour-41",
     "states": [
-      "single"
+      "single",
+      "married"
     ],
     "category": "neighbour",
     "question": {
-      "am": "ስለሌሎች መጥፎ በመነገር ሰውን በሰው ላይ አነሳስቻለሁ፤ የሰውን ስም ለማጥፈት ወሬ ፈጥሬ አውርቻለሁ ወይም እውነታውን አጋንኜ ተናግሬለሁ። (ይህ ቤተ ክርስትያንንና የተለያዩ ድርጅቶችንም ያካትታል።)",
+      "am": "ስለሌሎች መጥፎ በመናገር ሰውን በሰው ላይ አነሳሥቼአለሁ፤ የሰውን ስም ለማጥፋት ወሬ ፈጥሬ አውርቼአለሁ ወይም እውነታውን አጋንኜ ተናግሬአለሁ። (ይህ ቤተ ክርስቲያንንና የተለያዩ ድርጅቶችንም ያካትታል።)",
       "en": "By speaking badly about others I have turned people against each other; I have made up stories to ruin someone's name, or exaggerated the facts. (This includes the Church and other organizations.)"
     },
     "summary": {
-      "am": "ስለሌሎች መጥፎ በመነገር ሰውን በሰው ላይ አነሳስቻለሁ፤ የሰውን ስም ለማጥፈት ወሬ ፈጥሬ አውርቻለሁ ወይም እውነታውን አጋንኜ ተናግሬለሁ። (ይህ ቤተ ክርስትያንንና የተለያዩ ድርጅቶችንም ያካትታል።)",
+      "am": "ስለሌሎች መጥፎ በመናገር ሰውን በሰው ላይ አነሳሥቼአለሁ፤ የሰውን ስም ለማጥፋት ወሬ ፈጥሬ አውርቼአለሁ ወይም እውነታውን አጋንኜ ተናግሬአለሁ። (ይህ ቤተ ክርስቲያንንና የተለያዩ ድርጅቶችንም ያካትታል።)",
       "en": "By speaking badly about others I have turned people against each other; I have made up stories to ruin someone's name, or exaggerated the facts. (This includes the Church and other organizations.)"
     },
     "refs": [
@@ -2082,15 +2256,16 @@ export const QUESTIONS: ConfessionQuestion[] = [
   {
     "id": "neighbour-42",
     "states": [
-      "single"
+      "single",
+      "married"
     ],
     "category": "neighbour",
     "question": {
-      "am": "በዘር፣ በቆዳ ቀለም፣ በሃይማኖት፣ በዜግነት ወይም በጾታ ምክንያት አድሎ ፈጽሜለሁ።",
+      "am": "በዘር፣ በቆዳ ቀለም፣ በሃይማኖት፣ በዜግነት ወይም በጾታ ምክንያት አድሎ ፈጽሜአለሁ።",
       "en": "I have discriminated against people because of their race, skin colour, religion, nationality or sex."
     },
     "summary": {
-      "am": "በዘር፣ በቆዳ ቀለም፣ በሃይማኖት፣ በዜግነት ወይም በጾታ ምክንያት አድሎ ፈጽሜለሁ።",
+      "am": "በዘር፣ በቆዳ ቀለም፣ በሃይማኖት፣ በዜግነት ወይም በጾታ ምክንያት አድሎ ፈጽሜአለሁ።",
       "en": "I have discriminated against people because of their race, skin colour, religion, nationality or sex."
     },
     "refs": [
@@ -2119,15 +2294,16 @@ export const QUESTIONS: ConfessionQuestion[] = [
   {
     "id": "neighbour-43",
     "states": [
-      "single"
+      "single",
+      "married"
     ],
     "category": "neighbour",
     "question": {
-      "am": "ያለ በቂ ምክንያት ሰዎችን ተጠራጥሬለሁ።",
+      "am": "ያለ በቂ ምክንያት ሰዎችን ተጠራጥሬአለሁ።",
       "en": "I have suspected people without good reason."
     },
     "summary": {
-      "am": "ያለ በቂ ምክንያት ሰዎችን ተጠራጥሬለሁ።",
+      "am": "ያለ በቂ ምክንያት ሰዎችን ተጠራጥሬአለሁ።",
       "en": "I have suspected people without good reason."
     },
     "refs": [
@@ -2140,15 +2316,16 @@ export const QUESTIONS: ConfessionQuestion[] = [
   {
     "id": "neighbour-44",
     "states": [
-      "single"
+      "single",
+      "married"
     ],
     "category": "neighbour",
     "question": {
-      "am": "ነቃፊና አሉታዊ ሆኛለሁ።",
+      "am": "ነቃፊና አሉታዊ ሆኜአለሁ።",
       "en": "I have been critical and negative."
     },
     "summary": {
-      "am": "ነቃፊና አሉታዊ ሆኛለሁ።",
+      "am": "ነቃፊና አሉታዊ ሆኜአለሁ።",
       "en": "I have been critical and negative."
     },
     "refs": [
@@ -2173,19 +2350,20 @@ export const QUESTIONS: ConfessionQuestion[] = [
   {
     "id": "neighbour-45",
     "states": [
-      "single"
+      "single",
+      "married"
     ],
     "category": "neighbour",
     "question": {
-      "am": "ኮንኛለሁ / ሰዎችን መኮነን (Condemning)",
+      "am": "ኮንኜአለሁ / ሰዎችን መኰነን (Condemning)",
       "en": "I have condemned people."
     },
     "note": {
-      "am": "የሰዎችን የግል ጉዳዮች በማንሳት እና ደስ አለመሰኘትን/ነቀፌታን በመግለጽ መደሰት",
+      "am": "የሰዎችን የግል ጉዳዮች በማንሣት እና ደስ አለመሰኘትን/ነቀፌታን በመግለጽ መደሰት",
       "en": "Taking pleasure in bringing up people's private matters and showing disapproval or criticism."
     },
     "summary": {
-      "am": "ኮንኛለሁ / ሰዎችን መኮነን (Condemning)",
+      "am": "ኮንኜአለሁ / ሰዎችን መኰነን (Condemning)",
       "en": "I have condemned people."
     },
     "refs": []
@@ -2193,15 +2371,16 @@ export const QUESTIONS: ConfessionQuestion[] = [
   {
     "id": "neighbour-46",
     "states": [
-      "single"
+      "single",
+      "married"
     ],
     "category": "neighbour",
     "question": {
-      "am": "በሐሰት ከስሻለሁ።",
+      "am": "በሐሰት ከስሼአለሁ።",
       "en": "I have falsely accused someone."
     },
     "summary": {
-      "am": "በሐሰት ከስሻለሁ።",
+      "am": "በሐሰት ከስሼአለሁ።",
       "en": "I have falsely accused someone."
     },
     "refs": [
@@ -2222,15 +2401,16 @@ export const QUESTIONS: ConfessionQuestion[] = [
   {
     "id": "neighbour-47",
     "states": [
-      "single"
+      "single",
+      "married"
     ],
     "category": "neighbour",
     "question": {
-      "am": "ልጠብቀው የሚገባኝን ምስጢር አልጠበኩም። (ምስጢር ነው ተብዬ ተንግሮኝ አሳልፌ ተናግሬለሁ።)",
+      "am": "ልጠብቀው የሚገባኝን ምሥጢር አልጠበቅሁም። (ምሥጢር ነው ተብዬ ተነግሮኝ አሳልፌ ተናግሬአለሁ።)",
       "en": "I have not kept a secret I should have kept. (I was told something in confidence and passed it on.)"
     },
     "summary": {
-      "am": "ልጠብቀው የሚገባኝን ምስጢር አልጠበኩም። (ምስጢር ነው ተብዬ ተንግሮኝ አሳልፌ ተናግሬለሁ።)",
+      "am": "ልጠብቀው የሚገባኝን ምሥጢር አልጠበቅሁም። (ምሥጢር ነው ተብዬ ተነግሮኝ አሳልፌ ተናግሬአለሁ።)",
       "en": "I have not kept a secret I should have kept. (I was told something in confidence and passed it on.)"
     },
     "refs": [
@@ -2255,15 +2435,16 @@ export const QUESTIONS: ConfessionQuestion[] = [
   {
     "id": "neighbour-48",
     "states": [
-      "single"
+      "single",
+      "married"
     ],
     "category": "neighbour",
     "question": {
-      "am": "በካህናት ወይም በእግዚአብሔር ላይ ክፉ ተናግሬለሁ፤ ስም አጥፍቻለሁ።",
+      "am": "በካህናት ወይም በእግዚአብሔር ላይ ክፉ ተናግሬለሁ፤ ስም አጥፍቼአለሁ።",
       "en": "I have spoken evil against priests or against God; I have defamed them."
     },
     "summary": {
-      "am": "በካህናት ወይም በእግዚአብሔር ላይ ክፉ ተናግሬለሁ፤ ስም አጥፍቻለሁ።",
+      "am": "በካህናት ወይም በእግዚአብሔር ላይ ክፉ ተናግሬለሁ፤ ስም አጥፍቼአለሁ።",
       "en": "I have spoken evil against priests or against God; I have defamed them."
     },
     "refs": [
@@ -2284,15 +2465,16 @@ export const QUESTIONS: ConfessionQuestion[] = [
   {
     "id": "neighbour-49",
     "states": [
-      "single"
+      "single",
+      "married"
     ],
     "category": "neighbour",
     "question": {
-      "am": "በንግግሬ ሰዎችን አናንቄለሁ (ንቄለሁ።)",
+      "am": "በንግግሬ ሰዎችን አናንቄአለሁ (ንቄአለሁ።)",
       "en": "I have belittled (looked down on) people with my words."
     },
     "summary": {
-      "am": "በንግግሬ ሰዎችን አናንቄለሁ (ንቄለሁ።)",
+      "am": "በንግግሬ ሰዎችን አናንቄአለሁ (ንቄአለሁ።)",
       "en": "I have belittled (looked down on) people with my words."
     },
     "refs": [
@@ -2321,15 +2503,16 @@ export const QUESTIONS: ConfessionQuestion[] = [
   {
     "id": "neighbour-50",
     "states": [
-      "single"
+      "single",
+      "married"
     ],
     "category": "neighbour",
     "question": {
-      "am": "ሆን ብዬ ሰዎችን ለቁጣ ወይም ለኃጥያት አነሳስቻለሁ።",
+      "am": "ሆን ብዬ ሰዎችን ለቁጣ ወይም ለኀጢአት አነሳሥቼአለሁ።",
       "en": "I have deliberately provoked people to anger or to sin."
     },
     "summary": {
-      "am": "ሆን ብዬ ሰዎችን ለቁጣ ወይም ለኃጥያት አነሳስቻለሁ።",
+      "am": "ሆን ብዬ ሰዎችን ለቁጣ ወይም ለኀጢአት አነሳሥቼአለሁ።",
       "en": "I have deliberately provoked people to anger or to sin."
     },
     "refs": [
@@ -2358,15 +2541,16 @@ export const QUESTIONS: ConfessionQuestion[] = [
   {
     "id": "neighbour-51",
     "states": [
-      "single"
+      "single",
+      "married"
     ],
     "category": "neighbour",
     "question": {
-      "am": "ሌሎችን ለኃጥያት የሚጋብዝ በክፉ ሥራና ባልተገባ ሥነ ምግባር መጥፎ አርአያ በመሆን ሌሎችን ለኃጥያት ዳርጌለሁ።",
+      "am": "ሌሎችን ለኀጢአት የሚጋብዝ በክፉ ሥራና ባልተገባ ሥነ ምግባር መጥፎ አርኣያ በመሆን ሌሎችን ለኀጢአት ዳርጌአለሁ።",
       "en": "By bad deeds and improper conduct I have set a bad example that invites others to sin, and led them into sin."
     },
     "summary": {
-      "am": "ሌሎችን ለኃጥያት የሚጋብዝ በክፉ ሥራና ባልተገባ ሥነ ምግባር መጥፎ አርአያ በመሆን ሌሎችን ለኃጥያት ዳርጌለሁ።",
+      "am": "ሌሎችን ለኀጢአት የሚጋብዝ በክፉ ሥራና ባልተገባ ሥነ ምግባር መጥፎ አርኣያ በመሆን ሌሎችን ለኀጢአት ዳርጌአለሁ።",
       "en": "By bad deeds and improper conduct I have set a bad example that invites others to sin, and led them into sin."
     },
     "refs": [
@@ -2395,15 +2579,16 @@ export const QUESTIONS: ConfessionQuestion[] = [
   {
     "id": "neighbour-52",
     "states": [
-      "single"
+      "single",
+      "married"
     ],
     "category": "neighbour",
     "question": {
-      "am": "የሰው እምነት አጉድያለሁ ወይም ሌላ ሰው እምነቱን እንዲያጎድል ምክንያት ሆኛለሁ።",
+      "am": "የሰው እምነት አጉድዬአለሁ ወይም ሌላ ሰው እምነቱን እንዲያጎድል ምክንያት ሆኜአለሁ።",
       "en": "I have broken someone's trust, or caused someone else to break trust."
     },
     "summary": {
-      "am": "የሰው እምነት አጉድያለሁ ወይም ሌላ ሰው እምነቱን እንዲያጎድል ምክንያት ሆኛለሁ።",
+      "am": "የሰው እምነት አጉድዬአለሁ ወይም ሌላ ሰው እምነቱን እንዲያጎድል ምክንያት ሆኜአለሁ።",
       "en": "I have broken someone's trust, or caused someone else to break trust."
     },
     "refs": [
@@ -2428,11 +2613,12 @@ export const QUESTIONS: ConfessionQuestion[] = [
   {
     "id": "neighbour-53",
     "states": [
-      "single"
+      "single",
+      "married"
     ],
     "category": "neighbour",
     "question": {
-      "am": "ሰልያለሁ (spying)፤ ጆሮ ጠብቻለሁ(Eavesdropping)",
+      "am": "ሰዎችን ሰልዬአለሁ (spying)፤ ጆሮ ጠብቻለሁ",
       "en": "I have spied on people; I have eavesdropped."
     },
     "note": {
@@ -2440,7 +2626,7 @@ export const QUESTIONS: ConfessionQuestion[] = [
       "en": "Keeping track of what other people do, say and want."
     },
     "summary": {
-      "am": "ሰልያለሁ (spying)፤ ጆሮ ጠብቻለሁ(Eavesdropping)",
+      "am": "ሰዎችን ሰልዬአለሁ (spying)፤ ጆሮ ጠብቻለሁ",
       "en": "I have spied on people; I have eavesdropped."
     },
     "refs": []
@@ -2448,16 +2634,17 @@ export const QUESTIONS: ConfessionQuestion[] = [
   {
     "id": "neighbour-54",
     "states": [
-      "single"
+      "single",
+      "married"
     ],
     "category": "neighbour",
     "question": {
-      "am": "የሰውን ስም የሚያጠፈ እውነት ተናግሬለሁ። (የቤተ ክርስትያንም ወይም የድርጅቶችንም ስም ይመለከታል።)",
-      "en": "I have told the truth in a way that ruined someone's name. (This also applies to the name of the Church or of organizations.)"
+      "am": "የሰውን ስም የሚያጠፋ ነገር ተናግሬለሁ። (የቤተ ክርስቲያንንም ወይም የድርጅቶችንም ስም ይመለከታል።)",
+      "en": "I have said things that ruined someone's name. (This also applies to the name of the Church or of organizations.)"
     },
     "summary": {
-      "am": "የሰውን ስም የሚያጠፈ እውነት ተናግሬለሁ። (የቤተ ክርስትያንም ወይም የድርጅቶችንም ስም ይመለከታል።)",
-      "en": "I have told the truth in a way that ruined someone's name. (This also applies to the name of the Church or of organizations.)"
+      "am": "የሰውን ስም የሚያጠፋ ነገር ተናግሬለሁ። (የቤተ ክርስቲያንንም ወይም የድርጅቶችንም ስም ይመለከታል።)",
+      "en": "I have said things that ruined someone's name. (This also applies to the name of the Church or of organizations.)"
     },
     "refs": [
       {
@@ -2485,52 +2672,16 @@ export const QUESTIONS: ConfessionQuestion[] = [
   {
     "id": "neighbour-55",
     "states": [
-      "single"
+      "single",
+      "married"
     ],
     "category": "neighbour",
     "question": {
-      "am": "የሰውን ስም የሚያጠፋ ሐሰት ተናግሬለሁ። (የቤተ ክርስትያንም ወይም የድርጅቶችንም ስም ይመለከታል።)",
-      "en": "I have told lies that ruined someone's name. (This also applies to the name of the Church or of organizations.)"
-    },
-    "summary": {
-      "am": "የሰውን ስም የሚያጠፋ ሐሰት ተናግሬለሁ። (የቤተ ክርስትያንም ወይም የድርጅቶችንም ስም ይመለከታል።)",
-      "en": "I have told lies that ruined someone's name. (This also applies to the name of the Church or of organizations.)"
-    },
-    "refs": [
-      {
-        "en": "Luke 6:38",
-        "am": "ሉቃ 6፡38"
-      },
-      {
-        "en": "Leviticus 19:16",
-        "am": "ሌዋ 19፡16"
-      },
-      {
-        "en": "Ephesians 4:29",
-        "am": "ኤፌ 4፡29"
-      },
-      {
-        "en": "James 2:8",
-        "am": "ያዕ 2፡8"
-      },
-      {
-        "en": "James 4:11–12",
-        "am": "ያዕ 4፡11-12"
-      }
-    ]
-  },
-  {
-    "id": "neighbour-56",
-    "states": [
-      "single"
-    ],
-    "category": "neighbour",
-    "question": {
-      "am": "ለተናገርኩት ሐሰት ወይም ለጎዳሁት ሰው የሚገባውን ካሳ (እርማት) አላደረኩም።",
+      "am": "ለተናገርኩት ሐሰት ወይም ለጎዳሁት ሰው የሚገባውን ካሳ (ማስተካከያ) አላደረግሁም።",
       "en": "I have not made amends (put things right) for a lie I told or for a person I harmed."
     },
     "summary": {
-      "am": "ለተናገርኩት ሐሰት ወይም ለጎዳሁት ሰው የሚገባውን ካሳ (እርማት) አላደረኩም።",
+      "am": "ለተናገርኩት ሐሰት ወይም ለጎዳሁት ሰው የሚገባውን ካሳ (ማስተካከያ) አላደረግሁም።",
       "en": "I have not made amends (put things right) for a lie I told or for a person I harmed."
     },
     "refs": [
@@ -2553,17 +2704,18 @@ export const QUESTIONS: ConfessionQuestion[] = [
     ]
   },
   {
-    "id": "neighbour-57",
+    "id": "neighbour-56",
     "states": [
-      "single"
+      "single",
+      "married"
     ],
     "category": "neighbour",
     "question": {
-      "am": "በሌሎች እድገት፣ ሀብት፣ እድል ወይም ውበት ቀንቻለሁ (ተበሳጭቻለሁ)። ተመቅኝቻለሁ።",
+      "am": "በሌሎች ዕድገት፣ ሀብት፣ ዕድል ወይም ውበት ቀንቼአለሁ (ተበሳጭቼአለሁ)፤ ተመቅኝቼአለሁ።",
       "en": "I have been jealous of (resented) others' progress, wealth, fortune or beauty. I have been envious."
     },
     "summary": {
-      "am": "በሌሎች እድገት፣ ሀብት፣ እድል ወይም ውበት ቀንቻለሁ (ተበሳጭቻለሁ)። ተመቅኝቻለሁ።",
+      "am": "በሌሎች ዕድገት፣ ሀብት፣ ዕድል ወይም ውበት ቀንቼአለሁ (ተበሳጭቼአለሁ)፤ ተመቅኝቼአለሁ።",
       "en": "I have been jealous of (resented) others' progress, wealth, fortune or beauty. I have been envious."
     },
     "refs": [
@@ -2582,18 +2734,19 @@ export const QUESTIONS: ConfessionQuestion[] = [
     ]
   },
   {
-    "id": "neighbour-58",
+    "id": "neighbour-57",
     "states": [
-      "single"
+      "single",
+      "married"
     ],
     "category": "neighbour",
     "question": {
-      "am": "በጉራ ብዙ ነገር በመግዛት ከሌሎች የተሻልኩ እንደሆንኩ ለማስመስከር ሞክሬለሁ።",
-      "en": "I have tried to show I am better than others by boasting and buying many things."
+      "am": "ለጉራ ብዙ ቁሶችን በመግዛት ከሌሎች የተሻልኩ እንደሆንኩ ለማስመስከር ሞክሬአለሁ።",
+      "en": "I have tried to show I am better than others by buying many things to show off."
     },
     "summary": {
-      "am": "በጉራ ብዙ ነገር በመግዛት ከሌሎች የተሻልኩ እንደሆንኩ ለማስመስከር ሞክሬለሁ።",
-      "en": "I have tried to show I am better than others by boasting and buying many things."
+      "am": "ለጉራ ብዙ ቁሶችን በመግዛት ከሌሎች የተሻልኩ እንደሆንኩ ለማስመስከር ሞክሬአለሁ።",
+      "en": "I have tried to show I am better than others by buying many things to show off."
     },
     "refs": [
       {
@@ -2619,17 +2772,18 @@ export const QUESTIONS: ConfessionQuestion[] = [
     ]
   },
   {
-    "id": "neighbour-59",
+    "id": "neighbour-58",
     "states": [
-      "single"
+      "single",
+      "married"
     ],
     "category": "neighbour",
     "question": {
-      "am": "በቀጥታም ሆነ በተዘዋዋሪ ሰው ከሃይማኖት (ከኦርቶዶክስ ተዋህዶ ክርስቲያን) እንዲወጣ ምክንያት ሆኛለሁ።",
+      "am": "በቀጥታም ሆነ በተዘዋዋሪ ሰው ከሃይማኖት (ከኦርቶዶክስ ተዋሕዶ ክርስቲያን) እንዲወጣ ምክንያት ሆኜአለሁ።",
       "en": "Directly or indirectly, I have caused someone to leave the faith (the Orthodox Tewahedo Christian faith)."
     },
     "summary": {
-      "am": "በቀጥታም ሆነ በተዘዋዋሪ ሰው ከሃይማኖት (ከኦርቶዶክስ ተዋህዶ ክርስቲያን) እንዲወጣ ምክንያት ሆኛለሁ።",
+      "am": "በቀጥታም ሆነ በተዘዋዋሪ ሰው ከሃይማኖት (ከኦርቶዶክስ ተዋሕዶ ክርስቲያን) እንዲወጣ ምክንያት ሆኜአለሁ።",
       "en": "Directly or indirectly, I have caused someone to leave the faith (the Orthodox Tewahedo Christian faith)."
     },
     "refs": [
@@ -2652,17 +2806,18 @@ export const QUESTIONS: ConfessionQuestion[] = [
     ]
   },
   {
-    "id": "neighbour-60",
+    "id": "neighbour-59",
     "states": [
-      "single"
+      "single",
+      "married"
     ],
     "category": "neighbour",
     "question": {
-      "am": "ለአለቆቼ፣ ለታላላቆቼና በእኔ ላይ ስልጣን ላላቸው ሰዎች አልታዘዝኩም።",
+      "am": "ለአለቆቼ፣ ለታላላቆቼና በእኔ ላይ ሥልጣን ላላቸው ሰዎች አልታዘዝኩም።",
       "en": "I have disobeyed my superiors, my elders and those in authority over me."
     },
     "summary": {
-      "am": "ለአለቆቼ፣ ለታላላቆቼና በእኔ ላይ ስልጣን ላላቸው ሰዎች አልታዘዝኩም።",
+      "am": "ለአለቆቼ፣ ለታላላቆቼና በእኔ ላይ ሥልጣን ላላቸው ሰዎች አልታዘዝኩም።",
       "en": "I have disobeyed my superiors, my elders and those in authority over me."
     },
     "refs": [
@@ -2689,18 +2844,19 @@ export const QUESTIONS: ConfessionQuestion[] = [
     ]
   },
   {
-    "id": "neighbour-61",
+    "id": "neighbour-60",
     "states": [
-      "single"
+      "single",
+      "married"
     ],
     "category": "neighbour",
     "question": {
-      "am": "በስሬ ለሚገኙ ሰራተኞች ኢ ፍትሃዊና ጨካኝ ነኝ።",
-      "en": "I am unjust and harsh to those who work under me."
+      "am": "በስሬ ለሚገኙ ሠራተኞች ኢ-ፍትሃዊና ጨካኝ ሆኜአለሁ።",
+      "en": "I have been unjust and harsh to those who work under me."
     },
     "summary": {
-      "am": "በስሬ ለሚገኙ ሰራተኞች ኢ ፍትሃዊና ጨካኝ ነኝ።",
-      "en": "I am unjust and harsh to those who work under me."
+      "am": "በስሬ ለሚገኙ ሠራተኞች ኢ-ፍትሃዊና ጨካኝ ሆኜአለሁ።",
+      "en": "I have been unjust and harsh to those who work under me."
     },
     "refs": [
       {
@@ -2718,17 +2874,18 @@ export const QUESTIONS: ConfessionQuestion[] = [
     ]
   },
   {
-    "id": "neighbour-62",
+    "id": "neighbour-61",
     "states": [
-      "single"
+      "single",
+      "married"
     ],
     "category": "neighbour",
     "question": {
-      "am": "ሰዎችን በጉልበት አስፈራርቼ ወይም በማቀው ምስጢራቸው አስፈራርቼ ብዝበዛ ፈጽሜለሁ።",
+      "am": "ሰዎችን በጉልበት ወይም በማውቀው ምሥጢራቸው አስፈራርቼ ብዝበዛ ፈጽሜአለሁ።",
       "en": "I have exploited people by threatening them with force, or with secrets I know about them."
     },
     "summary": {
-      "am": "ሰዎችን በጉልበት አስፈራርቼ ወይም በማቀው ምስጢራቸው አስፈራርቼ ብዝበዛ ፈጽሜለሁ።",
+      "am": "ሰዎችን በጉልበት ወይም በማውቀው ምሥጢራቸው አስፈራርቼ ብዝበዛ ፈጽሜአለሁ።",
       "en": "I have exploited people by threatening them with force, or with secrets I know about them."
     },
     "refs": [
@@ -2755,17 +2912,18 @@ export const QUESTIONS: ConfessionQuestion[] = [
     ]
   },
   {
-    "id": "neighbour-63",
+    "id": "neighbour-62",
     "states": [
-      "single"
+      "single",
+      "married"
     ],
     "category": "neighbour",
     "question": {
-      "am": "ግብር (ታክስ) አጭበርብሬለሁ።",
+      "am": "ግብር (ታክስ) አጭበርብሬአለሁ።",
       "en": "I have cheated on taxes."
     },
     "summary": {
-      "am": "ግብር (ታክስ) አጭበርብሬለሁ።",
+      "am": "ግብር (ታክስ) አጭበርብሬአለሁ።",
       "en": "I have cheated on taxes."
     },
     "refs": [
@@ -2780,17 +2938,18 @@ export const QUESTIONS: ConfessionQuestion[] = [
     ]
   },
   {
-    "id": "neighbour-64",
+    "id": "neighbour-63",
     "states": [
-      "single"
+      "single",
+      "married"
     ],
     "category": "neighbour",
     "question": {
-      "am": "የሰው (የመንግስት) ገንዘብና ንብረት ምዝበራ (እምነት ማጉደል) ፈጽሜለሁ።",
+      "am": "የሰው (የመንግሥት) ገንዘብና ንብረት ምዝበራ (እምነት ማጉደል) ፈጽሜአለሁ።",
       "en": "I have embezzled money or property belonging to others (or to the government), breaking the trust placed in me."
     },
     "summary": {
-      "am": "የሰው (የመንግስት) ገንዘብና ንብረት ምዝበራ (እምነት ማጉደል) ፈጽሜለሁ።",
+      "am": "የሰው (የመንግሥት) ገንዘብና ንብረት ምዝበራ (እምነት ማጉደል) ፈጽሜአለሁ።",
       "en": "I have embezzled money or property belonging to others (or to the government), breaking the trust placed in me."
     },
     "refs": [
@@ -2817,17 +2976,18 @@ export const QUESTIONS: ConfessionQuestion[] = [
     ]
   },
   {
-    "id": "neighbour-65",
+    "id": "neighbour-64",
     "states": [
-      "single"
+      "single",
+      "married"
     ],
     "category": "neighbour",
     "question": {
-      "am": "በወላጆቼ፣ በትዳር አጋሬ ወይም በልጆቼ አፍሬለሁ።",
+      "am": "በወላጆቼ፣ በትዳር አጋሬ ወይም በልጆቼ አፍሬአለሁ።",
       "en": "I have been ashamed of my parents, my spouse or my children."
     },
     "summary": {
-      "am": "በወላጆቼ፣ በትዳር አጋሬ ወይም በልጆቼ አፍሬለሁ።",
+      "am": "በወላጆቼ፣ በትዳር አጋሬ ወይም በልጆቼ አፍሬአለሁ።",
       "en": "I have been ashamed of my parents, my spouse or my children."
     },
     "refs": [
@@ -2854,17 +3014,18 @@ export const QUESTIONS: ConfessionQuestion[] = [
     ]
   },
   {
-    "id": "neighbour-66",
+    "id": "neighbour-65",
     "states": [
-      "single"
+      "single",
+      "married"
     ],
     "category": "neighbour",
     "question": {
-      "am": "የተዋስኩትን እቃ ወይም ገንዘብ ሳልመልስ ቀርቻለሁ።",
+      "am": "የተዋስኩትን እቃ ወይም ገንዘብ ሳልመልስ ቀርቼአለሁ።",
       "en": "I have not returned things or money I borrowed."
     },
     "summary": {
-      "am": "የተዋስኩትን እቃ ወይም ገንዘብ ሳልመልስ ቀርቻለሁ።",
+      "am": "የተዋስኩትን እቃ ወይም ገንዘብ ሳልመልስ ቀርቼአለሁ።",
       "en": "I have not returned things or money I borrowed."
     },
     "refs": [
@@ -2891,17 +3052,18 @@ export const QUESTIONS: ConfessionQuestion[] = [
     ]
   },
   {
-    "id": "neighbour-67",
+    "id": "neighbour-66",
     "states": [
-      "single"
+      "single",
+      "married"
     ],
     "category": "neighbour",
     "question": {
-      "am": "ለግል ጥቅሜ ወይም ለትዕቢቴ ብዬ ላቀው የማይገባኝን ነገር ሰልያልው (ተደብቄ ሰምቻለሁ)",
+      "am": "ለግል ጥቅሜ ወይም ለትዕቢቴ ብዬ ላውቀው የማይገባኝን ነገር ሰልዬአለሁ (ተደብቄ ሰምቻለሁ)",
       "en": "For my own gain or out of pride, I have spied on (secretly listened to) things I had no right to know."
     },
     "summary": {
-      "am": "ለግል ጥቅሜ ወይም ለትዕቢቴ ብዬ ላቀው የማይገባኝን ነገር ሰልያልው (ተደብቄ ሰምቻለሁ)",
+      "am": "ለግል ጥቅሜ ወይም ለትዕቢቴ ብዬ ላውቀው የማይገባኝን ነገር ሰልዬአለሁ (ተደብቄ ሰምቻለሁ)",
       "en": "For my own gain or out of pride, I have spied on (secretly listened to) things I had no right to know."
     },
     "refs": [
@@ -2916,17 +3078,18 @@ export const QUESTIONS: ConfessionQuestion[] = [
     ]
   },
   {
-    "id": "neighbour-68",
+    "id": "neighbour-67",
     "states": [
-      "single"
+      "single",
+      "married"
     ],
     "category": "neighbour",
     "question": {
-      "am": "ጉቦ ተቀብያለሁ። (ሰዎች ያለአስፈላጊ ክፍያ እንዲፈጽሙ አድርጌለሁ።)",
+      "am": "ጉቦ ተቀብዬአለሁ። (ሰዎች አላስፈላጊ የሆነ ክፍያ እንዲፈጽሙ አድርጌአለሁ።)",
       "en": "I have taken bribes. (I have made people pay what they should not have had to pay.)"
     },
     "summary": {
-      "am": "ጉቦ ተቀብያለሁ። (ሰዎች ያለአስፈላጊ ክፍያ እንዲፈጽሙ አድርጌለሁ።)",
+      "am": "ጉቦ ተቀብዬአለሁ። (ሰዎች አላስፈላጊ የሆነ ክፍያ እንዲፈጽሙ አድርጌአለሁ።)",
       "en": "I have taken bribes. (I have made people pay what they should not have had to pay.)"
     },
     "refs": [
@@ -2947,16 +3110,17 @@ export const QUESTIONS: ConfessionQuestion[] = [
   {
     "id": "self-01",
     "states": [
-      "single"
+      "single",
+      "married"
     ],
     "category": "self",
     "question": {
-      "am": "ሆዳም ሆኛለሁ። (በሌላ አባባል ለመኖር ከመብላት ይልቅ ለመብላት መኖር። ይህ ኃጢአት አንድ ሰው የጾምን መንፈሳዊ ትርጉም እንዲቸነክር ወይም እንዳይረዳ ያደርገዋል።)",
-      "en": "I have been a glutton. (In other words, living to eat rather than eating to live. This sin keeps a person from grasping or understanding the spiritual meaning of fasting.)"
+      "am": "ሆዳም ሆኜአለሁ። (ለመኖር ከመብላት ይልቅ ለመብላት መኖርን መርጬአለሁ። ይህ ኀጢአት አንድ ሰው የጾምን መንፈሳዊ ትርጉም እንዲቸነክር ወይም እንዳይረዳ ያደርገዋል።)",
+      "en": "I have been a glutton. (I have chosen to live to eat rather than eat to live. This sin keeps a person from grasping or understanding the spiritual meaning of fasting.)"
     },
     "summary": {
-      "am": "ሆዳም ሆኛለሁ። (በሌላ አባባል ለመኖር ከመብላት ይልቅ ለመብላት መኖር። ይህ ኃጢአት አንድ ሰው የጾምን መንፈሳዊ ትርጉም እንዲቸነክር ወይም እንዳይረዳ ያደርገዋል።)",
-      "en": "I have been a glutton. (In other words, living to eat rather than eating to live. This sin keeps a person from grasping or understanding the spiritual meaning of fasting.)"
+      "am": "ሆዳም ሆኜአለሁ። (ለመኖር ከመብላት ይልቅ ለመብላት መኖርን መርጬአለሁ። ይህ ኀጢአት አንድ ሰው የጾምን መንፈሳዊ ትርጉም እንዲቸነክር ወይም እንዳይረዳ ያደርገዋል።)",
+      "en": "I have been a glutton. (I have chosen to live to eat rather than eat to live. This sin keeps a person from grasping or understanding the spiritual meaning of fasting.)"
     },
     "refs": [
       {
@@ -2984,15 +3148,16 @@ export const QUESTIONS: ConfessionQuestion[] = [
   {
     "id": "self-02",
     "states": [
-      "single"
+      "single",
+      "married"
     ],
     "category": "self",
     "question": {
-      "am": "ሰነፍ ሆኛለሁ፤ ኃላፊነቴን በሙሉ ልብ አልተወጣሁም። በቴሌቪዥን ወይም በማሕበራዊ ሚዲያ ብዙ ጊዜ አባክኛለሁ።",
+      "am": "ሰነፍ ሆኜአለሁ፤ ሓላፊነቴን በሙሉ ልብ አልተወጣሁም። በቴሌቪዥን ወይም በማኅበራዊ ሚዲያ ብዙ ጊዜ አባክኜአለሁ።",
       "en": "I have been lazy; I have not carried out my responsibilities wholeheartedly. I have wasted a lot of time on television or social media."
     },
     "summary": {
-      "am": "ሰነፍ ሆኛለሁ፤ ኃላፊነቴን በሙሉ ልብ አልተወጣሁም። በቴሌቪዥን ወይም በማሕበራዊ ሚዲያ ብዙ ጊዜ አባክኛለሁ።",
+      "am": "ሰነፍ ሆኜአለሁ፤ ሓላፊነቴን በሙሉ ልብ አልተወጣሁም። በቴሌቪዥን ወይም በማኅበራዊ ሚዲያ ብዙ ጊዜ አባክኜአለሁ።",
       "en": "I have been lazy; I have not carried out my responsibilities wholeheartedly. I have wasted a lot of time on television or social media."
     },
     "refs": [
@@ -3021,15 +3186,16 @@ export const QUESTIONS: ConfessionQuestion[] = [
   {
     "id": "self-03",
     "states": [
-      "single"
+      "single",
+      "married"
     ],
     "category": "self",
     "question": {
-      "am": "ስግብግብ ሆኛለሁ፤ ካለኝ ገንዘብ በላይ በሐሳብቤ ተመኝቻለሁ።",
+      "am": "ስግብግብ ሆኜአለሁ፤ ካለኝ ገንዘብ በላይ በአሳቤ ተመኝቼአለሁ።",
       "en": "I have been greedy; in my thoughts I have longed for more money than I have."
     },
     "summary": {
-      "am": "ስግብግብ ሆኛለሁ፤ ካለኝ ገንዘብ በላይ በሐሳብቤ ተመኝቻለሁ።",
+      "am": "ስግብግብ ሆኜአለሁ፤ ካለኝ ገንዘብ በላይ በአሳቤ ተመኝቼአለሁ።",
       "en": "I have been greedy; in my thoughts I have longed for more money than I have."
     },
     "refs": [
@@ -3050,15 +3216,16 @@ export const QUESTIONS: ConfessionQuestion[] = [
   {
     "id": "self-04",
     "states": [
-      "single"
+      "single",
+      "married"
     ],
     "category": "self",
     "question": {
-      "am": "ቁማር ተጫውቻለሁ።",
+      "am": "ቁማር ተጫውቼአለሁ።",
       "en": "I have gambled."
     },
     "summary": {
-      "am": "ቁማር ተጫውቻለሁ።",
+      "am": "ቁማር ተጫውቼአለሁ።",
       "en": "I have gambled."
     },
     "refs": [
@@ -3083,16 +3250,17 @@ export const QUESTIONS: ConfessionQuestion[] = [
   {
     "id": "self-05",
     "states": [
-      "single"
+      "single",
+      "married"
     ],
     "category": "self",
     "question": {
-      "am": "ትሑት አይደለሁም። (ትሕትናን ገንዘብ ማድረግ ትቻልሁ።",
-      "en": "I am not humble. (I have given up making humility my own.)"
+      "am": "ትሑት አይደለሁም። ትሕትናን ገንዘብ ማድረግ ትቼአለሁ።",
+      "en": "I am not humble. I have given up making humility my own."
     },
     "summary": {
-      "am": "ትሑት አይደለሁም። (ትሕትናን ገንዘብ ማድረግ ትቻልሁ።",
-      "en": "I am not humble. (I have given up making humility my own.)"
+      "am": "ትሑት አይደለሁም። ትሕትናን ገንዘብ ማድረግ ትቼአለሁ።",
+      "en": "I am not humble. I have given up making humility my own."
     },
     "refs": [
       {
@@ -3120,15 +3288,16 @@ export const QUESTIONS: ConfessionQuestion[] = [
   {
     "id": "self-06",
     "states": [
-      "single"
+      "single",
+      "married"
     ],
     "category": "self",
     "question": {
-      "am": "በመጠጥና በዝሙት ድግሶች (ክርስቲያናዊ ያልሆኑ ስብሰባዎችና ፓርቲዎች) ላይ ተሳታፊለሁ፣ ተገኝቻለሁ፣ ወይም አዘጋጅቻለሁ።",
+      "am": "በመጠጥና በዝሙት ድግሶች (ክርስቲያናዊ ያልሆኑ ስብሰባዎችና ፓርቲዎች) ላይ ተሳትፌአለሁ፣ ተገኝቼአለሁ፣ ወይም አዘጋጅቼአለሁ።",
       "en": "I have taken part in, attended or organized drinking parties and parties of immorality (gatherings and parties that are not Christian)."
     },
     "summary": {
-      "am": "በመጠጥና በዝሙት ድግሶች (ክርስቲያናዊ ያልሆኑ ስብሰባዎችና ፓርቲዎች) ላይ ተሳታፊለሁ፣ ተገኝቻለሁ፣ ወይም አዘጋጅቻለሁ።",
+      "am": "በመጠጥና በዝሙት ድግሶች (ክርስቲያናዊ ያልሆኑ ስብሰባዎችና ፓርቲዎች) ላይ ተሳትፌአለሁ፣ ተገኝቼአለሁ፣ ወይም አዘጋጅቼአለሁ።",
       "en": "I have taken part in, attended or organized drinking parties and parties of immorality (gatherings and parties that are not Christian)."
     },
     "refs": [
@@ -3157,15 +3326,16 @@ export const QUESTIONS: ConfessionQuestion[] = [
   {
     "id": "self-07",
     "states": [
-      "single"
+      "single",
+      "married"
     ],
     "category": "self",
     "question": {
-      "am": "አላስፈላጊ በሆኑ ነገሮች ላይ ገንዘብ አባክኛለሁ፤ ለቁሳዊ ንብረቶቼ ጋር ከመጠን ያለፈ ቁርኝትና ፍቅር አለኝ።",
+      "am": "አላስፈላጊ በሆኑ ነገሮች ላይ ገንዘብ አባክኛለሁ፤ ቁሳዊ ከሆኑ ንብረቶቼ ጋር ከመጠን ያለፈ ቁርኝትና ፍቅር አለኝ።",
       "en": "I have wasted money on unnecessary things; I am too attached to, and in love with, my material possessions."
     },
     "summary": {
-      "am": "አላስፈላጊ በሆኑ ነገሮች ላይ ገንዘብ አባክኛለሁ፤ ለቁሳዊ ንብረቶቼ ጋር ከመጠን ያለፈ ቁርኝትና ፍቅር አለኝ።",
+      "am": "አላስፈላጊ በሆኑ ነገሮች ላይ ገንዘብ አባክኛለሁ፤ ቁሳዊ ከሆኑ ንብረቶቼ ጋር ከመጠን ያለፈ ቁርኝትና ፍቅር አለኝ።",
       "en": "I have wasted money on unnecessary things; I am too attached to, and in love with, my material possessions."
     },
     "refs": [
@@ -3186,15 +3356,16 @@ export const QUESTIONS: ConfessionQuestion[] = [
   {
     "id": "self-08",
     "states": [
-      "single"
+      "single",
+      "married"
     ],
     "category": "self",
     "question": {
-      "am": "ዘፈን አዳምጫለሁ።",
+      "am": "ዘፈን አዳምጬአለሁ።",
       "en": "I have listened to secular songs."
     },
     "summary": {
-      "am": "ዘፈን አዳምጫለሁ።",
+      "am": "ዘፈን አዳምጬአለሁ።",
       "en": "I have listened to secular songs."
     },
     "refs": [
@@ -3215,15 +3386,16 @@ export const QUESTIONS: ConfessionQuestion[] = [
   {
     "id": "self-09",
     "states": [
-      "single"
+      "single",
+      "married"
     ],
     "category": "self",
     "question": {
-      "am": "በዘፈንና በዳንስ ተሳትፌለሁ።",
+      "am": "በዘፈንና በዳንስ ተሳትፌአለሁ።",
       "en": "I have taken part in secular singing and dancing."
     },
     "summary": {
-      "am": "በዘፈንና በዳንስ ተሳትፌለሁ።",
+      "am": "በዘፈንና በዳንስ ተሳትፌአለሁ።",
       "en": "I have taken part in secular singing and dancing."
     },
     "refs": [
@@ -3244,15 +3416,16 @@ export const QUESTIONS: ConfessionQuestion[] = [
   {
     "id": "self-10",
     "states": [
-      "single"
+      "single",
+      "married"
     ],
     "category": "self",
     "question": {
-      "am": "በአልኮል ወይም በሚያሰክር መጠጥ ሰክሬለሁ።",
+      "am": "በአልኮል ወይም በሚያሰክር መጠጥ ሰክሬአለሁ።",
       "en": "I have got drunk on alcohol or other intoxicating drink."
     },
     "summary": {
-      "am": "በአልኮል ወይም በሚያሰክር መጠጥ ሰክሬለሁ።",
+      "am": "በአልኮል ወይም በሚያሰክር መጠጥ ሰክሬአለሁ።",
       "en": "I have got drunk on alcohol or other intoxicating drink."
     },
     "refs": [
@@ -3281,15 +3454,16 @@ export const QUESTIONS: ConfessionQuestion[] = [
   {
     "id": "self-11",
     "states": [
-      "single"
+      "single",
+      "married"
     ],
     "category": "self",
     "question": {
-      "am": "ማናቸውንም አደንዛዥ ዕፆች/ መድኃኒቶች ወስጃለሁ።",
+      "am": "ማናቸውንም አደንዛዥ ዕጾች/ መድኃኒቶች ወስጄአለሁ።",
       "en": "I have taken narcotic drugs of any kind."
     },
     "summary": {
-      "am": "ማናቸውንም አደንዛዥ ዕፆች/ መድኃኒቶች ወስጃለሁ።",
+      "am": "ማናቸውንም አደንዛዥ ዕጾች/ መድኃኒቶች ወስጄአለሁ።",
       "en": "I have taken narcotic drugs of any kind."
     },
     "refs": [
@@ -3310,7 +3484,8 @@ export const QUESTIONS: ConfessionQuestion[] = [
   {
     "id": "self-12",
     "states": [
-      "single"
+      "single",
+      "married"
     ],
     "category": "self",
     "question": {
@@ -3318,7 +3493,7 @@ export const QUESTIONS: ConfessionQuestion[] = [
       "en": "Daydreaming"
     },
     "note": {
-      "am": "ሀ) ታላቅ ስለመሆን ወይም በፍፁም ልደርስበት የማልችልቦት ቦታን በማሰብ መደሰት።\nለ) ሌሎችን ለመበቀል ማሰብ።\nሐ) ተአምራትን ለማድረግ መፈለግ።",
+      "am": "ሀ) ታላቅ ስለመሆን ወይም በፍጹም ልደርስበት የማልችልበት ቦታን በማሰብ መደሰት።\nለ) ሌሎችን ለመበቀል ማሰብ።\nሐ) ተአምራትን ለማድረግ መፈለግ።",
       "en": "a) Enjoying imagining being great, or being somewhere I can never reach.\nb) Imagining taking revenge on others.\nc) Wanting to perform miracles."
     },
     "summary": {
@@ -3330,11 +3505,12 @@ export const QUESTIONS: ConfessionQuestion[] = [
   {
     "id": "self-13",
     "states": [
-      "single"
+      "single",
+      "married"
     ],
     "category": "self",
     "question": {
-      "am": "ራስን የማጥፋት ሃሳብ አድሮብኛል ወይም ሙከራ አድርጌለሁ።",
+      "am": "ራስን የማጥፋት አሳብ አድሮብኛል ወይም ሙከራ አድርጌአለሁ።",
       "en": "I have had thoughts of taking my own life, or have attempted it."
     },
     "support": {
@@ -3342,13 +3518,13 @@ export const QUESTIONS: ConfessionQuestion[] = [
       "en": "If these thoughts are with you now, please don't carry them alone. Talk today with your Father of repentance, your family or a doctor."
     },
     "summary": {
-      "am": "ራስን የማጥፋት ሃሳብ አድሮብኛል ወይም ሙከራ አድርጌለሁ።",
+      "am": "ራስን የማጥፋት አሳብ አድሮብኛል ወይም ሙከራ አድርጌአለሁ።",
       "en": "I have had thoughts of taking my own life, or have attempted it."
     },
     "refs": [
       {
         "en": "1 Corinthians 6:19–20",
-        "am": "1 ቆር 6፡19-20"
+        "am": "1 ቆሮ 6፡19-20"
       },
       {
         "en": "Revelation 21:8",
@@ -3371,15 +3547,16 @@ export const QUESTIONS: ConfessionQuestion[] = [
   {
     "id": "self-14",
     "states": [
-      "single"
+      "single",
+      "married"
     ],
     "category": "self",
     "question": {
-      "am": "ራስን የመግዛት/የመቆጣጠር መንፈሳዊ ሥርዓትን ከመለማመድ ተግባር ተቆጥቤለሁ።",
+      "am": "ራስን የመግዛት/የመቆጣጠር መንፈሳዊ ሥርዓትን ከመለማመድ ተግባር ተቆጥቤአለሁ።",
       "en": "I have held back from practising the spiritual discipline of self-control."
     },
     "summary": {
-      "am": "ራስን የመግዛት/የመቆጣጠር መንፈሳዊ ሥርዓትን ከመለማመድ ተግባር ተቆጥቤለሁ።",
+      "am": "ራስን የመግዛት/የመቆጣጠር መንፈሳዊ ሥርዓትን ከመለማመድ ተግባር ተቆጥቤአለሁ።",
       "en": "I have held back from practising the spiritual discipline of self-control."
     },
     "refs": [
@@ -3404,15 +3581,16 @@ export const QUESTIONS: ConfessionQuestion[] = [
   {
     "id": "self-15",
     "states": [
-      "single"
+      "single",
+      "married"
     ],
     "category": "self",
     "question": {
-      "am": "በልቤ ንጹሕ አልሆንኩም፤ በሃሳብቤ፣ በንግግሬ እና በድርጊቴ ንጽህናዬን አጠበኩም። ሃሳቤንና ምናቤን አልተቆጣጠርኩም።",
+      "am": "በልቤ ንጹሕ አልሆንኩም፤ በአሳቤ፣ በንግግሬ እና በድርጊቴ ንጽሕናዬን አልጠበቅሁም። አሳቤንና ምናቤን አልተቆጣጠርኩም።",
       "en": "I have not been pure in heart; I have not kept myself pure in thought, word and deed. I have not controlled my thoughts and imagination."
     },
     "summary": {
-      "am": "በልቤ ንጹሕ አልሆንኩም፤ በሃሳብቤ፣ በንግግሬ እና በድርጊቴ ንጽህናዬን አጠበኩም። ሃሳቤንና ምናቤን አልተቆጣጠርኩም።",
+      "am": "በልቤ ንጹሕ አልሆንኩም፤ በአሳቤ፣ በንግግሬ እና በድርጊቴ ንጽሕናዬን አልጠበቅሁም። አሳቤንና ምናቤን አልተቆጣጠርኩም።",
       "en": "I have not been pure in heart; I have not kept myself pure in thought, word and deed. I have not controlled my thoughts and imagination."
     },
     "refs": [
@@ -3437,15 +3615,16 @@ export const QUESTIONS: ConfessionQuestion[] = [
   {
     "id": "self-16",
     "states": [
-      "single"
+      "single",
+      "married"
     ],
     "category": "self",
     "question": {
-      "am": "ከጋብቻ በፊት ከፍቅረኛዬ ጋር አብሮ የመኖር (የመቀመጥ) ልማድ ውስጥ ገብቻለሁ።",
+      "am": "ከጋብቻ በፊት ከፍቅረኛዬ ጋር አብሮ የመኖር (የመቀመጥ) ልማድ ውስጥ ገብቼአለሁ።",
       "en": "Before marriage, I have lived together with my boyfriend or girlfriend."
     },
     "summary": {
-      "am": "ከጋብቻ በፊት ከፍቅረኛዬ ጋር አብሮ የመኖር (የመቀመጥ) ልማድ ውስጥ ገብቻለሁ።",
+      "am": "ከጋብቻ በፊት ከፍቅረኛዬ ጋር አብሮ የመኖር (የመቀመጥ) ልማድ ውስጥ ገብቼአለሁ።",
       "en": "Before marriage, I have lived together with my boyfriend or girlfriend."
     },
     "refs": [
@@ -3466,19 +3645,20 @@ export const QUESTIONS: ConfessionQuestion[] = [
   {
     "id": "self-17",
     "states": [
-      "single"
+      "single",
+      "married"
     ],
     "category": "self",
     "question": {
-      "am": "ስሜት ቀስቃሽ/ጾታዊ ንግግሮችን አዳምጫለሁ፤ አስቤለሁ።",
+      "am": "ስሜት ቀስቃሽ/ጾታዊ ንግግሮችን አዳምጬአለሁ፤ አስቤአለሁ።",
       "en": "I have listened to, and thought about, arousing or sexual talk."
     },
     "note": {
-      "am": "ሀ) ወሲባዊ ነገሮችን በአእምሮዬ ውስጥ ማስቀመጥ፣ ማስታወስ እና መደሰት።\nለ)ወዲያውኑ ሊቀሰቅሱ የሚችሉ ወይም በማህደረ ትውስታ (passive memory) ውስጥ ተቀምጠው በኋላ ላይ የስጋ ፍላጎትን/ስሜትን ለመቀስቀስ የሚችሉ ስሜት ቀስቃሽ/ጾታዊ ንግግሮችን በማዳመጥ መደሰት።\nሥጋዊ ምኞትን ሊቀሰቅሱ የሚችሉ ድምፆችን በመስማት መደሰት።",
-      "en": "a) Keeping sexual things in my mind, recalling them and enjoying them.\nb) Enjoying listening to arousing or sexual talk that can stir desire at once, or stay in memory (passive memory) and stir it later.\nEnjoying listening to sounds that can stir carnal desire."
+      "am": "ሀ) ወሲባዊ ነገሮችን በአእምሮዬ ውስጥ ማስቀመጥ፣ ማስታወስ እና መደሰት።\nለ) ወዲያውኑ ሊቀሰቅሱ የሚችሉ ወይም በማኅደረ ትውስታ (passive memory) ውስጥ ተቀምጠው በኋላ ላይ የሥጋ ፍላጎትን/ስሜትን ለመቀስቀስ የሚችሉ ስሜት ቀስቃሽ/ጾታዊ ንግግሮችን በማዳመጥ መደሰት።\nሐ) ሥጋዊ ምኞትን ሊቀሰቅሱ የሚችሉ ድምፆችን በመስማት መደሰት።",
+      "en": "a) Keeping sexual things in my mind, recalling them and enjoying them.\nb) Enjoying listening to arousing or sexual talk that can stir desire at once, or stay in memory (passive memory) and stir it later.\nc) Enjoying listening to sounds that can stir carnal desire."
     },
     "summary": {
-      "am": "ስሜት ቀስቃሽ/ጾታዊ ንግግሮችን አዳምጫለሁ፤ አስቤለሁ።",
+      "am": "ስሜት ቀስቃሽ/ጾታዊ ንግግሮችን አዳምጬአለሁ፤ አስቤአለሁ።",
       "en": "I have listened to, and thought about, arousing or sexual talk."
     },
     "refs": [
@@ -3507,7 +3687,8 @@ export const QUESTIONS: ConfessionQuestion[] = [
   {
     "id": "self-18",
     "states": [
-      "single"
+      "single",
+      "married"
     ],
     "category": "self",
     "question": {
@@ -3544,16 +3725,17 @@ export const QUESTIONS: ConfessionQuestion[] = [
   {
     "id": "self-19",
     "states": [
-      "single"
+      "single",
+      "married"
     ],
     "category": "self",
     "question": {
-      "am": "ከጋብቻ በፊት ወሲባዊ ይዘት ያላቸውን እንደ መሳሳም፣ ያልተገባ አካላዊ ንክኪ/መዳሰስ፣ በኣፍ የሚደረግ ወሲባዊ ድርጊት ፈጽሜለሁ። (ተዳርቻለሁ።)",
-      "en": "Before marriage, I have engaged in sexual acts such as kissing, improper physical touching or caressing, or oral sex. (Or had them done to me.)"
+      "am": "ከጋብቻ በፊት ወሲባዊ ይዘት ያላቸውን እንደ መሳሳም፣ ያልተገባ አካላዊ ንክኪ/መዳሰስ (መዳራት።)",
+      "en": "Before marriage, I have engaged in sexual acts such as kissing and improper physical touching or caressing (petting)."
     },
     "summary": {
-      "am": "ከጋብቻ በፊት ወሲባዊ ይዘት ያላቸውን እንደ መሳሳም፣ ያልተገባ አካላዊ ንክኪ/መዳሰስ፣ በኣፍ የሚደረግ ወሲባዊ ድርጊት ፈጽሜለሁ። (ተዳርቻለሁ።)",
-      "en": "Before marriage, I have engaged in sexual acts such as kissing, improper physical touching or caressing, or oral sex. (Or had them done to me.)"
+      "am": "ከጋብቻ በፊት ወሲባዊ ይዘት ያላቸውን እንደ መሳሳም፣ ያልተገባ አካላዊ ንክኪ/መዳሰስ (መዳራት።)",
+      "en": "Before marriage, I have engaged in sexual acts such as kissing and improper physical touching or caressing (petting)."
     },
     "refs": [
       {
@@ -3581,15 +3763,16 @@ export const QUESTIONS: ConfessionQuestion[] = [
   {
     "id": "self-20",
     "states": [
-      "single"
+      "single",
+      "married"
     ],
     "category": "self",
     "question": {
-      "am": "አነዋዋሪ የሆኑ ምስሎችን ወይም ፊልሞችን ተመልክቻለሁ። (ይህም ወሲባዊ ይዘት፣ ዕርቃንነት፣ አስፈሪ (horror)፤ አመጽ (violence) የሚያጠቃልል ነው።)",
+      "am": "አስነዋሪ የሆኑ ምስሎችን ወይም ፊልሞችን ተመልክቼአለሁ። (ይህም ወሲባዊ ይዘት፣ ዕርቃንነት፣ አስፈሪ (horror)፤ አመጽ (violence) የሚያጠቃልል ነው።)",
       "en": "I have watched obscene images or films. (This includes sexual content, nudity, horror and violence.)"
     },
     "summary": {
-      "am": "አነዋዋሪ የሆኑ ምስሎችን ወይም ፊልሞችን ተመልክቻለሁ። (ይህም ወሲባዊ ይዘት፣ ዕርቃንነት፣ አስፈሪ (horror)፤ አመጽ (violence) የሚያጠቃልል ነው።)",
+      "am": "አስነዋሪ የሆኑ ምስሎችን ወይም ፊልሞችን ተመልክቼአለሁ። (ይህም ወሲባዊ ይዘት፣ ዕርቃንነት፣ አስፈሪ (horror)፤ አመጽ (violence) የሚያጠቃልል ነው።)",
       "en": "I have watched obscene images or films. (This includes sexual content, nudity, horror and violence.)"
     },
     "refs": [
@@ -3618,7 +3801,8 @@ export const QUESTIONS: ConfessionQuestion[] = [
   {
     "id": "self-21",
     "states": [
-      "single"
+      "single",
+      "married"
     ],
     "category": "self",
     "question": {
@@ -3647,21 +3831,22 @@ export const QUESTIONS: ConfessionQuestion[] = [
   {
     "id": "self-22",
     "states": [
-      "single"
+      "single",
+      "married"
     ],
     "category": "self",
     "question": {
-      "am": "ወሲባዊ ይዘት ያላቸውን መልእክቶች ወይም ምስሎች በስልክ/በኢንተርኔት ተላልኬለሁ።",
+      "am": "ወሲባዊ ይዘት ያላቸውን መልእክቶች ወይም ምስሎች በስልክ/በኢንተርኔት ተላልኬአለሁ።",
       "en": "I have exchanged messages or images with sexual content by phone or online."
     },
     "summary": {
-      "am": "ወሲባዊ ይዘት ያላቸውን መልእክቶች ወይም ምስሎች በስልክ/በኢንተርኔት ተላልኬለሁ።",
+      "am": "ወሲባዊ ይዘት ያላቸውን መልእክቶች ወይም ምስሎች በስልክ/በኢንተርኔት ተላልኬአለሁ።",
       "en": "I have exchanged messages or images with sexual content by phone or online."
     },
     "refs": [
       {
         "en": "1 Corinthians 3:17",
-        "am": "1ቆሮ 3፡17"
+        "am": "1 ቆሮ 3፡17"
       },
       {
         "en": "Matthew 5:27–30",
@@ -3684,15 +3869,16 @@ export const QUESTIONS: ConfessionQuestion[] = [
   {
     "id": "self-23",
     "states": [
-      "single"
+      "single",
+      "married"
     ],
     "category": "self",
     "question": {
-      "am": "በሃሳብ፣ በቃል ወይም በድርጊት፣ መንገድ በሰባተኛው ትእዛዝ (\"አትዘሙ\") ላይ ኃጢአት ፈጽሜለሁ። (ዝሙት ማለት ለርኩስ ሃሳቦች እሺ ማለት፣ አስነዋሪ ንግግሮች፣ ርኩስ የኢንተርኔት ገጾች፣ ግብረ-አውናን (በእጅ የሚደረግ ርኩሰት)፣ አልፎ አልፎ የሚመጡ ወሲባዊ ምናቦች፣ የወሲብ ይዘት ያላቸው የድምጽና የምስል ውጤቶች ሁሉ ያጠቃልላል።)",
+      "am": "በአሳብ፣ በቃል ወይም በድርጊት፣ መንገድ በሰባተኛው ትእዛዝ (\"አታመንዝር\") ላይ ኀጢአት ፈጽሜአለሁ። (ዝሙት ማለት ለረከሱ አሳቦች እሺ ማለት፣ አስነዋሪ ንግግሮች፣ ርኩስ የኢንተርኔት ገጾች፣ ግብረ-አውናን (በእጅ የሚደረግ ርኩሰት)፣ አልፎ አልፎ የሚመጡ ወሲባዊ ምናቦች፣ የወሲብ ይዘት ያላቸው የድምጽና የምስል ውጤቶች ሁሉ ያጠቃልላል።)",
       "en": "I have sinned against the seventh commandment (\"You shall not commit adultery\") in thought, word or deed. (This includes giving in to impure thoughts, obscene talk, impure websites, masturbation, occasional sexual fantasies, and all audio and visual material with sexual content.)"
     },
     "summary": {
-      "am": "በሃሳብ፣ በቃል ወይም በድርጊት፣ መንገድ በሰባተኛው ትእዛዝ (\"አትዘሙ\") ላይ ኃጢአት ፈጽሜለሁ። (ዝሙት ማለት ለርኩስ ሃሳቦች እሺ ማለት፣ አስነዋሪ ንግግሮች፣ ርኩስ የኢንተርኔት ገጾች፣ ግብረ-አውናን (በእጅ የሚደረግ ርኩሰት)፣ አልፎ አልፎ የሚመጡ ወሲባዊ ምናቦች፣ የወሲብ ይዘት ያላቸው የድምጽና የምስል ውጤቶች ሁሉ ያጠቃልላል።)",
+      "am": "በአሳብ፣ በቃል ወይም በድርጊት፣ መንገድ በሰባተኛው ትእዛዝ (\"አታመንዝር\") ላይ ኀጢአት ፈጽሜአለሁ። (ዝሙት ማለት ለረከሱ አሳቦች እሺ ማለት፣ አስነዋሪ ንግግሮች፣ ርኩስ የኢንተርኔት ገጾች፣ ግብረ-አውናን (በእጅ የሚደረግ ርኩሰት)፣ አልፎ አልፎ የሚመጡ ወሲባዊ ምናቦች፣ የወሲብ ይዘት ያላቸው የድምጽና የምስል ውጤቶች ሁሉ ያጠቃልላል።)",
       "en": "I have sinned against the seventh commandment (\"You shall not commit adultery\") in thought, word or deed. (This includes giving in to impure thoughts, obscene talk, impure websites, masturbation, occasional sexual fantasies, and all audio and visual material with sexual content.)"
     },
     "refs": [
@@ -3733,7 +3919,8 @@ export const QUESTIONS: ConfessionQuestion[] = [
   {
     "id": "self-24",
     "states": [
-      "single"
+      "single",
+      "married"
     ],
     "category": "self",
     "question": {
@@ -3762,16 +3949,17 @@ export const QUESTIONS: ConfessionQuestion[] = [
   {
     "id": "self-25",
     "states": [
-      "single"
+      "single",
+      "married"
     ],
     "category": "self",
     "question": {
-      "am": "ያልተገቡና አስነዋሪ ንግግሮች ውስጥ ተሳትፌለሁ። (ዝሙትን (ኃጥያትን) መናገር ወይም ማዳመጥ) ይሄ በጫወታ ስም ከወዳጆቻችን ጋር የሚደረጉ ኃጥያታዊ ቀልዶችንም ያጠቃልላል)።",
-      "en": "I have taken part in improper and obscene conversations (talking about or listening to fornication and sin). This includes sinful jokes made with friends in the name of fun."
+      "am": "ያልተገቡና አስነዋሪ ንግግሮች ውስጥ ተሳትፌአለሁ። (ዝሙትን (ኀጢአትን) መናገር ወይም ማዳመጥ) ይሄ በጨዋታ ስም ከወዳጆች ጋር የሚደረጉ ኀጢአት የሞላባቸውን ቀልዶችንም ያጠቃልላል)።",
+      "en": "I have taken part in improper and obscene conversations (talking about or listening to fornication and sin). This includes sin-filled jokes made with friends in the name of fun."
     },
     "summary": {
-      "am": "ያልተገቡና አስነዋሪ ንግግሮች ውስጥ ተሳትፌለሁ። (ዝሙትን (ኃጥያትን) መናገር ወይም ማዳመጥ) ይሄ በጫወታ ስም ከወዳጆቻችን ጋር የሚደረጉ ኃጥያታዊ ቀልዶችንም ያጠቃልላል)።",
-      "en": "I have taken part in improper and obscene conversations (talking about or listening to fornication and sin). This includes sinful jokes made with friends in the name of fun."
+      "am": "ያልተገቡና አስነዋሪ ንግግሮች ውስጥ ተሳትፌአለሁ። (ዝሙትን (ኀጢአትን) መናገር ወይም ማዳመጥ) ይሄ በጨዋታ ስም ከወዳጆች ጋር የሚደረጉ ኀጢአት የሞላባቸውን ቀልዶችንም ያጠቃልላል)።",
+      "en": "I have taken part in improper and obscene conversations (talking about or listening to fornication and sin). This includes sin-filled jokes made with friends in the name of fun."
     },
     "refs": [
       {
@@ -3799,15 +3987,16 @@ export const QUESTIONS: ConfessionQuestion[] = [
   {
     "id": "self-26",
     "states": [
-      "single"
+      "single",
+      "married"
     ],
     "category": "self",
     "question": {
-      "am": "ሰውን ለኃጢአት አታልያለሁ ወይም ሌላ ሰው እንዲያታልለኝ ፈቅጃለሁ።",
+      "am": "ሰውን ኀጢአት እንዲሠራ አታልያለሁ ወይም ሌላ ሰው እንዲያታልለኝ ፈቅጄአለሁ።",
       "en": "I have lured someone into sin, or let someone lure me into it."
     },
     "summary": {
-      "am": "ሰውን ለኃጢአት አታልያለሁ ወይም ሌላ ሰው እንዲያታልለኝ ፈቅጃለሁ።",
+      "am": "ሰውን ኀጢአት እንዲሠራ አታልያለሁ ወይም ሌላ ሰው እንዲያታልለኝ ፈቅጄአለሁ።",
       "en": "I have lured someone into sin, or let someone lure me into it."
     },
     "refs": [
@@ -3836,15 +4025,16 @@ export const QUESTIONS: ConfessionQuestion[] = [
   {
     "id": "self-27",
     "states": [
-      "single"
+      "single",
+      "married"
     ],
     "category": "self",
     "question": {
-      "am": "በክርስቲያናዊ ምግባርና እሴቶች እንደምኖር አስመስዬ፣ ነገር ግን ከሰዎች ጋር ለመስማማት ወይም \"የቡድኑ አባል\" ለመሆን ስል ትቻቸዋለሁ።",
+      "am": "በክርስቲያናዊ ምግባርና እሴቶች እንደሚኖር አስመስዬ፣ ነገር ግን ከሰዎች ጋር ለመስማማት ወይም \"የስብስቡ አባል\" ለመሆን ስል ዕሴቶቹን ትቼአቸዋለሁ።",
       "en": "I have pretended to live by Christian conduct and values, but abandoned them to fit in with people or to be \"part of the group\"."
     },
     "summary": {
-      "am": "በክርስቲያናዊ ምግባርና እሴቶች እንደምኖር አስመስዬ፣ ነገር ግን ከሰዎች ጋር ለመስማማት ወይም \"የቡድኑ አባል\" ለመሆን ስል ትቻቸዋለሁ።",
+      "am": "በክርስቲያናዊ ምግባርና እሴቶች እንደሚኖር አስመስዬ፣ ነገር ግን ከሰዎች ጋር ለመስማማት ወይም \"የስብስቡ አባል\" ለመሆን ስል ዕሴቶቹን ትቼአቸዋለሁ።",
       "en": "I have pretended to live by Christian conduct and values, but abandoned them to fit in with people or to be \"part of the group\"."
     },
     "refs": [
@@ -3873,15 +4063,16 @@ export const QUESTIONS: ConfessionQuestion[] = [
   {
     "id": "self-28",
     "states": [
-      "single"
+      "single",
+      "married"
     ],
     "category": "self",
     "question": {
-      "am": "በትዕቢት ተሞልቻለሁ በችሎታዬና በስኬቴ ተመክቻለሁ፤ የሰዎችን ሙገሳና ክብር ፈልጌለሁ፤ ከሌሎች የተሻልኩ እንደሆንኩ በማሰብ ስለራሴ ከፍተኛ ግምት ነበረኝ።",
+      "am": "በትዕቢት ተሞልቼአለሁ፤ በችሎታዬና በስኬቴ ተመክቼአለሁ፤ የሰዎችን ሙገሳና ክብር ፈልጌለሁ፤ ከሌሎች የተሻልኩ እንደሆንኩ በማሰብ ስለራሴ ከፍተኛ ግምት ነበረኝ።",
       "en": "I have been full of pride: I have boasted of my abilities and achievements; I have sought people's praise and honour; I have thought highly of myself, believing I am better than others."
     },
     "summary": {
-      "am": "በትዕቢት ተሞልቻለሁ በችሎታዬና በስኬቴ ተመክቻለሁ፤ የሰዎችን ሙገሳና ክብር ፈልጌለሁ፤ ከሌሎች የተሻልኩ እንደሆንኩ በማሰብ ስለራሴ ከፍተኛ ግምት ነበረኝ።",
+      "am": "በትዕቢት ተሞልቼአለሁ፤ በችሎታዬና በስኬቴ ተመክቼአለሁ፤ የሰዎችን ሙገሳና ክብር ፈልጌለሁ፤ ከሌሎች የተሻልኩ እንደሆንኩ በማሰብ ስለራሴ ከፍተኛ ግምት ነበረኝ።",
       "en": "I have been full of pride: I have boasted of my abilities and achievements; I have sought people's praise and honour; I have thought highly of myself, believing I am better than others."
     },
     "refs": [
@@ -3910,7 +4101,8 @@ export const QUESTIONS: ConfessionQuestion[] = [
   {
     "id": "self-29",
     "states": [
-      "single"
+      "single",
+      "married"
     ],
     "category": "self",
     "question": {

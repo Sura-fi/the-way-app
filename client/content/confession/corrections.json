@@ -1,218 +1,84 @@
 {
   "_about": [
-    "Changes the client approved (2026-11-22) on top of their confession document.",
-    "scripts/confession-from-docx.py applies them after reading source/confession.docx,",
-    "so the document snapshot stays exactly as the client wrote it.",
+    "Changes on top of the client's confession document. The client approved the first set",
+    "on 2026-11-22; on 2026-12-23 they were re-based on the revised document (fixes the client",
+    "made themselves were dropped) and the ones marked \"new\" were added, for the client to check.",
+    "scripts/confession-from-docx.py applies them after reading source/confession.docx and",
+    "married.csv, so the document snapshot stays exactly as the client wrote it.",
     "If the client fixes something in their own Doc, the script says that correction",
     "is no longer needed: then delete it here."
   ],
   "replace": [
-    {
-      "find": "ኝኙነት",
-      "with": "ግንኙነት",
-      "why": "typo (items 2-5, 8, 10)"
-    },
-    {
-      "find": "ጽሎት",
-      "with": "ጸሎት",
-      "why": "typo (items 2, 3)"
-    },
-    {
-      "find": "ሰነፍ ማጭበርበር",
-      "with": "ሰነድ ማጭበርበር",
-      "why": "typo: document fraud"
-    },
-    {
-      "find": "በቀትታ ቀይም",
-      "with": "በቀጥታ ወይም",
-      "why": "typo"
-    },
-    {
-      "find": "ምክን ያት",
-      "with": "ምክንያት",
-      "why": "typo (items 69, 87)"
-    },
-    {
-      "find": "ዜኘት",
-      "with": "ዜግነት",
-      "why": "typo"
-    },
-    {
-      "find": "ለሬሴ",
-      "with": "ለራሴ",
-      "why": "typo"
-    },
-    {
-      "find": "ስዎች",
-      "with": "ሰዎች",
-      "why": "typo"
-    },
-    {
-      "find": "እምንት",
-      "with": "እምነት",
-      "why": "typo"
-    },
-    {
-      "find": "ፌትህን",
-      "with": "ፊትህን",
-      "why": "typo in the prayer before confession"
-    },
-    {
-      "find": "ስትሄድ (ስትሄጂ/ሲሄዱ)",
-      "with": "ስሄድ",
-      "why": "the list speaks as \"I\""
-    },
-    {
-      "find": "እንደምትኖር አስመስዬ",
-      "with": "እንደምኖር አስመስዬ",
-      "why": "the list speaks as \"I\""
-    },
-    {
-      "find": "ለመሆን ስትል ትቻቸዋልውሁ",
-      "with": "ለመሆን ስል ትቻቸዋለሁ",
-      "why": "the list speaks as \"I\""
-    },
-    {
-      "find": "በስኬትህ",
-      "with": "በስኬቴ",
-      "why": "the list speaks as \"I\""
-    },
-    {
-      "find": "ፈልገሃል ፈልጌለሁ",
-      "with": "ፈልጌለሁ",
-      "why": "the list speaks as \"I\""
-    }
+    { "find": "ጽሎት", "with": "ጸሎት", "why": "typo (God, item 3)" },
+    { "find": "ሰነፍ ማጭበርበር", "with": "ሰነድ ማጭበርበር", "why": "typo: document fraud" },
+    { "find": "በቀትታ ቀይም", "with": "በቀጥታ ወይም", "why": "typo" },
+    { "find": "ለሬሴ", "with": "ለራሴ", "why": "typo" },
+    { "find": "ስዎች", "with": "ሰዎች", "why": "typo" },
+    { "find": "ስትሄድ (ስትሄጂ/ሲሄዱ)", "with": "ስሄድ", "why": "the list speaks as \"I\"" },
+
+    { "find": "ተቀብያአለሁ", "with": "ተቀብዬአለሁ", "why": "new: typo (God, item 20)" },
+    { "find": "ብያአለሁ", "with": "ብዬአለሁ", "why": "new: typo (neighbour, item 4)" },
+    { "find": "በጽብ", "with": "በጠብ", "why": "new: typo, quarrel (neighbour, item 19)" },
+    { "find": "በጭቅጭቅ ወስጥ", "with": "በጭቅጭቅ ውስጥ", "why": "new: typo (neighbour, item 19)" },
+    { "find": "ተንሎል", "with": "ተንኮል", "why": "new: typo, malice (neighbour, item 21)" },
+    { "find": "በግድያ ተሳታፌ", "with": "በግድያ ተሳታፊ", "why": "new: typo (neighbour, item 23)" },
+    { "find": "አድርሼአሁ", "with": "አድርሼአለሁ", "why": "new: typo (neighbour, item 24)" },
+    { "find": "ከልክየአለሁ", "with": "ከልክዬአለሁ", "why": "new: typo (neighbour, item 27)" },
+    { "find": "በማቃቸው", "with": "በማውቃቸው", "why": "new: typo, as the client fixed ላቀው and በማቀው (neighbour, item 35)" },
+    { "find": "ለማጥፈት", "with": "ለማጥፋት", "why": "new: typo (neighbour, item 41)" },
+    { "find": "ተብዬ ተንግሮኝ", "with": "ተብዬ ተነግሮኝ", "why": "new: typo (neighbour, item 47)" },
+    { "find": "ሆኘኤለሁ", "with": "ሆኜአለሁ", "why": "new: typo (neighbour, item 62)" },
+    { "find": "ሰልያልው", "with": "ሰልዬአለሁ", "why": "new: typo (neighbour, item 68)" },
+    { "find": "ላይ ተሳታፌአለሁ", "with": "ላይ ተሳትፌአለሁ", "why": "new: typo (self, item 6)" },
+    { "find": "የማልችልቦት", "with": "የማልችልበት", "why": "new: typo (self, item 12)" },
+    { "find": "ስህተት ሥርቼ", "with": "ስህተት ሠርቼ", "why": "new: typo (married, item 3)" },
+    { "find": "እስከማድረስ ደረስ", "with": "እስከማድረስ ድረስ", "why": "new: typo (married, item 4)" },
+
+    { "find": "የኃጥአንን መመስስ", "with": "የኃጥአንን መመለስ", "why": "new: typo, the return of sinners (prayer before confession)" },
+    { "find": "ሸለቆ ውሰጥ", "with": "ሸለቆ ውስጥ", "why": "new: typo (prayer before confession)" },
+    { "find": "እጀግ መራራ", "with": "እጅግ መራራ", "why": "new: typo (prayer before confession)" },
+    { "find": "ተቀበለኝ አንጂ", "with": "ተቀበለኝ እንጂ", "why": "new: typo (prayer before confession)" },
+    { "find": "ፈራሽ በሰባሽ", "with": "ፈራሽ በስባሽ", "why": "new: typo (prayer before confession)" },
+    { "find": "በደጋሚ", "with": "በድጋሚ", "why": "new: typo (prayer before confession)" },
+    { "find": "ደክመቴን", "with": "ድክመቴን", "why": "new: typo (prayer after confession)" },
+    { "find": "አጥቶቼ ተበላሹ", "with": "አጥንቶቼ ተበላሹ", "why": "new: typo, my bones (Psalm 32)" },
+    { "find": "ወደ ዕረፍም", "with": "ወደ ዕረፍትም", "why": "new: typo (Psalm 66)" }
   ],
   "remove_items": [
     {
-      "item": "ማንንም ሰው ጽንስ እንዲያስወርድ አበረታትቻለሁ።",
-      "why": "repeats \"ሌላ ሰው ጽንስ እንዲያስወርድ አበረታትቻለሁ…\""
+      "item": "የሐሰት ምስክርነት ሰጥቼአለሁ",
+      "why": "repeats \"…በሐሰት መስክሬአለሁ…\" in the item on lying"
     },
     {
-      "item": "የሐሰት ምስክርነት ሰጥቻለሁ",
-      "why": "repeats \"…በሐሰት መስክሬለሁ…\" in the item on lying"
-    },
-    {
-      "item": "ፈርጃለሁ።",
-      "why": "repeats \"በሌሎች ላይ ፈርጃለሁ።\""
-    }
-  ],
-  "remove_paragraphs": [
-    {
-      "paragraph": "ይህ የንስሐ ማዘጋጃ (Confession Planner) ዕድሜያቸው ከ13 ዓመት በላይ ለሆኑ ሰዎች የተዘጋጀ ነው።",
-      "why": "the planner is for 18 and over, as the heading says"
+      "item": "ፈርጄአለሁ።",
+      "why": "repeats \"በሌሎች ላይ ፈርጄአለሁ።\""
     }
   ],
   "support": [
     {
-      "item": "ራስን የማጥፋት ሃሳብ አድሮብኛል ወይም ሙከራ አድርጌለሁ።",
+      "item": "ራስን የማጥፋት አሳብ አድሮብኛል ወይም ሙከራ አድርጌአለሁ።",
       "am": "እነዚህ ሐሳቦች አሁን ካሉብዎ፣ ብቻዎን አይሸከሟቸው። ዛሬውኑ ከንስሐ አባትዎ፣ ከቤተሰብዎ ወይም ከሐኪም ጋር ይነጋገሩ።",
       "en": "If these thoughts are with you now, please don't carry them alone. Talk today with your Father of repentance, your family or a doctor.",
       "why": "a support line the client approved"
     }
   ],
   "refs": [
-    {
-      "item": "በእግዚአብሔር ላይ ባለ ጠንካራ እምነትና",
-      "find": "ኤፌ 6፡26",
-      "with": "ኤፌ 6፡16",
-      "why": "Ephesians 6 has 24 verses (written ኤፌ 6፤26)"
-    },
-    {
-      "item": "የእግዚአብሔርን መኖር ተጠራጥሬ",
-      "find": "ማቴ 8፡38",
-      "with": "ማር 8፡38",
-      "why": "Matthew 8 has 34 verses"
-    },
-    {
-      "item": "አንድን ሰው ወደ ኃጢአት እንዲገባ",
-      "find": "ማር 2፡42",
-      "with": "ማር 9፡42",
-      "why": "Mark 2 has 28 verses"
-    },
-    {
-      "item": "የሌላን ሰው ንብረት ሆን ብዬ",
-      "find": "ዘጸ 22፡ማቴ 14",
-      "with": "ዘጸ 22፡14",
-      "why": "written \"ዘጸ 22፡ማቴ 14፣ 7፡12\""
-    },
-    {
-      "item": "የሌላን ሰው ንብረት ሆን ብዬ",
-      "find": "7፡12",
-      "with": "ማቴ 7፡12",
-      "why": "written \"ዘጸ 22፡ማቴ 14፣ 7፡12\""
-    },
-    {
-      "item": "ሐሜት አምቻለሁ",
-      "find": "ያዕ 12፡20",
-      "with": "ያዕ 4፡11",
-      "why": "James has 5 chapters"
-    },
-    {
-      "item": "በዘር፣ በቆዳ ቀለም",
-      "find": "ገላ 2፡28",
-      "with": "ገላ 3፡28",
-      "why": "Galatians 2 has 21 verses"
-    },
-    {
-      "item": "በስሬ ለሚገኙ ሰራተኞች",
-      "find": "ያዕ 11፡17",
-      "with": "",
-      "why": "James has 5 chapters; left out"
-    },
-    {
-      "item": "በወላጆቼ፣ በትዳር አጋሬ",
-      "find": "ቆላ 3፡!3",
-      "with": "ቆላ 3፡13",
-      "why": "typo"
-    },
-    {
-      "item": "ራስን የመግዛት/የመቆጣጠር",
-      "find": "ገላ 5፡22-28",
-      "with": "ገላ 5፡22-26",
-      "why": "Galatians 5 has 26 verses"
-    },
-    {
-      "item": "ተፈጥሯዊ ያልሆኑ ወሲባዊ ድርጊቶችን",
-      "find": "1 ቆላ 3፡5",
-      "with": "ቆላ 3፡5",
-      "why": "Colossians has no \"1\""
-    },
-    {
-      "item": "ያልተገቡና አስነዋሪ ንግግሮች",
-      "find": "ማቴ 3፡27-28",
-      "with": "ማቴ 5፡27-28",
-      "why": "Matthew 3 has 17 verses"
-    },
-    {
-      "item": "እግዚአብሔርን በነገር ሁሉ",
-      "find": "ኤፌ 5፡21",
-      "with": "ኤፌ 5፡20",
-      "why": "the verse on giving thanks"
-    },
-    {
-      "item": "አስራቴን በአግባቡ",
-      "find": "ዘሌ 27፡27",
-      "with": "ዘሌ 27፡30",
-      "why": "the verse on the tithe"
-    },
-    {
-      "item": "በእግዚአብሔር ስም ምያለሁ",
-      "find": "ያዕ 5፡2",
-      "with": "ያዕ 5፡12",
-      "why": "the verse on swearing"
-    },
-    {
-      "item": "በአልኮል ወይም በሚያሰክር መጠጥ",
-      "find": "ኤፌ 5፡8",
-      "with": "ኤፌ 5፡18",
-      "why": "the verse on drunkenness"
-    },
-    {
-      "item": "ወሲባዊ ይዘት ያላቸውን መልእክቶች",
-      "find": "ማቴ 27፡28",
-      "with": "ማቴ 5፡28",
-      "why": "the verse on lust"
-    }
+    { "item": "በእግዚአብሔር ላይ ባለ ጠንካራ እምነትና", "find": "ኤፌ 6፡26", "with": "ኤፌ 6፡16", "why": "Ephesians 6 has 24 verses (written ኤፌ 6፤26)" },
+    { "item": "የእግዚአብሔርን መኖር", "find": "ማቴ 8፡38", "with": "ማር 8፡38", "why": "Matthew 8 has 34 verses" },
+    { "item": "አንድን ሰው ወደ ኃጢአት እንዲገባ", "find": "ማር 2፡42", "with": "ማር 9፡42", "why": "Mark 2 has 28 verses" },
+    { "item": "የሌላን ሰው ንብረት ሆን ብዬ", "find": "ዘጸ 22፡ማቴ 14", "with": "ዘጸ 22፡14", "why": "written \"ዘጸ 22፡ማቴ 14፣ 7፡12\"" },
+    { "item": "የሌላን ሰው ንብረት ሆን ብዬ", "find": "7፡12", "with": "ማቴ 7፡12", "why": "written \"ዘጸ 22፡ማቴ 14፣ 7፡12\"" },
+    { "item": "ሐሜት አምቼአለሁ", "find": "ያዕ 12፡20", "with": "ያዕ 4፡11", "why": "James has 5 chapters" },
+    { "item": "በዘር፣ በቆዳ ቀለም", "find": "ገላ 2፡28", "with": "ገላ 3፡28", "why": "Galatians 2 has 21 verses" },
+    { "item": "በስሬ ለሚገኙ", "find": "ያዕ 11፡17", "with": "", "why": "James has 5 chapters; left out" },
+    { "item": "በወላጆቼ፣ በትዳር አጋሬ", "find": "ቆላ 3፡!3", "with": "ቆላ 3፡13", "why": "typo" },
+    { "item": "ራስን የመግዛት/የመቆጣጠር", "find": "ገላ 5፡22-28", "with": "ገላ 5፡22-26", "why": "Galatians 5 has 26 verses" },
+    { "item": "ተፈጥሯዊ ያልሆኑ ወሲባዊ ድርጊቶችን", "find": "1 ቆላ 3፡5", "with": "ቆላ 3፡5", "why": "Colossians has no \"1\"" },
+    { "item": "ያልተገቡና አስነዋሪ ንግግሮች", "find": "ማቴ 3፡27-28", "with": "ማቴ 5፡27-28", "why": "Matthew 3 has 17 verses" },
+    { "item": "እግዚአብሔርን በነገር ሁሉ", "find": "ኤፌ 5፡21", "with": "ኤፌ 5፡20", "why": "the verse on giving thanks" },
+    { "item": "ዓሥራቴን በአግባቡ", "find": "ዘሌ 27፡27", "with": "ዘሌ 27፡30", "why": "the verse on the tithe" },
+    { "item": "በእግዚአብሔር ስም ምዬአለሁ", "find": "ያዕ 5፡2", "with": "ያዕ 5፡12", "why": "the verse on swearing" },
+    { "item": "በአልኮል ወይም በሚያሰክር መጠጥ", "find": "ኤፌ 5፡8", "with": "ኤፌ 5፡18", "why": "the verse on drunkenness" },
+    { "item": "ወሲባዊ ይዘት ያላቸውን መልእክቶች", "find": "ማቴ 27፡28", "with": "ማቴ 5፡28", "why": "the verse on lust" }
   ]
 }
