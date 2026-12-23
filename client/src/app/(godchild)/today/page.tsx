@@ -6,6 +6,7 @@ import QuoteCallout from "@/components/app/QuoteCallout";
 import ActivityCard from "@/components/app/ActivityCard";
 import ActivityCalendar from "@/components/app/ActivityCalendar";
 import { ThisWeekCard } from "@/components/app/ThisWeekCard";
+import { StreakChips } from "@/components/app/StreakChips";
 import { useChecklist, ToggleKey } from "@/hooks/useChecklist";
 import { ACTIVITIES as ACTIVITY_DEFINITIONS } from "@/lib/activities";
 import { todayYmd } from "@/lib/dates";
@@ -106,6 +107,7 @@ export default function TodayPage() {
     return (
       <div className="space-y-6">
         <QuoteCallout />
+        <StreakChips tickedToday />
         <motion.div
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
@@ -197,6 +199,8 @@ export default function TodayPage() {
           )}
         </div>
       </div>
+
+      <StreakChips tickedToday={completedCount > 0} />
 
       <div className="h-1.5 bg-parchment-dark/20 rounded-full overflow-hidden">
         <motion.div

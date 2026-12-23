@@ -8,6 +8,7 @@ import { pushDay } from "@/lib/sync";
 import type { ActivityKey, ActivitySelections } from "@/lib/activities";
 import type { ChecklistResponse } from "@/lib/types";
 import { todayYmd } from "@/lib/dates";
+import { setOpenActivitiesBadge } from "@/lib/badge";
 
 // ── The 5 activity keys and a day's selections (defined in lib/activities) ──
 export type ToggleKey = ActivityKey;
@@ -216,6 +217,12 @@ export function useChecklist() {
       }
     };
   }, [persist]);
+
+  // The app icon shows how many activities are still open today (installed apps only).
+  const openCount = Object.values(checklist).filter((s) => s.length === 0).length;
+  useEffect(() => {
+    if (!isLoading) setOpenActivitiesBadge(openCount);
+  }, [openCount, isLoading]);
 
   return { checklist, setSelections, setSelectionsDebounced, isLoading, isSaving };
 }

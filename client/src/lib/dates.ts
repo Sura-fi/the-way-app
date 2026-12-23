@@ -17,6 +17,19 @@ export function todayYmd(): string {
 }
 
 /** Parses "YYYY-MM-DD" as a LOCAL date at midnight. */
+/** "07:00" → "7:00 AM" / "7:00 ጥዋት" (falls back to "07:00" where Intl can't). */
+export function formatClock(hhmm: string, locale: string): string {
+  const [h, m] = hhmm.split(":").map(Number);
+  try {
+    return new Intl.DateTimeFormat(locale === "am" ? "am-ET" : "en-US", {
+      hour: "numeric",
+      minute: "2-digit",
+    }).format(new Date(2000, 0, 1, h, m));
+  } catch {
+    return hhmm;
+  }
+}
+
 export function parseLocalDate(ymd: string): Date {
   const [y, m, d] = ymd.split("-").map(Number);
   return new Date(y, m - 1, d);

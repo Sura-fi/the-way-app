@@ -36,6 +36,8 @@ export interface UserSummary {
   biblePercent: number; // yearly Bible plan, 0–100
   isOnline: boolean;
   lastSeenAt: string | null;
+  todayToggles: number; // 0–5 activities ticked on the child's own today
+  nudgedToday: boolean; // Father already sent a reminder today
 }
 
 /** Server: WeekSummary */

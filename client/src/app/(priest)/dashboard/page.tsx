@@ -8,6 +8,7 @@ import { apiFetch } from "@/lib/api";
 import { useLocale } from "@/components/providers/LocaleProvider";
 import { useHubEvent } from "@/components/providers/QuoteProvider";
 import { PresenceIndicator, PresenceChange } from "@/components/app/PresenceIndicator";
+import { NotTickedTodayCard } from "@/components/app/NotTickedTodayCard";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -22,12 +23,12 @@ interface QuoteResponse {
 }
 
 // The API returns at most 50 per page. Enough for the overview; the full,
-// searchable list is on /children. (Phase 6 adds a proper server summary.)
+// searchable list is on /children.
 const OVERVIEW_PAGE_SIZE = 50;
 
 /**
  * Priest overview. The god-children list moved to /children in v2; later
- * phases add today's appointments, urgent messages and "not ticked today".
+ * phases add today's appointments and urgent messages.
  */
 export default function DashboardPage() {
   const { t } = useLocale();
@@ -165,6 +166,9 @@ export default function DashboardPage() {
           )}
         </CardContent>
       </Card>
+
+      {/* ── Nothing ticked today, with Nudge ─────── */}
+      <NotTickedTodayCard />
 
       {/* ── Quote Publish Section (restyled in Phase 9) ── */}
       <motion.div

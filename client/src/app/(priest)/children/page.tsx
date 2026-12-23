@@ -17,7 +17,7 @@ export default function ChildrenPage() {
 
   const [users, setUsers] = useState<UserSummary[]>([]);
   const [search, setSearch] = useState("");
-  const [statusFilter, setStatusFilter] = useState<"all" | "active" | "inactive">("all");
+  const [statusFilter, setStatusFilter] = useState<"all" | "active" | "inactive" | "notTicked">("all");
   const [isLoadingUsers, setIsLoadingUsers] = useState(true);
   const [page, setPage] = useState(1);
   const pageSize = 10;
@@ -27,9 +27,12 @@ export default function ChildrenPage() {
     async function fetchUsers() {
       setIsLoadingUsers(true);
       try {
-        const statusParam = statusFilter !== "all"
-          ? `&isActive=${statusFilter === "active"}`
-          : "";
+        const statusParam =
+          statusFilter === "notTicked"
+            ? "&isActive=true&notTickedToday=true"
+            : statusFilter !== "all"
+              ? `&isActive=${statusFilter === "active"}`
+              : "";
         const data = await apiFetch<UserSummary[]>(
           `/api/users?search=${encodeURIComponent(search)}&page=${page}&pageSize=${pageSize}${statusParam}`
         );
@@ -73,16 +76,16 @@ export default function ChildrenPage() {
       </h1>
 
       {/* Search + Filter */}
-      <div className="flex items-center gap-3">
+      <div className="flex flex-wrap items-center gap-3">
         <input
           type="text"
           placeholder={t("priest.search")}
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          className="input-field flex-1"
+          className="input-field flex-1 min-w-[12rem]"
         />
         <div className="flex items-center gap-1 bg-parchment-dark/10 rounded-lg p-0.5 shrink-0">
-          {(["all", "active", "inactive"] as const).map((opt) => (
+          {(["all", "active", "inactive", "notTicked"] as const).map((opt) => (
             <button
               key={opt}
               onClick={() => setStatusFilter(opt)}
@@ -92,7 +95,13 @@ export default function ChildrenPage() {
                   : "text-umber-soft hover:text-umber-deep"
               }`}
             >
-              {opt === "all" ? "All" : opt === "active" ? t("priest.active") : t("priest.inactive")}
+              {opt === "all"
+                ? t("priest.filter_all")
+                : opt === "active"
+                  ? t("priest.active")
+                  : opt === "inactive"
+                    ? t("priest.inactive")
+                    : t("priest.not_ticked_title")}
             </button>
           ))}
         </div>
@@ -169,6 +178,19 @@ export default function ChildrenPage() {
                       <span className={`w-1.5 h-1.5 rounded-full ${user.isActive ? "bg-emerald-500 animate-pulse" : "bg-rose-500"}`} />
                       {user.isActive ? t("priest.active") : t("priest.inactive")}
                     </span>
+                    {user.isActive && typeof user.todayToggles === "number" && (
+                      <p
+                        className={`text-xs mt-1 font-semibold ${
+                          user.todayToggles === 0
+                            ? "text-gold-muted"
+                            : user.todayToggles === 5
+                              ? "text-sage"
+                              : "text-umber-soft"
+                        }`}
+                      >
+                        {t("priest.today_count").replace("{count}", String(user.todayToggles))}
+                      </p>
+                    )}
                     <p className="text-xs text-umber-soft mt-1" title={t("bible.title")}>
                       📖 {user.biblePercent ?? 0}%
                     </p>
