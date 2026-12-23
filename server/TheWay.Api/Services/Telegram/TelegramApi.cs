@@ -19,8 +19,9 @@ namespace TheWay.Api.Services.Telegram;
 /// </summary>
 public class TelegramApi
 {
-    // Telegram's JSON uses snake_case: update_id, chat_id, parse_mode…
-    private static readonly JsonSerializerOptions Json = new()
+    // Telegram's JSON uses snake_case: update_id, chat_id, parse_mode… (also used
+    // to read the updates Telegram posts to our webhook)
+    public static readonly JsonSerializerOptions Json = new()
     {
         PropertyNamingPolicy = JsonNamingPolicy.SnakeCaseLower,
         PropertyNameCaseInsensitive = true,
@@ -108,6 +109,24 @@ public class TelegramApi
             "getUpdates", request, TimeSpan.FromSeconds(waitSeconds + 15), cancellationToken);
         if (!response.Ok) throw new TelegramApiException(response.ErrorCode, response.Description);
         return response.Result ?? Array.Empty<TelegramUpdate>();
+    }
+
+    /// <summary>
+    /// Tells Telegram to deliver the bot's messages to <paramref name="url"/> (a
+    /// webhook) instead of waiting to be asked. Telegram then sends
+    /// <paramref name="secret"/> back in a header on every call. Calling it again
+    /// with the same values is harmless: Telegram just replaces the old setting.
+    /// </summary>
+    public async Task SetWebhookAsync(string url, string secret, CancellationToken cancellationToken)
+    {
+        var request = new
+        {
+            Url = url,
+            SecretToken = secret,
+            AllowedUpdates = new[] { "message", "my_chat_member" },
+        };
+        var response = await CallAsync<bool>("setWebhook", request, TimeSpan.FromSeconds(15), cancellationToken);
+        if (!response.Ok) throw new TelegramApiException(response.ErrorCode, response.Description);
     }
 
     private async Task<TelegramResponse<T>> CallAsync<T>(

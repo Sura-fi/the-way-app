@@ -192,6 +192,7 @@ builder.Services.AddScoped<TelegramLinkService>();
 builder.Services.AddScoped<TelegramUpdateHandler>();
 builder.Services.AddScoped<INotificationChannel, TelegramChannel>();
 builder.Services.AddHostedService<TelegramPollingService>(); // only polls when Telegram:Polling is true
+builder.Services.AddHostedService<TelegramWebhookRegistration>(); // only when Telegram:WebhookUrl is set (staging, production)
 // builder.Services.AddHostedService<DataPurgeService>();
 
 // ──────────────────────────────────────────────

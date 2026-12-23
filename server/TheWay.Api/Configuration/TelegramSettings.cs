@@ -25,5 +25,26 @@ public class TelegramSettings
     /// </summary>
     public bool Polling { get; set; }
 
+    /// <summary>
+    /// Staging and production: the public address Telegram should call with the
+    /// bot's messages, e.g. https://api.example.com/api/telegram/webhook. When it's
+    /// set (and Polling is off) the server registers it with Telegram at startup.
+    /// Never set it locally: a bot with a webhook can't be polled.
+    /// </summary>
+    public string? WebhookUrl { get; set; }
+
+    /// <summary>
+    /// A random password Telegram sends back in the X-Telegram-Bot-Api-Secret-Token
+    /// header on every webhook call, so a stranger who finds the URL can't pretend
+    /// to be Telegram. 1–256 characters: A–Z, a–z, 0–9, _ and -.
+    /// </summary>
+    public string WebhookSecret { get; set; } = string.Empty;
+
     public bool IsConfigured => !string.IsNullOrWhiteSpace(BotToken) && !string.IsNullOrWhiteSpace(BotUsername);
+
+    /// <summary>The webhook endpoint accepts calls only with a bot and a secret to check them against.</summary>
+    public bool WebhookEnabled => IsConfigured && IsValidSecret(WebhookSecret);
+
+    public static bool IsValidSecret(string? secret) =>
+        secret is { Length: >= 1 and <= 256 } && secret.All(c => char.IsAsciiLetterOrDigit(c) || c is '_' or '-');
 }
