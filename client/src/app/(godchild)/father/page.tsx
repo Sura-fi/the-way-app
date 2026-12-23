@@ -3,11 +3,11 @@
 import { Suspense, useCallback, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { toast } from "sonner";
-import { CalendarClock, CheckCircle2, Clock, Cross, MessageSquare, Phone, Reply } from "lucide-react";
+import { CheckCircle2, Clock, Cross, MessageSquare, Phone, Reply } from "lucide-react";
 import { useLocale } from "@/components/providers/LocaleProvider";
 import { useHubEvent } from "@/components/providers/QuoteProvider";
 import { Avatar } from "@/components/app/Avatar";
-import { ComingSoon } from "@/components/app/ComingSoon";
+import { AppointmentsSection } from "@/components/app/appointments/AppointmentsSection";
 import { PresenceIndicator, type PresenceChange } from "@/components/app/PresenceIndicator";
 import { ReplyBubble, ReplyForm } from "@/components/app/ReviewReply";
 import { UrgentSection } from "@/components/app/urgent/UrgentSection";
@@ -52,6 +52,8 @@ function FatherContent() {
   const focusReviewId = searchParams.get("review");
   // ?urgent=<id> comes from an urgent message's notification
   const focusUrgentId = searchParams.get("urgent");
+  // ?appt=<id> comes from an appointment's notification
+  const focusAppointmentId = searchParams.get("appt");
 
   const [priest, setPriest] = useState<PriestInfo | null>(null);
   const [reviews, setReviews] = useState<ReviewResponse[]>([]);
@@ -205,12 +207,8 @@ function FatherContent() {
       {/* ── Urgent messages ───────────────────── */}
       <UrgentSection highlightId={focusUrgentId} />
 
-      {/* ── Coming in Phase 8 ─────────────────── */}
-      <ComingSoon
-        icon={CalendarClock}
-        title={t("father.appointments_title")}
-        description={t("father.appointments_soon")}
-      />
+      {/* ── Appointments ──────────────────────── */}
+      <AppointmentsSection highlightId={focusAppointmentId} />
     </div>
   );
 }

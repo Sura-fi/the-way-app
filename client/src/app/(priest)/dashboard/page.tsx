@@ -9,6 +9,7 @@ import { useLocale } from "@/components/providers/LocaleProvider";
 import { useHubEvent } from "@/components/providers/QuoteProvider";
 import { PresenceIndicator, PresenceChange } from "@/components/app/PresenceIndicator";
 import { NotTickedTodayCard } from "@/components/app/NotTickedTodayCard";
+import { TodaysAppointmentsCard } from "@/components/app/appointments/TodaysAppointmentsCard";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -27,8 +28,9 @@ interface QuoteResponse {
 const OVERVIEW_PAGE_SIZE = 50;
 
 /**
- * Priest overview. The god-children list moved to /children in v2; later
- * phases add today's appointments and urgent messages.
+ * Priest overview: today's appointments, week summaries ready for review,
+ * who hasn't ticked anything today, and the quote publisher. The full
+ * god-children list is on /children.
  */
 export default function DashboardPage() {
   const { t } = useLocale();
@@ -118,6 +120,9 @@ export default function DashboardPage() {
           {t("priest.manage_subtitle")}
         </p>
       </div>
+
+      {/* ── Who is coming today ─────────────────── */}
+      <TodaysAppointmentsCard />
 
       {/* ── Ready for review ───────────────────── */}
       <Card>
