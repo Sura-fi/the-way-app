@@ -12,6 +12,10 @@ import { ACTIVITIES as ACTIVITY_DEFINITIONS } from "@/lib/activities";
 import { todayYmd } from "@/lib/dates";
 import { useOnline } from "@/components/providers/OnlineStatusProvider";
 import { useLocale } from "@/components/providers/LocaleProvider";
+import { Card, CardContent } from "@/components/ui/card";
+import { Skeleton } from "@/components/ui/skeleton";
+import { formatEthiopian, toEthiopian } from "@/lib/ethiopianCalendar";
+import { cn } from "@/lib/utils";
 import en from "@/locales/en.json";
 import am from "@/locales/am.json";
 import {
@@ -55,7 +59,7 @@ function getSubOptions(locale: string, choiceKey: string): SubOption[] {
 
 function CheckMark() {
   return (
-    <svg className="w-4 h-4 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+    <svg className="w-4 h-4 text-success-foreground" fill="none" viewBox="0 0 24 24" stroke="currentColor">
       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" />
     </svg>
   );
@@ -77,6 +81,13 @@ export default function TodayPage() {
 
   const completedCount = ACTIVITIES.filter((a) => checklist[a.key].length > 0).length;
 
+  // The "all completed" date: Ethiopian calendar in Amharic, Gregorian in English
+  const now = new Date();
+  const todayLabel =
+    locale === "am"
+      ? `${now.toLocaleDateString("am-ET", { weekday: "long" })}፣ ${formatEthiopian(toEthiopian(now), "am")}`
+      : now.toLocaleDateString("en-US", { weekday: "long", year: "numeric", month: "long", day: "numeric" });
+
   const handleConfirm = () => {
     setRefreshKey((k) => k + 1);
     if (currentStep < ACTIVITIES.length - 1) {
@@ -95,10 +106,10 @@ export default function TodayPage() {
   if (isLoading) {
     return (
       <div className="space-y-4">
-        <div className="h-24 bg-parchment rounded-xl animate-pulse" />
-        <div className="h-64 bg-parchment rounded-xl animate-pulse" />
-        <div className="h-16 bg-parchment rounded-xl animate-pulse" />
-        <div className="h-16 bg-parchment rounded-xl animate-pulse" />
+        <Skeleton className="h-24 rounded-xl" />
+        <Skeleton className="h-64 rounded-xl" />
+        <Skeleton className="h-16 rounded-xl" />
+        <Skeleton className="h-16 rounded-xl" />
       </div>
     );
   }
@@ -108,22 +119,21 @@ export default function TodayPage() {
       <div className="space-y-6">
         <QuoteCallout />
         <StreakChips tickedToday />
-        <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
-          className="sacred-card text-center py-12 space-y-4"
-        >
-          <div className="w-16 h-16 rounded-full bg-sage/10 flex items-center justify-center mx-auto">
-            <Flame className="w-8 h-8 text-sage" />
-          </div>
-          <h2 className="text-2xl font-bold font-ethiopic text-umber-deep">
-            {t("today.all_completed")}
-          </h2>
-          <p className="text-umber-soft text-sm">
-            ✝ {new Date().toLocaleDateString("en-US", {
-              weekday: "long", year: "numeric", month: "long", day: "numeric",
-            })}
-          </p>
+        {/* A short "well done" pop when the last activity is confirmed */}
+        <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }}>
+          <Card>
+            <CardContent className="space-y-4 px-5 py-12 text-center">
+              <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-success/10">
+                <Flame className="h-8 w-8 text-success" />
+              </div>
+              <h2 className="font-ethiopic text-2xl font-bold">
+                {t("today.all_completed")}
+              </h2>
+              <p className={cn("text-sm text-muted-foreground", locale === "am" && "font-ethiopic")}>
+                ✝ {todayLabel}
+              </p>
+            </CardContent>
+          </Card>
         </motion.div>
         <div className="space-y-2">
           {ACTIVITIES.map((activity) => {
@@ -132,38 +142,40 @@ export default function TodayPage() {
             return (
               <div
                 key={activity.key}
-                className={`rounded-xl border p-3 flex items-center gap-3 ${
-                  done
-                    ? "bg-sage/5 border-sage/20"
-                    : "bg-parchment-dark/5 border-parchment-dark/20"
-                }`}
+                className={cn(
+                  "flex items-center gap-3 rounded-xl border p-3",
+                  done ? "border-success/20 bg-success/5" : "border-border/20 bg-accent/5"
+                )}
               >
                 <div
-                  className={`w-7 h-7 rounded-full flex items-center justify-center shrink-0 ${
-                    done
-                      ? "bg-sage shadow-[0_0_6px_rgba(90,122,94,0.35)]"
-                      : "bg-parchment-dark/20"
-                  }`}
+                  className={cn(
+                    "flex h-7 w-7 shrink-0 items-center justify-center rounded-full",
+                    done ? "bg-success shadow-[0_0_6px_hsl(var(--success)_/_0.35)]" : "bg-accent/20"
+                  )}
                 >
                   {done ? (
                     <CheckMark />
                   ) : (
-                    <span className="w-2.5 h-2.5 rounded-full bg-parchment-dark/40" />
+                    <span className="h-2.5 w-2.5 rounded-full bg-accent/40" />
                   )}
                 </div>
                 <span
-                  className={`font-medium font-ethiopic text-sm ${
-                    done ? "text-sage" : "text-umber-soft"
-                  }`}
+                  className={cn(
+                    "font-ethiopic text-sm font-medium",
+                    done ? "text-success" : "text-muted-foreground"
+                  )}
                 >
                   {t(activity.labelKey)}
                 </span>
                 <span
-                  className={`text-xs ml-auto ${
-                    done ? "text-sage/70" : "text-umber-soft/70 italic"
-                  }`}
+                  className={cn(
+                    "ml-auto text-xs",
+                    done ? "text-success/70" : "italic text-muted-foreground/70"
+                  )}
                 >
-                  {done ? `${selections.length} selected` : t("today.not_done")}
+                  {done
+                    ? t("today.selected_count").replace("{count}", String(selections.length))
+                    : t("today.not_done")}
                 </span>
               </div>
             );
@@ -184,27 +196,27 @@ export default function TodayPage() {
 
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-xl font-bold font-ethiopic text-umber-deep">
+          <h1 className="font-ethiopic text-xl font-bold">
             {t("today.title")}
           </h1>
-          <p className="text-xs text-umber-soft">
+          <p className="text-xs text-muted-foreground">
             {completedCount} / {ACTIVITIES.length} {t("today.progress")}
           </p>
         </div>
-        <div className="flex items-center gap-2 text-xs text-umber-soft">
-          <span className={`w-2 h-2 rounded-full ${isOnline ? "bg-sage" : "bg-gold-muted"}`} />
+        <div className="flex items-center gap-2 text-xs text-muted-foreground">
+          <span className={cn("h-2 w-2 rounded-full", isOnline ? "bg-success" : "bg-primary")} />
           {isOnline ? t("nav.online") : t("nav.offline")}
           {isSaving && (
-            <span className="text-gold-muted animate-pulse">{t("today.saving")}</span>
+            <span className="animate-pulse text-primary">{t("today.saving")}</span>
           )}
         </div>
       </div>
 
       <StreakChips tickedToday={completedCount > 0} />
 
-      <div className="h-1.5 bg-parchment-dark/20 rounded-full overflow-hidden">
+      <div className="h-1.5 overflow-hidden rounded-full bg-accent/20">
         <motion.div
-          className="h-full bg-sage rounded-full"
+          className="h-full rounded-full bg-success"
           initial={{ width: 0 }}
           animate={{ width: `${(completedCount / ACTIVITIES.length) * 100}%` }}
           transition={{ duration: 0.3, ease: "easeOut" }}

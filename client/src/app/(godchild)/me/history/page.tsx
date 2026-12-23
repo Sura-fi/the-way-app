@@ -3,11 +3,16 @@
 import { Suspense, useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
+import { toast } from "sonner";
 import { useLocale } from "@/components/providers/LocaleProvider";
 import { apiFetch } from "@/lib/api";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowLeft, ChevronDown, ChevronRight, ChevronUp, Trash2, CalendarDays, CheckCircle2, MessageSquare } from "lucide-react";
+import { useConfirm } from "@/components/app/ConfirmDialog";
 import { WeekProgress } from "@/components/app/WeekProgress";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { Skeleton } from "@/components/ui/skeleton";
 import type { WeekHistoryItem, WeekLogsResponse } from "@/lib/types";
 
 function WeekDetail({
@@ -34,17 +39,17 @@ function WeekDetail({
     fetchWeek();
   }, [weekNumber]);
 
-  if (loading) return <div className="p-4 flex justify-center"><div className="w-6 h-6 border-2 border-gold-muted border-t-transparent rounded-full animate-spin" /></div>;
-  if (!data) return <div className="p-4 text-center text-umber-soft text-sm">Failed to load week details.</div>;
+  if (loading) return <div className="p-4 flex justify-center"><div className="w-6 h-6 border-2 border-primary border-t-transparent rounded-full animate-spin" /></div>;
+  if (!data) return <div className="p-4 text-center text-muted-foreground text-sm">{t("common.load_failed")}</div>;
 
   return (
-    <div className="border-t border-parchment-dark/10 p-4 space-y-5 bg-parchment/20">
+    <div className="border-t border-border/10 p-4 space-y-5 bg-secondary/20">
       <WeekProgress week={data} />
 
       {data.hasReview && (
-        <div className="bg-sage/10 p-3 rounded-lg border border-sage/20 flex items-center gap-2">
-          <CheckCircle2 className="w-5 h-5 text-sage" />
-          <span className="text-sm font-medium text-sage">{t("history.priest_reviewed") || "Priest Reviewed ✓"}</span>
+        <div className="bg-success/10 p-3 rounded-lg border border-success/20 flex items-center gap-2">
+          <CheckCircle2 className="w-5 h-5 text-success" />
+          <span className="text-sm font-medium text-success">{t("history.priest_reviewed") || "Priest Reviewed ✓"}</span>
         </div>
       )}
 
@@ -52,25 +57,27 @@ function WeekDetail({
       {(data.reviews?.length ?? 0) > 0 && (
         <Link
           href="/father"
-          className="flex items-center justify-between gap-2 rounded-lg border border-parchment-dark/20 bg-white/60 p-3 text-sm font-medium text-umber-deep transition-colors hover:bg-white"
+          className="flex min-h-11 items-center justify-between gap-2 rounded-lg border border-border/20 bg-card/60 p-3 text-sm font-medium transition-colors hover:bg-card focus-visible:ring-2 focus-visible:ring-ring"
         >
           <span className="flex items-center gap-2">
-            <MessageSquare className="h-4 w-4 text-gold-muted" />
+            <MessageSquare className="h-4 w-4 text-primary" />
             {t("father.see_comments")} ({data.reviews.length})
           </span>
-          <ChevronRight className="h-4 w-4 text-umber-soft" />
+          <ChevronRight className="h-4 w-4 text-muted-foreground" />
         </Link>
       )}
 
       {!data.isCurrentWeek && (
         <div className="flex justify-end pt-2">
-          <button
+          <Button
+            variant="ghost"
+            size="touch"
             onClick={onClear}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-warm-red hover:bg-warm-red/10 transition-colors"
+            className="px-3 text-xs text-destructive hover:bg-destructive/10 hover:text-destructive"
           >
-            <Trash2 className="w-3.5 h-3.5" />
-            Clear Data
-          </button>
+            <Trash2 className="!size-3.5" />
+            {t("history.clear_week")}
+          </Button>
         </div>
       )}
     </div>
@@ -80,7 +87,7 @@ function WeekDetail({
 function HistorySkeleton() {
   return (
     <div className="space-y-4">
-      {[1, 2, 3].map(i => <div key={i} className="h-20 bg-parchment rounded-xl animate-pulse" />)}
+      {[1, 2, 3].map(i => <Skeleton key={i} className="h-20 rounded-xl" />)}
     </div>
   );
 }
@@ -103,7 +110,8 @@ function HistoryContent() {
   const [loading, setLoading] = useState(true);
   const [expandedWeek, setExpandedWeek] = useState<number | null>(null);
   const [isDeleting, setIsDeleting] = useState(false);
-  const { t } = useLocale();
+  const { t, locale } = useLocale();
+  const { confirm, confirmDialog } = useConfirm();
 
   const loadWeeks = useCallback(async () => {
     try {
@@ -126,7 +134,13 @@ function HistoryContent() {
   }, [focusWeek]);
 
   const handleClearWeek = async (weekNumber: number) => {
-    if (!confirm(t("history.clear_week_confirm").replace("{week}", String(weekNumber)))) return;
+    const ok = await confirm({
+      title: t("history.clear_week_title").replace("{week}", String(weekNumber)),
+      description: t("history.clear_week_desc"),
+      confirmLabel: t("history.clear_week"),
+      destructive: true,
+    });
+    if (!ok) return;
 
     setIsDeleting(true);
     try {
@@ -136,7 +150,7 @@ function HistoryContent() {
       setExpandedWeek(null);
       await loadWeeks();
     } catch {
-      alert(t("history.clear_week_failed"));
+      toast.error(t("history.clear_week_failed"));
     }
     setIsDeleting(false);
   };
@@ -148,61 +162,62 @@ function HistoryContent() {
   return (
     <div className="space-y-5 pb-10">
       <div className="flex items-center gap-2 mb-6">
-        <Link
-          href="/me"
-          aria-label={t("nav.tab_me")}
-          className="-ml-2 rounded-lg p-2 text-umber-soft transition-colors hover:bg-gold-muted/10 hover:text-umber-deep"
-        >
-          <ArrowLeft className="h-5 w-5" />
-        </Link>
-        <h1 className="text-2xl font-bold font-ethiopic text-umber-deep">
+        <Button asChild variant="ghost" size="icon" className="-ml-2 h-11 w-11 text-muted-foreground">
+          <Link href="/me" aria-label={t("nav.tab_me")}>
+            <ArrowLeft className="!size-5" />
+          </Link>
+        </Button>
+        <h1 className="text-2xl font-bold font-ethiopic">
           {t("me.history_title")}
         </h1>
       </div>
 
       {weeks.length === 0 ? (
-        <div className="sacred-card text-center py-10 text-umber-soft">
-          <CalendarDays className="w-10 h-10 mx-auto text-parchment-dark/50 mb-3" />
-          <p>No history available yet.</p>
-        </div>
+        <Card>
+          <CardContent className="px-5 py-10 text-center text-muted-foreground">
+            <CalendarDays className="w-10 h-10 mx-auto text-accent/50 mb-3" />
+            <p>{t("history.empty")}</p>
+          </CardContent>
+        </Card>
       ) : (
         <div className="space-y-3">
           {weeks.map(week => {
             const isExpanded = expandedWeek === week.weekNumber;
-            const formatD = (dStr: string) => new Date(dStr).toLocaleDateString("en-US", { month: "short", day: "numeric" });
+            const formatD = (dStr: string) =>
+              new Date(dStr).toLocaleDateString(locale === "am" ? "am-ET" : "en-US", { month: "short", day: "numeric" });
 
             return (
-              <motion.div
-                key={week.weekNumber}
-                className="sacred-card p-0 overflow-hidden"
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-              >
+              <Card key={week.weekNumber} className="overflow-hidden">
                 <button
                   onClick={() => setExpandedWeek(isExpanded ? null : week.weekNumber)}
                   disabled={isDeleting}
-                  className="w-full p-4 flex items-center justify-between text-left hover:bg-parchment-dark/5 transition-colors"
+                  aria-expanded={isExpanded}
+                  className="w-full p-4 flex items-center justify-between text-left hover:bg-accent/5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
                 >
                   <div>
                     <div className="flex items-center gap-2 mb-1">
-                      <span className="font-bold text-umber-deep font-ethiopic">
-                        {week.isCurrentWeek ? "Current Week" : `Week ${week.weekNumber}`}
+                      <span className="font-bold font-ethiopic">
+                        {week.isCurrentWeek
+                          ? t("history.current_week")
+                          : t("father.week").replace("{week}", String(week.weekNumber))}
                       </span>
                       {week.reviewCount > 0 && (
-                        <span className="w-2 h-2 rounded-full bg-sage" title="Reviewed" />
+                        <span className="w-2 h-2 rounded-full bg-success" title={t("priest.reviewed")} />
                       )}
                     </div>
-                    <p className="text-xs text-umber-soft">
+                    <p className="text-xs text-muted-foreground">
                       {formatD(week.weekStart)} – {formatD(week.weekEnd)}
                     </p>
                   </div>
 
                   <div className="flex items-center gap-4">
                     <div className="text-right">
-                      <span className="block text-sm font-bold text-gold-muted">{week.completionRate}%</span>
-                      <span className="text-[10px] uppercase tracking-wider text-umber-soft">{week.daysWithActivity}/7 Days</span>
+                      <span className="block text-sm font-bold text-primary">{week.completionRate}%</span>
+                      <span className="text-[10px] uppercase tracking-wider text-muted-foreground">
+                        {t("history.days_of_week").replace("{count}", String(week.daysWithActivity))}
+                      </span>
                     </div>
-                    {isExpanded ? <ChevronUp className="w-5 h-5 text-umber-soft" /> : <ChevronDown className="w-5 h-5 text-umber-soft" />}
+                    {isExpanded ? <ChevronUp className="w-5 h-5 text-muted-foreground" /> : <ChevronDown className="w-5 h-5 text-muted-foreground" />}
                   </div>
                 </button>
 
@@ -221,11 +236,13 @@ function HistoryContent() {
                     </motion.div>
                   )}
                 </AnimatePresence>
-              </motion.div>
+              </Card>
             );
           })}
         </div>
       )}
+
+      {confirmDialog}
     </div>
   );
 }

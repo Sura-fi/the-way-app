@@ -40,7 +40,23 @@
       "confirm_new_password": "አዲስ የይለፍ ቃል አረጋግጥ",
       "changing_password": "የይለፍ ቃል በመቀየር ላይ...",
       "password_mismatch": "አዲሶቹ የይለፍ ቃሎች አይዛመዱም።",
-      "password_too_short": "የይለፍ ቃል ቢያንስ 6 ፊደላት መሆን አለበት።"
+      "password_too_short": "የይለፍ ቃል ቢያንስ 6 ፊደላት መሆን አለበት።",
+      "back_home": "ወደ መነሻ ተመለስ",
+      "back_login": "ወደ መግቢያ ተመለስ",
+      "show_password": "የይለፍ ቃል አሳይ",
+      "hide_password": "የይለፍ ቃል ደብቅ",
+      "create_one": "ይመዝገቡ",
+      "login_failed": "መግባት አልተቻለም",
+      "register_failed": "መመዝገብ አልተቻለም",
+      "change_password_failed": "የይለፍ ቃል መቀየር አልተቻለም",
+      "passwords_dont_match": "የይለፍ ቃሎቹ አይዛመዱም።",
+      "phone_invalid_example": "እባክዎ ትክክለኛ የኢትዮጵያ ስልክ ቁጥር ያስገቡ (ለምሳሌ 0912345678 ወይም +251912345678)።",
+      "full_name_placeholder": "ሙሉ ስም",
+      "baptismal_name_placeholder": "የጥምቀት ስም",
+      "password_min_placeholder": "ቢያንስ 6 ፊደላት",
+      "password_again_placeholder": "የይለፍ ቃሉን እንደገና ይጻፉ",
+      "phone_optional": "ስልክ ቁጥር (አማራጭ)",
+      "phone_placeholder": "0912345678 ወይም +251912345678"
     },
     "today": {
       "title": "ዛሬ",
@@ -95,7 +111,12 @@
       "not_done": "ገና አልተደረገም",
       "offline_data": "ከመስመር ውጭ ውሂብ በማሳየት ላይ",
       "see_all_weeks": "ሁሉንም ሳምንታት ይመልከቱ",
-      "this_week_title": "ይህ ሳምንት · ሳምንት {week}"
+      "this_week_title": "ይህ ሳምንት · ሳምንት {week}",
+      "selected_count": "{count} ተመርጠዋል",
+      "step_of": "ደረጃ {step} ከ{total}",
+      "legend_all": "5ቱም",
+      "legend_partial": "በከፊል",
+      "legend_none": "ምንም"
     },
     "priest": {
       "title": "ቀሲስ",
@@ -183,12 +204,50 @@
       "review_reply": "የንስሐ ልጅዎ መልስ",
       "review_replied": "መልስ ሰጥተዋል",
       "reply_toast": "{name} ለአስተያየትዎ መልስ ሰጥተዋል",
-      "open": "ክፈት"
+      "open": "ክፈት",
+      "publish_failed": "ማስተላለፍ አልተቻለም። ግንኙነትዎን አረጋግጠው እንደገና ይሞክሩ።",
+      "week_day7": "ሳ{week} · ቀን 7",
+      "day": "ቀን",
+      "day_n": "ቀን {day}",
+      "week_short": "ሳምንት {week}",
+      "week_day": "ሳምንት {week} · ቀን {day}",
+      "current_week": "ይህ ሳምንት (ሳምንት {week})",
+      "prev_week": "ያለፈው ሳምንት",
+      "next_week": "የሚቀጥለው ሳምንት",
+      "page_prev": "ቀዳሚ",
+      "page_next": "ቀጣይ",
+      "page_n": "ገጽ {page}",
+      "back_to_children": "ወደ ንስሐ ልጆች ተመለስ",
+      "lifetime_logs": "አጠቃላይ መዝገቦች",
+      "lifetime_logs_hint": "ከተቀላቀሉበት ቀን ጀምሮ የፈጸሟቸው መንፈሳዊ ተግባራት ጠቅላላ ብዛት።",
+      "current_pace": "የሳምንቱ ሂደት",
+      "current_pace_hint": "በዚህ የ7 ቀን ሳምንታቸው እስካሁን ከሚቻሉት ተግባራት (ከ35) የፈጸሙት በመቶኛ።",
+      "current_streak": "ተከታታይ ቀናት",
+      "current_streak_hint": "ቢያንስ አንድ ተግባር የተመዘገበባቸው ተከታታይ ቀናት። አንድ ቀን ሙሉ ካለፈ ወደ 0 ይመለሳል።",
+      "clear": "አጥፋ",
+      "clear_week": "የሳምንቱን መረጃ አጥፋ",
+      "clear_week_confirm": "የሳምንት {week} መዝገቦችንና ግምገማዎችን በሙሉ ማጥፋት ይፈልጋሉ?",
+      "clear_week_failed": "የሳምንቱን መረጃ ማጥፋት አልተቻለም።",
+      "delete_review": "ግምገማውን ሰርዝ",
+      "confirm_delete_review": "እርግጠኛ ነዎት ይህን ግምገማ መሰረዝ ይፈልጋሉ?",
+      "review_submit_failed": "ግምገማውን ማስገባት አልተቻለም።",
+      "review_delete_failed": "መሰረዝ አልተቻለም።"
     },
     "profile": {
       "total_days": "አጠቃላይ ቀናት",
       "this_month": "በዚህ ወር",
-      "streak": "ተከታታይ ቀናት"
+      "streak": "ተከታታይ ቀናት",
+      "back_dashboard": "ወደ ዳሽቦርድ ተመለስ",
+      "name_empty": "ስም ባዶ መሆን አይችልም",
+      "phone_invalid": "ትክክለኛ ያልሆነ የኢትዮጵያ ስልክ ቁጥር",
+      "save_failed": "ማስቀመጥ አልተቻለም።",
+      "no_phone": "ስልክ የለም",
+      "save": "አስቀምጥ",
+      "edit": "አስተካክል",
+      "change_photo": "ፎቶ ቀይር",
+      "updating": "በመቀየር ላይ…",
+      "choose_image": "እባክዎ ምስል ይምረጡ።",
+      "photo_failed": "ፎቶውን መቀየር አልተቻለም። እባክዎ እንደገና ይሞክሩ።"
     },
     "landing": {
       "verse": "እኔ መንገድና እውነት ሕይወትም ነኝ፤ በእኔ በቀር ወደ አብ የሚመጣ የለም።",
@@ -201,11 +260,16 @@
       "father_comments": "የአባት አስተያየቶች",
       "amen": "አሜን",
       "amen_failed": "መላክ አልተቻለም። ግንኙነትዎን ያረጋግጡ።",
-      "clear_week_confirm": "የሳምንት {week} የእንቅስቃሴ መዝገቦችዎን በሙሉ ማጥፋት ይፈልጋሉ? የአባ አስተያየቶች አይጠፉም።",
       "clear_week_failed": "ሳምንቱን ማጥፋት አልተቻለም።",
       "summary": "ማጠቃለያ",
       "strongest": "ጠንካራ ጎን",
-      "needs_focus": "ትኩረት የሚያስፈልገው"
+      "needs_focus": "ትኩረት የሚያስፈልገው",
+      "empty": "እስካሁን ታሪክ የለም።",
+      "current_week": "የአሁኑ ሳምንት",
+      "days_of_week": "{count}/7 ቀናት",
+      "clear_week": "መዝገቦቹን አጥፋ",
+      "clear_week_title": "የሳምንት {week} መዝገቦች ይጥፉ?",
+      "clear_week_desc": "የዚህ ሳምንት የእንቅስቃሴ መዝገቦችዎ በሙሉ ይጠፋሉ። የአባ አስተያየቶች አይጠፉም።"
     },
     "notify": {
       "comment_one": "ከ{name} አስተያየት ደርሶዎታል",
@@ -246,7 +310,8 @@
       "telegram_disconnect": "አቋርጥ",
       "telegram_failed": "ከአገልጋዩ ጋር መገናኘት አልተቻለም። ግንኙነትዎን አረጋግጠው እንደገና ይሞክሩ።",
       "telegram_connected_toast": "ቴሌግራም ተገናኝቷል።",
-      "test_sent_telegram": "ወደ ቴሌግራም ተልኳል።"
+      "test_sent_telegram": "ወደ ቴሌግራም ተልኳል።",
+      "dismiss": "ዝጋ"
     },
     "presence": {
       "online_now": "አሁን በመስመር ላይ",
@@ -288,7 +353,8 @@
           "\"ጠቦቶቼን አሰማራ\"",
           "\"ግልገሎቼን ጠብቅ\""
         ]
-      }
+      },
+      "delete_confirm": "ይህን ማስታወሻ መሰረዝ ይፈልጋሉ?"
     },
     "father": {
       "title": "የንስሐ አባቴ",
@@ -314,7 +380,8 @@
     },
     "me": {
       "history_title": "የሳምንት ታሪክ",
-      "history_desc": "ሳምንታትዎ፣ እድገትዎ እና ማጠቃለያዎች"
+      "history_desc": "ሳምንታትዎ፣ እድገትዎ እና ማጠቃለያዎች",
+      "role_godchild": "የንስሐ ልጅ"
     },
     "bible": {
       "title": "የመጽሐፍ ቅዱስ ንባብ ዕቅድ",
@@ -444,6 +511,9 @@
       "before_title": "ንስሐ ከመግባት በፊት"
     },
     "common": {
+      "cancel": "ተው",
+      "confirm": "አረጋግጥ",
+      "delete": "ሰርዝ",
       "and": "እና",
       "coming_soon": "በቅርቡ",
       "load_failed": "መጫን አልተቻለም። ግንኙነትዎን ያረጋግጡ።"
@@ -584,5 +654,34 @@
       "today_title": "የዛሬ ቀጠሮዎች",
       "today_empty": "ዛሬ ቀጠሮ የለም።",
       "open_left_today": "ዛሬ {count} ክፍት ሰዓቶች ቀርተዋል።"
+    },
+    "whats_new": {
+      "badge": "በ2.0 አዲስ",
+      "skip": "ዝለል",
+      "back": "ተመለስ",
+      "next": "ቀጥል",
+      "done": "ጀምር",
+      "step": "ከ{total} {n}ኛ",
+      "open_notifications": "የማሳወቂያ ቅንብሮችን ክፈት",
+      "welcome_title": "እንኳን ወደ መንገዱ 2.0 በደህና መጡ",
+      "welcome_body": "አዲስ ገጽታ፣ እንዲሁም ለማደግና ከአባ ጋር ለመቀራረብ አዳዲስ መንገዶች። አዲሶቹ እነሆ።",
+      "bible_title": "የመጽሐፍ ቅዱስ ንባብ ዕቅድ",
+      "bible_body": "በቤተ ክርስቲያን ዕቅድ መጽሐፍ ቅዱስን በዓመት ያንብቡ። የዛሬው ንባብ በ«መጽሐፍ ቅዱስ» ገጽ ላይ አለ፤ አባም እንዴት እየሄዱ እንደሆነ ያያሉ።",
+      "confession_title": "ለንስሐ ይዘጋጁ",
+      "confession_body": "ራስዎን በየርዕሱ ይመርምሩና ወደ አባ የሚወስዱትን ዝርዝር ያዘጋጁ። ዝርዝሩ በዚህ ስልክ ላይ ብቻ ይቀመጣል።",
+      "father_title": "ከአባ ጋር ይበልጥ",
+      "father_body": "ለአባ አስተያየቶች መልስ ይስጡ፣ መጠበቅ ሲያቅት አስቸኳይ መልእክት ይላኩ፣ ለመገናኘትም ቀጠሮ ይያዙ። ሁሉም በ«አባ» ገጽ ላይ።",
+      "reminders_title": "ማስታወሻዎችና ተከታታይ ቀናት",
+      "reminders_body": "ጠዋትና ማታ በስልክዎ ወይም በቴሌግራም ማስታወሻ ያግኙ፤ ተከታታይ ቀናትዎም በ«ዛሬ» ገጽ ላይ ሲያድጉ ይመልከቱ።",
+      "priest_welcome_title": "እንኳን ወደ መንገዱ 2.0 በደህና መጡ",
+      "priest_welcome_body": "አዲስ ገጽታ፣ እንዲሁም የንስሐ ልጆችዎን ለመንከባከብ አዳዲስ መሣሪያዎች። አዲሶቹ እነሆ።",
+      "priest_dashboard_title": "ዕለቱ በአንድ እይታ",
+      "priest_dashboard_body": "ዋናው ገጽ የዛሬ ቀጠሮዎችን፣ ለግምገማ የደረሱ የሳምንት ማጠቃለያዎችን፣ እንዲሁም ዛሬ ምንም ያልሞሉትን ከአንድ ንክኪ ማስታወሻ ጋር ያሳያል።",
+      "priest_schedule_title": "ቀጠሮዎች",
+      "priest_schedule_body": "ለንስሐ ወይም ለምክር ክፍት ሰዓቶችን ያስቀምጡ። የንስሐ ልጆችዎ ይይዟቸዋል ወይም እርስዎ ይይዙላቸዋል፤ ሁሉም ማስታወሻ ያገኛሉ።",
+      "priest_urgent_title": "አስቸኳይ መልእክቶች",
+      "priest_urgent_body": "አንድ የንስሐ ልጅ በእውነት ሲፈልግዎ መተግበሪያው ተዘግቶም ቢሆን ወዲያው ስልክዎ ላይ ይደርሳል። እርስዎም አስቸኳይ መልእክት መላክ ይችላሉ።",
+      "priest_notify_title": "ምንም አያመልጥዎትም",
+      "priest_notify_body": "ቀጠሮዎችና አስቸኳይ መልእክቶች ወዲያው እንዲደርሱዎ በመገለጫዎ ውስጥ የስልክ ማሳወቂያዎችን ያብሩ ወይም ቴሌግራምን ያገናኙ።"
     }
   }

@@ -41,10 +41,10 @@ export function PresenceIndicator({
 
   return (
     <span
-      className={`inline-flex items-center gap-1.5 text-xs text-umber-soft ${className}`}
+      className={`inline-flex items-center gap-1.5 text-xs text-muted-foreground ${className}`}
       title={lastSeenAt ? formatFullDateTime(lastSeenAt, locale) : undefined}
     >
-      <span className="w-2 h-2 rounded-full bg-parchment-dark/60" />
+      <span className="w-2 h-2 rounded-full bg-border" />
       {formatLastSeen(lastSeenAt, t, locale, now)}
     </span>
   );

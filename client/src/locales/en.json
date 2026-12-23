@@ -40,7 +40,23 @@
       "confirm_new_password": "Confirm New Password",
       "changing_password": "Changing Password...",
       "password_mismatch": "New passwords do not match.",
-      "password_too_short": "Password must be at least 6 characters."
+      "password_too_short": "Password must be at least 6 characters.",
+      "back_home": "Go back to home",
+      "back_login": "Go back to login",
+      "show_password": "Show password",
+      "hide_password": "Hide password",
+      "create_one": "Create one",
+      "login_failed": "Login failed",
+      "register_failed": "Registration failed",
+      "change_password_failed": "Password change failed",
+      "passwords_dont_match": "Passwords do not match.",
+      "phone_invalid_example": "Please enter a valid Ethiopian phone number (e.g. 0912345678 or +251912345678).",
+      "full_name_placeholder": "Full name",
+      "baptismal_name_placeholder": "Baptismal name",
+      "password_min_placeholder": "At least 6 characters",
+      "password_again_placeholder": "Type password again",
+      "phone_optional": "Phone Number (optional)",
+      "phone_placeholder": "0912345678 or +251912345678"
     },
     "today": {
       "title": "Today",
@@ -95,7 +111,12 @@
       "not_done": "Not done yet",
       "offline_data": "Showing offline data",
       "see_all_weeks": "See all weeks",
-      "this_week_title": "This week · Week {week}"
+      "this_week_title": "This week · Week {week}",
+      "selected_count": "{count} selected",
+      "step_of": "Step {step} of {total}",
+      "legend_all": "All 5",
+      "legend_partial": "Partial",
+      "legend_none": "None"
     },
     "priest": {
       "title": "Priest",
@@ -183,12 +204,50 @@
       "review_reply": "Reply from your god child",
       "review_replied": "Replied",
       "reply_toast": "{name} replied to your comment",
-      "open": "Open"
+      "open": "Open",
+      "publish_failed": "Couldn't publish. Check your connection and try again.",
+      "week_day7": "W{week} · Day 7",
+      "day": "Day",
+      "day_n": "Day {day}",
+      "week_short": "W{week}",
+      "week_day": "Week {week} · Day {day}",
+      "current_week": "Current Week (W{week})",
+      "prev_week": "Previous week",
+      "next_week": "Next week",
+      "page_prev": "Previous",
+      "page_next": "Next",
+      "page_n": "Page {page}",
+      "back_to_children": "Back to god children",
+      "lifetime_logs": "Lifetime Logs",
+      "lifetime_logs_hint": "The total number of individual spiritual activities completed across all days since joining.",
+      "current_pace": "Current Pace",
+      "current_pace_hint": "The percentage of possible activities completed so far in their current 7-day week (out of 35).",
+      "current_streak": "Current Streak",
+      "current_streak_hint": "Consecutive days with at least one logged activity. Missing an entire day resets this to 0.",
+      "clear": "Clear",
+      "clear_week": "Clear Week Data",
+      "clear_week_confirm": "Clear all logs and reviews for Week {week}?",
+      "clear_week_failed": "Failed to clear week data",
+      "delete_review": "Delete review",
+      "confirm_delete_review": "Are you sure you want to delete this review?",
+      "review_submit_failed": "Failed to submit review",
+      "review_delete_failed": "Failed to delete"
     },
     "profile": {
       "total_days": "Total Days",
       "this_month": "This Month",
-      "streak": "Day Streak"
+      "streak": "Day Streak",
+      "back_dashboard": "Go back to dashboard",
+      "name_empty": "Name cannot be empty",
+      "phone_invalid": "Invalid Ethiopian phone number",
+      "save_failed": "Failed to save.",
+      "no_phone": "No phone",
+      "save": "Save",
+      "edit": "Edit",
+      "change_photo": "Change photo",
+      "updating": "Updating…",
+      "choose_image": "Please choose an image.",
+      "photo_failed": "Could not update photo. Try again."
     },
     "landing": {
       "verse": "I am the way, the truth, and the life. No one comes to the Father except through me.",
@@ -201,11 +260,16 @@
       "father_comments": "Comments from Father",
       "amen": "Amen",
       "amen_failed": "Couldn't send. Check your connection.",
-      "clear_week_confirm": "Clear all your activity logs for Week {week}? Father's comments will be kept.",
       "clear_week_failed": "Failed to clear the week.",
       "summary": "Summary",
       "strongest": "Strongest",
-      "needs_focus": "Needs Focus"
+      "needs_focus": "Needs Focus",
+      "empty": "No history available yet.",
+      "current_week": "Current week",
+      "days_of_week": "{count}/7 days",
+      "clear_week": "Clear data",
+      "clear_week_title": "Clear Week {week}?",
+      "clear_week_desc": "All your activity logs for this week will be deleted. Father's comments will be kept."
     },
     "notify": {
       "comment_one": "You received a comment from {name}",
@@ -246,7 +310,8 @@
       "telegram_disconnect": "Disconnect",
       "telegram_failed": "Couldn't reach the server. Check your connection and try again.",
       "telegram_connected_toast": "Telegram connected.",
-      "test_sent_telegram": "Sent to Telegram."
+      "test_sent_telegram": "Sent to Telegram.",
+      "dismiss": "Dismiss"
     },
     "presence": {
       "online_now": "Online now",
@@ -288,7 +353,8 @@
           "\"Shepherd My sheep\"",
           "\"Feed My sheep\""
         ]
-      }
+      },
+      "delete_confirm": "Delete this note?"
     },
     "father": {
       "title": "My Father",
@@ -314,7 +380,8 @@
     },
     "me": {
       "history_title": "Weekly history",
-      "history_desc": "Your weeks, progress and summaries"
+      "history_desc": "Your weeks, progress and summaries",
+      "role_godchild": "God Child"
     },
     "bible": {
       "title": "Bible reading plan",
@@ -444,6 +511,9 @@
       "before_title": "Before confession"
     },
     "common": {
+      "cancel": "Cancel",
+      "confirm": "Confirm",
+      "delete": "Delete",
       "and": "and",
       "coming_soon": "Coming soon",
       "load_failed": "Couldn't load. Check your connection."
@@ -584,5 +654,34 @@
       "today_title": "Today's appointments",
       "today_empty": "No appointments today.",
       "open_left_today": "{count} open times left today."
+    },
+    "whats_new": {
+      "badge": "New in 2.0",
+      "skip": "Skip",
+      "back": "Back",
+      "next": "Next",
+      "done": "Start",
+      "step": "Card {n} of {total}",
+      "open_notifications": "Open notification settings",
+      "welcome_title": "Welcome to The Way 2.0",
+      "welcome_body": "A fresh look, and new ways to grow and stay close to Father. Here's what's new.",
+      "bible_title": "A Bible reading plan",
+      "bible_body": "Read through the Bible in a year with the church's plan. Today's reading is on the Bible tab, and Father can see how you're doing.",
+      "confession_title": "Prepare for confession",
+      "confession_body": "Examine yourself topic by topic and make a list to take to Father. It stays only on this phone.",
+      "father_title": "Closer to Father",
+      "father_body": "Reply to Father's comments, send an urgent message when it can't wait, and book a time to meet him. All on the Father tab.",
+      "reminders_title": "Reminders and streaks",
+      "reminders_body": "Get a gentle reminder in the morning and evening, on your phone or on Telegram, and watch your streak grow on Today.",
+      "priest_welcome_title": "Welcome to The Way 2.0",
+      "priest_welcome_body": "A fresh look, and new tools to care for your god children. Here's what's new.",
+      "priest_dashboard_title": "Your day at a glance",
+      "priest_dashboard_body": "The dashboard shows today's appointments, week summaries ready for review, and who hasn't ticked anything today, with a one-tap nudge.",
+      "priest_schedule_title": "Appointments",
+      "priest_schedule_body": "Open times for confession or counselling. Your god children book them, or you book for them, and everyone gets a reminder.",
+      "priest_urgent_title": "Urgent messages",
+      "priest_urgent_body": "When a god child really needs you, it reaches your phone at once, even with the app closed. You can send urgent messages too.",
+      "priest_notify_title": "Never miss a thing",
+      "priest_notify_body": "Turn on phone notifications or link Telegram in your profile, so bookings and urgent messages reach you right away."
     }
   }

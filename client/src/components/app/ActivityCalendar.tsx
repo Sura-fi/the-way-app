@@ -6,8 +6,13 @@ import { db } from "@/lib/db";
 import { apiFetch } from "@/lib/api";
 import { useOnline } from "@/components/providers/OnlineStatusProvider";
 import { useLocale } from "@/components/providers/LocaleProvider";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { Skeleton } from "@/components/ui/skeleton";
 import { countCompletedActivities, type ActivitySelections } from "@/lib/activities";
 import { todayYmd } from "@/lib/dates";
+import { ETHIOPIAN_MONTHS, toEthiopian, type CalendarDate } from "@/lib/ethiopianCalendar";
+import { cn } from "@/lib/utils";
 
 interface ActivityCalendarProps {
   refreshKey: number;
@@ -17,8 +22,21 @@ interface ActivityCalendarProps {
 // (ChecklistResponse) and a local Dexie LocalDailyLog, so neither path errors.
 type CalendarLog = ActivitySelections & { logDate: string };
 
-const DAY_NAMES = ["S", "M", "T", "W", "T", "F", "S"];
+// Sunday first, like DualCalendar
+const DAY_NAMES = {
+  am: ["እ", "ሰ", "ማ", "ረ", "ሐ", "ዓ", "ቅ"],
+  en: ["S", "M", "T", "W", "T", "F", "S"],
+} as const;
 
+/** "ታኅሣሥ – ጥር 2019" for the Ethiopian months a Gregorian month spans (as in DualCalendar). */
+function ethiopianSpan(first: CalendarDate, last: CalendarDate, lang: "am" | "en"): string {
+  const a = toEthiopian(first);
+  const b = toEthiopian(last);
+  const name = (d: CalendarDate) => ETHIOPIAN_MONTHS[lang][d.month - 1];
+  if (a.year !== b.year) return `${name(a)} ${a.year} – ${name(b)} ${b.year}`;
+  if (a.month !== b.month) return `${name(a)} – ${name(b)} ${b.year}`;
+  return `${name(a)} ${a.year}`;
+}
 
 function getMonthDays(year: number, month: number): (number | null)[][] {
   const firstDay = new Date(year, month, 1).getDay();
@@ -46,7 +64,8 @@ function getMonthDays(year: number, month: number): (number | null)[][] {
 
 function ActivityCalendar({ refreshKey }: ActivityCalendarProps) {
   const { isOnline } = useOnline();
-  const { t } = useLocale();
+  const { t, locale } = useLocale();
+  const lang = locale === "am" ? "am" : "en";
 
   const today = useMemo(() => todayYmd(), []);
 
@@ -101,10 +120,19 @@ function ActivityCalendar({ refreshKey }: ActivityCalendarProps) {
 
   const weeks = useMemo(() => getMonthDays(year, month), [year, month]);
 
-  const monthLabel = new Intl.DateTimeFormat("en-US", {
+  // Both calendars in the header, like DualCalendar: in Amharic the Ethiopian
+  // months come first, in English the Gregorian month. The grid stays Gregorian.
+  const gregorianLabel = new Intl.DateTimeFormat("en-US", {
     month: "long",
     year: "numeric",
   }).format(currentDate);
+  const ethiopianLabel = ethiopianSpan(
+    { year, month: month + 1, day: 1 },
+    { year, month: month + 1, day: new Date(year, month + 1, 0).getDate() },
+    lang
+  );
+  const [monthLabel, otherMonthLabel] =
+    lang === "am" ? [ethiopianLabel, gregorianLabel] : [gregorianLabel, ethiopianLabel];
 
   const goPrev = () =>
     setCurrentDate((d) => new Date(d.getFullYear(), d.getMonth() - 1, 1));
@@ -112,145 +140,172 @@ function ActivityCalendar({ refreshKey }: ActivityCalendarProps) {
     setCurrentDate((d) => new Date(d.getFullYear(), d.getMonth() + 1, 1));
 
   return (
-    <div className="sacred-card border-l-4 border-l-gold-muted relative overflow-hidden">
-      {/* Decorative top bar */}
-      <div className="absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-gold-muted/10 via-gold-muted to-gold-muted/10" />
+    <Card className="relative overflow-hidden border-l-4 border-l-primary">
+      <CardContent className="p-5">
+        {/* Decorative top bar */}
+        <div className="absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-primary/10 via-primary to-primary/10" />
 
-      {/* Header with cross */}
-      <div className="flex items-center justify-between mb-4">
-        <button
-          onClick={goPrev}
-          className="p-1.5 rounded-lg hover:bg-gold-muted/10 transition-all text-gold-muted hover:text-gold-bright"
-          aria-label="Previous month"
+        {/* Header with cross */}
+        <div className="flex items-center justify-between gap-2 mb-4">
+          <Button
+            variant="ghost"
+            size="icon"
+            onClick={goPrev}
+            className="h-11 w-11 shrink-0 text-primary hover:bg-primary/10 hover:text-primary"
+            aria-label={t("appointments.prev_month")}
+          >
+            <ChevronLeft className="!size-5" />
+          </Button>
+
+          <div className="flex min-w-0 items-center gap-2">
+            <span className="text-primary text-lg">✝</span>
+            <div className="min-w-0 text-center leading-tight" aria-live="polite">
+              <p className="truncate text-sm font-bold font-ethiopic tracking-wide">
+                {monthLabel}
+              </p>
+              <p className="truncate text-[11px] font-ethiopic text-muted-foreground">
+                {otherMonthLabel}
+              </p>
+            </div>
+          </div>
+
+          <Button
+            variant="ghost"
+            size="icon"
+            onClick={goNext}
+            className="h-11 w-11 shrink-0 text-primary hover:bg-primary/10 hover:text-primary"
+            aria-label={t("appointments.next_month")}
+          >
+            <ChevronRight className="!size-5" />
+          </Button>
+        </div>
+
+        {/* Day-of-week header */}
+        <div className="grid grid-cols-7 mb-1.5">
+          {/* index key: "S" and "T" each appear twice */}
+          {DAY_NAMES[lang].map((name, i) => (
+            <div
+              key={i}
+              className={cn(
+                "text-center text-[10px] font-semibold text-primary/60 uppercase tracking-widest py-1",
+                lang === "am" && "font-ethiopic"
+              )}
+            >
+              {name}
+            </div>
+          ))}
+        </div>
+
+        {/* Day grid */}
+        <div className="space-y-0.5">
+          {loading
+            ? Array.from({ length: 5 }).map((_, wi) => (
+                <div key={wi} className="grid grid-cols-7 gap-0.5">
+                  {Array.from({ length: 7 }).map((_, di) => (
+                    <Skeleton key={di} className="h-11" />
+                  ))}
+                </div>
+              ))
+            : weeks.map((week, wi) => (
+                <div
+                  key={wi}
+                  className={cn(
+                    "grid grid-cols-7 gap-0.5 rounded-md px-0.5 py-0.5",
+                    wi % 2 === 1 && "bg-secondary/40"
+                  )}
+                >
+                  {week.map((day, di) => {
+                    if (day === null)
+                      return <div key={di} className="h-11" />;
+
+                    const dateStr = `${year}-${String(month + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+                    const log = logsByDate.get(dateStr);
+                    const completed = countCompletedActivities(log);
+                    const isToday = dateStr === today;
+                    // Like DualCalendar: the Ethiopian day is the big number in
+                    // Amharic, the Gregorian one in English
+                    const ethDay = toEthiopian({ year, month: month + 1, day }).day;
+                    const [bigDay, smallDay] = lang === "am" ? [ethDay, day] : [day, ethDay];
+
+                    let bg = "";
+                    let textColor = "text-muted-foreground";
+                    let dotColor = "";
+
+                    if (completed === 5) {
+                      bg = "bg-success/20";
+                      textColor = "text-success font-bold";
+                      dotColor = "bg-success";
+                    } else if (completed > 0) {
+                      bg = "bg-primary/15";
+                      textColor = "text-primary font-semibold";
+                      dotColor = "bg-primary";
+                    }
+
+                    return (
+                      <div
+                        key={di}
+                        className={cn(
+                          "h-11 rounded-lg flex flex-col items-center justify-center text-xs transition-all relative",
+                          bg,
+                          textColor,
+                          isToday
+                            ? "ring-1 ring-primary shadow-[0_0_6px_hsl(var(--primary)_/_0.25)]"
+                            : "hover:ring-1 hover:ring-border/20"
+                        )}
+                      >
+                        <span className="font-ethiopic leading-none tabular-nums">{bigDay}</span>
+                        <span className="mt-0.5 text-[9px] font-normal leading-none tabular-nums opacity-70">
+                          {smallDay}
+                        </span>
+                        {completed > 0 && (
+                          <span
+                            className={cn("absolute bottom-0.5 w-1 h-1 rounded-full", dotColor)}
+                          />
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+              ))}
+        </div>
+
+        {/* Decorative divider */}
+        <div className="flex items-center justify-center gap-2 my-3 text-[10px] text-primary/30">
+          <span className="h-px flex-1 bg-gradient-to-r from-transparent via-primary/20 to-transparent" />
+          <span>✝</span>
+          <span className="h-px flex-1 bg-gradient-to-r from-transparent via-primary/20 to-transparent" />
+        </div>
+
+        {/* Legend */}
+        <div
+          className={cn(
+            "flex items-center justify-center gap-5 text-[10px] text-muted-foreground",
+            lang === "am" && "font-ethiopic"
+          )}
         >
-          <ChevronLeft className="w-5 h-5" />
-        </button>
-
-        <div className="flex items-center gap-2">
-          <span className="text-gold-muted text-lg">✝</span>
-          <span className="text-sm font-bold font-ethiopic text-umber-deep tracking-wide">
-            {monthLabel}
+          <span className="flex items-center gap-1.5">
+            <span className="w-2.5 h-2.5 rounded-full bg-success/50" />
+            {t("today.legend_all")}
+          </span>
+          <span className="flex items-center gap-1.5">
+            <span className="w-2.5 h-2.5 rounded-full bg-primary/50" />
+            {t("today.legend_partial")}
+          </span>
+          <span className="flex items-center gap-1.5">
+            <span className="w-2.5 h-2.5 rounded-full bg-accent/30" />
+            {t("today.legend_none")}
           </span>
         </div>
 
-        <button
-          onClick={goNext}
-          className="p-1.5 rounded-lg hover:bg-gold-muted/10 transition-all text-gold-muted hover:text-gold-bright"
-          aria-label="Next month"
-        >
-          <ChevronRight className="w-5 h-5" />
-        </button>
-      </div>
-
-      {/* Day-of-week header */}
-      <div className="grid grid-cols-7 mb-1.5">
-        {/* index key: "S" and "T" each appear twice */}
-        {DAY_NAMES.map((name, i) => (
-          <div
-            key={i}
-            className="text-center text-[10px] font-semibold text-gold-muted/60 uppercase tracking-widest py-1"
-          >
-            {name}
+        {/* Offline notice — calendar falls back to local data when offline */}
+        {!isOnline && (
+          <div className="mt-3 flex items-center justify-center gap-1.5 text-[10px] text-muted-foreground/70">
+            <CloudOff className="w-3 h-3" />
+            <span>{t("today.offline_data")}</span>
           </div>
-        ))}
-      </div>
-
-      {/* Day grid */}
-      <div className="space-y-0.5">
-        {loading
-          ? Array.from({ length: 5 }).map((_, wi) => (
-              <div key={wi} className="grid grid-cols-7 gap-0.5">
-                {Array.from({ length: 7 }).map((_, di) => (
-                  <div
-                    key={di}
-                    className="h-9 rounded-md bg-parchment-dark/10 animate-pulse"
-                  />
-                ))}
-              </div>
-            ))
-          : weeks.map((week, wi) => (
-              <div
-                key={wi}
-                className={`grid grid-cols-7 gap-0.5 rounded-md px-0.5 py-0.5 ${
-                  wi % 2 === 1 ? "bg-parchment/40" : ""
-                }`}
-              >
-                {week.map((day, di) => {
-                  if (day === null)
-                    return <div key={di} className="h-9" />;
-
-                  const dateStr = `${year}-${String(month + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
-                  const log = logsByDate.get(dateStr);
-                  const completed = countCompletedActivities(log);
-                  const isToday = dateStr === today;
-
-                  let bg = "";
-                  let textColor = "text-umber-soft";
-                  let dotColor = "";
-
-                  if (completed === 5) {
-                    bg = "bg-sage/20";
-                    textColor = "text-sage font-bold";
-                    dotColor = "bg-sage";
-                  } else if (completed > 0) {
-                    bg = "bg-gold-muted/15";
-                    textColor = "text-gold-muted font-semibold";
-                    dotColor = "bg-gold-muted";
-                  }
-
-                  return (
-                    <div
-                      key={di}
-                      className={`h-9 rounded-lg flex flex-col items-center justify-center text-xs transition-all relative ${bg} ${textColor} ${
-                        isToday
-                          ? "ring-1 ring-gold-muted shadow-[0_0_6px_rgba(196,168,98,0.25)]"
-                          : "hover:ring-1 hover:ring-parchment-dark/20"
-                      }`}
-                    >
-                      <span className="font-ethiopic">{day}</span>
-                      {completed > 0 && (
-                        <span
-                          className={`absolute -bottom-0.5 w-1 h-1 rounded-full ${dotColor}`}
-                        />
-                      )}
-                    </div>
-                  );
-                })}
-              </div>
-            ))}
-      </div>
-
-      {/* Decorative divider */}
-      <div className="flex items-center justify-center gap-2 my-3 text-[10px] text-gold-muted/30">
-        <span className="h-px flex-1 bg-gradient-to-r from-transparent via-gold-muted/20 to-transparent" />
-        <span>✝</span>
-        <span className="h-px flex-1 bg-gradient-to-r from-transparent via-gold-muted/20 to-transparent" />
-      </div>
-
-      {/* Legend */}
-      <div className="flex items-center justify-center gap-5 text-[10px] text-umber-soft">
-        <span className="flex items-center gap-1.5">
-          <span className="w-2.5 h-2.5 rounded-full bg-sage/50" />
-          All 5
-        </span>
-        <span className="flex items-center gap-1.5">
-          <span className="w-2.5 h-2.5 rounded-full bg-gold-muted/50" />
-          Partial
-        </span>
-        <span className="flex items-center gap-1.5">
-          <span className="w-2.5 h-2.5 rounded-full bg-parchment-dark/30" />
-          None
-        </span>
-      </div>
-
-      {/* Offline notice — calendar falls back to local data when offline */}
-      {!isOnline && (
-        <div className="mt-3 flex items-center justify-center gap-1.5 text-[10px] text-umber-soft/70">
-          <CloudOff className="w-3 h-3" />
-          <span>{t("today.offline_data")}</span>
-        </div>
-      )}
-    </div>
+        )}
+      </CardContent>
+    </Card>
   );
 }
 

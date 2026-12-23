@@ -32,6 +32,12 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
+  // <html lang> follows the language, so screen readers pronounce the page
+  // correctly and the browser picks the right fonts and hyphenation.
+  useEffect(() => {
+    document.documentElement.lang = locale;
+  }, [locale]);
+
   // Change locale & save to localStorage
   const switchLocale = useCallback((newLocale: Locale) => {
     setLocale(newLocale);

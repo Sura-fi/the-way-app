@@ -22,6 +22,7 @@ import { useLocale } from "@/components/providers/LocaleProvider";
 import { useHubEvent } from "@/components/providers/QuoteProvider";
 import { NotificationListener } from "@/components/app/NotificationListener";
 import { UrgentAlert } from "@/components/app/urgent/UrgentAlert";
+import { WhatsNew } from "@/components/app/WhatsNew";
 import ProtectedRoute from "@/components/providers/ProtectedRoute";
 import { Logo } from "@/components/app/Logo";
 import { LogoutConfirmDialog, useLogoutConfirm } from "@/components/app/LogoutConfirm";
@@ -167,6 +168,7 @@ export default function PriestLayout({ children }: { children: ReactNode }) {
     <ProtectedRoute allowedRoles={["Priest"]}>
       <NotificationListener />
       <UrgentAlert />
+      <WhatsNew role="Priest" />
       <div className="flex min-h-screen bg-background">
         {/* ── Desktop sidebar ─────────────────────── */}
         <aside className="hidden w-64 flex-col bg-sidebar text-sidebar-foreground md:flex">

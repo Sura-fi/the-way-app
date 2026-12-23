@@ -4,10 +4,15 @@ import { useState, FormEvent } from "react";
 import Link from "next/link";
 import { ArrowLeft, Eye, EyeOff } from "lucide-react";
 import { useAuth } from "@/components/providers/AuthProvider";
+import { useLocale } from "@/components/providers/LocaleProvider";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import { PHONE_REGEX } from "@/lib/validation";
 
 export default function RegisterPage() {
   const { register } = useAuth();
+  const { t, locale } = useLocale();
 
   // ── Form State ────────────────────────────────
   const [formalName, setFormalName] = useState("");
@@ -29,17 +34,17 @@ export default function RegisterPage() {
 
     // Client-side validation
     if (password !== confirmPassword) {
-      setError("Passwords do not match.");
+      setError(t("auth.passwords_dont_match"));
       return;
     }
 
     if (password.length < 6) {
-      setError("Password must be at least 6 characters.");
+      setError(t("auth.password_too_short"));
       return;
     }
 
     if (phoneNumber && !PHONE_REGEX.test(phoneNumber)) {
-      setError("Please enter a valid Ethiopian phone number (e.g. 0912345678 or +251912345678).");
+      setError(t("auth.phone_invalid_example"));
       return;
     }
 
@@ -49,7 +54,7 @@ export default function RegisterPage() {
       await register({ formalName, spiritualName, email, password, phoneNumber });
       // Redirect happens inside AuthProvider.register()
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Registration failed");
+      setError(err instanceof Error ? err.message : t("auth.register_failed"));
     } finally {
       setIsSubmitting(false);
     }
@@ -60,103 +65,93 @@ export default function RegisterPage() {
       <div className="relative">
         <Link
           href="/login"
-          className="absolute left-0 top-1/2 -translate-y-1/2 text-umber-soft hover:text-umber-deep transition-colors"
-          aria-label="Go back to login"
+          className="absolute left-0 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors"
+          aria-label={t("auth.back_login")}
         >
           <ArrowLeft className="w-5 h-5" />
         </Link>
-        <h2 className="text-xl font-semibold text-center text-umber-deep">
-          Create Account
+        <h2 className="text-xl font-semibold text-center">
+          {t("auth.create_account")}
         </h2>
       </div>
 
       {/* Error Banner */}
       {error && (
-        <div className="bg-warm-red/10 border border-warm-red/30 text-warm-red text-sm rounded-lg px-4 py-3">
+        <div role="alert" className="bg-destructive/10 border border-destructive/30 text-destructive text-sm rounded-lg px-4 py-3">
           {error}
         </div>
       )}
 
       {/* Formal Name */}
-      <div>
-        <label
-          htmlFor="reg-formal-name"
-          className="block text-sm font-medium text-umber-soft mb-1"
-        >
-          Formal Name
-        </label>
-        <input
+      <div className="space-y-1.5">
+        <Label htmlFor="reg-formal-name" className="text-muted-foreground">
+          {t("auth.formal_name")}
+        </Label>
+        <Input
           id="reg-formal-name"
           type="text"
           required
           value={formalName}
           onChange={(e) => setFormalName(e.target.value)}
-          placeholder="Full name"
-          className="input-field"
+          placeholder={t("auth.full_name_placeholder")}
+          className="h-11"
         />
       </div>
 
       {/* Spiritual Name */}
-      <div>
-        <label
-          htmlFor="reg-spiritual-name"
-          className="block text-sm font-medium text-umber-soft mb-1"
-        >
-          Spiritual Name / የክርስትና ስም
-        </label>
-        <input
+      <div className="space-y-1.5">
+        <Label htmlFor="reg-spiritual-name" className="text-muted-foreground">
+          {t("auth.spiritual_name")}
+          {/* In English, keep the Amharic term next to it as a hint */}
+          {locale === "en" && <span className="font-ethiopic"> / የክርስትና ስም</span>}
+        </Label>
+        <Input
           id="reg-spiritual-name"
           type="text"
           required
           value={spiritualName}
           onChange={(e) => setSpiritualName(e.target.value)}
-          placeholder="Baptismal name"
-          className="input-field"
+          placeholder={t("auth.baptismal_name_placeholder")}
+          className="h-11"
         />
       </div>
 
       {/* Email */}
-      <div>
-        <label
-          htmlFor="reg-email"
-          className="block text-sm font-medium text-umber-soft mb-1"
-        >
-          Email
-        </label>
-        <input
+      <div className="space-y-1.5">
+        <Label htmlFor="reg-email" className="text-muted-foreground">
+          {t("auth.email")}
+        </Label>
+        <Input
           id="reg-email"
           type="email"
           required
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           placeholder="you@example.com"
-          className="input-field"
+          className="h-11"
         />
       </div>
 
       {/* Password */}
-      <div>
-        <label
-          htmlFor="reg-password"
-          className="block text-sm font-medium text-umber-soft mb-1"
-        >
-          Password
-        </label>
+      <div className="space-y-1.5">
+        <Label htmlFor="reg-password" className="text-muted-foreground">
+          {t("auth.password")}
+        </Label>
         <div className="relative">
-          <input
+          <Input
             id="reg-password"
             type={showPassword ? "text" : "password"}
             required
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            placeholder="At least 6 characters"
-            className="input-field pr-10"
+            placeholder={t("auth.password_min_placeholder")}
+            className="h-11 pr-10"
           />
           <button
             type="button"
             onClick={() => setShowPassword(!showPassword)}
-            className="absolute inset-y-0 right-0 flex items-center pr-3 text-umber-soft hover:text-umber-deep transition-colors"
-            aria-label={showPassword ? "Hide password" : "Show password"}
+            className="absolute inset-y-0 right-0 flex items-center pr-3 text-muted-foreground hover:text-foreground transition-colors"
+            aria-label={showPassword ? t("auth.hide_password") : t("auth.show_password")}
           >
             {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
           </button>
@@ -164,28 +159,25 @@ export default function RegisterPage() {
       </div>
 
       {/* Confirm Password */}
-      <div>
-        <label
-          htmlFor="reg-confirm"
-          className="block text-sm font-medium text-umber-soft mb-1"
-        >
-          Confirm Password
-        </label>
+      <div className="space-y-1.5">
+        <Label htmlFor="reg-confirm" className="text-muted-foreground">
+          {t("auth.confirm_password")}
+        </Label>
         <div className="relative">
-          <input
+          <Input
             id="reg-confirm"
             type={showConfirmPassword ? "text" : "password"}
             required
             value={confirmPassword}
             onChange={(e) => setConfirmPassword(e.target.value)}
-            placeholder="Type password again"
-            className="input-field pr-10"
+            placeholder={t("auth.password_again_placeholder")}
+            className="h-11 pr-10"
           />
           <button
             type="button"
             onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-            className="absolute inset-y-0 right-0 flex items-center pr-3 text-umber-soft hover:text-umber-deep transition-colors"
-            aria-label={showConfirmPassword ? "Hide password" : "Show password"}
+            className="absolute inset-y-0 right-0 flex items-center pr-3 text-muted-foreground hover:text-foreground transition-colors"
+            aria-label={showConfirmPassword ? t("auth.hide_password") : t("auth.show_password")}
           >
             {showConfirmPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
           </button>
@@ -193,40 +185,33 @@ export default function RegisterPage() {
       </div>
 
       {/* Phone Number (optional, GodChild only) */}
-      <div>
-        <label
-          htmlFor="reg-phone"
-          className="block text-sm font-medium text-umber-soft mb-1"
-        >
-          Phone Number (optional)
-        </label>
-        <input
+      <div className="space-y-1.5">
+        <Label htmlFor="reg-phone" className="text-muted-foreground">
+          {t("auth.phone_optional")}
+        </Label>
+        <Input
           id="reg-phone"
           type="tel"
           value={phoneNumber}
           onChange={(e) => setPhoneNumber(e.target.value)}
-          placeholder="0912345678 or +251912345678"
-          className="input-field"
+          placeholder={t("auth.phone_placeholder")}
+          className="h-11"
         />
       </div>
 
       {/* Submit */}
-      <button
-        type="submit"
-        disabled={isSubmitting}
-        className="btn-primary w-full disabled:opacity-50 disabled:cursor-not-allowed"
-      >
-        {isSubmitting ? "Creating Account..." : "Create Account"}
-      </button>
+      <Button type="submit" size="touch" disabled={isSubmitting} className="w-full font-semibold">
+        {isSubmitting ? t("auth.creating_account") : t("auth.create_account")}
+      </Button>
 
       {/* Link to Login */}
-      <p className="text-center text-sm text-umber-soft">
-        Already have an account?{" "}
+      <p className="text-center text-sm text-muted-foreground">
+        {t("auth.have_account")}{" "}
         <Link
           href="/login"
-          className="text-gold-muted hover:text-gold-bright font-medium transition-colors"
+          className="text-primary hover:text-primary/80 font-medium transition-colors"
         >
-          Sign in
+          {t("auth.sign_in")}
         </Link>
       </p>
     </form>

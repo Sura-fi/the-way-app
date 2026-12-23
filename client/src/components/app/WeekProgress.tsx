@@ -56,19 +56,19 @@ export function WeekProgress({ week, todayLog }: { week: WeekLogsResponse; today
       </div>
 
       {(week.isComplete || week.isCurrentWeek) && (
-        <div className="bg-white/50 p-4 rounded-xl border border-parchment-dark/10 space-y-3">
+        <div className="space-y-3 rounded-xl border border-border/40 bg-card/60 p-4">
           <div className="flex items-center gap-2 mb-2">
-            <Target className="w-4 h-4 text-gold-muted" />
-            <h4 className="font-bold text-sm text-umber-deep">{t("history.summary")}</h4>
+            <Target className="h-4 w-4 text-primary" />
+            <h4 className="text-sm font-bold">{t("history.summary")}</h4>
           </div>
           <div className="space-y-2 text-xs">
             <div className="flex flex-col gap-0.5">
-              <span className="text-umber-soft font-medium">{t("history.strongest")}</span>
-              <span className="text-sage">{strongest.join(", ") || "—"}</span>
+              <span className="font-medium text-muted-foreground">{t("history.strongest")}</span>
+              <span className="text-success">{strongest.join(", ") || "—"}</span>
             </div>
             <div className="flex flex-col gap-0.5">
-              <span className="text-umber-soft font-medium">{t("history.needs_focus")}</span>
-              <span className="text-warm-red/80">{needsFocus.join(", ") || "—"}</span>
+              <span className="font-medium text-muted-foreground">{t("history.needs_focus")}</span>
+              <span className="text-destructive/80">{needsFocus.join(", ") || "—"}</span>
             </div>
           </div>
         </div>

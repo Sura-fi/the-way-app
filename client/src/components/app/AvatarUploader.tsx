@@ -4,6 +4,8 @@ import { useRef, useState } from "react";
 import { Camera } from "lucide-react";
 import { fileToAvatarDataUrl } from "@/lib/image";
 import { Avatar } from "@/components/app/Avatar";
+import { useLocale } from "@/components/providers/LocaleProvider";
+import { Button } from "@/components/ui/button";
 
 
 
@@ -20,6 +22,7 @@ export function AvatarUploader({
   sizeClasses?: string;
   textClasses?: string;
 }) {
+  const { t } = useLocale();
   const inputRef = useRef<HTMLInputElement>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -29,7 +32,7 @@ export function AvatarUploader({
     e.target.value = ""; // allow re-selecting the same file
     if (!file) return;
     if (!file.type.startsWith("image/")) {
-      setError("Please choose an image.");
+      setError(t("profile.choose_image"));
       return;
     }
     setError("");
@@ -38,7 +41,7 @@ export function AvatarUploader({
       const dataUrl = await fileToAvatarDataUrl(file);
       await onChange(dataUrl);
     } catch {
-      setError("Could not update photo. Try again.");
+      setError(t("profile.photo_failed"));
     }
     setBusy(false);
   };
@@ -47,15 +50,16 @@ export function AvatarUploader({
     <div className="flex flex-col items-center gap-2">
       <div className="relative">
         <Avatar src={src} name={name} sizeClasses={sizeClasses} textClasses={textClasses} zoomable />
-        <button
+        <Button
           type="button"
+          size="icon"
           onClick={() => inputRef.current?.click()}
           disabled={busy}
-          className="absolute -bottom-1 -right-1 w-8 h-8 rounded-full bg-gold-muted text-umber-deep flex items-center justify-center shadow-md hover:bg-gold-bright disabled:opacity-50 transition-colors"
-          aria-label="Change photo"
+          className="absolute -bottom-1 -right-1 h-8 w-8 rounded-full shadow-md"
+          aria-label={t("profile.change_photo")}
         >
-          <Camera className="w-4 h-4" />
-        </button>
+          <Camera />
+        </Button>
         <input
           ref={inputRef}
           type="file"
@@ -64,8 +68,8 @@ export function AvatarUploader({
           onChange={handleFile}
         />
       </div>
-      {busy && <span className="text-xs text-gold-muted animate-pulse">Updating…</span>}
-      {error && <span className="text-xs text-warm-red">{error}</span>}
+      {busy && <span className="text-xs text-primary animate-pulse">{t("profile.updating")}</span>}
+      {error && <span className="text-xs text-destructive">{error}</span>}
     </div>
   );
 }

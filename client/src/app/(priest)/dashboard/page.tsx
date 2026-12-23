@@ -14,6 +14,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
+import { Textarea } from "@/components/ui/textarea";
 import type { UserSummary } from "@/lib/types";
 
 interface QuoteResponse {
@@ -105,7 +106,7 @@ export default function DashboardPage() {
       setTimeout(() => setPublishSuccess(false), 3000);
     } catch (err) {
       setPublishError(
-        err instanceof Error ? err.message : "Failed to publish"
+        err instanceof Error ? err.message : t("priest.publish_failed")
       );
     }
     setIsPublishing(false);
@@ -164,7 +165,7 @@ export default function DashboardPage() {
                   <PresenceIndicator isOnline={u.isOnline} lastSeenAt={u.lastSeenAt} className="mt-0.5" />
                 </div>
                 <Badge variant="outline" className="shrink-0" title={t("priest.day7_summary_ready")}>
-                  W{u.currentWeekNumber} · Day 7
+                  {t("priest.week_day7").replace("{week}", String(u.currentWeekNumber))}
                 </Badge>
               </Link>
             ))
@@ -176,69 +177,66 @@ export default function DashboardPage() {
       <NotTickedTodayCard />
 
       {/* ── Quote Publish Section (restyled in Phase 9) ── */}
-      <motion.div
-        initial={{ opacity: 0, y: 10 }}
-        animate={{ opacity: 1, y: 0 }}
-        className="sacred-callout"
-      >
-        <div className="flex items-center gap-2 mb-3">
-          <Feather className="w-5 h-5 text-gold-muted" />
-          <h2 className="text-lg font-semibold text-umber-deep">
-            {t("priest.publish_quote")}
-          </h2>
-        </div>
-        <p className="text-sm text-umber-soft mb-3">
-          {t("priest.quote_broadcast")}
-        </p>
+      <Card className="border-l-4 border-l-primary">
+        <CardContent className="p-5">
+          <div className="flex items-center gap-2 mb-3">
+            <Feather className="w-5 h-5 text-primary" />
+            <h2 className="text-lg font-semibold">
+              {t("priest.publish_quote")}
+            </h2>
+          </div>
+          <p className="text-sm text-muted-foreground mb-3">
+            {t("priest.quote_broadcast")}
+          </p>
 
-        <form onSubmit={handlePublish} className="space-y-3">
-          <textarea
-            value={quoteText}
-            onChange={(e) => setQuoteText(e.target.value)}
-            placeholder={t("priest.quote_placeholder")}
-            rows={3}
-            maxLength={500}
-            className="input-field resize-none font-ethiopic"
-          />
-          <div className="flex items-center justify-between">
-            <span className="text-xs text-umber-soft">
-              {quoteText.length}/500
-            </span>
-            <button
-              type="submit"
-              disabled={isPublishing || !quoteText.trim()}
-              className="btn-primary disabled:opacity-50 disabled:cursor-not-allowed"
-            >
-              <div className="flex items-center gap-2">
+          <form onSubmit={handlePublish} className="space-y-3">
+            <Textarea
+              value={quoteText}
+              onChange={(e) => setQuoteText(e.target.value)}
+              placeholder={t("priest.quote_placeholder")}
+              rows={3}
+              maxLength={500}
+              aria-label={t("priest.publish_quote")}
+              className="resize-none font-ethiopic"
+            />
+            <div className="flex items-center justify-between">
+              <span className="text-xs text-muted-foreground tabular-nums">
+                {quoteText.length}/500
+              </span>
+              <Button
+                type="submit"
+                size="touch"
+                disabled={isPublishing || !quoteText.trim()}
+              >
                 {isPublishing ? (
                   <span>{t("priest.publishing")}</span>
                 ) : (
                   <>
-                    <Feather className="w-4 h-4" />
+                    <Feather />
                     <span>{t("priest.publish_btn")}</span>
                   </>
                 )}
-              </div>
-            </button>
-          </div>
-        </form>
+              </Button>
+            </div>
+          </form>
 
-        {/* Success message */}
-        {publishSuccess && (
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            className="text-sage text-sm mt-2 font-medium"
-          >
-            {t("priest.quote_success")}
-          </motion.p>
-        )}
+          {/* Success message */}
+          {publishSuccess && (
+            <motion.p
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              className="text-success text-sm mt-2 font-medium"
+            >
+              {t("priest.quote_success")}
+            </motion.p>
+          )}
 
-        {/* Error message */}
-        {publishError && (
-          <p className="text-warm-red text-sm mt-2">{publishError}</p>
-        )}
-      </motion.div>
+          {/* Error message */}
+          {publishError && (
+            <p className="text-destructive text-sm mt-2">{publishError}</p>
+          )}
+        </CardContent>
+      </Card>
     </div>
   );
 }

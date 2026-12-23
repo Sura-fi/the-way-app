@@ -2,6 +2,11 @@
 
 import { motion } from "framer-motion";
 import { Check } from "lucide-react";
+import { useLocale } from "@/components/providers/LocaleProvider";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { cn } from "@/lib/utils";
 import {
   OTHER_KEY,
   OTHER_PREFIX,
@@ -53,6 +58,9 @@ export default function ActivityCard({
   otherPlaceholder = "What did you do?",
   notDoneLabel = "Not done yet",
 }: ActivityCardProps) {
+  // Hooks run before the early returns below (React's rules of hooks)
+  const { t } = useLocale();
+
   // ── Upcoming (hidden) ─────────────────────────
   if (!isActive && !isCompleted) return null;
 
@@ -66,38 +74,40 @@ export default function ActivityCard({
         className="relative"
       >
         <div
-          className={`rounded-xl border p-3 flex items-center gap-3 ${
-            done
-              ? "bg-sage/5 border-sage/20"
-              : "bg-parchment-dark/5 border-parchment-dark/20"
-          }`}
+          className={cn(
+            "flex items-center gap-3 rounded-xl border p-3",
+            done ? "border-success/20 bg-success/5" : "border-border/20 bg-accent/5"
+          )}
         >
           <div
-            className={`w-7 h-7 rounded-full flex items-center justify-center shrink-0 ${
-              done
-                ? "bg-sage shadow-[0_0_6px_rgba(90,122,94,0.35)]"
-                : "bg-parchment-dark/20"
-            }`}
+            className={cn(
+              "flex h-7 w-7 shrink-0 items-center justify-center rounded-full",
+              done ? "bg-success shadow-[0_0_6px_hsl(var(--success)_/_0.35)]" : "bg-accent/20"
+            )}
           >
             {done ? (
-              <Check className="w-4 h-4 text-white" />
+              <Check className="h-4 w-4 text-success-foreground" />
             ) : (
-              <span className="w-2.5 h-2.5 rounded-full bg-parchment-dark/40" />
+              <span className="h-2.5 w-2.5 rounded-full bg-accent/40" />
             )}
           </div>
           <span
-            className={`font-medium font-ethiopic text-sm ${
-              done ? "text-sage" : "text-umber-soft"
-            }`}
+            className={cn(
+              "font-ethiopic text-sm font-medium",
+              done ? "text-success" : "text-muted-foreground"
+            )}
           >
             {label}
           </span>
           <span
-            className={`text-xs ml-auto ${
-              done ? "text-sage/70" : "text-umber-soft/70 italic"
-            }`}
+            className={cn(
+              "ml-auto text-xs",
+              done ? "text-success/70" : "italic text-muted-foreground/70"
+            )}
           >
-            {done ? `${selections.length} selected` : notDoneLabel}
+            {done
+              ? t("today.selected_count").replace("{count}", String(selections.length))
+              : notDoneLabel}
           </span>
         </div>
       </motion.div>
@@ -148,88 +158,95 @@ export default function ActivityCard({
       animate={{ opacity: 1, y: 0 }}
       className="relative"
     >
-      <div className="sacred-card space-y-4">
-        {/* Header */}
-        <div className="flex items-center gap-4">
-          <div className="w-12 h-12 rounded-xl bg-gold-muted/10 flex items-center justify-center text-gold-muted">
-            {icon}
-          </div>
-          <div>
-            <h3 className="text-xl font-bold font-ethiopic text-umber-deep">
-              {label}
-            </h3>
-            <p className="text-xs text-umber-soft">
-              Step {stepNumber} of {totalSteps}
-            </p>
-          </div>
-        </div>
-
-        {/* Choice chips */}
-        <div className="flex flex-wrap gap-2">
-          {options.map((option) => {
-            const checked =
-              option.key === OTHER_KEY
-                ? otherSelected
-                : selections.includes(option.key);
-            return (
-              <button
-                key={option.key}
-                type="button"
-                onClick={() => toggle(option.key)}
-                className={`flex items-center gap-1.5 rounded-full border transition-all text-xs px-3 py-1.5 min-h-[32px] ${
-                  checked
-                    ? "bg-sage border-sage text-white font-medium shadow-sm"
-                    : "bg-cream-white border-parchment-dark/20 text-umber-soft hover:border-gold-muted/40 hover:bg-gold-muted/5"
-                }`}
-              >
-                {checked && (
-                  <span className="w-3.5 h-3.5 rounded-full bg-white/20 flex items-center justify-center shrink-0">
-                    <Check className="w-2.5 h-2.5 text-white" />
-                  </span>
-                )}
-                <span className={checked ? "text-white" : ""}>{option.label}</span>
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Free-text field — only shown when "Other" chip is selected */}
-        {otherSelected && (
-          <div>
-            <input
-              type="text"
-              value={otherText}
-              onChange={(e) => handleOtherText(e.target.value)}
-              onBlur={() => onChange(selections)}
-              placeholder={otherPlaceholder}
-              maxLength={MAX_OTHER_LENGTH}
-              autoFocus
-              className="input-field text-sm py-2 w-full"
-            />
-            <div className="flex justify-end mt-1">
-              <span className="text-[10px] text-umber-soft">
-                {otherText.length}/{MAX_OTHER_LENGTH}
-              </span>
+      <Card>
+        <CardContent className="space-y-4 p-5">
+          {/* Header */}
+          <div className="flex items-center gap-4">
+            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary">
+              {icon}
+            </div>
+            <div>
+              <h3 className="font-ethiopic text-xl font-bold">
+                {label}
+              </h3>
+              <p className="text-xs text-muted-foreground">
+                {t("today.step_of")
+                  .replace("{step}", String(stepNumber))
+                  .replace("{total}", String(totalSteps))}
+              </p>
             </div>
           </div>
-        )}
 
-        {/* Actions */}
-        <div className="flex gap-3 pt-1">
-          <button
-            onClick={handleConfirm}
-            className="flex-1 bg-gold-muted hover:bg-gold-bright text-umber-deep font-bold py-3 px-6 rounded-xl transition-colors text-sm"
-          >
-            {confirmLabel}
-          </button>
-          <button
-            onClick={onSkip}
-            className="px-6 py-3 rounded-xl border border-parchment-dark/30 text-umber-soft hover:text-umber-deep hover:bg-parchment-dark/10 transition-colors text-sm font-medium"
-          >
-            {skipLabel}
-          </button>
-        </div>
-      </div>
+          {/* Choice chips */}
+          <div className="flex flex-wrap gap-2">
+            {options.map((option) => {
+              const checked =
+                option.key === OTHER_KEY
+                  ? otherSelected
+                  : selections.includes(option.key);
+              return (
+                <button
+                  key={option.key}
+                  type="button"
+                  onClick={() => toggle(option.key)}
+                  aria-pressed={checked}
+                  className={cn(
+                    "flex min-h-11 items-center gap-1.5 rounded-full border px-4 py-2 text-sm transition-all",
+                    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                    checked
+                      ? "border-success bg-success font-medium text-success-foreground shadow-sm"
+                      : "border-border bg-card text-muted-foreground hover:border-primary/40 hover:bg-primary/5"
+                  )}
+                >
+                  {checked && (
+                    <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-success-foreground/20">
+                      <Check className="h-3 w-3" />
+                    </span>
+                  )}
+                  <span>{option.label}</span>
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Free-text field — only shown when "Other" chip is selected */}
+          {otherSelected && (
+            <div>
+              <Input
+                type="text"
+                value={otherText}
+                onChange={(e) => handleOtherText(e.target.value)}
+                onBlur={() => onChange(selections)}
+                placeholder={otherPlaceholder}
+                aria-label={otherPlaceholder}
+                maxLength={MAX_OTHER_LENGTH}
+                autoFocus
+                className="h-11 bg-card"
+              />
+              <div className="flex justify-end mt-1">
+                <span className="text-[10px] text-muted-foreground">
+                  {otherText.length}/{MAX_OTHER_LENGTH}
+                </span>
+              </div>
+            </div>
+          )}
+
+          {/* Actions */}
+          <div className="flex gap-3 pt-1">
+            <Button size="touch" onClick={handleConfirm} className="flex-1 rounded-xl font-bold">
+              {confirmLabel}
+            </Button>
+            <Button
+              variant="outline"
+              size="touch"
+              onClick={onSkip}
+              className="rounded-xl px-6 text-muted-foreground"
+            >
+              {skipLabel}
+            </Button>
+          </div>
+        </CardContent>
+      </Card>
     </motion.div>
   );
 }

@@ -112,50 +112,6 @@
   }
 }
 
-/* ── Reusable Component Classes ──────────────────── */
-/* Used by the old screens. New screens use shadcn components instead;
-   these are deleted in Phase 9 once nothing uses them. */
-@layer components {
-  /* Sacred card — used for quote callouts, content panels */
-  .sacred-card {
-    @apply bg-cream-white border border-parchment-dark rounded-xl
-           shadow-sm p-5 transition-shadow duration-200
-           hover:shadow-md;
-  }
-
-  /* Gold-accented left border — used on quote callout */
-  .sacred-callout {
-    @apply sacred-card border-l-4 border-l-gold-muted;
-  }
-
-  /* Primary button — gold with dark text */
-  .btn-primary {
-    @apply bg-gold-muted text-umber-deep font-semibold
-           px-6 py-2.5 rounded-lg
-           transition-all duration-200
-           hover:bg-gold-bright hover:-translate-y-0.5
-           active:translate-y-0;
-  }
-
-  /* Secondary / outline button */
-  .btn-secondary {
-    @apply border-2 border-parchment-dark text-umber-soft
-           px-6 py-2.5 rounded-lg
-           transition-all duration-200
-           hover:border-gold-muted hover:text-umber-deep;
-  }
-
-  /* Text input fields */
-  .input-field {
-    @apply w-full bg-cream-white border border-parchment-dark
-           rounded-lg px-4 py-2.5 text-umber-deep
-           placeholder:text-umber-soft/50
-           focus:outline-none focus:ring-2 focus:ring-gold-muted
-           focus:border-gold-muted
-           transition-all duration-200;
-  }
-}
-
 /* ── Safe-area padding ───────────────────────────
    Keeps the bottom tab bar clear of the iPhone home indicator.
    env() is 0 on phones without one, and older browsers ignore it. */

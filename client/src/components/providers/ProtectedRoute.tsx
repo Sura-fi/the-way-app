@@ -42,8 +42,10 @@ export default function ProtectedRoute({
   // Show nothing while checking auth
   if (isLoading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-parchment-light">
-        <div className="text-umber-soft animate-pulse text-lg">Loading...</div>
+      // A quiet spinner (no words: this shows for a split second, before the
+      // language is known)
+      <div className="flex min-h-screen items-center justify-center bg-background" role="status" aria-busy="true">
+        <span className="h-8 w-8 animate-spin rounded-full border-2 border-primary/25 border-t-primary" />
       </div>
     );
   }

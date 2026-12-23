@@ -63,7 +63,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${inter.variable} ${notoSerifEthiopic.variable} font-sans bg-parchment-light text-umber-deep antialiased`}
+        className={`${inter.variable} ${notoSerifEthiopic.variable} font-sans bg-background text-foreground antialiased`}
       >
         <AuthProvider>
           <OnlineStatusProvider>

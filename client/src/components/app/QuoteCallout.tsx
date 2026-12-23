@@ -4,17 +4,21 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useQuote } from "@/components/providers/QuoteProvider";
 
 import { useLocale } from "@/components/providers/LocaleProvider";
+import { Card, CardContent } from "@/components/ui/card";
+import { Skeleton } from "@/components/ui/skeleton";
 
 export default function QuoteCallout() {
   const { quote, isLoading } = useQuote();
-  const { t } = useLocale();
+  const { t, locale } = useLocale();
 
   if (isLoading) {
     return (
-      <div className="sacred-callout animate-pulse">
-        <div className="h-4 bg-parchment rounded w-3/4 mb-2" />
-        <div className="h-3 bg-parchment rounded w-1/2" />
-      </div>
+      <Card className="border-l-4 border-l-primary">
+        <CardContent className="space-y-2 p-5">
+          <Skeleton className="h-4 w-3/4" />
+          <Skeleton className="h-3 w-1/2" />
+        </CardContent>
+      </Card>
     );
   }
 
@@ -28,31 +32,34 @@ export default function QuoteCallout() {
         animate={{ opacity: 1, y: 0 }}
         exit={{ opacity: 0, y: 8 }}
         transition={{ duration: 0.4, ease: "easeOut" }}
-        className="sacred-callout"
       >
-        {/* Cross icon + label */}
-        <div className="flex items-center gap-2 mb-2">
-          <span className="text-gold-muted text-lg">✝</span>
-          <span className="text-xs font-medium text-gold-muted uppercase tracking-wide">
-            {t("today.quote_title")}
-          </span>
-        </div>
+        <Card className="border-l-4 border-l-primary">
+          <CardContent className="p-5">
+            {/* Cross icon + label */}
+            <div className="flex items-center gap-2 mb-2">
+              <span className="text-primary text-lg">✝</span>
+              <span className="text-xs font-medium text-primary uppercase tracking-wide">
+                {t("today.quote_title")}
+              </span>
+            </div>
 
-        {/* Quote text */}
-        <p className="font-ethiopic italic text-umber-deep leading-relaxed">
-          &ldquo;{quote.content}&rdquo;
-        </p>
+            {/* Quote text */}
+            <p className="font-ethiopic italic leading-relaxed">
+              &ldquo;{quote.content}&rdquo;
+            </p>
 
-        {/* Publisher + time */}
-        <p className="text-xs text-umber-soft mt-3">
-          — {t("priest.title")} {quote.publisherName} •{" "}
-          {new Date(quote.publishedAt).toLocaleDateString("en-US", {
-            month: "short",
-            day: "numeric",
-            hour: "2-digit",
-            minute: "2-digit",
-          })}
-        </p>
+            {/* Publisher + time */}
+            <p className="text-xs text-muted-foreground mt-3">
+              — {t("priest.title")} {quote.publisherName} •{" "}
+              {new Date(quote.publishedAt).toLocaleDateString(locale === "am" ? "am-ET" : "en-US", {
+                month: "short",
+                day: "numeric",
+                hour: "2-digit",
+                minute: "2-digit",
+              })}
+            </p>
+          </CardContent>
+        </Card>
       </motion.div>
     </AnimatePresence>
   );

@@ -23,7 +23,7 @@ export function Avatar({
 
   const circle = (
     <div
-      className={`${sizeClasses} rounded-full overflow-hidden bg-gold-muted/15 text-gold-muted ${textClasses} font-bold flex items-center justify-center shrink-0`}
+      className={`${sizeClasses} rounded-full overflow-hidden bg-primary/15 text-primary ${textClasses} font-bold flex items-center justify-center shrink-0`}
     >
       {src ? (
         // eslint-disable-next-line @next/next/no-img-element
@@ -42,7 +42,7 @@ export function Avatar({
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-muted"
+        className="rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         aria-label={name ? `View ${name}'s photo` : "View photo"}
       >
         {circle}

@@ -32,15 +32,8 @@ function CustomTooltip({ active, payload, label }: any) {
   );
 
   return (
-    <div
-      className="rounded-xl border shadow-lg px-4 py-3"
-      style={{
-        backgroundColor: "#FAF6F0",
-        borderColor: "#D3C1A1",
-        fontFamily: "inherit",
-      }}
-    >
-      <p className="font-medium text-sm text-umber-deep mb-2">{label}</p>
+    <div className="rounded-xl border bg-background px-4 py-3 shadow-lg" style={{ fontFamily: "inherit" }}>
+      <p className="font-medium text-sm mb-2">{label}</p>
       <div className="space-y-1">
         {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
         {payload.map((entry: any, i: number) => (
@@ -49,14 +42,14 @@ function CustomTooltip({ active, payload, label }: any) {
               className="w-2.5 h-2.5 rounded-full inline-block"
               style={{ backgroundColor: entry.color }}
             />
-            <span className="text-umber-soft">{entry.name}</span>
-            <span className="ml-auto font-medium text-umber-deep">
+            <span className="text-muted-foreground">{entry.name}</span>
+            <span className="ml-auto font-medium">
               {entry.value === 1 ? "✓" : "—"}
             </span>
           </div>
         ))}
       </div>
-      <div className="mt-2 pt-2 border-t border-parchment-dark/30 text-xs font-semibold text-umber-deep">
+      <div className="mt-2 pt-2 border-t border-border/30 text-xs font-semibold">
         {total}/5
       </div>
     </div>
@@ -64,13 +57,13 @@ function CustomTooltip({ active, payload, label }: any) {
 }
 
 export default function ProgressGraph({ logs, dateRange }: ProgressGraphProps) {
-  const { t } = useLocale();
+  const { t, locale } = useLocale();
   const logsByDate = new Map(logs.map((l) => [l.logDate, l]));
 
   const data = dateRange.map((date) => {
     const log = logsByDate.get(date);
     return {
-      date: new Date(date + "T12:00:00").toLocaleDateString("en-US", {
+      date: new Date(date + "T12:00:00").toLocaleDateString(locale === "am" ? "am-ET" : "en-US", {
         weekday: "short",
       }),
       [t("today.prayer")]: log?.prayer && log.prayer.length > 0 ? 1 : 0,
@@ -81,12 +74,14 @@ export default function ProgressGraph({ logs, dateRange }: ProgressGraphProps) {
     };
   });
 
+  // Theme colours (globals.css), so the chart follows the palette. SVG fills
+  // accept CSS colours, var() included.
   const colors = [
-    "#8A9A5B", // sage — Prayer
-    "#C4A862", // gold — Bible Reading
-    "#8B5A2B", // umber — Spiritual Books
-    "#505050", // charcoal — Good Deeds
-    "#D9534F", // warm-red — Avoiding Evil
+    "hsl(var(--success))", // sage — Prayer
+    "hsl(var(--primary))", // gold — Bible Reading
+    "hsl(var(--muted-foreground))", // umber — Spiritual Books
+    "hsl(var(--sidebar))", // charcoal — Good Deeds
+    "hsl(var(--destructive))", // warm-red — Avoiding Evil
   ];
 
   const activityKeys = [
@@ -106,19 +101,19 @@ export default function ProgressGraph({ logs, dateRange }: ProgressGraphProps) {
         >
           <CartesianGrid
             strokeDasharray="3 3"
-            stroke="#D3C1A1"
-            opacity={0.3}
+            stroke="hsl(var(--border))"
+            opacity={0.6}
             vertical={false}
           />
           <XAxis
             dataKey="date"
-            stroke="#8B7355"
+            stroke="hsl(var(--muted-foreground))"
             fontSize={12}
             tickLine={false}
             axisLine={false}
           />
           <YAxis
-            stroke="#8B7355"
+            stroke="hsl(var(--muted-foreground))"
             fontSize={12}
             tickLine={false}
             axisLine={false}
@@ -126,11 +121,13 @@ export default function ProgressGraph({ logs, dateRange }: ProgressGraphProps) {
             tickFormatter={(val) => `${val}/5`}
             domain={[0, 5]}
           />
-          <Tooltip content={<CustomTooltip />} cursor={{ fill: "rgba(211, 193, 161, 0.15)" }} />
+          <Tooltip content={<CustomTooltip />} cursor={{ fill: "hsl(var(--accent) / 0.3)" }} />
           <Legend
             wrapperStyle={{ fontSize: "11px", paddingTop: "10px" }}
             iconType="circle"
             iconSize={8}
+            // Names in the text colour (the dot beside each carries the series colour)
+            formatter={(value) => <span className="text-muted-foreground">{value}</span>}
           />
           {activityKeys.map((key, i) => (
             <Bar
@@ -138,6 +135,9 @@ export default function ProgressGraph({ logs, dateRange }: ProgressGraphProps) {
               dataKey={key}
               stackId="activities"
               fill={colors[i]}
+              // A thin card-coloured edge keeps neighbouring segments apart
+              stroke="hsl(var(--card))"
+              strokeWidth={1}
               radius={i === activityKeys.length - 1 ? [4, 4, 0, 0] : [0, 0, 0, 0]}
             />
           ))}

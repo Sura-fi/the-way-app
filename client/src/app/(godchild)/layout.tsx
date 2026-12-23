@@ -14,6 +14,7 @@ import { Logo } from "@/components/app/Logo";
 import CommentNotifier from "@/components/app/CommentNotifier";
 import { NotificationListener } from "@/components/app/NotificationListener";
 import { UrgentAlert } from "@/components/app/urgent/UrgentAlert";
+import { WhatsNew } from "@/components/app/WhatsNew";
 import { useUrgentUnread } from "@/lib/urgent";
 import { LogoutConfirmDialog, useLogoutConfirm } from "@/components/app/LogoutConfirm";
 import { Button } from "@/components/ui/button";
@@ -176,6 +177,7 @@ export default function GodChildLayout({ children }: { children: ReactNode }) {
         <CommentNotifier />
         <NotificationListener />
         <UrgentAlert />
+        <WhatsNew role="GodChild" />
 
         {/* ── Page content ────────────────────────── */}
         <motion.main
