@@ -21,7 +21,8 @@
 import { CONTENT_VERSION, QUESTIONS } from "@/data/confession/questions";
 import type { Bilingual, CategoryId, ConfessionQuestion, LifeState } from "@/data/confession/types";
 
-export const CATEGORIES: CategoryId[] = ["god", "neighbour", "self"];
+/** Every part, in the order asked: married people's own part first, then the three everyone has. */
+export const CATEGORIES: CategoryId[] = ["marriage", "god", "neighbour", "self"];
 export const LIFE_STATES: LifeState[] = ["single", "married", "servant"];
 export const KEEP_DAYS = 7;
 export const NOTE_MAX_CHARS = 500;
@@ -57,6 +58,12 @@ export type SessionEvent =
 /** The questions for a state of life, in the order they're asked. */
 export function questionsFor(state: LifeState): ConfessionQuestion[] {
   return QUESTIONS.filter((q) => q.states.includes(state));
+}
+
+/** The parts a state of life has, in the order asked: Single has three, Married four. */
+export function partsFor(state: LifeState): CategoryId[] {
+  const own = questionsFor(state);
+  return CATEGORIES.filter((category) => own.some((q) => q.category === category));
 }
 
 /** A state of life with no questions yet is shown as "coming soon". */

@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { ChevronLeft, ChevronRight, Type, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { type ConfessionSession, CATEGORIES, hasPersonalNotes, listFor } from "@/lib/confession";
+import { type ConfessionSession, hasPersonalNotes, listFor, partsFor } from "@/lib/confession";
 import { cn } from "@/lib/utils";
 import { categoryLabel, partLabel } from "./parts";
 
@@ -82,10 +82,11 @@ export function ReadingMode({
   const touch = useRef<{ x: number; y: number } | null>(null);
   useWakeLock(open);
 
+  const parts = partsFor(session.state);
   const pages = [
-    ...CATEGORIES.map((category) => ({
+    ...parts.map((category) => ({
       key: category,
-      eyebrow: partLabel(t, category),
+      eyebrow: partLabel(t, category, parts),
       title: categoryLabel(t, category),
       groups: listFor(session, category),
     })),

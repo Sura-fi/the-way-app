@@ -2,7 +2,8 @@
 // in questions.ts, generated from content/confession/questions.csv).
 
 export type LifeState = "single" | "married" | "servant";
-export type CategoryId = "god" | "neighbour" | "self";
+/** The parts of the list. "marriage" is married people's own part, asked first. */
+export type CategoryId = "marriage" | "god" | "neighbour" | "self";
 
 export interface Bilingual {
   am: string;

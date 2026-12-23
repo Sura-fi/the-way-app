@@ -10,7 +10,6 @@ import {
   type Answer,
   type ConfessionSession,
   type PersonalNote,
-  CATEGORIES,
   NOTE_MAX_CHARS,
   REFLECTION_MAX_CHARS,
 } from "@/lib/confession";
@@ -21,9 +20,9 @@ type T = (key: string) => string;
 /** "Sins against God", from the category id. */
 export const categoryLabel = (t: T, category: CategoryId) => t(`confession.category_${category}`);
 
-/** "Part 1", from the category id. */
-export const partLabel = (t: T, category: CategoryId) =>
-  t("confession.part").replace("{n}", String(CATEGORIES.indexOf(category) + 1));
+/** "Part 1", from the category's place among the person's parts (see partsFor). */
+export const partLabel = (t: T, category: CategoryId, parts: CategoryId[]) =>
+  t("confession.part").replace("{n}", String(parts.indexOf(category) + 1));
 
 /** "Deletes itself in 5 days" / "…tomorrow" / "…today". */
 export function expiryText(t: T, days: number): string {
@@ -102,13 +101,15 @@ export function AnswerButtons({
   );
 }
 
-/** The three parts, ticked off as they're finished. */
+/** The person's parts (three, or four for Married), ticked off as they're finished. */
 export function CategoryChecklist({
+  parts,
   done,
   current,
   t,
   ethiopic,
 }: {
+  parts: CategoryId[];
   done: Set<CategoryId>;
   current?: CategoryId;
   t: T;
@@ -116,7 +117,7 @@ export function CategoryChecklist({
 }) {
   return (
     <ol className="divide-y rounded-xl border bg-card">
-      {CATEGORIES.map((category, i) => (
+      {parts.map((category, i) => (
         <li
           key={category}
           className={cn(

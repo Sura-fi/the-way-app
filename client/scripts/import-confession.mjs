@@ -11,7 +11,8 @@
 // hand. Save from Excel or Google Sheets as "CSV UTF-8" so Amharic survives.
 // One row per question, in the order they are asked. Columns, in any order:
 //   states          all | any of: single married servant (space- or comma-separated)
-//   category        god | neighbour | self
+//   category        marriage | god | neighbour | self (marriage: an optional part of its own,
+//                   asked first; every state with questions has the other three)
 //   question_am/_en the item as asked; line breaks are kept (ሀ) ለ) ሐ))
 //   refs_am/_en     Bible references separated by ";", the same number in both languages
 // Optional columns (fill both languages or neither):
@@ -37,7 +38,10 @@ const outPath = resolve(here, "../src/data/confession/questions.ts");
 const checkOnly = process.argv.includes("--check");
 
 const STATES = ["single", "married", "servant"];
-const CATEGORIES = ["god", "neighbour", "self"];
+// The parts, in the order they are asked. Every state with questions has the core three;
+// "marriage" is a part of its own for married people only.
+const CATEGORIES = ["marriage", "god", "neighbour", "self"];
+const CORE = ["god", "neighbour", "self"];
 const COLUMNS = ["states", "category", "question_am", "question_en", "refs_am", "refs_en"];
 
 /** RFC 4180 CSV: quoted fields may hold commas, quotes ("") and newlines. */
@@ -130,11 +134,11 @@ rows.forEach((cells, i) => {
   });
 });
 
-// A state of life has no questions yet ("coming soon"), or questions in all three parts
+// A state of life has no questions yet ("coming soon"), or questions in all three core parts
 for (const state of STATES) {
   const own = questions.filter((q) => q.states.includes(state));
   if (own.length === 0) continue;
-  for (const category of CATEGORIES) {
+  for (const category of CORE) {
     if (!own.some((q) => q.category === category)) errors.push(`"${state}" has no "${category}" question`);
   }
 }
@@ -157,7 +161,7 @@ const proseEn = JSON.parse(readFileSync(resolve(here, "../src/data/confession/pr
 })(proseAm, proseEn, "");
 if (errors.length) finish();
 
-// Asked in category order (God → neighbour → self), CSV order within each
+// Asked in category order (marriage → God → neighbour → self), CSV order within each
 questions.sort((a, b) => CATEGORIES.indexOf(a.category) - CATEGORIES.indexOf(b.category));
 
 const body = JSON.stringify(questions, null, 2);

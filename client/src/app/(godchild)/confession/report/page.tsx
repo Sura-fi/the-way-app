@@ -27,7 +27,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useConfession } from "@/hooks/useConfession";
-import { CATEGORIES, groupByTopic, listFor } from "@/lib/confession";
+import { groupByTopic, listFor, partsFor } from "@/lib/confession";
 import { cn } from "@/lib/utils";
 
 /** Step 3: the person's list. Summary (what they repent of) and every answer. */
@@ -55,6 +55,7 @@ export default function ConfessionReportPage() {
   }
 
   const saved = session.status === "saved";
+  const parts = partsFor(session.state); // Married has its own part first
   const font = ethiopic && "font-ethiopic";
   const setNote = (questionId: string, text: string) => dispatch({ type: "note", questionId, text });
   const expiresOn = new Date(session.expiresAt).toLocaleDateString(lang === "am" ? "am-ET" : "en-US", {
@@ -117,15 +118,15 @@ export default function ConfessionReportPage() {
         <TabsContent value="summary" className="space-y-4">
           <Card>
             <CardContent className="px-4 py-1">
-              <Accordion type="multiple" defaultValue={[...CATEGORIES]}>
-                {CATEGORIES.map((category, ci) => {
+              <Accordion type="multiple" defaultValue={[...parts]}>
+                {parts.map((category, ci) => {
                   const groups = listFor(session, category);
                   const count = groups.reduce((n, g) => n + g.questions.length, 0);
                   return (
-                    <AccordionItem key={category} value={category} className={ci === CATEGORIES.length - 1 ? "border-b-0" : ""}>
+                    <AccordionItem key={category} value={category} className={ci === parts.length - 1 ? "border-b-0" : ""}>
                       <AccordionTrigger className={cn("hover:no-underline", font)}>
                         <span className="flex flex-col items-start text-left">
-                          <span className="text-xs font-normal text-muted-foreground">{partLabel(t, category)}</span>
+                          <span className="text-xs font-normal text-muted-foreground">{partLabel(t, category, parts)}</span>
                           <span className="font-semibold text-destructive">{categoryLabel(t, category)}</span>
                         </span>
                         <Badge variant="secondary" className="ml-auto mr-2 tabular-nums">
@@ -196,12 +197,12 @@ export default function ConfessionReportPage() {
         <TabsContent value="detailed">
           <Card>
             <CardContent className="px-4 py-1">
-              <Accordion type="multiple" defaultValue={[CATEGORIES[0]]}>
-                {CATEGORIES.map((category, ci) => (
-                  <AccordionItem key={category} value={category} className={ci === CATEGORIES.length - 1 ? "border-b-0" : ""}>
+              <Accordion type="multiple" defaultValue={[parts[0]]}>
+                {parts.map((category, ci) => (
+                  <AccordionItem key={category} value={category} className={ci === parts.length - 1 ? "border-b-0" : ""}>
                     <AccordionTrigger className={cn("hover:no-underline", font)}>
                       <span className="flex flex-col items-start text-left">
-                        <span className="text-xs font-normal text-muted-foreground">{partLabel(t, category)}</span>
+                        <span className="text-xs font-normal text-muted-foreground">{partLabel(t, category, parts)}</span>
                         <span className="font-semibold">{categoryLabel(t, category)}</span>
                       </span>
                     </AccordionTrigger>

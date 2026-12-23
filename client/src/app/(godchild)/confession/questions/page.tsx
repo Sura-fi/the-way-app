@@ -21,7 +21,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { contentStatus } from "@/data/confession/status";
 import type { CategoryId } from "@/data/confession/types";
 import { useConfession } from "@/hooks/useConfession";
-import { type Answer, CATEGORIES, categoryStarts } from "@/lib/confession";
+import { type Answer, categoryStarts, partsFor } from "@/lib/confession";
 import { cn } from "@/lib/utils";
 
 /**
@@ -62,8 +62,10 @@ export default function ConfessionQuestionsPage() {
 
   const total = questions.length;
   const question = questions[index];
+  const parts = partsFor(session.state); // Married has its own part first
+  const partCount = String(parts.length);
   const categoriesBefore = (i: number) =>
-    new Set<CategoryId>(CATEGORIES.slice(0, CATEGORIES.indexOf(questions[i].category)));
+    new Set<CategoryId>(parts.slice(0, parts.indexOf(questions[i].category)));
   const answer = (value: Answer) => dispatch({ type: "answer", questionId: question.id, answer: value });
   const previous = () => dispatch({ type: "previous" });
 
@@ -73,15 +75,15 @@ export default function ConfessionQuestionsPage() {
     </BackHeader>
   );
 
-  // ── All answered: the three parts ticked, personal notes, create the list ──
+  // ── All answered: every part ticked, personal notes, create the list ──
   if (index >= total) {
     return (
       <div className="space-y-5 pb-4">
         {header}
         <h2 className={cn("text-center text-xl font-bold text-primary", ethiopic && "font-ethiopic")}>
-          {t("confession.done_title")}
+          {t("confession.done_title").replace("{n}", partCount)}
         </h2>
-        <CategoryChecklist done={new Set(CATEGORIES)} t={t} ethiopic={ethiopic} />
+        <CategoryChecklist parts={parts} done={new Set(parts)} t={t} ethiopic={ethiopic} />
         <Card>
           <CardContent className="p-4">
             <PersonalNotes
@@ -111,7 +113,6 @@ export default function ConfessionQuestionsPage() {
   if (showIntro) {
     const category = question.category;
     const first = index === 0;
-    const previousPart = CATEGORIES[CATEGORIES.indexOf(category) - 1];
     return (
       <div className="space-y-5 pb-4">
         {header}
@@ -120,15 +121,17 @@ export default function ConfessionQuestionsPage() {
             <ExaminationIcon />
           </IconMedallion>
           <h2 className="text-xl font-bold text-primary">
-            {first ? t("confession.intro_title") : t("confession.part_done").replace("{n}", String(CATEGORIES.indexOf(previousPart) + 1))}
+            {first
+              ? t("confession.intro_title").replace("{n}", partCount)
+              : t("confession.part_done").replace("{n}", String(parts.indexOf(category)))}
           </h2>
-          {first && <p className="text-sm text-muted-foreground">{t("confession.intro_body")}</p>}
+          {first && <p className="text-sm text-muted-foreground">{t("confession.intro_body").replace("{n}", partCount)}</p>}
         </div>
-        <CategoryChecklist done={categoriesBefore(index)} current={category} t={t} ethiopic={ethiopic} />
+        <CategoryChecklist parts={parts} done={categoriesBefore(index)} current={category} t={t} ethiopic={ethiopic} />
         <p className={cn("text-center", ethiopic && "font-ethiopic")}>
           <span className="block text-sm text-muted-foreground">{t("confession.next_part")}</span>
           <span className="block font-semibold text-primary">
-            {partLabel(t, category)}: {categoryLabel(t, category)}
+            {partLabel(t, category, parts)}: {categoryLabel(t, category)}
           </span>
         </p>
         <div className={cn("grid gap-3", first ? "grid-cols-1" : "grid-cols-2")}>
@@ -154,7 +157,7 @@ export default function ConfessionQuestionsPage() {
       <div className="space-y-2">
         <div className={cn("flex items-baseline justify-between gap-3 text-sm", ethiopic && "font-ethiopic")}>
           <span className="font-semibold text-primary">
-            {partLabel(t, question.category)} · {categoryLabel(t, question.category)}
+            {partLabel(t, question.category, parts)} · {categoryLabel(t, question.category)}
           </span>
           <span className="shrink-0 tabular-nums text-muted-foreground">
             {t("confession.question_of").replace("{current}", String(index + 1)).replace("{total}", String(total))}
