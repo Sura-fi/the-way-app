@@ -44,8 +44,10 @@ public class TelegramChannel : INotificationChannel
     {
         var chatId = recipient.Settings.TelegramChatId!.Value;
         var locale = recipient.Locale;
+        // A private body (an urgent message's text) never goes into the Telegram chat.
+        var body = notice.Sensitive ? TelegramTexts.OpenToRead : notice.Body;
         var html = $"{(notice.Urgent ? "🚨 " : "")}<b>{TelegramApi.Html(notice.Title.For(locale))}</b>\n" +
-                   TelegramApi.Html(notice.Body.For(locale));
+                   TelegramApi.Html(body.For(locale));
 
         // An "Open" button needs a public https address (Telegram refuses
         // localhost on buttons); on a developer's computer it's a text link.

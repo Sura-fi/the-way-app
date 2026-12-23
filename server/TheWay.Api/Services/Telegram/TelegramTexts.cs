@@ -37,6 +37,8 @@ public static class TelegramTexts
         "Telegram was disconnected in the app. Notifications won't arrive here any more.");
 
     public static readonly LocalizedText Open = new("መንገዱን ክፈት", "Open The Way");
+    /// <summary>In place of a private message's text (Notice.Sensitive).</summary>
+    public static readonly LocalizedText OpenToRead = new("መልእክቱን ለማንበብ መንገዱን ይክፈቱ።", "Open The Way to read it.");
 
     /// <summary>The account's language, or both languages when we don't know whose chat it is.</summary>
     public static string For(LocalizedText text, string? locale) =>

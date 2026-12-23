@@ -19,6 +19,7 @@ public class AppDbContext : DbContext
     public DbSet<PushSubscription> PushSubscriptions => Set<PushSubscription>();
     public DbSet<NotificationSettings> NotificationSettings => Set<NotificationSettings>();
     public DbSet<NotificationLog> NotificationLogs => Set<NotificationLog>();
+    public DbSet<UrgentMessage> UrgentMessages => Set<UrgentMessage>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -210,6 +211,21 @@ public class AppDbContext : DbContext
             entity.HasIndex(l => new { l.UserId, l.Key }).IsUnique();
             entity.Property(l => l.Key).HasMaxLength(100).IsRequired();
             entity.HasOne(l => l.User).WithMany().HasForeignKey(l => l.UserId).OnDelete(DeleteBehavior.Cascade);
+        });
+
+        // ─────────────────────────────────────
+        // URGENT MESSAGES (Phase 7)
+        // ─────────────────────────────────────
+        modelBuilder.Entity<UrgentMessage>(entity =>
+        {
+            entity.HasKey(m => m.Id);
+            entity.Property(m => m.Content).HasMaxLength(UrgentMessage.MaxLength).IsRequired();
+            // Inbox (to me, newest first) and the limit count (from me, in a window)
+            entity.HasIndex(m => new { m.RecipientId, m.CreatedAt });
+            entity.HasIndex(m => new { m.SenderId, m.CreatedAt });
+            // Deleting either person deletes their urgent messages
+            entity.HasOne(m => m.Sender).WithMany().HasForeignKey(m => m.SenderId).OnDelete(DeleteBehavior.Cascade);
+            entity.HasOne(m => m.Recipient).WithMany().HasForeignKey(m => m.RecipientId).OnDelete(DeleteBehavior.Cascade);
         });
     }
 }

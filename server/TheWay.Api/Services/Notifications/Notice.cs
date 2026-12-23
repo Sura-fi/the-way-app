@@ -10,8 +10,12 @@ public record LocalizedText(string Am, string En)
 
 /// <summary>
 /// One thing to tell one person, independent of how it's delivered.
-/// Kind names what it is ("test", later "reminder", "urgent", "appointment").
+/// Kind names what it is ("test", "reminder", "nudge", "urgent", "appointment").
 /// Url is where a tap goes inside the app.
+/// Sensitive: the body is private (an urgent message's text). Channels that
+/// keep messages readable on someone else's servers (Telegram) send only the
+/// title and "open the app to read it"; in-app and phone push (end-to-end
+/// encrypted to the device) carry the text.
 /// </summary>
 public record Notice(
     string Kind,
@@ -20,7 +24,8 @@ public record Notice(
     string Url,
     bool Urgent = false,
     int? Badge = null,
-    string? Tag = null);
+    string? Tag = null,
+    bool Sensitive = false);
 
 /// <summary>
 /// Auto: an open app gets the in-app message only; otherwise the phone and

@@ -11,12 +11,32 @@ public class UserService
     private readonly AppDbContext _db;
     private readonly PresenceTracker _presence;
     private readonly BiblePlanService _bible;
+    private readonly IConfiguration _config;
 
-    public UserService(AppDbContext db, PresenceTracker presence, BiblePlanService bible)
+    public UserService(AppDbContext db, PresenceTracker presence, BiblePlanService bible, IConfiguration config)
     {
         _db = db;
         _presence = presence;
         _bible = bible;
+        _config = config;
+    }
+
+    /// <summary>
+    /// Father: the one priest of this app. If there are several priest accounts
+    /// (a test account on a developer's database), App:PriestEmail names which
+    /// one; otherwise the oldest active priest, so the choice never changes
+    /// between requests.
+    /// </summary>
+    public async Task<Guid?> GetFatherIdAsync(CancellationToken ct = default)
+    {
+        var priests = _db.Users.AsNoTracking().Where(u => u.Role == "Priest" && u.IsActive);
+        var email = _config["App:PriestEmail"];
+        if (!string.IsNullOrWhiteSpace(email))
+            priests = priests.Where(u => u.Email == email.Trim().ToLower());
+        return await priests
+            .OrderBy(u => u.CreatedAt)
+            .Select(u => (Guid?)u.Id)
+            .FirstOrDefaultAsync(ct);
     }
 
     // ──────────────────────────────────────────
@@ -204,9 +224,10 @@ public class UserService
     // ──────────────────────────────────────────
     public async Task<PriestPublicResponse?> GetPriestPublicAsync()
     {
-        var priest = await _db.Users
-            .AsNoTracking()
-            .FirstOrDefaultAsync(u => u.Role == "Priest");
+        var fatherId = await GetFatherIdAsync();
+        var priest = fatherId == null
+            ? null
+            : await _db.Users.AsNoTracking().FirstOrDefaultAsync(u => u.Id == fatherId);
 
         if (priest == null)
             return null;
