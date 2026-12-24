@@ -1,12 +1,14 @@
 "use client";
 
-import { Suspense, useEffect, useMemo, useState } from "react";
+import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { CalendarClock, CalendarPlus, CloudOff, Trash2, UserPlus } from "lucide-react";
 import { toast } from "sonner";
 import { useLocale } from "@/components/providers/LocaleProvider";
 import { useOnline } from "@/components/providers/OnlineStatusProvider";
 import { ComingSoon } from "@/components/app/ComingSoon";
+import { useConfirm } from "@/components/app/ConfirmDialog";
+import { Disclosure } from "@/components/app/Disclosure";
 import { DualCalendar, type DayMark } from "@/components/app/DualCalendar";
 import { AddAvailabilitySheet } from "@/components/app/appointments/AddAvailabilitySheet";
 import { AppointmentCard, ModeLine } from "@/components/app/appointments/AppointmentCard";
@@ -43,6 +45,11 @@ import { cn } from "@/lib/utils";
 
 /** One line of the agenda: an open time, or an appointment (on a slot or at a free time). */
 type Entry = { kind: "open"; slot: ScheduleSlot; startUtc: string } | { kind: "appt"; appt: Appointment; startUtc: string };
+type OpenEntry = Extract<Entry, { kind: "open" }>;
+type ApptEntry = Extract<Entry, { kind: "appt" }>;
+
+/** Open times on a day up to this many show as rows; more fold into one "N open times" row. */
+const OPEN_ROWS_MAX = 2;
 
 /**
  * Everything in the schedule in time order. A booked slot shows as its
@@ -84,9 +91,12 @@ export default function SchedulePage() {
  * Father's schedule: open times he set and who booked them, as an agenda
  * (next 60 days) or a month calendar. From here he opens new times, books
  * for a god child, cancels, and removes open times. Updates live.
+ * Each day shows its bookings; its open times fold into one row (with
+ * "Remove all"), and cancelled appointments into another.
  */
 function ScheduleContent() {
-  const { t } = useLocale();
+  const { t, locale } = useLocale();
+  const { confirm, confirmDialog } = useConfirm();
   // ?appt=<id> comes from a "booked / cancelled" notification
   const focusId = useSearchParams().get("appt");
   const today = todayYmd();
@@ -108,10 +118,25 @@ function ScheduleContent() {
   const [cancelling, setCancelling] = useState<Appointment | null>(null);
   const [removing, setRemoving] = useState<ScheduleSlot | null>(null);
   const [highlighted, setHighlighted] = useState<string | null>(null);
+  // Folded rows the user (or a notification) opened: "<day>:open", "<day>:cancelled"
+  const [openGroups, setOpenGroups] = useState<Set<string>>(() => new Set());
+  const setGroup = (key: string, open: boolean) =>
+    setOpenGroups((groups) => {
+      const next = new Set(groups);
+      if (open) next.add(key);
+      else next.delete(key);
+      return next;
+    });
+  const focusOpened = useRef<string | null>(null);
 
-  // Scroll to the appointment a notification pointed at
+  // Scroll to the appointment a notification pointed at (opening "N cancelled" once if it's there)
   useEffect(() => {
     if (!focusId || !schedule) return;
+    const focused = schedule.appointments.find((a) => a.id === focusId);
+    if (focused && focused.status !== "Booked" && focusOpened.current !== focusId) {
+      focusOpened.current = focusId;
+      setOpenGroups((groups) => new Set(groups).add(`${localYmdOf(focused.startUtc)}:cancelled`));
+    }
     const scroll = setTimeout(() => {
       document.getElementById(`appt-${focusId}`)?.scrollIntoView({ behavior: "smooth", block: "center" });
       setHighlighted(focusId);
@@ -134,6 +159,30 @@ function ScheduleContent() {
     );
   }
 
+  const removeAllOpen = async (day: string, slots: ScheduleSlot[]) => {
+    const ids = slots.filter(isUpcoming).map((s) => s.id);
+    if (ids.length === 0) return;
+    const ok = await confirm({
+      title: t("appointments.remove_all_title"),
+      description: t("appointments.remove_all_desc")
+        .replace("{count}", String(ids.length))
+        .replace("{day}", formatDay(day, locale)),
+      confirmLabel: t("appointments.remove_all"),
+      destructive: true,
+    });
+    if (!ok) return;
+    try {
+      const r = await apiFetch<{ removed: number }>("/api/schedule/slots/remove", {
+        method: "POST",
+        body: JSON.stringify({ ids }),
+      });
+      toast.success(t("appointments.removed_count").replace("{count}", String(r?.removed ?? ids.length)));
+      void reload();
+    } catch {
+      toast.error(t("appointments.remove_failed"));
+    }
+  };
+
   const renderEntry = (e: Entry) =>
     e.kind === "open" ? (
       <OpenSlotRow
@@ -152,6 +201,60 @@ function ScheduleContent() {
         onCancel={e.appt.status === "Booked" ? () => setCancelling(e.appt) : undefined}
       />
     );
+
+  /** One day: bookings, then its open times (folded when many), then "N cancelled" (folded). */
+  const renderDay = (day: string, list: Entry[]) => {
+    const booked = list.filter((e): e is ApptEntry => e.kind === "appt" && e.appt.status === "Booked");
+    const cancelled = list.filter((e): e is ApptEntry => e.kind === "appt" && e.appt.status !== "Booked");
+    const open = list.filter((e): e is OpenEntry => e.kind === "open");
+    const openKey = `${day}:open`;
+    const cancelledKey = `${day}:cancelled`;
+    return (
+      <>
+        {booked.map(renderEntry)}
+        {open.length > 0 &&
+          (open.length <= OPEN_ROWS_MAX ? (
+            open.map(renderEntry)
+          ) : (
+            <Disclosure
+              open={openGroups.has(openKey)}
+              onOpenChange={(o) => setGroup(openKey, o)}
+              triggerClassName="border border-dashed px-4 py-3 text-foreground"
+              label={
+                <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                  <span className="whitespace-nowrap font-semibold tabular-nums">
+                    {formatTimeRange(open[0].slot.startUtc, open[open.length - 1].slot.endUtc, locale)}
+                  </span>
+                  <Badge variant="success">{t("appointments.open_group").replace("{count}", String(open.length))}</Badge>
+                </span>
+              }
+            >
+              {open.map(renderEntry)}
+              {open.some((e) => isUpcoming(e.slot)) && (
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  className="w-full text-destructive hover:text-destructive"
+                  onClick={() => void removeAllOpen(day, open.map((e) => e.slot))}
+                >
+                  <Trash2 />
+                  {t("appointments.remove_all")}
+                </Button>
+              )}
+            </Disclosure>
+          ))}
+        {cancelled.length > 0 && (
+          <Disclosure
+            open={openGroups.has(cancelledKey)}
+            onOpenChange={(o) => setGroup(cancelledKey, o)}
+            label={t("appointments.cancelled_group").replace("{count}", String(cancelled.length))}
+          >
+            {cancelled.map(renderEntry)}
+          </Disclosure>
+        )}
+      </>
+    );
+  };
 
   return (
     <div className="max-w-3xl space-y-6">
@@ -200,7 +303,7 @@ function ScheduleContent() {
             groupEntries(entries).map(([day, list]) => (
               <section key={day} className="space-y-2">
                 <DayHeading ymd={day} />
-                {list.map(renderEntry)}
+                {renderDay(day, list)}
               </section>
             ))
           )}
@@ -247,7 +350,7 @@ function ScheduleContent() {
                 return list.length === 0 ? (
                   <p className="py-2 text-sm text-muted-foreground">{t("appointments.day_empty")}</p>
                 ) : (
-                  list.map(renderEntry)
+                  renderDay(selectedDay, list)
                 );
               })()
             )}
@@ -274,6 +377,7 @@ function ScheduleContent() {
         onCancelled={() => void reload()}
       />
       <RemoveSlotDialog slot={removing} onOpenChange={(o) => !o && setRemoving(null)} onRemoved={() => void reload()} />
+      {confirmDialog}
     </div>
   );
 }

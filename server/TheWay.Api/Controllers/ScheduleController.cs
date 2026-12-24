@@ -40,5 +40,11 @@ public class ScheduleController : ControllerBase
     public async Task<IActionResult> RemoveSlot(Guid id, CancellationToken ct) =>
         await _appointments.RemoveSlotAsync(UserId, id, ct) ? NoContent() : NotFound(new { message = "Time not found." });
 
+    // POST /api/schedule/slots/remove { ids } → { removed, skipped }
+    // Several open times at once (a whole day). Booked times are skipped: those are cancelled one by one, with a reason.
+    [HttpPost("slots/remove")]
+    public async Task<IActionResult> RemoveSlots([FromBody] RemoveSlotsRequest request, CancellationToken ct) =>
+        Ok(await _appointments.RemoveSlotsAsync(UserId, request.Ids, ct));
+
     private Guid UserId => Guid.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
 }

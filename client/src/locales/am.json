@@ -516,7 +516,8 @@
       "delete": "ሰርዝ",
       "and": "እና",
       "coming_soon": "በቅርቡ",
-      "load_failed": "መጫን አልተቻለም። ግንኙነትዎን ያረጋግጡ።"
+      "load_failed": "መጫን አልተቻለም። ግንኙነትዎን ያረጋግጡ።",
+      "show_more": "ተጨማሪ አሳይ ({count})"
     },
     "urgent": {
       "open": "ክፈት",
@@ -554,7 +555,12 @@
       "sent_tab": "የተላኩ",
       "inbox_empty": "አስቸኳይ መልእክት የለም።",
       "sent_empty": "እስካሁን አስቸኳይ መልእክት አልላኩም።",
-      "unread_count": "{count} ያልተነበቡ አስቸኳይ መልእክቶች"
+      "unread_count": "{count} ያልተነበቡ አስቸኳይ መልእክቶች",
+      "show_all": "ሁሉንም መልእክቶች አሳይ ({count})",
+      "all_title": "ሁሉም አስቸኳይ መልእክቶች",
+      "all_desc": "የላኩትም የደረሰዎትም፣ አዲሱ በመጀመሪያ። ለ90 ቀናት ይቀመጣሉ።",
+      "read_group": "የተነበቡ ({count})",
+      "no_unread": "ያልተነበበ መልእክት የለም።"
     },
     "appointments": {
       "prev_month": "ያለፈው ወር",
@@ -603,7 +609,6 @@
       "started": "ያ ሰዓት አስቀድሞ ጀምሯል።",
       "book_failed": "ቀጠሮ መያዝ አልተቻለም። ግንኙነትዎን አረጋግጠው እንደገና ይሞክሩ።",
       "prepare_confession": "ለንስሐ ይዘጋጁ",
-      "earlier": "ያለፉ ({count})",
       "cancel": "ሰርዝ",
       "cancel_title": "ይህ ቀጠሮ ይሰረዝ?",
       "cancel_desc_father": "ለአባ ይነገራቸዋል።",
@@ -653,7 +658,14 @@
       "not_found": "አልተገኘም። አሁን ተወግዶ ሊሆን ይችላል።",
       "today_title": "የዛሬ ቀጠሮዎች",
       "today_empty": "ዛሬ ቀጠሮ የለም።",
-      "open_left_today": "ዛሬ {count} ክፍት ሰዓቶች ቀርተዋል።"
+      "open_left_today": "ዛሬ {count} ክፍት ሰዓቶች ቀርተዋል።",
+      "history": "ያለፉ እና የተሰረዙ ({count})",
+      "open_group": "{count} ክፍት ሰዓቶች",
+      "cancelled_group": "{count} የተሰረዙ",
+      "remove_all": "የዚህን ቀን ክፍት ሰዓቶች በሙሉ አስወግድ",
+      "remove_all_title": "የዚህ ቀን ክፍት ሰዓቶች ይወገዱ?",
+      "remove_all_desc": "{day}፦ {count} ክፍት ሰዓቶች። የተያዙ ሰዓቶች አይነኩም።",
+      "removed_count": "{count} ክፍት ሰዓቶች ተወግደዋል።"
     },
     "whats_new": {
       "badge": "በ2.0 አዲስ",

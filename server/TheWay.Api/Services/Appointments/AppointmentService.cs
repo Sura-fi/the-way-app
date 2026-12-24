@@ -132,6 +132,27 @@ public sealed class AppointmentService
         return true;
     }
 
+    /// <summary>
+    /// Father removes several open times at once ("remove all open times this day").
+    /// Only his own, still open, unbooked times: cancelling someone's appointment is
+    /// its own step, with a reason. One UPDATE, then one "SlotsChanged".
+    /// </summary>
+    public async Task<RemoveSlotsResponse> RemoveSlotsAsync(Guid priestId, IReadOnlyCollection<Guid> ids, CancellationToken ct = default)
+    {
+        var wanted = ids.Distinct().ToList();
+        if (wanted.Count == 0) return new RemoveSlotsResponse(0, 0);
+
+        var bookedSlots = _db.Appointments
+            .Where(a => a.SlotId != null && a.Status == AppointmentStatus.Booked)
+            .Select(a => a.SlotId!.Value);
+        var removed = await _db.AvailabilitySlots
+            .Where(s => wanted.Contains(s.Id) && s.PriestId == priestId && !s.IsCancelled && !bookedSlots.Contains(s.Id))
+            .ExecuteUpdateAsync(u => u.SetProperty(s => s.IsCancelled, true), ct);
+
+        if (removed > 0) await SlotsChangedAsync(ct);
+        return new RemoveSlotsResponse(removed, wanted.Count - removed);
+    }
+
     public async Task<ScheduleResponse> ScheduleAsync(Guid priestId, DateTime from, DateTime to, CancellationToken ct = default)
     {
         var appointments = await Responses(_db.Appointments

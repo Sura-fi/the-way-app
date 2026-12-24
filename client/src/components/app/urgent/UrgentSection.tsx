@@ -1,11 +1,12 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { Siren } from "lucide-react";
+import { History, Siren } from "lucide-react";
 import { toast } from "sonner";
 import { useLocale } from "@/components/providers/LocaleProvider";
 import { ComingSoon } from "@/components/app/ComingSoon";
 import { UrgentComposer } from "@/components/app/urgent/UrgentComposer";
+import { UrgentHistorySheet, type BoxedMessage } from "@/components/app/urgent/UrgentHistorySheet";
 import { UrgentMessageItem } from "@/components/app/urgent/UrgentMessageItem";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -14,7 +15,9 @@ import { formatWhen, useUrgentBoxes, type UrgentQuota } from "@/lib/urgent";
 
 /**
  * God child, on the Father tab: "Urgent: I need Father", how many are left
- * this week, and the urgent messages both ways (with Sent / Seen).
+ * this week, and the urgent messages both ways (with Sent / Seen). Only what
+ * needs attention stays on the tab: Father's unread messages and the latest
+ * two; the rest is one tap away in "Show all messages".
  */
 export function UrgentSection({ highlightId }: { highlightId: string | null }) {
   const { t, locale } = useLocale();
@@ -22,6 +25,7 @@ export function UrgentSection({ highlightId }: { highlightId: string | null }) {
   const [quota, setQuota] = useState<UrgentQuota | null>(null);
   const [composing, setComposing] = useState(false);
   const [busy, setBusy] = useState<string | null>(null);
+  const [showAll, setShowAll] = useState(false);
 
   const loadQuota = useCallback(() => {
     apiFetch<UrgentQuota>("/api/urgent/quota")
@@ -33,13 +37,21 @@ export function UrgentSection({ highlightId }: { highlightId: string | null }) {
   useEffect(loadQuota, [loadQuota]);
 
   // Both directions in one conversation-like list, newest first
-  const messages = useMemo(
+  const messages = useMemo<BoxedMessage[]>(
     () =>
       [...(inbox ?? []).map((m) => ({ m, box: "inbox" as const })), ...(sent ?? []).map((m) => ({ m, box: "sent" as const }))].sort(
         (a, b) => b.m.createdAt.localeCompare(a.m.createdAt)
       ),
     [inbox, sent]
   );
+
+  // On the tab: every unread message from Father, the latest two of the rest,
+  // and the one a notification pointed at (wherever it is in the list)
+  const onTab = useMemo(() => {
+    const unread = (x: BoxedMessage) => x.box === "inbox" && !x.m.readAt;
+    const latest = new Set(messages.filter((x) => !unread(x)).slice(0, 2));
+    return messages.filter((x) => unread(x) || latest.has(x) || x.m.id === highlightId);
+  }, [messages, highlightId]);
 
   if (!supported) {
     return <ComingSoon icon={Siren} title={t("father.urgent_title")} description={t("father.urgent_soon")} />;
@@ -84,7 +96,7 @@ export function UrgentSection({ highlightId }: { highlightId: string | null }) {
         </CardContent>
       </Card>
 
-      {messages.map(({ m, box }) => (
+      {onTab.map(({ m, box }) => (
         <UrgentMessageItem
           key={`${box}-${m.id}`}
           message={m}
@@ -95,6 +107,21 @@ export function UrgentSection({ highlightId }: { highlightId: string | null }) {
           onMarkRead={() => void handleMarkRead(m.id)}
         />
       ))}
+
+      {messages.length > onTab.length && (
+        <Button variant="ghost" className="w-full text-muted-foreground" onClick={() => setShowAll(true)}>
+          <History />
+          {t("urgent.show_all").replace("{count}", String(messages.length))}
+        </Button>
+      )}
+
+      <UrgentHistorySheet
+        open={showAll}
+        onOpenChange={setShowAll}
+        messages={messages}
+        busyId={busy}
+        onMarkRead={(id) => void handleMarkRead(id)}
+      />
 
       <UrgentComposer
         open={composing}

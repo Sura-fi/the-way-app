@@ -1,18 +1,19 @@
 "use client";
 
-import { Suspense, useState } from "react";
+import { Suspense, useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { PenSquare, Siren } from "lucide-react";
 import { toast } from "sonner";
 import { useLocale } from "@/components/providers/LocaleProvider";
 import { ComingSoon } from "@/components/app/ComingSoon";
+import { Disclosure, ShowMoreButton, useShowMore } from "@/components/app/Disclosure";
 import { UrgentComposer } from "@/components/app/urgent/UrgentComposer";
 import { UrgentMessageItem } from "@/components/app/urgent/UrgentMessageItem";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { useUrgentBoxes } from "@/lib/urgent";
+import { useUrgentBoxes, type UrgentMessage } from "@/lib/urgent";
 
 // useSearchParams needs a Suspense boundary for the production build (Next 14)
 export default function UrgentPage() {
@@ -24,8 +25,9 @@ export default function UrgentPage() {
 }
 
 /**
- * Father's urgent messages: the inbox (unread first; mark read, reply), a new
- * message to any god child, and what he sent (Sent / Seen).
+ * Father's urgent messages: the inbox (unread on top; the read ones folded
+ * into "Read (N)"), a new message to any god child, and what he sent
+ * (Sent / Seen), ten at a time.
  */
 function UrgentInbox() {
   const { t } = useLocale();
@@ -38,6 +40,19 @@ function UrgentInbox() {
   });
   const [busy, setBusy] = useState<string | null>(null);
 
+  const unreadList = useMemo(() => inbox?.filter((m) => !m.readAt) ?? [], [inbox]);
+  const readList = useMemo(() => inbox?.filter((m) => m.readAt) ?? [], [inbox]);
+  const isFocus = (m: UrgentMessage) => m.id === focusId;
+  const readMore = useShowMore(readList, 10, isFocus);
+  const sentMore = useShowMore(sent ?? [], 10, isFocus);
+
+  // A notification pointing at a message that's already read opens "Read (N)"
+  const [readOpen, setReadOpen] = useState(false);
+  const focusInRead = readList.some(isFocus);
+  useEffect(() => {
+    if (focusInRead) setReadOpen(true);
+  }, [focusInRead]);
+
   if (!supported) {
     return (
       <div className="max-w-3xl space-y-6">
@@ -47,7 +62,7 @@ function UrgentInbox() {
     );
   }
 
-  const unread = inbox?.filter((m) => !m.readAt).length ?? 0;
+  const unread = unreadList.length;
 
   const handleMarkRead = async (id: string) => {
     setBusy(id);
@@ -59,6 +74,19 @@ function UrgentInbox() {
       setBusy(null);
     }
   };
+
+  const renderInboxItem = (m: UrgentMessage) => (
+    <UrgentMessageItem
+      key={m.id}
+      message={m}
+      box="inbox"
+      asPriest
+      highlighted={focusId === m.id}
+      busy={busy === m.id}
+      onMarkRead={() => void handleMarkRead(m.id)}
+      onReply={() => setComposer({ open: true, recipient: { id: m.senderId, name: m.senderName } })}
+    />
+  );
 
   const empty = (text: string) => (
     <Card className="shadow-none">
@@ -96,18 +124,20 @@ function UrgentInbox() {
           ) : inbox.length === 0 ? (
             empty(t("urgent.inbox_empty"))
           ) : (
-            inbox.map((m) => (
-              <UrgentMessageItem
-                key={m.id}
-                message={m}
-                box="inbox"
-                asPriest
-                highlighted={focusId === m.id}
-                busy={busy === m.id}
-                onMarkRead={() => void handleMarkRead(m.id)}
-                onReply={() => setComposer({ open: true, recipient: { id: m.senderId, name: m.senderName } })}
-              />
-            ))
+            <>
+              {unreadList.length === 0 && <p className="px-1 text-sm text-muted-foreground">{t("urgent.no_unread")}</p>}
+              {unreadList.map(renderInboxItem)}
+              {readList.length > 0 && (
+                <Disclosure
+                  label={t("urgent.read_group").replace("{count}", String(readList.length))}
+                  open={readOpen}
+                  onOpenChange={setReadOpen}
+                >
+                  {readMore.visible.map(renderInboxItem)}
+                  <ShowMoreButton more={readMore.more} onClick={readMore.showMore} />
+                </Disclosure>
+              )}
+            </>
           )}
         </TabsContent>
 
@@ -117,7 +147,12 @@ function UrgentInbox() {
           ) : sent.length === 0 ? (
             empty(t("urgent.sent_empty"))
           ) : (
-            sent.map((m) => <UrgentMessageItem key={m.id} message={m} box="sent" asPriest />)
+            <>
+              {sentMore.visible.map((m) => (
+                <UrgentMessageItem key={m.id} message={m} box="sent" asPriest highlighted={focusId === m.id} />
+              ))}
+              <ShowMoreButton more={sentMore.more} onClick={sentMore.showMore} />
+            </>
           )}
         </TabsContent>
       </Tabs>

@@ -516,7 +516,8 @@
       "delete": "Delete",
       "and": "and",
       "coming_soon": "Coming soon",
-      "load_failed": "Couldn't load. Check your connection."
+      "load_failed": "Couldn't load. Check your connection.",
+      "show_more": "Show more ({count})"
     },
     "urgent": {
       "open": "Open",
@@ -554,7 +555,12 @@
       "sent_tab": "Sent",
       "inbox_empty": "No urgent messages.",
       "sent_empty": "You haven't sent any urgent messages.",
-      "unread_count": "{count} unread urgent messages"
+      "unread_count": "{count} unread urgent messages",
+      "show_all": "Show all messages ({count})",
+      "all_title": "All urgent messages",
+      "all_desc": "Both ways, newest first. They are kept for 90 days.",
+      "read_group": "Read ({count})",
+      "no_unread": "No unread messages."
     },
     "appointments": {
       "prev_month": "Previous month",
@@ -603,7 +609,6 @@
       "started": "That time has already started.",
       "book_failed": "Couldn't book. Check your connection and try again.",
       "prepare_confession": "Prepare for confession",
-      "earlier": "Earlier ({count})",
       "cancel": "Cancel",
       "cancel_title": "Cancel this appointment?",
       "cancel_desc_father": "Father will be told.",
@@ -653,7 +658,14 @@
       "not_found": "Not found. It may have just been removed.",
       "today_title": "Today's appointments",
       "today_empty": "No appointments today.",
-      "open_left_today": "{count} open times left today."
+      "open_left_today": "{count} open times left today.",
+      "history": "Past and cancelled ({count})",
+      "open_group": "{count} open times",
+      "cancelled_group": "{count} cancelled",
+      "remove_all": "Remove all open times this day",
+      "remove_all_title": "Remove the open times on this day?",
+      "remove_all_desc": "{count} open times on {day}. Times someone booked stay.",
+      "removed_count": "Removed {count} open times."
     },
     "whats_new": {
       "badge": "New in 2.0",

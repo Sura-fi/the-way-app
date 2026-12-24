@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { CalendarClock, CalendarPlus, CloudOff } from "lucide-react";
 import { useLocale } from "@/components/providers/LocaleProvider";
 import { ComingSoon } from "@/components/app/ComingSoon";
+import { Disclosure } from "@/components/app/Disclosure";
 import { AppointmentCard } from "@/components/app/appointments/AppointmentCard";
 import { BookingSheet } from "@/components/app/appointments/BookingSheet";
 import { CancelAppointmentDialog } from "@/components/app/appointments/CancelAppointmentDialog";
@@ -13,9 +14,10 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { MAX_UPCOMING, isUpcoming, useMyAppointments, type Appointment } from "@/lib/appointments";
 
 /**
- * God child, on the Father tab: "Book a time", my upcoming appointments
- * (with Cancel), and the last 30 days below. ?appt=<id> from a notification
- * scrolls to that appointment.
+ * God child, on the Father tab: "Book a time", my upcoming booked appointments
+ * (with Cancel), and everything else (past or cancelled, the last 30 days)
+ * folded into "History". ?appt=<id> from a notification opens History if
+ * needed and scrolls to that appointment.
  */
 export function AppointmentsSection({ highlightId }: { highlightId: string | null }) {
   const { t } = useLocale();
@@ -23,19 +25,22 @@ export function AppointmentsSection({ highlightId }: { highlightId: string | nul
   const [booking, setBooking] = useState(false);
   const [cancelling, setCancelling] = useState<Appointment | null>(null);
   const [highlighted, setHighlighted] = useState<string | null>(null);
+  const [historyOpen, setHistoryOpen] = useState(false);
 
-  const { upcoming, earlier } = useMemo(() => {
+  const { upcoming, history } = useMemo(() => {
     const all = list ?? [];
+    const isAhead = (a: Appointment) => a.status === "Booked" && isUpcoming(a);
     return {
-      upcoming: all.filter(isUpcoming),
-      earlier: all.filter((a) => !isUpcoming(a)).reverse(),
+      upcoming: all.filter(isAhead),
+      history: all.filter((a) => !isAhead(a)).reverse(), // newest first
     };
   }, [list]);
-  const bookedAhead = upcoming.filter((a) => a.status === "Booked").length;
+  const bookedAhead = upcoming.length;
 
-  // Scroll to the appointment a notification pointed at
+  // Scroll to the appointment a notification pointed at (opening History if it's there)
   useEffect(() => {
     if (!highlightId || list === null) return;
+    if (history.some((a) => a.id === highlightId)) setHistoryOpen(true);
     const scroll = setTimeout(() => {
       document.getElementById(`appt-${highlightId}`)?.scrollIntoView({ behavior: "smooth", block: "center" });
       setHighlighted(highlightId);
@@ -45,7 +50,7 @@ export function AppointmentsSection({ highlightId }: { highlightId: string | nul
       clearTimeout(scroll);
       clearTimeout(clear);
     };
-  }, [highlightId, list]);
+  }, [highlightId, list, history]);
 
   if (!supported) {
     return <ComingSoon icon={CalendarClock} title={t("father.appointments_title")} description={t("father.appointments_soon")} />;
@@ -95,17 +100,16 @@ export function AppointmentsSection({ highlightId }: { highlightId: string | nul
               onCancel={a.status === "Booked" ? () => setCancelling(a) : undefined}
             />
           ))}
-          {earlier.length > 0 && (
-            <details className="group space-y-2">
-              <summary className="cursor-pointer list-none py-1 text-sm font-medium text-muted-foreground">
-                {t("appointments.earlier").replace("{count}", String(earlier.length))}
-              </summary>
-              <div className="mt-2 space-y-2">
-                {earlier.map((a) => (
-                  <AppointmentCard key={a.id} appointment={a} asPriest={false} highlighted={highlighted === a.id} />
-                ))}
-              </div>
-            </details>
+          {history.length > 0 && (
+            <Disclosure
+              label={t("appointments.history").replace("{count}", String(history.length))}
+              open={historyOpen}
+              onOpenChange={setHistoryOpen}
+            >
+              {history.map((a) => (
+                <AppointmentCard key={a.id} appointment={a} asPriest={false} highlighted={highlighted === a.id} />
+              ))}
+            </Disclosure>
           )}
         </>
       )}

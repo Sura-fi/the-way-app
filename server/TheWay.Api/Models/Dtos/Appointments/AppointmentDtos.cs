@@ -23,6 +23,14 @@ public class CreateAvailabilityRequest
 
 public record CreateAvailabilityResponse(int Created, int Skipped);
 
+/// <summary>Father removes several open times at once (e.g. all of one day).</summary>
+public class RemoveSlotsRequest
+{
+    [Required, MaxLength(200)] public List<Guid> Ids { get; set; } = new();
+}
+
+public record RemoveSlotsResponse(int Removed, int Skipped);
+
 public class BookRequest
 {
     public Guid SlotId { get; set; }
