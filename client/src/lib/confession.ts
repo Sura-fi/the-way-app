@@ -21,9 +21,13 @@
 import { CONTENT_VERSION, QUESTIONS } from "@/data/confession/questions";
 import type { Bilingual, CategoryId, ConfessionQuestion, LifeState } from "@/data/confession/types";
 
-/** Every part, in the order asked: married people's own part first, then the three everyone has. */
-export const CATEGORIES: CategoryId[] = ["marriage", "god", "neighbour", "self"];
-export const LIFE_STATES: LifeState[] = ["single", "married", "servant"];
+/**
+ * Every part, in the order asked: married people's own part, then church
+ * servants' own part, then the three everyone has.
+ */
+export const CATEGORIES: CategoryId[] = ["marriage", "service", "god", "neighbour", "self"];
+/** The states of life to choose from. Serving in the church is a switch on top ("servant" questions). */
+export const LIFE_STATES: LifeState[] = ["single", "married"];
 export const KEEP_DAYS = 7;
 export const NOTE_MAX_CHARS = 500;
 export const REFLECTION_MAX_CHARS = 2000; // each personal note
@@ -35,7 +39,8 @@ export type PersonalNote = "reflection" | "forFather";
 export interface ConfessionSession {
   id: "current"; // one session per phone
   contentVersion: string; // the questions it was answered against
-  state: LifeState;
+  state: LifeState; // "single" or "married"
+  serves: boolean; // "I serve in the church": the servants' part is added
   answers: Record<string, Answer>; // question id → answer
   notes: Record<string, string>; // question id → note (list items only)
   // The two personal notes at the end of the client's planner
@@ -55,27 +60,34 @@ export type SessionEvent =
   | { type: "note"; questionId: string; text: string }
   | { type: "save" };
 
-/** The questions for a state of life, in the order they're asked. */
-export function questionsFor(state: LifeState): ConfessionQuestion[] {
-  return QUESTIONS.filter((q) => q.states.includes(state));
+/** Whose questions: the state of life, and whether they serve in the church. */
+export type Examinee = Pick<ConfessionSession, "state" | "serves">;
+
+/** The questions for a person, in the order they're asked. */
+export function questionsFor(who: Examinee): ConfessionQuestion[] {
+  return QUESTIONS.filter((q) => q.states.includes(who.state) || (who.serves && q.states.includes("servant")));
 }
 
-/** The parts a state of life has, in the order asked: Single has three, Married four. */
-export function partsFor(state: LifeState): CategoryId[] {
-  const own = questionsFor(state);
+/**
+ * The parts a person has, in the order asked: Single has three, Married four;
+ * serving in the church adds one more.
+ */
+export function partsFor(who: Examinee): CategoryId[] {
+  const own = questionsFor(who);
   return CATEGORIES.filter((category) => own.some((q) => q.category === category));
 }
 
-/** A state of life with no questions yet is shown as "coming soon". */
+/** A state of life (or serving in the church) with no questions yet is shown as "coming soon". */
 export function hasQuestions(state: LifeState): boolean {
   return QUESTIONS.some((q) => q.states.includes(state));
 }
 
-export function newSession(state: LifeState, now = new Date()): ConfessionSession {
+export function newSession(state: LifeState, serves: boolean, now = new Date()): ConfessionSession {
   return {
     id: "current",
     contentVersion: CONTENT_VERSION,
     state,
+    serves,
     answers: {},
     notes: {},
     reflection: "",
@@ -89,10 +101,16 @@ export function newSession(state: LifeState, now = new Date()): ConfessionSessio
 
 /**
  * A session as stored may predate a field: lists saved before the personal
- * notes were split in two have no forFather. Fill in what's missing on load.
+ * notes were split in two have no forFather, and lists from before the
+ * servants' part have no serves. Fill in what's missing on load.
  */
 export function upgradeSession(stored: ConfessionSession): ConfessionSession {
-  return { ...stored, reflection: stored.reflection ?? "", forFather: stored.forFather ?? "" };
+  return {
+    ...stored,
+    serves: stored.serves ?? false,
+    reflection: stored.reflection ?? "",
+    forFather: stored.forFather ?? "",
+  };
 }
 
 /** Expired, or answered against questions that have since changed. */
@@ -112,7 +130,7 @@ export function daysLeft(session: ConfessionSession, now = new Date()): number {
  * in the current state return the session unchanged (e.g. answering once saved).
  */
 export function reduce(session: ConfessionSession, event: SessionEvent): ConfessionSession {
-  const total = questionsFor(session.state).length;
+  const total = questionsFor(session).length;
   switch (event.type) {
     case "answer": {
       if (session.status !== "answering") return session;
@@ -184,7 +202,7 @@ export function hasPersonalNotes(session: ConfessionSession): boolean {
 
 /** The person's list for one category: the items they are repenting of, by topic. */
 export function listFor(session: ConfessionSession, category: CategoryId): TopicGroup[] {
-  const repenting = questionsFor(session.state).filter(
+  const repenting = questionsFor(session).filter(
     (q) => q.category === category && session.answers[q.id] === "repenting"
   );
   return groupByTopic(repenting);

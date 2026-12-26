@@ -19,9 +19,13 @@ The document's shape (checked below, so a changed document can't import silently
   * prose last: the personal-note prompts, the prayer after confession, three
     Psalms and the closing line.
 
-The list is for Single and Married alike. Married people also get their own
-part first, from content/confession/married.csv (the client sent those items
-separately; source/married.jpg is the record of what they sent).
+The list is for Single and Married alike. Two parts came separately, each in a
+CSV of its own, and are asked first:
+  * married people's part, content/confession/married.csv (the client sent it as
+    a screenshot, source/married.jpg);
+  * church servants' part, content/confession/servants.csv (taken on 2026-12-26
+    from the client's Google Doc, a conversion of their PDF, and proofread; the
+    Doc's other text matched this document, but its layout can't be read here).
 
 Writes:
   content/confession/questions.csv   one row per item (Amharic from the document;
@@ -35,6 +39,8 @@ Writes:
 Before writing, the changes the client approved on top of their document are
 applied from content/confession/corrections.json (typo fixes, removed repeats,
 support lines, Bible references). The document snapshot itself is never edited.
+servants.csv also says which items ask whether a duty was done (asks_duty: yes),
+so the app words the answers for a yes/no question.
 Then run `npm run import:confession` to regenerate src/data/confession/questions.ts.
 
 Standard library only (a .docx is a zip of XML files).
@@ -55,6 +61,9 @@ PROSE_PATH = ROOT / "src/data/confession/prose.am.json"
 REFS_REPORT = ROOT / "content/confession/refs-to-check.txt"
 CORRECTIONS = ROOT / "content/confession/corrections.json"
 MARRIED = ROOT / "content/confession/married.csv"
+SERVANTS = ROOT / "content/confession/servants.csv"
+# The parts that came separately: who gets them (the CSV's "states") and their name in reports
+EXTRA_PARTS = {"marriage": ("married", "Married part"), "service": ("servant", "Servants' part")}
 
 W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
 CATEGORIES = ["god", "neighbour", "self"]  # the document's parts, in order
@@ -328,22 +337,25 @@ def structure_prose(before, after, errors):
     return out
 
 
-def read_married():
+def read_extra(path, category):
     """
-    Married people's own part, from content/confession/married.csv (columns
-    question_am, question_en, refs_am; the client sent these items apart from the
-    document, as source/married.jpg). Typo fixes in corrections.json apply to them too.
+    A part the client sent apart from the document: married.csv or servants.csv
+    (columns question_am, question_en, refs_am, and optionally asks_duty = "yes").
+    Typo fixes in corrections.json apply to them too.
     """
-    rows = list(csv.DictReader(io.StringIO(MARRIED.read_text(encoding="utf-8-sig"))))
+    rows = list(csv.DictReader(io.StringIO(path.read_text(encoding="utf-8-sig"))))
     items = []
     for n, row in enumerate(rows, start=1):
         question = tidy(row["question_am"])
         refs = split_refs(row["refs_am"])
-        items.append({"category": "marriage", "position": n, "question": question, "note": "",
-                      "refs": refs, "refs_cell": "; ".join(refs),
+        duty = (row.get("asks_duty") or "").strip().lower()
+        if duty not in ("", "yes"):
+            sys.exit(f'{path.relative_to(ROOT)} row {n + 1}: asks_duty is "yes" or empty, not "{duty}"')
+        items.append({"category": category, "position": n, "question": question, "note": "",
+                      "refs": refs, "refs_cell": "; ".join(refs), "asks_duty": duty == "yes",
                       "english": {"question_en": tidy(row["question_en"])}})
     if not items:
-        sys.exit(f"{MARRIED.relative_to(ROOT)}: no items")
+        sys.exit(f"{path.relative_to(ROOT)}: no items")
     return items
 
 
@@ -441,8 +453,10 @@ def main():
     if "--dump" in sys.argv:
         return
 
-    married = read_married()
-    items = married + items  # Married people's own part comes first
+    married = read_extra(MARRIED, "marriage")
+    servants = read_extra(SERVANTS, "service")
+    extra = {"marriage": len(married), "service": len(servants)}
+    items = married + servants + items  # the parts that came separately are asked first
     for item in items:
         item["original"] = item["question"]  # the client's own text, before corrections
     items, prose, notices = apply_corrections(items, prose)
@@ -451,7 +465,7 @@ def main():
     report = []
     out = io.StringIO()
     columns = ["states", "category", "question_am", "question_en", "note_am", "note_en",
-               "refs_am", "refs_en", "support_am", "support_en"]
+               "refs_am", "refs_en", "support_am", "support_en", "asks_duty"]
     writer = csv.DictWriter(out, fieldnames=columns, lineterminator="\r\n")
     writer.writeheader()
     missing = 0
@@ -465,20 +479,21 @@ def main():
             else:
                 wrong.append(f'      "{ref}": {why}')
         if wrong:
-            where = ("Married part (sent separately), item {} of {}".format(item["position"], len(married))
-                     if item["category"] == "marriage" else
+            where = ("{} (sent separately), item {} of {}".format(
+                         EXTRA_PARTS[item["category"]][1], item["position"], extra[item["category"]])
+                     if item["category"] in EXTRA_PARTS else
                      "Part {}, item {} of {}".format(CATEGORIES.index(item["category"]) + 1, item["position"],
                                                      EXPECTED[item["category"]]))
             report.append(f'{where}\n'
                           f'  {item["question"]}\n'
                           f'  references: {item["refs_cell"]}\n' + "\n".join(wrong) + "\n")
-        # English already written: the married file's own, or found by the corrected
+        # English already written: the married or servants' file's own, or found by the corrected
         # text, or by the client's own text
         old = item.get("english") or english.get(item["question"]) or english.get(item["original"]) or {}
         missing += not old.get("question_en")
         support = item.get("support", {})
         writer.writerow({
-            "states": "married" if item["category"] == "marriage" else "single married",
+            "states": EXTRA_PARTS[item["category"]][0] if item["category"] in EXTRA_PARTS else "single married",
             "category": item["category"],
             "question_am": item["question"],
             "question_en": old.get("question_en", ""),
@@ -489,6 +504,7 @@ def main():
             "refs_en": "; ".join(refs_en),
             "support_am": support.get("am", ""),
             "support_en": support.get("en", ""),
+            "asks_duty": "yes" if item.get("asks_duty") else "",
         })
 
     CSV_PATH.write_text("﻿" + out.getvalue(), encoding="utf-8")  # BOM: Excel opens it as UTF-8
@@ -500,8 +516,9 @@ def main():
         + ("\n".join(report) if report else "None: every reference can be read.\n"),
         encoding="utf-8",
     )
-    counts = {c: sum(1 for i in items if i["category"] == c) for c in ["marriage", *CATEGORIES]}
-    print(f"Read {sum(EXPECTED.values())} + {len(married)} married items, {len(items)} after corrections "
+    counts = {c: sum(1 for i in items if i["category"] == c) for c in [*EXTRA_PARTS, *CATEGORIES]}
+    print(f"Read {sum(EXPECTED.values())} + {len(married)} married + {len(servants)} servants' items, "
+          f"{len(items)} after corrections "
           f"({', '.join(f'{c} {n}' for c, n in counts.items())}); "
           f"{sum(r.count(chr(10) + '      ') for r in report)} reference(s) to check in {len(report)} item(s); "
           f"{missing} item(s) still without English.")

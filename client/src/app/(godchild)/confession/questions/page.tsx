@@ -62,7 +62,7 @@ export default function ConfessionQuestionsPage() {
 
   const total = questions.length;
   const question = questions[index];
-  const parts = partsFor(session.state); // Married has its own part first
+  const parts = partsFor(session); // Married and servants have their own parts first
   const partCount = String(parts.length);
   const categoriesBefore = (i: number) =>
     new Set<CategoryId>(parts.slice(0, parts.indexOf(questions[i].category)));
@@ -202,7 +202,13 @@ export default function ConfessionQuestionsPage() {
           </CardContent>
         </Card>
 
-        <AnswerButtons value={session.answers[question.id]} onAnswer={answer} t={t} ethiopic={ethiopic} />
+        <AnswerButtons
+          value={session.answers[question.id]}
+          onAnswer={answer}
+          asksDuty={question.asksDuty}
+          t={t}
+          ethiopic={ethiopic}
+        />
 
         {question.refs.length > 0 && (
           <div className="space-y-2">

@@ -10,9 +10,11 @@
 // Written by scripts/confession-from-docx.py from the client's document, or by
 // hand. Save from Excel or Google Sheets as "CSV UTF-8" so Amharic survives.
 // One row per question, in the order they are asked. Columns, in any order:
-//   states          all | any of: single married servant (space- or comma-separated)
-//   category        marriage | god | neighbour | self (marriage: an optional part of its own,
-//                   asked first; every state with questions has the other three)
+//   states          all | any of: single married servant (space- or comma-separated);
+//                   "servant" questions are added for anyone who serves in the church,
+//                   on top of Single or Married
+//   category        marriage | service | god | neighbour | self (marriage and service: parts
+//                   of their own, asked first; Single and Married each have the other three)
 //   question_am/_en the item as asked; line breaks are kept (ሀ) ለ) ሐ))
 //   refs_am/_en     Bible references separated by ";", the same number in both languages
 // Optional columns (fill both languages or neither):
@@ -21,8 +23,10 @@
 //   summary_am/_en  how it reads in the person's list (default: the question itself)
 //   topic_am/_en    a heading the list groups by
 //   commandment_am/_en   the commandment it relates to
+//   asks_duty       "yes" when the item asks whether a duty was done ("Have you kept…?"):
+//                   the hints under the two answers are then worded for a yes/no question
 //
-// A state of life with no questions at all is shown as "coming soon".
+// A state of life (or serving in the church) with no questions at all is shown as "coming soon".
 //
 // Each import gets a new CONTENT_VERSION (a hash of the content). Any session
 // on a phone made with different questions is then discarded, so an answer can
@@ -38,9 +42,12 @@ const outPath = resolve(here, "../src/data/confession/questions.ts");
 const checkOnly = process.argv.includes("--check");
 
 const STATES = ["single", "married", "servant"];
-// The parts, in the order they are asked. Every state with questions has the core three;
-// "marriage" is a part of its own for married people only.
-const CATEGORIES = ["marriage", "god", "neighbour", "self"];
+// The states of life a person chooses between; each has the core three parts.
+// "servant" is added on top of either, so it only needs its own part.
+const BASE_STATES = ["single", "married"];
+// The parts, in the order they are asked: "marriage" (married people only) and
+// "service" (church servants only) are parts of their own, before the core three.
+const CATEGORIES = ["marriage", "service", "god", "neighbour", "self"];
 const CORE = ["god", "neighbour", "self"];
 const COLUMNS = ["states", "category", "question_am", "question_en", "refs_am", "refs_en"];
 
@@ -110,6 +117,8 @@ rows.forEach((cells, i) => {
   const summary = pair("summary", false);
   const topic = pair("topic", false);
   const commandment = pair("commandment", false);
+  const asksDuty = get("asks_duty").toLowerCase();
+  if (asksDuty && asksDuty !== "yes") errors.push(`${where}: asks_duty is "yes" or empty, not "${asksDuty}"`);
 
   const split = (s) => s.split(";").map(clean).filter(Boolean);
   const refsEn = split(get("refs_en"));
@@ -127,6 +136,7 @@ rows.forEach((cells, i) => {
     ...(topic.en ? { topic } : {}),
     ...(commandment.en ? { commandment } : {}),
     question,
+    ...(asksDuty === "yes" ? { asksDuty: true } : {}),
     ...(note.en ? { note } : {}),
     ...(support.en ? { support } : {}),
     summary: summary.en ? summary : question,
@@ -135,7 +145,7 @@ rows.forEach((cells, i) => {
 });
 
 // A state of life has no questions yet ("coming soon"), or questions in all three core parts
-for (const state of STATES) {
+for (const state of BASE_STATES) {
   const own = questions.filter((q) => q.states.includes(state));
   if (own.length === 0) continue;
   for (const category of CORE) {

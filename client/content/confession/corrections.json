@@ -4,7 +4,7 @@
     "on 2026-11-22; on 2026-12-23 they were re-based on the revised document (fixes the client",
     "made themselves were dropped) and the ones marked \"new\" were added, for the client to check.",
     "scripts/confession-from-docx.py applies them after reading source/confession.docx and",
-    "married.csv, so the document snapshot stays exactly as the client wrote it.",
+    "married.csv and servants.csv, so the document snapshot stays exactly as the client wrote it.",
     "If the client fixes something in their own Doc, the script says that correction",
     "is no longer needed: then delete it here."
   ],
@@ -33,6 +33,10 @@
     { "find": "የማልችልቦት", "with": "የማልችልበት", "why": "new: typo (self, item 12)" },
     { "find": "ስህተት ሥርቼ", "with": "ስህተት ሠርቼ", "why": "new: typo (married, item 3)" },
     { "find": "እስከማድረስ ደረስ", "with": "እስከማድረስ ድረስ", "why": "new: typo (married, item 4)" },
+    { "find": "የሕወታቸው", "with": "የሕይወታቸው", "why": "new: typo (servants, item 3)" },
+    { "find": "ወገንተኝነት አሳይተሃል", "with": "ወገንተኝነት አሳይተሃል?", "why": "new: the question mark is missing (servants, item 7)" },
+    { "find": "ሰጥተሃል?እንዲሁም", "with": "ሰጥተሃል? እንዲሁም", "why": "new: a space is missing (servants, item 15)" },
+    { "find": "ተነሳያንን", "with": "ተነሳሕያንን", "why": "new: typo, penitents (servants, item 9)" },
 
     { "find": "የኃጥአንን መመስስ", "with": "የኃጥአንን መመለስ", "why": "new: typo, the return of sinners (prayer before confession)" },
     { "find": "ሸለቆ ውሰጥ", "with": "ሸለቆ ውስጥ", "why": "new: typo (prayer before confession)" },
@@ -79,6 +83,7 @@
     { "item": "ዓሥራቴን በአግባቡ", "find": "ዘሌ 27፡27", "with": "ዘሌ 27፡30", "why": "the verse on the tithe" },
     { "item": "በእግዚአብሔር ስም ምዬአለሁ", "find": "ያዕ 5፡2", "with": "ያዕ 5፡12", "why": "the verse on swearing" },
     { "item": "በአልኮል ወይም በሚያሰክር መጠጥ", "find": "ኤፌ 5፡8", "with": "ኤፌ 5፡18", "why": "the verse on drunkenness" },
-    { "item": "ወሲባዊ ይዘት ያላቸውን መልእክቶች", "find": "ማቴ 27፡28", "with": "ማቴ 5፡28", "why": "the verse on lust" }
+    { "item": "ወሲባዊ ይዘት ያላቸውን መልእክቶች", "find": "ማቴ 27፡28", "with": "ማቴ 5፡28", "why": "the verse on lust" },
+    { "item": "ለአገልግሎት ስትጠራ", "find": "ጴጥ 4፡10", "with": "1 ጴጥ 4፡10", "why": "new: the book number is missing (1 Peter 4:10, on serving with one's gift)" }
   ]
 }

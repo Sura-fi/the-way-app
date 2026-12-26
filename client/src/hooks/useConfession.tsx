@@ -15,10 +15,10 @@ import { createSession, deleteSession, loadSession, purgeExpiredConfession, upda
 
 interface ConfessionContextValue {
   session: ConfessionSession | null;
-  /** The questions for the session's state of life, in order. */
+  /** The questions for the session's state of life (and service), in order. */
   questions: ConfessionQuestion[];
   loading: boolean;
-  start: (state: LifeState) => Promise<void>;
+  start: (state: LifeState, serves: boolean) => Promise<void>;
   dispatch: (event: SessionEvent) => void;
   remove: () => Promise<void>;
 }
@@ -83,9 +83,9 @@ export function ConfessionProvider({ children }: { children: ReactNode }) {
   );
 
   const start = useCallback(
-    async (state: LifeState) => {
+    async (state: LifeState, serves: boolean) => {
       dropUnsaved();
-      const fresh = newSession(state);
+      const fresh = newSession(state, serves);
       show(fresh);
       await createSession(fresh).catch(() => {});
     },
@@ -134,7 +134,8 @@ export function ConfessionProvider({ children }: { children: ReactNode }) {
   }, [flush, remove, show]);
 
   const lifeState = session?.state;
-  const questions = useMemo(() => (lifeState ? questionsFor(lifeState) : []), [lifeState]);
+  const serves = session?.serves ?? false;
+  const questions = useMemo(() => (lifeState ? questionsFor({ state: lifeState, serves }) : []), [lifeState, serves]);
 
   const value = useMemo(
     () => ({ session, questions, loading, start, dispatch, remove }),

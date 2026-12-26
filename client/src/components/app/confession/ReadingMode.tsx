@@ -82,7 +82,7 @@ export function ReadingMode({
   const touch = useRef<{ x: number; y: number } | null>(null);
   useWakeLock(open);
 
-  const parts = partsFor(session.state);
+  const parts = partsFor(session);
   const pages = [
     ...parts.map((category) => ({
       key: category,

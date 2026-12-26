@@ -1,9 +1,16 @@
 // The shape of the confession planner's content (the questions themselves live
 // in questions.ts, generated from content/confession/questions.csv).
 
+/**
+ * Who a question is for. "single" and "married" are the states of life (one is
+ * chosen); "servant" is added on top of either by "I serve in the church".
+ */
 export type LifeState = "single" | "married" | "servant";
-/** The parts of the list. "marriage" is married people's own part, asked first. */
-export type CategoryId = "marriage" | "god" | "neighbour" | "self";
+/**
+ * The parts of the list. "marriage" (married people) and "service" (church
+ * servants) are parts of their own, asked before the three everyone has.
+ */
+export type CategoryId = "marriage" | "service" | "god" | "neighbour" | "self";
 
 export interface Bilingual {
   am: string;
@@ -22,6 +29,11 @@ export interface ConfessionQuestion {
   commandment?: Bilingual;
   /** The item, asked one at a time. The client's items read "I have…"; may hold line breaks (ሀ) ለ) ሐ)). */
   question: Bilingual;
+  /**
+   * The item asks whether a duty was done ("Have you kept…?"), so "yes" is the
+   * righteous answer and the hints under the two answers are worded for that.
+   */
+  asksDuty?: boolean;
   /** The client's second line under an item: an explanation, shown smaller under the question. */
   note?: Bilingual;
   /** A caring line for a hard item (e.g. thoughts of suicide): where to find help. Approved by the client. */

@@ -58,15 +58,21 @@ export function BackHeader({
   );
 }
 
-/** The two big answers. Revisiting a question shows the earlier answer. */
+/**
+ * The two big answers. Revisiting a question shows the earlier answer. An item
+ * that asks whether a duty was done ("Have you kept…?") gets hints worded for
+ * it: "Yes, I have" under Righteous, "No, I fell short" under Repenting.
+ */
 export function AnswerButtons({
   value,
   onAnswer,
+  asksDuty = false,
   t,
   ethiopic,
 }: {
   value?: Answer;
   onAnswer: (answer: Answer) => void;
+  asksDuty?: boolean;
   t: T;
   ethiopic: boolean;
 }) {
@@ -88,7 +94,7 @@ export function AnswerButtons({
       >
         {selected && <Check className="absolute right-2 top-2 h-5 w-5" aria-hidden />}
         <span className="text-lg font-bold uppercase tracking-wide">{t(`confession.${answer}`)}</span>
-        <span className="text-xs opacity-90">{t(`confession.${answer}_hint`)}</span>
+        <span className="text-xs opacity-90">{t(`confession.${answer}_hint${asksDuty ? "_duty" : ""}`)}</span>
       </button>
     );
   };
@@ -101,7 +107,7 @@ export function AnswerButtons({
   );
 }
 
-/** The person's parts (three, or four for Married), ticked off as they're finished. */
+/** The person's parts (three, plus Married's and servants' own), ticked off as they're finished. */
 export function CategoryChecklist({
   parts,
   done,
