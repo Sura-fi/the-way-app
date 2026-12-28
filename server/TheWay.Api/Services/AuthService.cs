@@ -117,6 +117,35 @@ public class AuthService
     // ──────────────────────────────────────────
     // UPDATE PROFILE
     // ──────────────────────────────────────────
+    private static readonly HashSet<string> SupportedLocales = new() { "am", "en" };
+
+    // ──────────────────────────────────────────
+    // PREFERENCES — time zone + language reported by the device
+    // ──────────────────────────────────────────
+    public async Task UpdatePreferencesAsync(Guid userId, UpdatePreferencesRequest request)
+    {
+        var user = await _db.Users.FindAsync(userId)
+            ?? throw new InvalidOperationException("User not found.");
+
+        if (request.TimeZone != null)
+        {
+            var timeZone = request.TimeZone.Trim();
+            if (!UserClock.IsValidTimeZone(timeZone))
+                throw new InvalidOperationException("Unknown time zone.");
+            user.TimeZone = timeZone;
+        }
+
+        if (request.Locale != null)
+        {
+            var locale = request.Locale.Trim().ToLowerInvariant();
+            if (!SupportedLocales.Contains(locale))
+                throw new InvalidOperationException("Unsupported language.");
+            user.Locale = locale;
+        }
+
+        await _db.SaveChangesAsync();
+    }
+
     public async Task UpdateProfileAsync(Guid userId, UpdateProfileRequest request)
     {
         var user = await _db.Users.FindAsync(userId);

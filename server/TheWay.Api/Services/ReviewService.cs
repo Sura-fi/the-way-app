@@ -7,6 +7,11 @@ using TheWay.Api.Models.Dtos.Reviews;
 
 namespace TheWay.Api.Services;
 
+/// <summary>What happened to a reply, so the controller can pick the HTTP status.</summary>
+public enum ReplyOutcome { Replied, NotFound, AlreadyReplied }
+
+public record ReplyResult(ReplyOutcome Outcome, ReviewResponse? Review = null);
+
 public class ReviewService
 {
     private readonly AppDbContext _db;
@@ -25,7 +30,8 @@ public class ReviewService
         QueryForChildAsync(godChildId, pendingOnly: false);
 
     // ──────────────────────────────────────────
-    // PENDING — Non-expired reviews the God Child hasn't said "Amen" to yet
+    // PENDING — Non-expired reviews the God Child hasn't responded to yet
+    // (no "Amen" and no reply). "Pending" is derived, never stored.
     // ──────────────────────────────────────────
     public Task<List<ReviewResponse>> GetPendingForChildAsync(Guid godChildId) =>
         QueryForChildAsync(godChildId, pendingOnly: true);
@@ -108,6 +114,56 @@ public class ReviewService
     }
 
     // ──────────────────────────────────────────
+    // REPLY — God Child sends ONE short reply to a review
+    // (the text was already checked: ≤ 50 words, ≤ 500 characters)
+    // ──────────────────────────────────────────
+    public async Task<ReplyResult> ReplyAsync(Guid reviewId, Guid godChildId, string content)
+    {
+        var now = DateTime.UtcNow;
+        var text = content.Trim();
+
+        // One atomic UPDATE … WHERE "Reply" IS NULL. If two replies race, the database
+        // lets exactly one through and the other changes 0 rows. Reading first and then
+        // saving could let both through, and the second would overwrite the first.
+        var changed = await _db.PriestReviews
+            .Where(r => r.Id == reviewId
+                     && r.GodChildId == godChildId
+                     && r.ExpiresAt > now
+                     && r.Reply == null)
+            .ExecuteUpdateAsync(s => s
+                .SetProperty(r => r.Reply, text)
+                .SetProperty(r => r.RepliedAt, (DateTime?)now));
+
+        if (changed == 0)
+        {
+            // Why nothing changed: already replied, or not theirs / expired / missing
+            var exists = await _db.PriestReviews.AnyAsync(r =>
+                r.Id == reviewId && r.GodChildId == godChildId && r.ExpiresAt > now);
+            return new ReplyResult(exists ? ReplyOutcome.AlreadyReplied : ReplyOutcome.NotFound);
+        }
+
+        var review = await _db.PriestReviews
+            .Include(r => r.Priest)
+            .Include(r => r.GodChild)
+            .AsNoTracking()
+            .FirstAsync(r => r.Id == reviewId);
+
+        // Live update on the priest's screen (publish/subscribe: any open priest page listens)
+        await _hubContext.Clients.Group(QuoteHub.PriestsGroup).SendAsync(
+            "ReviewReplied",
+            new
+            {
+                reviewId,
+                godChildId,
+                godChildName = review.GodChild.SpiritualName,
+                reply = review.Reply,
+                repliedAt = review.RepliedAt
+            });
+
+        return new ReplyResult(ReplyOutcome.Replied, MapToResponse(review, review.GodChild.CreatedAt));
+    }
+
+    // ──────────────────────────────────────────
     // DELETE — Priest manually deletes their own review
     // ──────────────────────────────────────────
     public async Task<bool> DeleteReviewAsync(Guid reviewId, Guid priestId)
@@ -137,6 +193,8 @@ public class ReviewService
             CreatedAt = review.CreatedAt,
             ExpiresAt = review.ExpiresAt,
             AcknowledgedAt = review.AcknowledgedAt,
+            Reply = review.Reply,
+            RepliedAt = review.RepliedAt,
             WeekNumber = UserService.CalculateWeekCycle(
                 childJoinedAt, DateOnly.FromDateTime(review.CreatedAt)).WeekNumber,
             PriestName = priestName ?? review.Priest?.SpiritualName ?? "Unknown"
@@ -162,7 +220,7 @@ public class ReviewService
             .Where(r => r.GodChildId == godChildId && r.ExpiresAt > now);
 
         if (pendingOnly)
-            query = query.Where(r => r.AcknowledgedAt == null);
+            query = query.Where(r => r.AcknowledgedAt == null && r.Reply == null);
 
         var reviews = await query
             .Include(r => r.Priest)

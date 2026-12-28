@@ -5,9 +5,14 @@ import { apiFetch } from "@/lib/api";
 import { getStoredUser, saveAuth } from "@/lib/auth";
 import { useRouter } from "next/navigation";
 import { Eye, EyeOff } from "lucide-react";
+import { useLocale } from "@/components/providers/LocaleProvider";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 
 export default function ChangePasswordPage() {
   const router = useRouter();
+  const { t } = useLocale();
 
   // ── Form State ────────────────────────────────
   const [currentPassword, setCurrentPassword] = useState("");
@@ -26,13 +31,13 @@ export default function ChangePasswordPage() {
 
     // Client-side validation: passwords must match
     if (newPassword !== confirmPassword) {
-      setError("New passwords do not match.");
+      setError(t("auth.password_mismatch"));
       return;
     }
 
     // Client-side validation: minimum length
     if (newPassword.length < 6) {
-      setError("Password must be at least 6 characters.");
+      setError(t("auth.password_too_short"));
       return;
     }
 
@@ -59,7 +64,7 @@ export default function ChangePasswordPage() {
       router.push("/dashboard");
     } catch (err) {
       setError(
-        err instanceof Error ? err.message : "Password change failed"
+        err instanceof Error ? err.message : t("auth.change_password_failed")
       );
     } finally {
       setIsSubmitting(false);
@@ -68,44 +73,41 @@ export default function ChangePasswordPage() {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-5">
-      <h2 className="text-xl font-semibold text-center text-umber-deep">
-        Change Password
+      <h2 className="text-xl font-semibold text-center">
+        {t("auth.change_password")}
       </h2>
 
-      <p className="text-sm text-umber-soft text-center">
-        You must change your default password before continuing.
+      <p className="text-sm text-muted-foreground text-center">
+        {t("auth.change_password_desc")}
       </p>
 
       {/* Error Banner */}
       {error && (
-        <div className="bg-warm-red/10 border border-warm-red/30 text-warm-red text-sm rounded-lg px-4 py-3">
+        <div role="alert" className="bg-destructive/10 border border-destructive/30 text-destructive text-sm rounded-lg px-4 py-3">
           {error}
         </div>
       )}
 
       {/* Current Password */}
-      <div>
-        <label
-          htmlFor="current-password"
-          className="block text-sm font-medium text-umber-soft mb-1"
-        >
-          Current Password
-        </label>
+      <div className="space-y-1.5">
+        <Label htmlFor="current-password" className="text-muted-foreground">
+          {t("auth.current_password")}
+        </Label>
         <div className="relative">
-          <input
+          <Input
             id="current-password"
             type={showCurrentPassword ? "text" : "password"}
             required
             value={currentPassword}
             onChange={(e) => setCurrentPassword(e.target.value)}
             placeholder="••••••••"
-            className="input-field pr-10"
+            className="h-11 pr-10"
           />
           <button
             type="button"
             onClick={() => setShowCurrentPassword(!showCurrentPassword)}
-            className="absolute inset-y-0 right-0 flex items-center pr-3 text-umber-soft hover:text-umber-deep transition-colors"
-            aria-label={showCurrentPassword ? "Hide password" : "Show password"}
+            className="absolute inset-y-0 right-0 flex items-center pr-3 text-muted-foreground hover:text-foreground transition-colors"
+            aria-label={showCurrentPassword ? t("auth.hide_password") : t("auth.show_password")}
           >
             {showCurrentPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
           </button>
@@ -113,15 +115,12 @@ export default function ChangePasswordPage() {
       </div>
 
       {/* New Password */}
-      <div>
-        <label
-          htmlFor="new-password"
-          className="block text-sm font-medium text-umber-soft mb-1"
-        >
-          New Password
-        </label>
+      <div className="space-y-1.5">
+        <Label htmlFor="new-password" className="text-muted-foreground">
+          {t("auth.new_password")}
+        </Label>
         <div className="relative">
-          <input
+          <Input
             id="new-password"
             type={showNewPassword ? "text" : "password"}
             required
@@ -129,13 +128,13 @@ export default function ChangePasswordPage() {
             value={newPassword}
             onChange={(e) => setNewPassword(e.target.value)}
             placeholder="••••••••"
-            className="input-field pr-10"
+            className="h-11 pr-10"
           />
           <button
             type="button"
             onClick={() => setShowNewPassword(!showNewPassword)}
-            className="absolute inset-y-0 right-0 flex items-center pr-3 text-umber-soft hover:text-umber-deep transition-colors"
-            aria-label={showNewPassword ? "Hide password" : "Show password"}
+            className="absolute inset-y-0 right-0 flex items-center pr-3 text-muted-foreground hover:text-foreground transition-colors"
+            aria-label={showNewPassword ? t("auth.hide_password") : t("auth.show_password")}
           >
             {showNewPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
           </button>
@@ -143,15 +142,12 @@ export default function ChangePasswordPage() {
       </div>
 
       {/* Confirm New Password */}
-      <div>
-        <label
-          htmlFor="confirm-password"
-          className="block text-sm font-medium text-umber-soft mb-1"
-        >
-          Confirm New Password
-        </label>
+      <div className="space-y-1.5">
+        <Label htmlFor="confirm-password" className="text-muted-foreground">
+          {t("auth.confirm_new_password")}
+        </Label>
         <div className="relative">
-          <input
+          <Input
             id="confirm-password"
             type={showConfirmPassword ? "text" : "password"}
             required
@@ -159,13 +155,13 @@ export default function ChangePasswordPage() {
             value={confirmPassword}
             onChange={(e) => setConfirmPassword(e.target.value)}
             placeholder="••••••••"
-            className="input-field pr-10"
+            className="h-11 pr-10"
           />
           <button
             type="button"
             onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-            className="absolute inset-y-0 right-0 flex items-center pr-3 text-umber-soft hover:text-umber-deep transition-colors"
-            aria-label={showConfirmPassword ? "Hide password" : "Show password"}
+            className="absolute inset-y-0 right-0 flex items-center pr-3 text-muted-foreground hover:text-foreground transition-colors"
+            aria-label={showConfirmPassword ? t("auth.hide_password") : t("auth.show_password")}
           >
             {showConfirmPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
           </button>
@@ -173,13 +169,9 @@ export default function ChangePasswordPage() {
       </div>
 
       {/* Submit Button */}
-      <button
-        type="submit"
-        disabled={isSubmitting}
-        className="btn-primary w-full disabled:opacity-50 disabled:cursor-not-allowed"
-      >
-        {isSubmitting ? "Changing Password..." : "Change Password"}
-      </button>
+      <Button type="submit" size="touch" disabled={isSubmitting} className="w-full font-semibold">
+        {isSubmitting ? t("auth.changing_password") : t("auth.change_password")}
+      </Button>
     </form>
   );
 }

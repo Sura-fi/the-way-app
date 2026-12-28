@@ -75,6 +75,26 @@ public class AuthController : ControllerBase
         return Ok();
     }
 
+    // PUT /api/auth/preferences — any signed-in user (god child or priest)
+    [Authorize]
+    [HttpPut("preferences")]
+    public async Task<IActionResult> UpdatePreferences([FromBody] UpdatePreferencesRequest request)
+    {
+        try
+        {
+            var userIdClaim = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+            if (userIdClaim == null || !Guid.TryParse(userIdClaim, out var userId))
+                return Unauthorized(new { message = "Invalid token." });
+
+            await _authService.UpdatePreferencesAsync(userId, request);
+            return Ok(new { message = "Preferences updated." });
+        }
+        catch (InvalidOperationException ex)
+        {
+            return BadRequest(new { message = ex.Message });
+        }
+    }
+
     [Authorize]
     [HttpPut("profile")]
     public async Task<IActionResult> UpdateProfile([FromBody] UpdateProfileRequest request)

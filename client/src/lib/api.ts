@@ -3,6 +3,29 @@ import { clearAuth } from "./auth";
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5111";
 
 /**
+ * Thrown for any non-2xx response. It is still an Error (existing catch blocks
+ * keep working), but it also carries the HTTP status, so callers can react to
+ * *which* error happened: 409 "already done" is not the same as a network failure.
+ */
+export class ApiError extends Error {
+  constructor(message: string, public readonly status: number) {
+    super(message);
+    this.name = "ApiError";
+  }
+}
+
+// Server error bodies come in two shapes: our own { message } and ASP.NET's
+// validation ProblemDetails { title, errors: { Field: ["…"] } }.
+function errorMessage(body: Record<string, unknown>, status: number): string {
+  if (typeof body.message === "string") return body.message;
+  const errors = body.errors as Record<string, string[]> | undefined;
+  const first = errors && Object.values(errors).flat()[0];
+  if (typeof first === "string") return first;
+  if (typeof body.title === "string") return body.title;
+  return `Request failed with status ${status}`;
+}
+
+/**
  * A thin wrapper around fetch() that:
  * 1. Prepends the API base URL
  * 2. Attaches the JWT token from localStorage
@@ -42,20 +65,20 @@ export async function apiFetch<T>(
 
   // 4. If the response is not OK, throw an error with the server message
   if (!response.ok) {
-    // 401 + we thought we were logged in → stale session
+    // 401 + we thought we were logged in → stale session.
+    // Only the session is cleared here, NOT the local data: unsynced offline logs
+    // survive, and login decides (by owner) whether to keep or wipe them.
     if (response.status === 401 && typeof window !== "undefined") {
       const storedUser = localStorage.getItem("theway_user");
       if (storedUser) {
         clearAuth();
         window.location.href = "/login";
-        throw new Error("Your session has expired. Please sign in again.");
+        throw new ApiError("Your session has expired. Please sign in again.", 401);
       }
     }
 
     const errorBody = await response.json().catch(() => ({}));
-    throw new Error(
-      errorBody.message || `Request failed with status ${response.status}`
-    );
+    throw new ApiError(errorMessage(errorBody, response.status), response.status);
   }
 
   // 5. Parse and return the JSON response

@@ -9,7 +9,9 @@ import {
   ReactNode,
 } from "react";
 import { useRouter } from "next/navigation";
-import { AuthUser, saveAuth, getStoredUser, clearAuth, isTokenExpired, validateTokenWithServer } from "@/lib/auth";
+import { AuthUser, saveAuth, getStoredUser, clearAuth, isTokenExpired, validateTokenWithServer, getUserIdFromToken } from "@/lib/auth";
+import { clearLocalData, prepareLocalDataFor, purgeExpiredLocalData } from "@/lib/localData";
+import { forgetPushOnServer } from "@/lib/push";
 import { apiFetch } from "@/lib/api";
 import { db } from "@/lib/db";
 import { syncPendingLogs } from "@/lib/sync";
@@ -33,18 +35,12 @@ interface AuthContextType {
   isLoading: boolean;
   login: (data: LoginData) => Promise<void>;
   register: (data: RegisterData) => Promise<void>;
-  logout: (confirmDiscard?: () => Promise<boolean>) => Promise<void>;
+  /** confirmDiscard asks (with a styled dialog) before throwing away unsynced offline work. */
+  logout: (confirmDiscard: () => Promise<boolean>) => Promise<void>;
   updateProfile: (data: { phoneNumber?: string; formalName?: string; profilePicture?: string }) => Promise<void>;
   // updateProfile: (data: { phoneNumber: string }) => Promise<void>;
 }
 
-// Native-confirm fallback (bilingual) used only when no styled prompt is supplied.
-// AuthProvider can't depend on LocaleProvider, so this is a plain literal.
-const LOGOUT_DISCARD_FALLBACK =
-  "You have activity that hasn't been saved to the server yet. Connect to the " +
-  "internet before logging out, or it will be lost.\n\n" +
-  "ገና ወደ አገልጋዩ ያልተቀመጠ እንቅስቃሴ አለዎት። ከመውጣትዎ በፊት ኢንተርኔት ያገናኙ፣ አለበለዚያ ይጠፋል።\n\n" +
-  "Log out anyway?";
 
 // ── Create Context ──────────────────────────────
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -57,6 +53,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   // On mount: restore user from localStorage if token is still valid
   useEffect(() => {
+    // Local data with an expiry (the confession planner's 7 days) is deleted
+    // on every app start, signed in or not.
+    void purgeExpiredLocalData();
+
     const stored = getStoredUser();
     if (stored) {
       if (isTokenExpired(stored.token)) {
@@ -87,12 +87,18 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         body: JSON.stringify(data),
       });
 
-      // Drop any offline cache left by a previous identity on this device
-      // so the new user never inherits another account's local logs.
-      await db.dailyLogs.clear();
+      // Keep this phone's local data only if it belongs to the same person
+      // (e.g. they were logged out by an expired session); otherwise wipe it so
+      // nobody inherits another account's data.
+      await prepareLocalDataFor(getUserIdFromToken(response.token));
 
       saveAuth(response);
       setUser(response);
+
+      // Upload anything that was still waiting from before the session ended.
+      if (typeof navigator !== "undefined" && navigator.onLine) {
+        void syncPendingLogs();
+      }
 
       // Redirect based on role and password status
       if (response.mustChangePassword) {
@@ -114,8 +120,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         body: JSON.stringify(data),
       });
 
-      // Fresh identity — never inherit a prior account's local logs.
-      await db.dailyLogs.clear();
+      // Fresh identity: a new account id never matches, so this always wipes.
+      await prepareLocalDataFor(getUserIdFromToken(response.token));
 
       saveAuth(response);
       setUser(response);
@@ -126,7 +132,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   // ── Logout ──────────────────────────────────
   const logout = useCallback(
-    async (confirmDiscard?: () => Promise<boolean>) => {
+    async (confirmDiscard: () => Promise<boolean>) => {
       // 1. Best-effort flush of this user's unsynced offline work (only possible
       //    online). On success, syncPendingLogs marks rows "synced".
       if (typeof navigator !== "undefined" && navigator.onLine) {
@@ -144,20 +150,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         .equals("pending")
         .count();
       if (pending > 0) {
-        const proceed = confirmDiscard
-          ? await confirmDiscard()
-          : typeof window !== "undefined"
-          ? window.confirm(LOGOUT_DISCARD_FALLBACK)
-          : true;
+        const proceed = await confirmDiscard();
         if (!proceed) return; // stay logged in, cache intact
       }
 
-      // 3. Safe to clear the per-device offline cache so the next account on this
-      //    device can't read or sync this user's logs.
-      await db.dailyLogs.clear();
-      await db.cachedQuote.clear();
-
-      clearAuth();
+      // 3. Tell the server to stop sending notifications to this phone (while
+      //    we still have a session), then erase everything personal on this
+      //    device (all local tables, caches and the session) so the next
+      //    person can't read or sync it.
+      await forgetPushOnServer();
+      await clearLocalData();
       setUser(null);
       router.push("/login");
     },

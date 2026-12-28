@@ -5,6 +5,8 @@ import { AuthProvider } from "@/components/providers/AuthProvider";
 import { QuoteProvider } from "@/components/providers/QuoteProvider";
 import { OnlineStatusProvider } from "@/components/providers/OnlineStatusProvider";
 import { LocaleProvider } from "@/components/providers/LocaleProvider";
+import { PreferencesSync } from "@/components/providers/PreferencesSync";
+import { Toaster } from "@/components/ui/sonner";
 import "./globals.css";
 
 // ── Load Google Fonts ────────────────────────────
@@ -61,12 +63,15 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${inter.variable} ${notoSerifEthiopic.variable} font-sans bg-parchment-light text-umber-deep antialiased`}
+        className={`${inter.variable} ${notoSerifEthiopic.variable} font-sans bg-background text-foreground antialiased`}
       >
         <AuthProvider>
           <OnlineStatusProvider>
             <LocaleProvider>
+              <PreferencesSync />
               <QuoteProvider>{children}</QuoteProvider>
+              {/* Short success/error messages ("toasts") for new screens */}
+              <Toaster position="top-center" richColors closeButton />
             </LocaleProvider>
           </OnlineStatusProvider>
         </AuthProvider>

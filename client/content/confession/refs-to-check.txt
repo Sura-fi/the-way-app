@@ -1,0 +1,5 @@
+Bible references in the confession document that can't be right.
+Each is shown with its item; the app leaves the reference out until the document is corrected.
+Item numbers count the items in each part of the document.
+
+None: every reference can be read.

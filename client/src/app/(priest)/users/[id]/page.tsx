@@ -4,8 +4,7 @@ import { useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { useLocale } from "@/components/providers/LocaleProvider";
 import { apiFetch } from "@/lib/api";
-import { Avatar } from "@/components/ui/Avatar"; 
-import en from "@/locales/en.json";
+import { Avatar } from "@/components/app/Avatar"; 
 import {
   ArrowLeft,
   Flame,
@@ -20,10 +19,22 @@ import {
   Mail,
   Phone
 } from "lucide-react";
-import ReviewSection from "@/components/ui/ReviewSection";
+import { toast } from "sonner";
+import ReviewSection from "@/components/app/ReviewSection";
+import { BibleProgressCard } from "@/components/app/bible/BibleProgressCard";
+import { useConfirm } from "@/components/app/ConfirmDialog";
 import { useHubEvent } from "@/components/providers/QuoteProvider";
-import { PresenceIndicator, PresenceChange } from "@/components/ui/PresenceIndicator";
-import ProgressGraph from "@/components/ui/ProgressGraph";
+import { PresenceIndicator, PresenceChange } from "@/components/app/PresenceIndicator";
+import ProgressGraph from "@/components/app/ProgressGraph";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { Separator } from "@/components/ui/separator";
+import { Skeleton } from "@/components/ui/skeleton";
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { parseLocalDate, toLocalYmd, todayYmd } from "@/lib/dates";
+import type { DailyLog, WeekLogsResponse } from "@/lib/types";
+import { cn } from "@/lib/utils";
 
 // Keep this synchronized with backend UserDetailResponse
 interface UserDetail {
@@ -46,64 +57,29 @@ interface UserDetail {
   lastSeenAt: string | null;
 }
 
-interface DailyLog {
-  id: string;
-  logDate: string;
-  prayer: string[];
-  bibleReading: string[];
-  spiritualBooks: string[];
-  goodDeeds: string[];
-  avoidingEvil: string[];
-  updatedAt: string;
-}
-
-interface WeekSummary {
-  daysWithActivity: number;
-  totalActivities: number;
-  completionRate: number;
-  strongestAreas: string[];
-  weakestAreas: string[];
-}
-
-interface WeekLogsResponse {
-  weekNumber: number;
-  weekStart: string;
-  weekEnd: string;
-  isCurrentWeek: boolean;
-  isComplete: boolean;
-  logs: (DailyLog | null)[];
-  summary: WeekSummary;
-  hasReview: boolean;
-}
-
-const CHOICE_LABELS: Record<string, string> = {};
-function getChoiceLabel(key: string): string {
-  if (CHOICE_LABELS[key]) return CHOICE_LABELS[key];
-  for (const section of ["prayer_choices", "bible_choices", "spiritual_choices", "deeds_choices", "evil_choices"]) {
-    const data = (en.today as Record<string, unknown>)[section] as Record<string, string> | undefined;
-    if (data?.[key]) {
-      CHOICE_LABELS[key] = data[key];
-      return data[key];
-    }
+// The checklist stores choice keys ("Morning", "Psalms"…); show them in
+// Father's language, using the same labels the god child ticked.
+const CHOICE_SECTIONS = ["prayer_choices", "bible_choices", "spiritual_choices", "deeds_choices", "evil_choices"];
+function getChoiceLabel(key: string, t: (path: string) => string): string {
+  for (const section of CHOICE_SECTIONS) {
+    const path = `today.${section}.${key}`;
+    const label = t(path);
+    if (label !== path) return label; // t() returns the path itself when a key is missing
   }
   return key;
 }
 
-function formatSelections(items: string[] | undefined): string {
+function formatSelections(items: string[] | undefined, t: (path: string) => string): string {
   if (!items || items.length === 0) return "—";
   return items.map((it) => {
-    if (it.startsWith("Other:")) return it.slice(6) || getChoiceLabel("Other");
-    return getChoiceLabel(it);
+    if (it.startsWith("Other:")) return it.slice(6) || getChoiceLabel("Other", t);
+    return getChoiceLabel(it, t);
   }).join(", ");
 }
 
-function parseLocalDate(dateString: string) {
-  const [y, m, d] = dateString.split("-").map(Number);
-  return new Date(y, m - 1, d);
-}
-
 export default function PriestUserDetailPage() {
-  const { t } = useLocale();
+  const { t, locale } = useLocale();
+  const dateLocale = locale === "am" ? "am-ET" : "en-US";
   const router = useRouter();
   const params = useParams();
   const userId = params.id as string;
@@ -116,6 +92,7 @@ export default function PriestUserDetailPage() {
   const [isTogglingStatus, setIsTogglingStatus] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
   const [viewMode, setViewMode] = useState<"table" | "graph">("table");
+  const { confirm, confirmDialog } = useConfirm();
 
   // ── Fetch user details ───────────
   useEffect(() => {
@@ -160,7 +137,12 @@ export default function PriestUserDetailPage() {
   const handleToggleStatus = async () => {
     if (!user) return;
     const confirmMsg = user.isActive ? t("priest.confirm_deactivate") : t("priest.confirm_activate");
-    if (!confirm(confirmMsg)) return;
+    const ok = await confirm({
+      title: confirmMsg,
+      confirmLabel: user.isActive ? t("priest.deactivate") : t("priest.activate"),
+      destructive: user.isActive,
+    });
+    if (!ok) return;
 
     setIsTogglingStatus(true);
     try {
@@ -168,7 +150,8 @@ export default function PriestUserDetailPage() {
         method: "PATCH",
         body: JSON.stringify({ isActive: !user.isActive }),
       });
-      setUser({ ...user, isActive: !user.isActive });
+      // Functional update: a presence change may have arrived while the dialog was open
+      setUser((u) => (u ? { ...u, isActive: !user.isActive } : u));
     } catch {
       // Handle error silently
     }
@@ -178,12 +161,17 @@ export default function PriestUserDetailPage() {
   // ── Hard Delete user ──────────────────────────
   const handleDelete = async () => {
     if (!user) return;
-    if (!confirm(t("priest.confirm_delete"))) return;
+    const ok = await confirm({
+      title: t("priest.delete_godchild"),
+      description: t("priest.confirm_delete"),
+      destructive: true,
+    });
+    if (!ok) return;
 
     setIsDeleting(true);
     try {
       await apiFetch(`/api/users/${userId}`, { method: "DELETE" });
-      router.replace("/dashboard");
+      router.replace("/children");
     } catch {
       // Handle error silently
     }
@@ -193,18 +181,20 @@ export default function PriestUserDetailPage() {
   if (isLoading) {
     return (
       <div className="max-w-4xl space-y-4">
-        <div className="h-8 w-48 bg-parchment rounded animate-pulse" />
-        <div className="h-32 bg-parchment rounded-xl animate-pulse" />
-        <div className="h-64 bg-parchment rounded-xl animate-pulse" />
+        <Skeleton className="h-8 w-48 rounded" />
+        <Skeleton className="h-32 rounded-xl" />
+        <Skeleton className="h-64 rounded-xl" />
       </div>
     );
   }
 
   if (!user) {
     return (
-      <div className="sacred-card text-center text-umber-soft py-8">
-        {t("priest.user_not_found")}
-      </div>
+      <Card className="shadow-none">
+        <CardContent className="p-8 text-center text-muted-foreground">
+          {t("priest.user_not_found")}
+        </CardContent>
+      </Card>
     );
   }
 
@@ -217,10 +207,7 @@ export default function PriestUserDetailPage() {
     // Week logs are always 7 items, null if not exist/future
     const currentD = parseLocalDate(weekData.weekStart);
     for (let i = 0; i < 7; i++) {
-      const y = currentD.getFullYear();
-      const m = String(currentD.getMonth() + 1).padStart(2, "0");
-      const d = String(currentD.getDate()).padStart(2, "0");
-      dateRange.push(`${y}-${m}-${d}`);
+      dateRange.push(toLocalYmd(currentD));
       currentD.setDate(currentD.getDate() + 1);
     }
 
@@ -244,236 +231,259 @@ export default function PriestUserDetailPage() {
     return map[key] ?? key;
   };
 
+  // One stat tile's hover tooltip (same look for all three)
+  const tooltipClasses =
+    "absolute bottom-full left-1/2 -translate-x-1/2 mb-3 w-48 p-3 rounded-xl bg-foreground/95 backdrop-blur-md text-card text-xs font-medium opacity-0 translate-y-2 pointer-events-none group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 shadow-xl z-20 text-center leading-relaxed";
+  const tooltipArrowClasses =
+    "absolute top-full left-1/2 -translate-x-1/2 border-[5px] border-transparent border-t-foreground/95";
+
   return (
     <div className="max-w-4xl space-y-6">
       {/* ── Header & Stats Card ─────────────────── */}
-      <div className="sacred-card flex flex-col pt-6 pb-6 px-4 sm:px-8 relative overflow-hidden">
-        {/* Subtle background decoration */}
-        <div className="absolute top-0 right-0 w-64 h-64 bg-gold-muted/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/4 pointer-events-none" />
+      <Card className="relative overflow-hidden">
+        <CardContent className="flex flex-col pt-6 pb-6 px-4 sm:px-8">
+          {/* Subtle background decoration */}
+          <div className="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/4 pointer-events-none" />
 
-        {/* Top bar: back + status */}
-        <div className="flex flex-col gap-4">
-          <div className="flex items-center justify-between">
-            <button
-              onClick={() => router.push("/dashboard")}
-              className="p-1.5 text-umber-soft hover:text-umber-deep hover:bg-gold-muted/10 rounded-xl transition-colors"
-            >
-              <ArrowLeft className="w-5 h-5" />
-            </button>
-            <span
-              className={`flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold tracking-wide border ${user.isActive
-                  ? "bg-emerald-50 text-emerald-700 border-emerald-200"
-                  : "bg-rose-50 text-rose-700 border-rose-200"
-                }`}
-            >
-              <span className={`w-1.5 h-1.5 rounded-full ${user.isActive ? "bg-emerald-500 animate-pulse" : "bg-rose-500"}`} />
-              {user.isActive ? t("priest.active") : t("priest.inactive")}
-            </span>
-          </div>
+          {/* Top bar: back + status */}
+          <div className="flex flex-col gap-4">
+            <div className="flex items-center justify-between">
+              <Button
+                variant="ghost"
+                size="icon"
+                onClick={() => router.push("/children")}
+                className="h-11 w-11 -ml-2 rounded-xl text-muted-foreground hover:bg-primary/10 hover:text-foreground"
+                aria-label={t("priest.back_to_children")}
+                title={t("priest.back_to_children")}
+              >
+                <ArrowLeft className="!size-5" />
+              </Button>
+              <span
+                className={cn(
+                  "flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold tracking-wide border",
+                  user.isActive
+                    ? "bg-success/10 text-success border-success/20"
+                    : "bg-destructive/10 text-destructive border-destructive/20"
+                )}
+              >
+                <span className={cn("w-1.5 h-1.5 rounded-full", user.isActive ? "bg-success animate-pulse" : "bg-destructive")} />
+                {user.isActive ? t("priest.active") : t("priest.inactive")}
+              </span>
+            </div>
 
-          {/* Centered identity */}
-          <div className="flex flex-col items-center text-center">
-            <Avatar src={user.profilePictureUrl} name={user.spiritualName} sizeClasses="w-20 h-20" textClasses="text-3xl" zoomable />
-            <h1 className="text-2xl sm:text-3xl font-bold font-ethiopic text-umber-deep mt-3">
-              {user.formalName}
-            </h1>
-            <p className="text-lg font-ethiopic text-umber-soft/80 italic">
-              {user.spiritualName}
-            </p>
-            <PresenceIndicator isOnline={user.isOnline} lastSeenAt={user.lastSeenAt} className="mt-1" />
+            {/* Centered identity */}
+            <div className="flex flex-col items-center text-center">
+              <Avatar src={user.profilePictureUrl} name={user.spiritualName} sizeClasses="w-20 h-20" textClasses="text-3xl" zoomable />
+              <h1 className="text-2xl sm:text-3xl font-bold font-ethiopic mt-3">
+                {user.formalName}
+              </h1>
+              <p className="text-lg font-ethiopic text-muted-foreground/80 italic">
+                {user.spiritualName}
+              </p>
+              <PresenceIndicator isOnline={user.isOnline} lastSeenAt={user.lastSeenAt} className="mt-1" />
 
-            <div className="flex flex-wrap justify-center items-center gap-x-6 gap-y-2 text-sm text-umber-deep/70 mt-3">
-              <div className="flex items-center gap-1.5">
-                <Mail className="w-4 h-4 text-parchment-dark" />
-                {user.email}
-              </div>
-              {user.phoneNumber && (
-                <div className="flex items-center gap-1.5">
-                  <Phone className="w-4 h-4 text-parchment-dark" />
-                  {user.phoneNumber}
+              <div className="flex flex-wrap justify-center items-center gap-x-6 gap-y-2 text-sm text-foreground/70 mt-3">
+                <div className="flex items-center gap-1.5 min-w-0 break-all">
+                  <Mail className="w-4 h-4 shrink-0 text-muted-foreground/60" />
+                  {user.email}
                 </div>
+                {user.phoneNumber && (
+                  <div className="flex items-center gap-1.5">
+                    <Phone className="w-4 h-4 shrink-0 text-muted-foreground/60" />
+                    {user.phoneNumber}
+                  </div>
+                )}
+              </div>
+
+              <div className="flex flex-wrap justify-center items-center gap-3 mt-3">
+                <Badge variant="secondary" className="rounded-md font-medium text-muted-foreground">
+                  {t("priest.joined")} {new Date(user.joinedAt).toLocaleDateString(dateLocale, { month: "short", day: "numeric", year: "numeric" })}
+                </Badge>
+                <Badge variant="outline" className="rounded-md border-primary/20 bg-primary/10 font-bold text-primary">
+                  {t("priest.week_day")
+                    .replace("{week}", String(user.currentWeekNumber))
+                    .replace("{day}", String(user.currentDayInWeek))}
+                </Badge>
+              </div>
+            </div>
+          </div>
+
+          {/* Divider */}
+          <Separator className="my-6 relative" />
+
+          {/* Global Stats — 3-up card grid */}
+          <div className="grid grid-cols-3 gap-2 sm:gap-3 relative">
+
+            {/* Lifetime Logs */}
+            <div className="group relative bg-card/50 rounded-xl border border-border/40 p-3 sm:p-4 flex flex-col items-center text-center cursor-help">
+              <div className="w-11 h-11 rounded-xl bg-primary/10 flex items-center justify-center mb-2 transition-all duration-300 group-hover:bg-primary/20 group-hover:scale-105">
+                <ClipboardList className="w-5 h-5 text-primary" />
+              </div>
+              <span className="text-2xl font-bold text-primary leading-none">
+                {user.totalLogs}
+              </span>
+              <span className="text-xs font-medium mt-1">
+                {t("priest.lifetime_logs")}
+              </span>
+              {/* Tooltip */}
+              <div className={tooltipClasses}>
+                {t("priest.lifetime_logs_hint")}
+                <div className={tooltipArrowClasses}></div>
+              </div>
+            </div>
+
+            {/* Current Pace */}
+            <div className="group relative bg-card/50 rounded-xl border border-border/40 p-3 sm:p-4 flex flex-col items-center text-center cursor-help">
+              <div className="relative w-14 h-14 flex items-center justify-center mb-1 transition-transform duration-300 group-hover:scale-105">
+                <svg className="w-full h-full transform -rotate-90" viewBox="0 0 36 36">
+                  <path
+                    className="text-primary/20"
+                    strokeWidth="4"
+                    stroke="currentColor"
+                    fill="none"
+                    d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
+                  />
+                  <path
+                    className="text-primary transition-all duration-1000 ease-out"
+                    strokeWidth="4"
+                    strokeDasharray={`${user.completionRate}, 100`}
+                    stroke="currentColor"
+                    fill="none"
+                    strokeLinecap="round"
+                    d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
+                  />
+                </svg>
+                <span className="absolute text-xs font-bold text-primary">
+                  {user.completionRate}%
+                </span>
+              </div>
+              <span className="text-xs font-medium mt-1">
+                {t("priest.current_pace")}
+              </span>
+              {/* Tooltip */}
+              <div className={tooltipClasses}>
+                {t("priest.current_pace_hint")}
+                <div className={tooltipArrowClasses}></div>
+              </div>
+            </div>
+
+            {/* Current Streak */}
+            <div className="group relative bg-card/50 rounded-xl border border-border/40 p-3 sm:p-4 flex flex-col items-center text-center cursor-help">
+              <div className="w-11 h-11 rounded-xl bg-destructive/10 flex items-center justify-center mb-2 transition-all duration-300 group-hover:bg-destructive/20 group-hover:scale-105">
+                <Flame className="w-5 h-5 text-destructive" />
+              </div>
+              <span className="text-2xl font-bold text-destructive leading-none">
+                {user.currentStreak}
+              </span>
+              <span className="text-xs font-medium mt-1">
+                {t("priest.current_streak")}
+              </span>
+              {/* Tooltip */}
+              <div className={tooltipClasses}>
+                {t("priest.current_streak_hint")}
+                <div className={tooltipArrowClasses}></div>
+              </div>
+            </div>
+          </div>
+
+          {/* Divider */}
+          <Separator className="my-6 relative" />
+
+          {/* Admin actions — footer, de-emphasized */}
+          <div className="flex flex-wrap items-center justify-center gap-2 relative">
+            <Button
+              variant="ghost"
+              size="touch"
+              onClick={handleToggleStatus}
+              disabled={isTogglingStatus}
+              className={cn(
+                "px-3 text-xs",
+                user.isActive
+                  ? "text-destructive hover:bg-destructive/10 hover:text-destructive"
+                  : "text-success hover:bg-success/10 hover:text-success"
               )}
-            </div>
-
-            <div className="flex flex-wrap justify-center items-center gap-3 mt-3">
-              <span className="text-xs font-medium text-umber-soft bg-parchment-dark/10 px-2.5 py-1 rounded-md border border-parchment-dark/10">
-                Joined {new Date(user.joinedAt).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}
-              </span>
-              <span className="text-xs font-bold text-gold-muted bg-gold-muted/10 px-2.5 py-1 rounded-md border border-gold-muted/20">
-                Week {user.currentWeekNumber} • Day {user.currentDayInWeek}
-              </span>
-            </div>
+            >
+              <UserX className="!size-3.5" />
+              {user.isActive ? t("priest.deactivate") : t("priest.activate")}
+            </Button>
+            <span className="text-border">•</span>
+            <Button
+              variant="ghost"
+              size="touch"
+              onClick={handleDelete}
+              disabled={isDeleting}
+              className="px-3 text-xs text-destructive hover:bg-destructive/10 hover:text-destructive"
+            >
+              <Trash2 className="!size-3.5" />
+              {isDeleting ? t("priest.deleting") : t("priest.delete_godchild")}
+            </Button>
           </div>
-        </div>
-
-        {/* Divider */}
-        <div className="h-px w-full bg-parchment-dark/30 my-6 relative" />
-
-        {/* Global Stats — 3-up card grid */}
-        <div className="grid grid-cols-3 gap-3 relative">
-
-          {/* Lifetime Logs */}
-          <div className="group relative bg-white/50 rounded-xl border border-parchment-dark/10 p-4 flex flex-col items-center text-center cursor-help">
-            <div className="w-11 h-11 rounded-xl bg-gold-muted/10 flex items-center justify-center mb-2 transition-all duration-300 group-hover:bg-gold-muted/20 group-hover:scale-105">
-              <ClipboardList className="w-5 h-5 text-gold-muted" />
-            </div>
-            <span className="text-2xl font-bold text-gold-muted leading-none">
-              {user.totalLogs}
-            </span>
-            <span className="text-xs font-medium text-umber-deep mt-1">
-              Lifetime Logs
-            </span>
-            {/* Tooltip */}
-            <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-3 w-48 p-3 rounded-xl bg-charcoal/95 backdrop-blur-md text-cream-white text-xs font-medium opacity-0 translate-y-2 pointer-events-none group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 shadow-xl z-20 text-center leading-relaxed">
-              The total number of individual spiritual activities completed across all days since joining.
-              <div className="absolute top-full left-1/2 -translate-x-1/2 border-[5px] border-transparent border-t-charcoal/95"></div>
-            </div>
-          </div>
-
-          {/* Current Pace */}
-          <div className="group relative bg-white/50 rounded-xl border border-parchment-dark/10 p-4 flex flex-col items-center text-center cursor-help">
-            <div className="relative w-14 h-14 flex items-center justify-center mb-1 transition-transform duration-300 group-hover:scale-105">
-              <svg className="w-full h-full transform -rotate-90" viewBox="0 0 36 36">
-                <path
-                  className="text-gold-muted/20"
-                  strokeWidth="4"
-                  stroke="currentColor"
-                  fill="none"
-                  d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
-                />
-                <path
-                  className="text-gold-muted transition-all duration-1000 ease-out"
-                  strokeWidth="4"
-                  strokeDasharray={`${user.completionRate}, 100`}
-                  stroke="currentColor"
-                  fill="none"
-                  strokeLinecap="round"
-                  d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
-                />
-              </svg>
-              <span className="absolute text-xs font-bold text-gold-muted">
-                {user.completionRate}%
-              </span>
-            </div>
-            <span className="text-xs font-medium text-umber-deep mt-1">
-              Current Pace
-            </span>
-            {/* Tooltip */}
-            <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-3 w-48 p-3 rounded-xl bg-charcoal/95 backdrop-blur-md text-cream-white text-xs font-medium opacity-0 translate-y-2 pointer-events-none group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 shadow-xl z-20 text-center leading-relaxed">
-              The percentage of possible activities completed so far in their current 7-day week (out of 35).
-              <div className="absolute top-full left-1/2 -translate-x-1/2 border-[5px] border-transparent border-t-charcoal/95"></div>
-            </div>
-          </div>
-
-          {/* Current Streak */}
-          <div className="group relative bg-white/50 rounded-xl border border-parchment-dark/10 p-4 flex flex-col items-center text-center cursor-help">
-            <div className="w-11 h-11 rounded-xl bg-warm-red/10 flex items-center justify-center mb-2 transition-all duration-300 group-hover:bg-warm-red/20 group-hover:scale-105">
-              <Flame className="w-5 h-5 text-warm-red" />
-            </div>
-            <span className="text-2xl font-bold text-warm-red leading-none">
-              {user.currentStreak}
-            </span>
-            <span className="text-xs font-medium text-umber-deep mt-1">
-              Current Streak
-            </span>
-            {/* Tooltip */}
-            <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-3 w-48 p-3 rounded-xl bg-charcoal/95 backdrop-blur-md text-cream-white text-xs font-medium opacity-0 translate-y-2 pointer-events-none group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 shadow-xl z-20 text-center leading-relaxed">
-              Consecutive days with at least one logged activity. Missing an entire day resets this to 0.
-              <div className="absolute top-full left-1/2 -translate-x-1/2 border-[5px] border-transparent border-t-charcoal/95"></div>
-            </div>
-          </div>
-        </div>
-
-        {/* Divider */}
-        <div className="h-px w-full bg-parchment-dark/30 my-6 relative" />
-
-        {/* Admin actions — footer, de-emphasized */}
-        <div className="flex items-center justify-center gap-2 relative">
-          <button
-            onClick={handleToggleStatus}
-            disabled={isTogglingStatus}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${user.isActive
-                ? "text-warm-red hover:bg-warm-red/10"
-                : "text-sage hover:bg-sage/10"
-              } disabled:opacity-50`}
-          >
-            <UserX className="w-3.5 h-3.5" />
-            {user.isActive ? t("priest.deactivate") : t("priest.activate")}
-          </button>
-          <span className="text-parchment-dark/40">•</span>
-          <button
-            onClick={handleDelete}
-            disabled={isDeleting}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-warm-red hover:bg-warm-red/10 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
-          >
-            <Trash2 className="w-3.5 h-3.5" />
-            {isDeleting ? t("priest.deleting") : t("priest.delete_godchild")}
-          </button>
-        </div>
-      </div>
+        </CardContent>
+      </Card>
 
       {/* ── Weekly View Section ──────────────────── */}
-      <div className="sacred-card p-0 overflow-hidden">
+      <Card className="overflow-hidden">
         {/* Week Navigator */}
-        <div className="bg-parchment-dark/10 p-4 border-b border-parchment-dark/20 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div className="bg-accent/10 p-4 border-b border-border/20 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <div className="flex items-center gap-2">
-            <button 
+            <Button
+              variant="ghost"
+              size="icon"
               onClick={() => setSelectedWeek(prev => prev ? Math.max(1, prev - 1) : 1)}
               disabled={selectedWeek === 1}
-              className="p-1 rounded text-umber-soft hover:bg-white hover:text-umber-deep disabled:opacity-30 transition-colors"
+              className="h-11 w-11 shrink-0 text-muted-foreground hover:bg-card hover:text-foreground disabled:opacity-30"
+              aria-label={t("priest.prev_week")}
+              title={t("priest.prev_week")}
             >
-              <ChevronLeft className="w-5 h-5" />
-            </button>
+              <ChevronLeft className="!size-5" />
+            </Button>
             <div className="flex flex-col items-center min-w-0 sm:min-w-32">
-              <span className="font-bold text-umber-deep">
-                {selectedWeek === user.currentWeekNumber ? "Current Week (W" + selectedWeek + ")" : "Week " + selectedWeek}
+              <span className="font-bold">
+                {selectedWeek === user.currentWeekNumber
+                  ? t("priest.current_week").replace("{week}", String(selectedWeek))
+                  : t("father.week").replace("{week}", String(selectedWeek))}
               </span>
               {weekData && (
-                <span className="text-xs text-umber-soft">
-                  {parseLocalDate(weekData.weekStart).toLocaleDateString("en-US", { month: "short", day: "numeric" })} - {parseLocalDate(weekData.weekEnd).toLocaleDateString("en-US", { month: "short", day: "numeric" })}
+                <span className="text-xs text-muted-foreground">
+                  {parseLocalDate(weekData.weekStart).toLocaleDateString(dateLocale, { month: "short", day: "numeric" })} - {parseLocalDate(weekData.weekEnd).toLocaleDateString(dateLocale, { month: "short", day: "numeric" })}
                 </span>
               )}
             </div>
-            <button 
+            <Button
+              variant="ghost"
+              size="icon"
               onClick={() => setSelectedWeek(prev => prev ? Math.min(user.currentWeekNumber, prev + 1) : user.currentWeekNumber)}
               disabled={selectedWeek === user.currentWeekNumber}
-              className="p-1 rounded text-umber-soft hover:bg-white hover:text-umber-deep disabled:opacity-30 transition-colors"
+              className="h-11 w-11 shrink-0 text-muted-foreground hover:bg-card hover:text-foreground disabled:opacity-30"
+              aria-label={t("priest.next_week")}
+              title={t("priest.next_week")}
             >
-              <ChevronRight className="w-5 h-5" />
-            </button>
+              <ChevronRight className="!size-5" />
+            </Button>
           </div>
 
-          <div className="flex items-center gap-1 bg-parchment-dark/10 rounded-lg p-0.5">
-            <button
-              onClick={() => setViewMode("table")}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-bold transition-colors ${viewMode === "table"
-                  ? "bg-white text-umber-deep shadow-sm"
-                  : "text-umber-soft hover:text-umber-deep"
-                }`}
-            >
-              <Table2 className="w-3.5 h-3.5" />
-              {t("priest.view_table")}
-            </button>
-            <button
-              onClick={() => setViewMode("graph")}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-bold transition-colors ${viewMode === "graph"
-                  ? "bg-white text-umber-deep shadow-sm"
-                  : "text-umber-soft hover:text-umber-deep"
-                }`}
-            >
-              <BarChart3 className="w-3.5 h-3.5" />
-              {t("priest.view_graph")}
-            </button>
-          </div>
+          {/* Table / Graph switch: tabs that only change viewMode */}
+          <Tabs value={viewMode} onValueChange={(v) => setViewMode(v as "table" | "graph")}>
+            <TabsList className="h-11">
+              <TabsTrigger value="table" className="h-full gap-1.5 px-3 text-xs font-bold">
+                <Table2 className="w-3.5 h-3.5" />
+                {t("priest.view_table")}
+              </TabsTrigger>
+              <TabsTrigger value="graph" className="h-full gap-1.5 px-3 text-xs font-bold">
+                <BarChart3 className="w-3.5 h-3.5" />
+                {t("priest.view_graph")}
+              </TabsTrigger>
+            </TabsList>
+          </Tabs>
         </div>
 
         {isLoadingWeek ? (
           <div className="p-8 flex justify-center">
-            <div className="animate-pulse flex space-x-4">
-              <div className="h-12 w-12 bg-parchment rounded-full"></div>
+            <div className="flex space-x-4">
+              <Skeleton className="h-12 w-12 rounded-full" />
               <div className="space-y-3">
-                <div className="h-4 w-48 bg-parchment rounded"></div>
-                <div className="h-4 w-32 bg-parchment rounded"></div>
+                <Skeleton className="h-4 w-48 rounded" />
+                <Skeleton className="h-4 w-32 rounded" />
               </div>
             </div>
           </div>
@@ -483,38 +493,34 @@ export default function PriestUserDetailPage() {
               <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse">
                   <thead>
-                    <tr className="bg-parchment-dark/5">
-                      <th className="px-2 sm:px-5 py-2 sm:py-3 text-[11px] sm:text-sm font-medium text-umber-deep border-b border-parchment-dark/20 whitespace-nowrap">Day</th>
-                      <th className="px-2 sm:px-5 py-2 sm:py-3 text-[11px] sm:text-sm font-medium text-umber-deep border-b border-parchment-dark/20 text-center">Prayer</th>
-                      <th className="px-2 sm:px-5 py-2 sm:py-3 text-[11px] sm:text-sm font-medium text-umber-deep border-b border-parchment-dark/20 text-center">Bible Reading</th>
-                      <th className="px-2 sm:px-5 py-2 sm:py-3 text-[11px] sm:text-sm font-medium text-umber-deep border-b border-parchment-dark/20 text-center">Spiritual Books</th>
-                      <th className="px-2 sm:px-5 py-2 sm:py-3 text-[11px] sm:text-sm font-medium text-umber-deep border-b border-parchment-dark/20 text-center">Good Deeds</th>
-                      <th className="px-2 sm:px-5 py-2 sm:py-3 text-[11px] sm:text-sm font-medium text-umber-deep border-b border-parchment-dark/20 text-center">Avoiding Evil</th>
+                    <tr className="bg-accent/5">
+                      <th className="px-2 sm:px-5 py-2 sm:py-3 text-[11px] sm:text-sm font-medium border-b border-border/20 whitespace-nowrap">{t("priest.day")}</th>
+                      <th className="px-2 sm:px-5 py-2 sm:py-3 text-[11px] sm:text-sm font-medium border-b border-border/20 text-center">{t("today.prayer")}</th>
+                      <th className="px-2 sm:px-5 py-2 sm:py-3 text-[11px] sm:text-sm font-medium border-b border-border/20 text-center">{t("today.bible_reading")}</th>
+                      <th className="px-2 sm:px-5 py-2 sm:py-3 text-[11px] sm:text-sm font-medium border-b border-border/20 text-center">{t("today.spiritual_books")}</th>
+                      <th className="px-2 sm:px-5 py-2 sm:py-3 text-[11px] sm:text-sm font-medium border-b border-border/20 text-center">{t("today.good_deeds")}</th>
+                      <th className="px-2 sm:px-5 py-2 sm:py-3 text-[11px] sm:text-sm font-medium border-b border-border/20 text-center">{t("today.avoiding_evil")}</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-parchment-dark/10">
+                  <tbody className="divide-y divide-border/10">
                     {dateRange.map((date, i) => {
                       const log = logsByDate.get(date);
                       const d = parseLocalDate(date);
                       
-                      const todayLocal = new Date();
-                      const todayY = todayLocal.getFullYear();
-                      const todayM = String(todayLocal.getMonth() + 1).padStart(2, "0");
-                      const todayD = String(todayLocal.getDate()).padStart(2, "0");
-                      const todayStr = `${todayY}-${todayM}-${todayD}`;
+                      const todayStr = todayYmd();
                       
                       const isToday = date === todayStr;
                       const isFuture = date > todayStr;
 
                       return (
-                        <tr key={date} className={`transition-colors ${isToday ? "bg-sage/5" : "hover:bg-parchment-dark/5"}`}>
+                        <tr key={date} className={cn("transition-colors", isToday ? "bg-success/5" : "hover:bg-accent/5")}>
                           <td className="px-2 sm:px-5 py-3 sm:py-4 whitespace-nowrap">
                             <div className="flex flex-col">
-                              <span className={`font-medium ${isToday ? "text-sage font-bold" : "text-umber-deep"}`}>
-                                Day {i + 1}
+                              <span className={cn("font-medium", isToday && "text-success font-bold")}>
+                                {t("priest.day_n").replace("{day}", String(i + 1))}
                               </span>
-                              <span className="text-[10px] uppercase tracking-wider text-umber-soft">
-                                {d.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" })}
+                              <span className="text-[10px] uppercase tracking-wider text-muted-foreground">
+                                {d.toLocaleDateString(dateLocale, { weekday: "short", month: "short", day: "numeric" })}
                               </span>
                             </div>
                           </td>
@@ -530,16 +536,16 @@ export default function PriestUserDetailPage() {
                             return (
                               <td key={idx} className="px-2 sm:px-3 py-3 sm:py-4 text-center max-w-[60px] sm:max-w-40">
                                 {isFuture ? (
-                                  <span className="inline-block w-2 h-2 rounded-full bg-parchment-dark/20" />
+                                  <span className="inline-block w-2 h-2 rounded-full bg-accent/20" />
                                 ) : hasItems ? (
                                   <span
-                                    title={formatSelections(items)}
-                                    className="text-[10px] sm:text-xs text-umber-deep leading-snug block whitespace-normal break-words"
+                                    title={formatSelections(items, t)}
+                                    className="text-[10px] sm:text-xs leading-snug block whitespace-normal break-words"
                                   >
-                                    {formatSelections(items)}
+                                    {formatSelections(items, t)}
                                   </span>
                                 ) : (
-                                  <span className="inline-flex items-center justify-center w-5 h-5 rounded-full bg-parchment-dark/10 text-parchment-dark/40 font-bold text-xs">
+                                  <span className="inline-flex items-center justify-center w-5 h-5 rounded-full bg-accent/10 text-muted-foreground/40 font-bold text-xs">
                                     —
                                   </span>
                                 )}
@@ -562,56 +568,63 @@ export default function PriestUserDetailPage() {
 
             {/* 7th Day Summary (Visible if week is complete or it's day 7) */}
             {(weekData.isComplete || (weekData.isCurrentWeek && user.currentDayInWeek === 7)) && (
-              <div className="border-t border-parchment-dark/20 bg-parchment/30 p-6 relative">
+              <div className="border-t border-border/20 bg-secondary/30 p-6 relative">
                 {!weekData.isCurrentWeek && (
-                  <div className="relative sm:absolute sm:top-6 sm:right-6 mt-2 sm:mt-0">
-                    <button
+                  <div className="relative sm:absolute sm:top-4 sm:right-4 mb-2 sm:mb-0">
+                    <Button
+                      variant="ghost"
+                      size="touch"
                       onClick={async () => {
-                        if (!confirm(`Clear all logs and reviews for Week ${selectedWeek}?`)) return;
+                        const ok = await confirm({
+                          title: t("priest.clear_week_confirm").replace("{week}", String(selectedWeek)),
+                          confirmLabel: t("priest.clear"),
+                          destructive: true,
+                        });
+                        if (!ok) return;
                         try {
                           await apiFetch(`/api/users/${userId}/weeks/${selectedWeek}`, { method: "DELETE" });
                           window.location.reload();
                         } catch {
-                          alert("Failed to clear week data");
+                          toast.error(t("priest.clear_week_failed"));
                         }
                       }}
-                      className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-warm-red hover:bg-warm-red/10 transition-colors"
+                      className="-ml-3 sm:ml-0 px-3 text-xs text-destructive hover:bg-destructive/10 hover:text-destructive"
                     >
-                      <Trash2 className="w-3.5 h-3.5" />
-                      Clear Week Data
-                    </button>
+                      <Trash2 className="!size-3.5" />
+                      {t("priest.clear_week")}
+                    </Button>
                   </div>
                 )}
                 
                 <div className="flex items-center gap-2 mb-4 flex-wrap">
-                  <Target className="w-5 h-5 text-gold-muted" />
-                  <h3 className="font-bold text-umber-deep">{t("priest.week_summary").replace("{week}", String(selectedWeek))}</h3>
+                  <Target className="w-5 h-5 text-primary" />
+                  <h3 className="font-bold">{t("priest.week_summary").replace("{week}", String(selectedWeek))}</h3>
                   {weekData.hasReview ? (
-                    <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-sage/15 text-sage border border-sage/20">
+                    <Badge variant="success" className="rounded-full border-success/20 px-2 text-[10px] font-bold">
                       ✓ {t("priest.reviewed")}
-                    </span>
+                    </Badge>
                   ) : (
-                    <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-warm-red/10 text-warm-red border border-warm-red/20">
+                    <Badge variant="outline" className="rounded-full border-destructive/20 bg-destructive/10 px-2 text-[10px] font-bold text-destructive">
                       {t("priest.needs_review")}
-                    </span>
+                    </Badge>
                   )}
                 </div>
                 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
-                  <div className="bg-white/50 p-4 rounded-xl border border-parchment-dark/10">
-                    <div className="text-sm text-umber-soft mb-1">{t("priest.active_days")}</div>
-                    <div className="text-2xl font-bold text-umber-deep">{weekData.summary.daysWithActivity} <span className="text-sm font-normal text-umber-soft">/ 7</span></div>
+                  <div className="bg-card/50 p-4 rounded-xl border border-border/40">
+                    <div className="text-sm text-muted-foreground mb-1">{t("priest.active_days")}</div>
+                    <div className="text-2xl font-bold">{weekData.summary.daysWithActivity} <span className="text-sm font-normal text-muted-foreground">/ 7</span></div>
                   </div>
-                  <div className="bg-white/50 p-4 rounded-xl border border-parchment-dark/10">
-                    <div className="text-sm text-umber-soft mb-1">{t("priest.completion_rate")}</div>
-                    <div className="text-2xl font-bold text-gold-muted">{weekData.summary.completionRate}%</div>
+                  <div className="bg-card/50 p-4 rounded-xl border border-border/40">
+                    <div className="text-sm text-muted-foreground mb-1">{t("priest.completion_rate")}</div>
+                    <div className="text-2xl font-bold text-primary">{weekData.summary.completionRate}%</div>
                   </div>
 
                   {/* Qualitative — Walking Strong */}
                   {weekData.summary.strongestAreas.length > 0 && (
-                    <div className="bg-white/50 p-4 rounded-xl border border-parchment-dark/10 sm:col-span-2">
-                      <div className="text-sm text-umber-soft mb-1">{t("priest.walking_strong")}</div>
-                      <p className="text-sm text-sage italic leading-relaxed">
+                    <div className="bg-card/50 p-4 rounded-xl border border-border/40 sm:col-span-2">
+                      <div className="text-sm text-muted-foreground mb-1">{t("priest.walking_strong")}</div>
+                      <p className="text-sm text-success italic leading-relaxed">
                         {weekData.summary.strongestAreas.length === 5
                           ? t("priest.summary_excellent").replace("{name}", user.spiritualName)
                           : t("priest.summary_good")
@@ -624,9 +637,9 @@ export default function PriestUserDetailPage() {
 
                   {/* Qualitative — Gentle Encouragement */}
                   {weekData.summary.weakestAreas.length > 0 && (
-                    <div className="bg-white/50 p-4 rounded-xl border border-parchment-dark/10 sm:col-span-2">
-                      <div className="text-sm text-umber-soft mb-1">{t("priest.encouragement")}</div>
-                      <p className="text-sm text-warm-red/80 italic leading-relaxed">
+                    <div className="bg-card/50 p-4 rounded-xl border border-border/40 sm:col-span-2">
+                      <div className="text-sm text-muted-foreground mb-1">{t("priest.encouragement")}</div>
+                      <p className="text-sm text-destructive/80 italic leading-relaxed">
                         {t("priest.summary_low")
                             .replace("{name}", user.spiritualName)
                             .replace("{activity}", weekData.summary.weakestAreas
@@ -639,13 +652,17 @@ export default function PriestUserDetailPage() {
             )}
           </>
         ) : (
-          <div className="p-8 text-center text-umber-soft">Failed to load week data.</div>
+          <div className="p-8 text-center text-muted-foreground">{t("common.load_failed")}</div>
         )}
-      </div>
+      </Card>
+
+      {/* Yearly Bible plan */}
+      <BibleProgressCard userId={userId} />
 
       {/* Priest Reviews */}
       <ReviewSection userId={userId} />
 
+      {confirmDialog}
     </div>
   );
 }

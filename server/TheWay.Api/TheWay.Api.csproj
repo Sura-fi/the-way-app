@@ -1,10 +1,18 @@
-<Project Sdk="Microsoft.NET.Sdk.Web">
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
 
   <PropertyGroup>
     <TargetFramework>net8.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
+    <UserSecretsId>906adb89-9b07-4f8e-8efe-742082a32af8</UserSecretsId>
   </PropertyGroup>
+
+  <!-- The yearly Bible plan ships inside the DLL (a copy of client/src/data/biblePlan2019.json;
+       `npm run check:bible` in client/ checks the two are identical) -->
+  <ItemGroup>
+    <EmbeddedResource Include="Data\Seed\biblePlan2019.json" LogicalName="biblePlan2019.json" />
+    <Content Remove="Data\Seed\biblePlan2019.json" />
+  </ItemGroup>
 
   <ItemGroup>
     <PackageReference Include="BCrypt.Net-Next" Version="4.2.0" />
@@ -15,6 +23,7 @@
     </PackageReference>
     <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="8.0.*" />
     <PackageReference Include="Swashbuckle.AspNetCore" Version="6.5.*" />
+    <PackageReference Include="WebPush" Version="1.0.12" />
   </ItemGroup>
 
 </Project>

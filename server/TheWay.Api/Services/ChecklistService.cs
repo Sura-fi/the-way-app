@@ -122,6 +122,7 @@ public class ChecklistService
             .Where(s => !string.IsNullOrWhiteSpace(s))
             .Where(s => !IsEmptyOther(s))
             .Select(s => s.Length > 90 ? s[..90] : s)
+            .Distinct()
             .Take(10)
             .ToList();
 

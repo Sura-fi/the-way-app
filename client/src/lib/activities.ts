@@ -23,3 +23,38 @@ function getOtherTextOf(s: string): string {
   if (s === OTHER_KEY) return "";
   return s;
 }
+
+// ── The five daily activities (single source of truth) ──
+// The keys match the server's ChecklistResponse fields; the order is the order
+// shown in the app. labelKey / choiceKey point into the locale files.
+export type ActivityKey =
+  | "prayer"
+  | "bibleReading"
+  | "spiritualBooks"
+  | "goodDeeds"
+  | "avoidingEvil";
+
+/** The selections for one day: one list of chosen options per activity. */
+export type ActivitySelections = Record<ActivityKey, string[]>;
+
+export interface ActivityDefinition {
+  key: ActivityKey;
+  labelKey: string;
+  choiceKey: string;
+}
+
+export const ACTIVITIES: readonly ActivityDefinition[] = [
+  { key: "prayer", labelKey: "today.prayer", choiceKey: "prayer_choices" },
+  { key: "bibleReading", labelKey: "today.bible_reading", choiceKey: "bible_choices" },
+  { key: "spiritualBooks", labelKey: "today.spiritual_books", choiceKey: "spiritual_choices" },
+  { key: "goodDeeds", labelKey: "today.good_deeds", choiceKey: "deeds_choices" },
+  { key: "avoidingEvil", labelKey: "today.avoiding_evil", choiceKey: "evil_choices" },
+];
+
+export const ACTIVITY_KEYS: readonly ActivityKey[] = ACTIVITIES.map((a) => a.key);
+
+/** How many of the five activities have at least one selection (0–5). */
+export function countCompletedActivities(log: Partial<ActivitySelections> | null | undefined): number {
+  if (!log) return 0;
+  return ACTIVITY_KEYS.filter((key) => Array.isArray(log[key]) && log[key]!.length > 0).length;
+}

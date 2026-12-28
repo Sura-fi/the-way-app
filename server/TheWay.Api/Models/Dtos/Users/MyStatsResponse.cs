@@ -12,4 +12,9 @@ public class MyStatsResponse
 
     // Consecutive days (ending today/yesterday) with at least one activity.
     public int CurrentStreak { get; set; }
+
+    // Consecutive days ending exactly yesterday (0 if yesterday was missed).
+    // The Today screen shows this + 1 once anything is ticked, so it updates
+    // the moment the first activity is ticked, even offline.
+    public int StreakBeforeToday { get; set; }
 }

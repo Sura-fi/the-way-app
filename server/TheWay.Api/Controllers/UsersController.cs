@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using TheWay.Api.Services;
+using TheWay.Api.Services.Reminders;
 
 namespace TheWay.Api.Controllers;
 
@@ -10,27 +11,61 @@ namespace TheWay.Api.Controllers;
 public class UsersController : ControllerBase
 {
     private readonly UserService _userService;
+    private readonly BiblePlanService _bible;
+    private readonly NudgeService _nudges;
 
-    public UsersController(UserService userService)
+    public UsersController(UserService userService, BiblePlanService bible, NudgeService nudges)
     {
         _userService = userService;
+        _bible = bible;
+        _nudges = nudges;
     }
 
     // ──────────────────────────────────────────
-    // GET /api/users?search=&page=1&pageSize=10
-    // List God Children with search and pagination
+    // POST /api/users/{id}/nudge
+    // Father reminds a God Child to fill in today's checklist.
+    // Once per day of the child's: a second nudge that day gets 429.
+    // ──────────────────────────────────────────
+    [HttpPost("{id}/nudge")]
+    public async Task<IActionResult> Nudge(Guid id, CancellationToken cancellationToken)
+    {
+        return await _nudges.NudgeAsync(id, cancellationToken) switch
+        {
+            NudgeResult.Sent => NoContent(),
+            NudgeResult.AlreadyToday => StatusCode(StatusCodes.Status429TooManyRequests,
+                new { message = "Already reminded today." }),
+            _ => NotFound(new { message = "User not found." }),
+        };
+    }
+
+    // ──────────────────────────────────────────
+    // GET /api/users/{id}/bible-progress
+    // A God Child's progress in the yearly Bible plan
+    // ──────────────────────────────────────────
+    [HttpGet("{id}/bible-progress")]
+    public async Task<IActionResult> GetBibleProgress(Guid id)
+    {
+        var progress = await _bible.GetProgressAsync(id);
+        return progress == null ? NotFound() : Ok(progress);
+    }
+
+    // ──────────────────────────────────────────
+    // GET /api/users?search=&page=1&pageSize=10&notTickedToday=true
+    // List God Children with search and pagination.
+    // notTickedToday: only those with nothing ticked on their own today.
     // ──────────────────────────────────────────
     [HttpGet]
     public async Task<IActionResult> GetUsers(
         [FromQuery] string? search,
         [FromQuery] bool? isActive,
         [FromQuery] int page = 1,
-        [FromQuery] int pageSize = 10)
+        [FromQuery] int pageSize = 10,
+        [FromQuery] bool notTickedToday = false)
     {
         if (page < 1) page = 1;
         if (pageSize < 1 || pageSize > 50) pageSize = 10;
 
-        var users = await _userService.GetUsersAsync(search, page, pageSize, isActive);
+        var users = await _userService.GetUsersAsync(search, page, pageSize, isActive, notTickedToday);
         return Ok(users);
     }
 
@@ -96,7 +131,7 @@ public class UsersController : ControllerBase
     [HttpDelete("{id}/weeks/{weekNumber}")]
     public async Task<IActionResult> DeleteWeekData(Guid id, int weekNumber)
     {
-        var success = await _userService.DeleteWeekDataAsync(id, weekNumber);
+        var success = await _userService.DeleteWeekDataAsync(id, weekNumber, includeReviews: true);
 
         if (!success)
             return NotFound(new { message = "Week not found or cannot be deleted." });

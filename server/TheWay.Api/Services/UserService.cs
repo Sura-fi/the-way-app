@@ -2,6 +2,7 @@ using Microsoft.EntityFrameworkCore;
 using TheWay.Api.Data;
 using TheWay.Api.Models.Dtos.Checklist;
 using TheWay.Api.Models.Dtos.Users;
+using TheWay.Api.Services.Reminders;
 
 namespace TheWay.Api.Services;
 
@@ -9,18 +10,40 @@ public class UserService
 {
     private readonly AppDbContext _db;
     private readonly PresenceTracker _presence;
+    private readonly BiblePlanService _bible;
+    private readonly IConfiguration _config;
 
-    public UserService(AppDbContext db, PresenceTracker presence)
+    public UserService(AppDbContext db, PresenceTracker presence, BiblePlanService bible, IConfiguration config)
     {
         _db = db;
         _presence = presence;
+        _bible = bible;
+        _config = config;
+    }
+
+    /// <summary>
+    /// Father: the one priest of this app. If there are several priest accounts
+    /// (a test account on a developer's database), App:PriestEmail names which
+    /// one; otherwise the oldest active priest, so the choice never changes
+    /// between requests.
+    /// </summary>
+    public async Task<Guid?> GetFatherIdAsync(CancellationToken ct = default)
+    {
+        var priests = _db.Users.AsNoTracking().Where(u => u.Role == "Priest" && u.IsActive);
+        var email = _config["App:PriestEmail"];
+        if (!string.IsNullOrWhiteSpace(email))
+            priests = priests.Where(u => u.Email == email.Trim().ToLower());
+        return await priests
+            .OrderBy(u => u.CreatedAt)
+            .Select(u => (Guid?)u.Id)
+            .FirstOrDefaultAsync(ct);
     }
 
     // ──────────────────────────────────────────
     // LIST — Get all God Children (search + paginate)
     // ──────────────────────────────────────────
     public async Task<List<UserSummaryResponse>> GetUsersAsync(
-        string? search, int page, int pageSize, bool? isActive = null)
+        string? search, int page, int pageSize, bool? isActive = null, bool notTickedToday = false)
     {
         // 1. Start with all GodChild users
         var query = _db.Users
@@ -41,13 +64,47 @@ public class UserService
             query = query.Where(u => u.IsActive == isActive.Value);
 
         // 4. Order and paginate
-        var users = await query
-            .OrderBy(u => u.FormalName)
-            .Skip((page - 1) * pageSize)
-            .Take(pageSize)
-            .ToListAsync();
+        List<Models.Domain.User> users;
+        Dictionary<Guid, int> todayToggles;
+        HashSet<Guid> nudgedToday;
+        if (notTickedToday)
+        {
+            // "Today" is each child's OWN date, so this filter can't be a single
+            // SQL WHERE. Load just ids and time zones, work out today in memory,
+            // then load the full rows for the one page that's shown.
+            var candidates = await query
+                .OrderBy(u => u.FormalName)
+                .Select(u => new { u.Id, u.TimeZone })
+                .ToListAsync();
+            (todayToggles, nudgedToday) = await GetTodayAsync(candidates.Select(c => (c.Id, c.TimeZone)).ToList());
+            var pageIds = candidates
+                .Where(c => todayToggles.GetValueOrDefault(c.Id) == 0)
+                .Skip((page - 1) * pageSize)
+                .Take(pageSize)
+                .Select(c => c.Id)
+                .ToList();
+            users = await _db.Users.AsNoTracking()
+                .Where(u => pageIds.Contains(u.Id))
+                .OrderBy(u => u.FormalName)
+                .ToListAsync();
+        }
+        else
+        {
+            users = await query
+                .OrderBy(u => u.FormalName)
+                .Skip((page - 1) * pageSize)
+                .Take(pageSize)
+                .ToListAsync();
+            // Today's ticks and nudges for the whole page: two queries, each child
+            // matched against their own local date (time zones can differ).
+            (todayToggles, nudgedToday) = await GetTodayAsync(users.Select(u => (u.Id, u.TimeZone)).ToList());
+        }
 
         var today = DateOnly.FromDateTime(DateTime.UtcNow);
+
+        // Bible plan % for the whole page in one query (not one per child)
+        var biblePercents = await _bible.GetPercentsAsync(
+            users.Select(u => (u.Id, u.CreatedAt, (string?)u.TimeZone)));
 
         // 5. Map to DTOs with week cycle fields
         return users.Select(u =>
@@ -65,10 +122,43 @@ public class UserService
                 CreatedAt = u.CreatedAt,
                 CurrentDayInWeek = dayInWeek,
                 CurrentWeekNumber = weekNum,
+                BiblePercent = biblePercents.GetValueOrDefault(u.Id),
                 IsOnline = _presence.IsOnline(u.Id),
-                LastSeenAt = u.LastSeenAt
+                LastSeenAt = u.LastSeenAt,
+                TodayToggles = todayToggles.GetValueOrDefault(u.Id),
+                NudgedToday = nudgedToday.Contains(u.Id)
             };
         }).ToList();
+    }
+
+    /// <summary>For each child: activities ticked on their own today, and whether Father nudged them today.</summary>
+    private async Task<(Dictionary<Guid, int> Toggles, HashSet<Guid> Nudged)> GetTodayAsync(
+        List<(Guid Id, string TimeZone)> users)
+    {
+        if (users.Count == 0) return (new(), new());
+
+        var now = DateTime.UtcNow;
+        var localToday = users.ToDictionary(u => u.Id, u => UserClock.LocalToday(u.TimeZone, now));
+        var ids = localToday.Keys.ToList();
+        var dates = localToday.Values.Distinct().ToList();
+
+        var logs = await _db.DailyLogs.AsNoTracking()
+            .Where(l => ids.Contains(l.UserId) && dates.Contains(l.LogDate))
+            .ToListAsync();
+        var toggles = logs
+            .Where(l => l.LogDate == localToday[l.UserId])
+            .ToDictionary(l => l.UserId, l => l.CountDone()); // one log per user per day (unique index)
+
+        var nudgeKeys = dates.Select(ReminderKeys.Nudge).ToList();
+        var nudged = (await _db.NotificationLogs.AsNoTracking()
+                .Where(n => ids.Contains(n.UserId) && nudgeKeys.Contains(n.Key))
+                .Select(n => new { n.UserId, n.Key })
+                .ToListAsync())
+            .Where(n => n.Key == ReminderKeys.Nudge(localToday[n.UserId]))
+            .Select(n => n.UserId)
+            .ToHashSet();
+
+        return (toggles, nudged);
     }
 
     // ──────────────────────────────────────────
@@ -134,9 +224,10 @@ public class UserService
     // ──────────────────────────────────────────
     public async Task<PriestPublicResponse?> GetPriestPublicAsync()
     {
-        var priest = await _db.Users
-            .AsNoTracking()
-            .FirstOrDefaultAsync(u => u.Role == "Priest");
+        var fatherId = await GetFatherIdAsync();
+        var priest = fatherId == null
+            ? null
+            : await _db.Users.AsNoTracking().FirstOrDefaultAsync(u => u.Id == fatherId);
 
         if (priest == null)
             return null;
@@ -176,7 +267,10 @@ public class UserService
             TotalDays = activeLogs.Count,
             ThisMonthDays = activeLogs.Count(l =>
                 l.LogDate.Year == anchor.Year && l.LogDate.Month == anchor.Month),
-            CurrentStreak = CalculateStreak(activeLogs, anchor)
+            CurrentStreak = CalculateStreak(activeLogs, anchor),
+            StreakBeforeToday = activeLogs.Any(l => l.LogDate == anchor.AddDays(-1))
+                ? CalculateStreak(activeLogs.Where(l => l.LogDate < anchor).ToList(), anchor.AddDays(-1))
+                : 0
         };
     }
 
@@ -386,9 +480,11 @@ public class UserService
     }
 
     // ──────────────────────────────────────────
-    // DELETE WEEK — Delete logs + reviews for a week
+    // DELETE WEEK — Delete a completed week's logs (and, for the priest, his reviews)
     // ──────────────────────────────────────────
-    public async Task<bool> DeleteWeekDataAsync(Guid userId, int weekNumber)
+    // includeReviews: only the priest may remove his own comments. When a god
+    // child clears a week, Father's comments (and their replies) are kept.
+    public async Task<bool> DeleteWeekDataAsync(Guid userId, int weekNumber, bool includeReviews)
     {
         var user = await _db.Users
             .AsNoTracking()
@@ -411,7 +507,9 @@ public class UserService
             .Where(d => d.UserId == userId && d.LogDate >= weekStart && d.LogDate <= weekEnd)
             .ExecuteDeleteAsync();
 
-        // Delete reviews for this week
+        if (!includeReviews) return true;
+
+        // Delete reviews for this week (priest only)
         var weekStartDt = weekStart.ToDateTime(TimeOnly.MinValue, DateTimeKind.Utc);
         var weekEndDt = weekEnd.ToDateTime(TimeOnly.MaxValue, DateTimeKind.Utc);
         await _db.PriestReviews
@@ -514,14 +612,7 @@ public class UserService
     /// <summary>
     /// Counts toggle categories with at least one selection in a log entry.
     /// </summary>
-    private static int CountToggles(Models.Domain.DailyLog log)
-    {
-        return (log.PrayerSelections.Count > 0 ? 1 : 0) +
-               (log.BibleReadingSelections.Count > 0 ? 1 : 0) +
-               (log.SpiritualBooksSelections.Count > 0 ? 1 : 0) +
-               (log.GoodDeedsSelections.Count > 0 ? 1 : 0) +
-               (log.AvoidingEvilSelections.Count > 0 ? 1 : 0);
-    }
+    private static int CountToggles(Models.Domain.DailyLog log) => log.CountDone();
 
     /// <summary>
     /// Builds a WeekSummary from a list of DailyLogs for a given week.

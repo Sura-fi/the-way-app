@@ -1,107 +1,164 @@
 "use client";
 
 import { ReactNode, useState } from "react";
+import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
+import { motion } from "framer-motion";
+import { toast } from "sonner";
+import {
+  CalendarClock,
+  Globe,
+  LayoutDashboard,
+  LogOut,
+  Menu,
+  Siren,
+  UserCircle,
+  Users,
+  type LucideIcon,
+} from "lucide-react";
 import { useAuth } from "@/components/providers/AuthProvider";
 import { useOnline } from "@/components/providers/OnlineStatusProvider";
 import { useLocale } from "@/components/providers/LocaleProvider";
+import { useHubEvent } from "@/components/providers/QuoteProvider";
+import { NotificationListener } from "@/components/app/NotificationListener";
+import { UrgentAlert } from "@/components/app/urgent/UrgentAlert";
+import { WhatsNew } from "@/components/app/WhatsNew";
 import ProtectedRoute from "@/components/providers/ProtectedRoute";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { motion, AnimatePresence } from "framer-motion";
-import { LayoutDashboard, Users, UserCircle, Menu, X, Globe, LogOut } from "lucide-react";
-import { Logo } from "@/components/ui/Logo";
+import { Logo } from "@/components/app/Logo";
+import { LogoutConfirmDialog, useLogoutConfirm } from "@/components/app/LogoutConfirm";
+import { Button } from "@/components/ui/button";
+import { Sheet, SheetContent, SheetDescription, SheetTitle } from "@/components/ui/sheet";
+import type { ReviewReplied } from "@/lib/reviews";
+import { useUrgentUnread } from "@/lib/urgent";
+import { cn } from "@/lib/utils";
+
+// ── The five priest sections ────────────────────
+// `match` decides when a link is highlighted: /users/[id] is a god child's
+// detail page, so it belongs to "God Children".
+const NAV: {
+  href: string;
+  labelKey: string;
+  icon: LucideIcon;
+  match: (path: string) => boolean;
+}[] = [
+  { href: "/dashboard", labelKey: "priest.dashboard", icon: LayoutDashboard, match: (p) => p === "/dashboard" },
+  {
+    href: "/children",
+    labelKey: "priest.god_children",
+    icon: Users,
+    match: (p) => p.startsWith("/children") || p.startsWith("/users"),
+  },
+  { href: "/schedule", labelKey: "priest.nav_schedule", icon: CalendarClock, match: (p) => p.startsWith("/schedule") },
+  { href: "/urgent", labelKey: "priest.nav_urgent", icon: Siren, match: (p) => p.startsWith("/urgent") },
+  // Stays under /dashboard: /profile already belongs to the god child
+  // (route groups don't prefix URLs, so URLs must be unique across groups).
+  { href: "/dashboard/profile", labelKey: "priest.profile", icon: UserCircle, match: (p) => p === "/dashboard/profile" },
+];
 
 export default function PriestLayout({ children }: { children: ReactNode }) {
-  const { user, logout } = useAuth();
+  const { logout } = useAuth();
   const { isOnline } = useOnline();
   const { t, locale, switchLocale } = useLocale();
-  const pathname = usePathname();
-  const [sidebarOpen, setSidebarOpen] = useState(false);
-  const [drawerOpen, setDrawerOpen] = useState(false);
+  const pathname = usePathname() ?? "";
+  const router = useRouter();
+  const [menuOpen, setMenuOpen] = useState(false);
+  const { confirmDiscard, dialogProps } = useLogoutConfirm();
+  const urgentUnread = useUrgentUnread();
 
+  // A god child replied to a comment. On that child's page the reply appears
+  // in place (ReviewSection listens too), so only toast everywhere else.
+  useHubEvent<ReviewReplied>("ReviewReplied", (ev) => {
+    const childPage = `/users/${ev.godChildId}`;
+    if (pathname === childPage) return;
+    toast(t("priest.reply_toast").replace("{name}", ev.godChildName), {
+      description: ev.reply.length > 120 ? `${ev.reply.slice(0, 120)}…` : ev.reply,
+      action: { label: t("priest.open"), onClick: () => router.push(childPage) },
+      duration: 10000,
+    });
+  });
 
+  const handleSignOut = () => {
+    setMenuOpen(false);
+    void logout(confirmDiscard);
+  };
 
-  const navLinkClass = (active: boolean) =>
-    `block px-3 py-2 rounded-lg text-sm transition-colors ${
-      active
-        ? "bg-gold-muted/20 text-gold-muted font-medium"
-        : "text-parchment-dark hover:text-cream-white hover:bg-cream-white/5"
-    }`;
+  // ── Shared by the desktop sidebar and the mobile sheet ──
+  const brand = (
+    <div className="border-b border-sidebar-border/20 px-6 py-5">
+      <div className="mb-1 flex items-center gap-3">
+        <Logo size="md" />
+        <span className="mt-1 font-ethiopic text-2xl font-bold tracking-wide text-sidebar-primary">መንገዱ</span>
+      </div>
+      <p className="mt-1 text-xs">{t("priest.dashboard")}</p>
+    </div>
+  );
 
-  const sidebarNav = (onLinkClick?: () => void) => (
-    <nav className="flex-1 px-4 py-4 space-y-1">
-      <Link
-        href="/dashboard"
-        onClick={onLinkClick}
-        className={navLinkClass(pathname === "/dashboard")}
-      >
-        <div className="flex items-center gap-2">
-          <LayoutDashboard className="w-4 h-4" />
-          <span>{t("priest.overview_publish")}</span>
-        </div>
-      </Link>
-      <Link
-        href="/dashboard"
-        onClick={onLinkClick}
-        className={navLinkClass(pathname?.startsWith("/users") ?? false)}
-      >
-        <div className="flex items-center gap-2">
-          <Users className="w-4 h-4" />
-          <span>{t("priest.god_children")}</span>
-        </div>
-      </Link>
-      <Link
-        href="/dashboard/profile"
-        onClick={onLinkClick}
-        className={navLinkClass(pathname === "/dashboard/profile")}
-      >
-        <div className="flex items-center gap-2">
-          <UserCircle className="w-4 h-4" />
-          <span>{t("priest.profile")}</span>
-        </div>
-      </Link>
+  const nav = (
+    <nav className="flex-1 space-y-1 px-4 py-4">
+      {NAV.map(({ href, labelKey, icon: Icon, match }) => {
+        const active = match(pathname);
+        return (
+          <Link
+            key={href}
+            href={href}
+            onClick={() => setMenuOpen(false)}
+            aria-current={active ? "page" : undefined}
+            className={cn(
+              "flex min-h-[44px] items-center gap-2.5 rounded-lg px-3 py-2 text-sm transition-colors",
+              active
+                ? "bg-sidebar-primary/20 font-medium text-sidebar-primary"
+                : "hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
+            )}
+          >
+            <Icon className="h-4 w-4" />
+            <span>{t(labelKey)}</span>
+            {href === "/urgent" && urgentUnread > 0 && (
+              <span
+                className="ml-auto rounded-full bg-destructive px-2 py-0.5 text-xs font-bold text-destructive-foreground"
+                aria-label={t("urgent.unread_count").replace("{count}", String(urgentUnread))}
+              >
+                {urgentUnread}
+              </span>
+            )}
+          </Link>
+        );
+      })}
     </nav>
   );
 
-  const sidebarBottom = (
-    <div className="px-4 py-6 border-t border-umber-soft/20 space-y-4">
-      {/* Online Status Pill */}
-      <div className="flex items-center justify-center gap-2 py-1.5 px-3 rounded-full bg-cream-white/5 mx-2">
-        <span
-          className={`w-1.5 h-1.5 rounded-full ${
-            isOnline ? "bg-emerald-500 animate-pulse" : "bg-rose-500"
-          }`}
-        />
-        <span className="text-[10px] uppercase tracking-widest font-bold text-parchment-dark/80">
+  const footer = (
+    <div className="space-y-4 border-t border-sidebar-border/20 px-4 py-6">
+      {/* Online status pill */}
+      <div className="mx-2 flex items-center justify-center gap-2 rounded-full bg-sidebar-accent/60 px-3 py-1.5">
+        <span className={cn("h-1.5 w-1.5 rounded-full", isOnline ? "animate-pulse bg-emerald-500" : "bg-rose-500")} />
+        <span className="text-[10px] font-bold uppercase tracking-widest">
           {isOnline ? t("priest.online") : t("priest.offline")}
         </span>
       </div>
 
-      {/* Language Toggle */}
+      {/* Language toggle */}
       <button
         onClick={() => switchLocale(locale === "am" ? "en" : "am")}
-        className="w-full flex items-center justify-between px-4 py-2.5 rounded-xl text-sm
-                   bg-cream-white/5 hover:bg-cream-white/10 border border-transparent hover:border-cream-white/10 transition-all group"
+        className="group flex min-h-[44px] w-full items-center justify-between rounded-xl bg-sidebar-accent/60 px-4 py-2.5 text-sm transition-colors hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
         title={locale === "am" ? "Switch to English" : "ወደ አማርኛ ቀይር"}
       >
-        <div className="flex items-center gap-2.5">
-          <Globe className="w-4 h-4 text-parchment-dark group-hover:text-cream-white transition-colors" />
-          <span className={`text-parchment-dark group-hover:text-cream-white transition-colors ${locale === 'en' ? 'font-ethiopic font-medium' : 'font-medium'}`}>
+        <span className="flex items-center gap-2.5">
+          <Globe className="h-4 w-4" />
+          <span className={cn("font-medium", locale === "en" && "font-ethiopic")}>
             {locale === "am" ? "English" : "አማርኛ"}
           </span>
-        </div>
-        <span className="text-lg opacity-70 group-hover:opacity-100 grayscale group-hover:grayscale-0 transition-all duration-300">
+        </span>
+        <span className="text-lg opacity-70 grayscale transition-all duration-300 group-hover:opacity-100 group-hover:grayscale-0">
           {locale === "am" ? "🇬🇧" : "🇪🇹"}
         </span>
       </button>
 
-      {/* Sign Out Button */}
+      {/* Sign out */}
       <button
-        onClick={() => logout()}
-        className="w-full flex items-center gap-2.5 px-4 py-2.5 rounded-xl text-sm font-medium
-                   text-parchment-dark hover:text-warm-red hover:bg-warm-red/10 transition-all group"
+        onClick={handleSignOut}
+        className="group flex min-h-[44px] w-full items-center gap-2.5 rounded-xl px-4 py-2.5 text-sm font-medium transition-colors hover:bg-destructive/15 hover:text-destructive-foreground"
       >
-        <LogOut className="w-4 h-4 opacity-70 group-hover:text-warm-red group-hover:opacity-100 transition-colors" />
+        <LogOut className="h-4 w-4 opacity-70 group-hover:opacity-100" />
         {t("priest.sign_out")}
       </button>
     </div>
@@ -109,161 +166,59 @@ export default function PriestLayout({ children }: { children: ReactNode }) {
 
   return (
     <ProtectedRoute allowedRoles={["Priest"]}>
-      <div className="min-h-screen bg-parchment-light flex">
-        {/* ── Desktop Sidebar ─────────────────────── */}
-        <aside className="hidden md:flex w-64 bg-charcoal text-cream-white flex-col">
-          <div className="px-6 py-5 border-b border-umber-soft/20">
-            <div className="flex items-center gap-3 mb-1">
-              <Logo size="md" />
-              <h1 className="font-ethiopic font-bold text-2xl text-gold-muted mt-1 tracking-wide">
-                መንገዱ
-              </h1>
-            </div>
-            <p className="text-xs text-parchment-dark mt-1">
-              {t("priest.dashboard")}
-            </p>
-          </div>
-
-          {sidebarNav()}
-
-          {sidebarBottom}
+      <NotificationListener />
+      <UrgentAlert />
+      <WhatsNew role="Priest" />
+      <div className="flex min-h-screen bg-background">
+        {/* ── Desktop sidebar ─────────────────────── */}
+        <aside className="hidden w-64 flex-col bg-sidebar text-sidebar-foreground md:flex">
+          {brand}
+          {nav}
+          {footer}
         </aside>
 
         {/* ── Mobile top bar ──────────────────────── */}
-        <nav className="md:hidden bg-cream-white border-b border-parchment-dark px-4 py-3 flex items-center justify-between fixed top-0 left-0 right-0 z-30">
+        <header className="fixed left-0 right-0 top-0 z-30 flex items-center justify-between border-b bg-card px-4 py-3 md:hidden">
           <div className="flex items-center gap-2.5">
             <Logo size="sm" />
-            <span className="font-ethiopic font-bold text-xl text-gold-muted mt-0.5 tracking-wide">
-              መንገዱ
-            </span>
+            <span className="mt-0.5 font-ethiopic text-xl font-bold tracking-wide text-primary">መንገዱ</span>
           </div>
-          <button
-            onClick={() => setSidebarOpen(true)}
-            className="p-1.5 rounded-lg hover:bg-parchment-dark/20 transition-colors text-umber-soft"
+          <Button
+            variant="ghost"
+            size="icon"
+            onClick={() => setMenuOpen(true)}
+            aria-label={t("nav.menu")}
+            className="relative text-muted-foreground"
           >
-            <Menu className="w-5 h-5" />
-          </button>
-        </nav>
+            <Menu className="h-5 w-5" />
+            {urgentUnread > 0 && (
+              <span className="absolute right-1.5 top-1.5 h-2.5 w-2.5 rounded-full bg-destructive" aria-hidden />
+            )}
+          </Button>
+        </header>
 
-        {/* ── Mobile sidebar overlay ──────────────── */}
-        <AnimatePresence>
-          {sidebarOpen && (
-            <>
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.2 }}
-                className="md:hidden fixed inset-0 z-40 bg-charcoal/40"
-                onClick={() => setSidebarOpen(false)}
-              />
-              <motion.aside
-                initial={{ x: "-100%" }}
-                animate={{ x: 0 }}
-                exit={{ x: "-100%" }}
-                transition={{ type: "spring", damping: 25, stiffness: 250 }}
-                className="md:hidden fixed top-0 left-0 bottom-0 z-50 w-64 bg-charcoal text-cream-white flex flex-col"
-              >
-                <div className="flex justify-end p-4">
-                  <button
-                    onClick={() => setSidebarOpen(false)}
-                    className="text-parchment-dark/60 hover:text-parchment-dark transition-colors"
-                  >
-                    <X className="w-5 h-5" />
-                  </button>
-                </div>
+        {/* ── Mobile menu (same content as the sidebar) ── */}
+        <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
+          <SheetContent
+            side="left"
+            className="flex w-64 flex-col gap-0 border-sidebar-border/20 bg-sidebar p-0 text-sidebar-foreground md:hidden"
+          >
+            <SheetTitle className="sr-only">{t("nav.menu")}</SheetTitle>
+            <SheetDescription className="sr-only">{t("priest.dashboard")}</SheetDescription>
+            <div className="pt-6">{brand}</div>
+            {nav}
+            {footer}
+          </SheetContent>
+        </Sheet>
 
-                <div className="px-6 pb-4 border-b border-umber-soft/20">
-                  <div className="flex items-center gap-3 mb-1">
-                    <Logo size="md" />
-                    <h1 className="font-ethiopic font-bold text-2xl text-gold-muted mt-1 tracking-wide">
-                      መንገዱ
-                    </h1>
-                  </div>
-                  <p className="text-xs text-parchment-dark mt-1">
-                    {t("priest.dashboard")}
-                  </p>
-                </div>
+        <LogoutConfirmDialog {...dialogProps} />
 
-                {sidebarNav(() => setSidebarOpen(false))}
-
-                {sidebarBottom}
-              </motion.aside>
-            </>
-          )}
-        </AnimatePresence>
-
-        {/* ── User Drawer (profile info) ─────────── */}
-        <AnimatePresence>
-          {drawerOpen && (
-            <>
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.2 }}
-                className="fixed inset-0 z-50 bg-charcoal/30"
-                onClick={() => setDrawerOpen(false)}
-              />
-              <motion.div
-                initial={{ x: "100%" }}
-                animate={{ x: 0 }}
-                exit={{ x: "100%" }}
-                transition={{ type: "spring", damping: 25, stiffness: 250 }}
-                className="fixed top-0 right-0 bottom-0 z-60 w-72 bg-cream-white border-l border-parchment-dark shadow-xl flex flex-col"
-              >
-                <div className="flex justify-end p-4">
-                  <button
-                    onClick={() => setDrawerOpen(false)}
-                    className="text-umber-soft/50 hover:text-umber-soft transition-colors text-lg"
-                  >
-                    ✕
-                  </button>
-                </div>
-
-                <div className="flex flex-col items-center px-6 pb-6 border-b border-parchment-dark/30">
-                  <div className="w-16 h-16 rounded-full bg-gold-muted/15 text-gold-muted text-2xl font-bold flex items-center justify-center mb-3">
-                    ✝
-                  </div>
-                  <h2 className="text-xl font-bold font-ethiopic text-gold-muted text-center leading-snug">
-                    {user?.spiritualName}
-                  </h2>
-                  <p className="text-sm text-umber-soft mt-1">
-                    {user?.formalName}
-                  </p>
-                  <span className="mt-2 px-3 py-0.5 rounded-full bg-gold-muted/10 text-gold-muted text-[10px] font-medium">
-                    {t("priest.dashboard")}
-                  </span>
-                </div>
-
-                <div className="flex-1 px-6 py-5 space-y-4">
-                  <div className="flex items-center gap-3">
-                    <span className={`w-2 h-2 rounded-full ${isOnline ? "bg-sage" : "bg-gold-muted animate-pulse"}`} />
-                    <span className="text-sm text-umber-deep font-medium">
-                      {isOnline ? t("priest.online") : t("priest.offline")}
-                    </span>
-                  </div>
-                </div>
-
-                <div className="p-6 border-t border-parchment-dark/30">
-                  <button
-                    onClick={() => logout()}
-                    className="w-full py-3 rounded-xl border border-warm-red/30 text-warm-red font-medium text-sm hover:bg-warm-red/5 transition-colors"
-                  >
-                    {t("priest.sign_out")}
-                  </button>
-                </div>
-              </motion.div>
-            </>
-          )}
-        </AnimatePresence>
-
-        {/* ── Main Content ────────────────────────── */}
+        {/* ── Main content ────────────────────────── */}
         <motion.main
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4, ease: "easeOut" }}
-          className="flex-1 p-8 overflow-auto md:ml-0 mt-14 md:mt-0"
+          className="mt-14 flex-1 overflow-auto p-8 md:mt-0"
         >
           {children}
         </motion.main>
