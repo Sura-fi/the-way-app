@@ -276,22 +276,23 @@ export default function ConfessionReportPage() {
         {t("confession.expiry_note").replace("{date}", expiresOn)}
       </p>
 
-      <div className={cn("grid gap-3", saved ? "grid-cols-1" : "grid-cols-2")}>
-        {!saved && (
-          <Button variant="outline" size="touch" onClick={() => router.push("/confession/questions")}>
-            <Pencil />
-            {t("confession.change_answers")}
-          </Button>
-        )}
+      {/* One per row: side by side, "Save for my confession" is wider than half a phone */}
+      <div className="grid gap-3">
         {!saved && (
           <Button size="touch" onClick={save}>
             <Save />
             {t("confession.save")}
           </Button>
         )}
+        {!saved && (
+          <Button variant="outline" size="touch" onClick={() => router.push("/confession/questions")}>
+            <Pencil />
+            {t("confession.change_answers")}
+          </Button>
+        )}
         <AlertDialog>
           <AlertDialogTrigger asChild>
-            <Button variant="ghost" size="touch" className={cn("text-destructive hover:text-destructive", !saved && "col-span-2")}>
+            <Button variant="ghost" size="touch" className="text-destructive hover:text-destructive">
               <Trash2 />
               {t("confession.delete")}
             </Button>

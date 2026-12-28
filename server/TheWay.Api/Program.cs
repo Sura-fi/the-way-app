@@ -227,6 +227,11 @@ app.UseAuthorization();
 app.MapControllers();
 app.MapHub<QuoteHub>("/hubs/quote");
 
+// The host asks this before sending people to a new version (Railway: Healthcheck Path).
+// The server only listens once section 7 below has finished, so any answer means the
+// database is migrated and start-up worked. If start-up fails, the old version stays.
+app.MapGet("/health", () => Results.Ok(new { status = "ok" }));
+
 // ──────────────────────────────────────────────
 // 7. Auto-migrate + seed the priest account
 // ──────────────────────────────────────────────
