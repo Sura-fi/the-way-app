@@ -80,7 +80,8 @@ export default function ProfilePage() {
     this_month: 0,
     streak: 0,
   });
-  const [openStat, setOpenStat] = useState<StatKey | null>(null);
+  const [stat, setStat] = useState<StatKey>("last_90"); // the number the sheet explains
+  const [statOpen, setStatOpen] = useState(false);
   const [loading, setLoading] = useState(true);
   const [editingPhone, setEditingPhone] = useState(false);
   const [phoneDraft, setPhoneDraft] = useState("");
@@ -224,7 +225,10 @@ export default function ProfilePage() {
               <button
                 key={key}
                 type="button"
-                onClick={() => setOpenStat(key)}
+                onClick={() => {
+                  setStat(key);
+                  setStatOpen(true);
+                }}
                 aria-haspopup="dialog"
                 className="rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
@@ -243,10 +247,11 @@ export default function ProfilePage() {
       )}
 
       <StatSheet
-        stat={openStat}
-        value={openStat ? stats[openStat] : 0}
+        open={statOpen}
+        stat={stat}
+        value={stats[stat]}
         since={first90()}
-        onClose={() => setOpenStat(null)}
+        onClose={() => setStatOpen(false)}
       />
 
       {/* Offline notice — stats fall back to local data when offline */}
