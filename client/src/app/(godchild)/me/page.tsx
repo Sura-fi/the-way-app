@@ -7,7 +7,7 @@ import { useLocale } from "@/components/providers/LocaleProvider";
 import { useOnline } from "@/components/providers/OnlineStatusProvider";
 import { db } from "@/lib/db";
 import { apiFetch } from "@/lib/api";
-import { Flame, BookOpen, CalendarDays, Phone, Edit3, Check, X, CloudOff, History, ChevronRight, Bell } from "lucide-react";
+import { Flame, BookOpen, CalendarCheck, CalendarDays, Phone, Edit3, Check, X, CloudOff, History, ChevronRight, Bell, type LucideIcon } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -17,20 +17,17 @@ import { Skeleton } from "@/components/ui/skeleton";
 import type { LocalDailyLog } from "@/lib/db";
 import NoteSection from "@/components/app/NoteSection";
 import { AvatarUploader } from "@/components/app/AvatarUploader";
+import { StatSheet, type StatKey } from "@/components/app/StatSheet";
 import en from "@/locales/en.json";
 import am from "@/locales/am.json";
 import { PHONE_REGEX } from "@/lib/validation";
 import { toLocalYmd } from "@/lib/dates";
 
-interface ProfileStats {
-  totalDays: number;
-  thisMonth: number;
-  streak: number;
-}
+type ProfileStats = Record<StatKey, number>;
 
 // Server stats response (source of truth).
 interface MyStatsResponse {
-  totalDays: number;
+  totalDays: number; // of the last 90
   thisMonthDays: number;
   currentStreak: number;
 }
@@ -47,43 +44,43 @@ function dayHasActivity(log: LocalDailyLog): boolean {
   ].some((arr) => Array.isArray(arr) && arr.length > 0);
 }
 
-function calcStreak(logs: LocalDailyLog[]): number {
-  const today = new Date();
+// Days in a row up to today. Not ticked anything yet today? Then up to
+// yesterday, like the server: the day isn't over.
+function calcStreak(activeDates: Set<string>): number {
+  const day = new Date();
+  if (!activeDates.has(toLocalYmd(day))) day.setDate(day.getDate() - 1);
+
   let streak = 0;
-
-  for (let i = 0; ; i++) {
-    const d = new Date(today);
-    d.setDate(d.getDate() - i);
-    const dateStr = toLocalYmd(d);
-
-    const log = logs.find((l) => l.logDate === dateStr);
-    if (!log) break;
-
-    const hasActivity = [
-      log.prayer,
-      log.bibleReading,
-      log.spiritualBooks,
-      log.goodDeeds,
-      log.avoidingEvil,
-    ].some((arr) => Array.isArray(arr) && arr.length > 0);
-
-    if (!hasActivity) break;
+  while (activeDates.has(toLocalYmd(day))) {
     streak++;
+    day.setDate(day.getDate() - 1);
   }
-
   return streak;
 }
 
+/** The first of the 90 days ending today. */
+function first90(): string {
+  const day = new Date();
+  day.setDate(day.getDate() - 89);
+  return toLocalYmd(day);
+}
+
+const STATS: { key: StatKey; icon: LucideIcon }[] = [
+  { key: "last_90", icon: CalendarDays },
+  { key: "this_month", icon: CalendarCheck },
+  { key: "streak", icon: Flame },
+];
 
 export default function ProfilePage() {
   const { user, updateProfile } = useAuth();
   const { t, locale } = useLocale();
   const { isOnline } = useOnline();
   const [stats, setStats] = useState<ProfileStats>({
-    totalDays: 0,
-    thisMonth: 0,
+    last_90: 0,
+    this_month: 0,
     streak: 0,
   });
+  const [openStat, setOpenStat] = useState<StatKey | null>(null);
   const [loading, setLoading] = useState(true);
   const [editingPhone, setEditingPhone] = useState(false);
   const [phoneDraft, setPhoneDraft] = useState("");
@@ -105,8 +102,8 @@ export default function ProfilePage() {
         // Server is the source of truth — survives the offline-cache clear.
         const s = await apiFetch<MyStatsResponse>(`/api/me/stats?date=${today}`);
         setStats({
-          totalDays: s.totalDays,
-          thisMonth: s.thisMonthDays,
+          last_90: s.totalDays,
+          this_month: s.thisMonthDays,
           streak: s.currentStreak,
         });
       } catch {
@@ -114,12 +111,13 @@ export default function ProfilePage() {
         // SAME "day has activity" definition so the numbers don't jump.
         const allLogs = await db.dailyLogs.toArray();
         const monthStart = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-01`;
-        const activeLogs = allLogs.filter(dayHasActivity);
+        const active = allLogs.filter(dayHasActivity).map((l) => l.logDate);
+        const since = first90();
 
         setStats({
-          totalDays: activeLogs.length,
-          thisMonth: activeLogs.filter((l) => l.logDate >= monthStart).length,
-          streak: calcStreak(allLogs),
+          last_90: active.filter((d) => d >= since && d <= today).length,
+          this_month: active.filter((d) => d >= monthStart && d <= today).length,
+          streak: calcStreak(new Set(active)),
         });
       } finally {
         setLoading(false);
@@ -220,36 +218,36 @@ export default function ProfilePage() {
           ))}
         </div>
       ) : (
-        <div className="grid grid-cols-3 gap-3">
-          <Card>
-            <CardContent className="space-y-1 px-2 py-4 text-center">
-              <CalendarDays className="w-5 h-5 mx-auto text-primary" />
-              <p className="text-2xl font-bold tabular-nums">{stats.totalDays}</p>
-              <p className="text-xs text-muted-foreground uppercase tracking-wider">
-                {t("profile.total_days") || "Total Days"}
-              </p>
-            </CardContent>
-          </Card>
-          <Card>
-            <CardContent className="space-y-1 px-2 py-4 text-center">
-              <BookOpen className="w-5 h-5 mx-auto text-primary" />
-              <p className="text-2xl font-bold tabular-nums">{stats.thisMonth}</p>
-              <p className="text-xs text-muted-foreground uppercase tracking-wider">
-                {t("profile.this_month") || "This Month"}
-              </p>
-            </CardContent>
-          </Card>
-          <Card>
-            <CardContent className="space-y-1 px-2 py-4 text-center">
-              <Flame className="w-5 h-5 mx-auto text-primary" />
-              <p className="text-2xl font-bold tabular-nums">{stats.streak}</p>
-              <p className="text-xs text-muted-foreground uppercase tracking-wider">
-                {t("profile.streak") || "Day Streak"}
-              </p>
-            </CardContent>
-          </Card>
+        <div className="space-y-2">
+          <div className="grid grid-cols-3 gap-3">
+            {STATS.map(({ key, icon: Icon }) => (
+              <button
+                key={key}
+                type="button"
+                onClick={() => setOpenStat(key)}
+                aria-haspopup="dialog"
+                className="rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                <Card className="h-full transition-shadow hover:shadow-md">
+                  <CardContent className="space-y-1 px-2 py-4 text-center">
+                    <Icon className="mx-auto h-5 w-5 text-primary" />
+                    <p className="text-2xl font-bold tabular-nums">{stats[key]}</p>
+                    <p className="text-xs uppercase tracking-wider text-muted-foreground">{t(`profile.${key}`)}</p>
+                  </CardContent>
+                </Card>
+              </button>
+            ))}
+          </div>
+          <p className="text-center text-xs text-muted-foreground">{t("profile.tap_hint")}</p>
         </div>
       )}
+
+      <StatSheet
+        stat={openStat}
+        value={openStat ? stats[openStat] : 0}
+        since={first90()}
+        onClose={() => setOpenStat(null)}
+      />
 
       {/* Offline notice — stats fall back to local data when offline */}
       {!loading && !isOnline && (

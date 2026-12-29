@@ -3,8 +3,9 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { toast } from "sonner";
-import { BookOpenText, Check, ChevronRight, CloudOff, Flame, Info, Undo2 } from "lucide-react";
+import { BookOpenText, Check, CloudOff, Flame, Info, Undo2 } from "lucide-react";
 import { useLocale } from "@/components/providers/LocaleProvider";
+import { NoticeLink } from "@/components/app/NoticeLink";
 import { BibleMonthGrid, type MonthGridLabels } from "@/components/app/bible/BibleMonthGrid";
 import { ProgressRing } from "@/components/app/bible/ProgressRing";
 import { ReadingLines } from "@/components/app/bible/ReadingLines";
@@ -88,6 +89,8 @@ export default function BiblePage() {
           </Link>
         </Button>
       </div>
+
+      <NoticeLink href="/bible/about">{t("bible.about_link")}</NoticeLink>
 
       {/* ── Today's reading ─────────────────────── */}
       {progress.todayPlanDay < 1 ? (
@@ -309,14 +312,6 @@ export default function BiblePage() {
           )}
         </TabsContent>
       </Tabs>
-
-      <Link
-        href="/bible/about"
-        className="flex items-center justify-between rounded-xl border bg-card p-4 text-sm font-medium transition-colors hover:bg-secondary/40"
-      >
-        <span className={cn(lang === "am" && "font-ethiopic")}>{t("bible.about_link")}</span>
-        <ChevronRight className="h-4 w-4 text-muted-foreground" />
-      </Link>
     </div>
   );
 }

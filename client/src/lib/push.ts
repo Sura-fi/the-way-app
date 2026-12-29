@@ -50,6 +50,10 @@ async function permission(reg: ServiceWorkerRegistration): Promise<PermissionSta
   return Notification.permission === "default" ? "prompt" : Notification.permission;
 }
 
+// Set while this device moves to a new server key (see register): if that stops
+// halfway, repairPush() knows notifications were on and finishes the move.
+const RENEWING_KEY = "theway_push_renewing";
+
 async function currentSubscription(): Promise<PushSubscription | null> {
   const reg = await registration();
   return reg ? reg.pushManager.getSubscription() : null;
@@ -58,6 +62,7 @@ async function currentSubscription(): Promise<PushSubscription | null> {
 /** What the switch should show on this device. */
 export async function pushStatus(): Promise<PushStatus> {
   if (!hasPushApis()) return isIos() && !isInstalledApp() ? "ios-install" : "unsupported";
+  await repairing; // mid-repair there is briefly no subscription: don't show "off"
   const reg = await registration();
   if (!reg) return "unsupported";
   if ((await permission(reg)) === "denied") return "denied";
@@ -71,6 +76,66 @@ function keyBytes(base64url: string) {
   const bytes = new Uint8Array(binary.length); // backed by a plain ArrayBuffer, as subscribe() wants
   for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
   return bytes;
+}
+
+/** Was this subscription made with this server key? (Yes, if the browser can't say.) */
+function madeWith(subscription: PushSubscription, key: Uint8Array): boolean {
+  const used = subscription.options?.applicationServerKey;
+  if (!used) return true;
+  const bytes = new Uint8Array(used);
+  return bytes.length === key.length && bytes.every((b, i) => b === key[i]);
+}
+
+/**
+ * Gets this device's subscription for the server's key and saves it there.
+ * A subscription belongs to the key it was made with: after the server's keys
+ * are replaced, the push service refuses everything sent to the old one, so it
+ * has to be thrown away and made again.
+ */
+async function register(reg: ServiceWorkerRegistration, publicKey: string): Promise<void> {
+  const key = keyBytes(publicKey);
+  let subscription = await reg.pushManager.getSubscription();
+  if (subscription && !madeWith(subscription, key)) {
+    localStorage.setItem(RENEWING_KEY, "1");
+    await apiFetch("/api/notifications/subscription", {
+      method: "DELETE",
+      body: JSON.stringify({ endpoint: subscription.endpoint }),
+    }).catch(() => {}); // a leftover is deleted once the push service answers "gone"
+    await subscription.unsubscribe();
+    subscription = null;
+  }
+  subscription ??= await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key });
+  const json = subscription.toJSON();
+  await apiFetch("/api/notifications/subscription", {
+    method: "POST",
+    body: JSON.stringify({ endpoint: json.endpoint, keys: json.keys }),
+  });
+  localStorage.removeItem(RENEWING_KEY);
+}
+
+let repairing: Promise<void> | null = null;
+
+/**
+ * Runs when the app opens (NotificationListener). If notifications are on here,
+ * makes sure the server can still reach this device: moves it to the server's
+ * current key, and saves it again in case the server lost it. Never asks for
+ * permission, and never turns on what the person turned off.
+ */
+export function repairPush(): Promise<void> {
+  repairing ??= (async () => {
+    try {
+      const reg = await registration();
+      if (!reg || (await permission(reg)) !== "granted") return;
+      if (!(await reg.pushManager.getSubscription()) && !localStorage.getItem(RENEWING_KEY)) return;
+      const key = await apiFetch<{ publicKey: string } | undefined>("/api/notifications/vapid-key");
+      if (key?.publicKey) await register(reg, key.publicKey);
+    } catch {
+      // Offline, or the phone refused: tried again the next time the app opens
+    }
+  })().finally(() => {
+    repairing = null;
+  });
+  return repairing;
 }
 
 /**
@@ -89,19 +154,13 @@ export async function enablePush(): Promise<PushStatus | "unavailable"> {
   const key = await apiFetch<{ publicKey: string } | undefined>("/api/notifications/vapid-key").catch(() => undefined);
   if (!key?.publicKey) return "unavailable"; // the server has no push keys
 
-  const subscription =
-    (await reg.pushManager.getSubscription()) ??
-    (await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: keyBytes(key.publicKey) }));
-  const json = subscription.toJSON();
-  await apiFetch("/api/notifications/subscription", {
-    method: "POST",
-    body: JSON.stringify({ endpoint: json.endpoint, keys: json.keys }),
-  });
+  await register(reg, key.publicKey);
   return "on";
 }
 
 /** Turns phone notifications off for this device (the server forgets it too). */
 export async function disablePush(): Promise<void> {
+  localStorage.removeItem(RENEWING_KEY);
   const subscription = await currentSubscription();
   if (!subscription) return;
   await apiFetch("/api/notifications/subscription", {
@@ -139,6 +198,7 @@ export async function forgetPushOnServer(): Promise<void> {
  */
 export async function forgetPushOnDevice(): Promise<void> {
   try {
+    localStorage.removeItem(RENEWING_KEY);
     const subscription = await currentSubscription();
     await subscription?.unsubscribe();
   } catch {

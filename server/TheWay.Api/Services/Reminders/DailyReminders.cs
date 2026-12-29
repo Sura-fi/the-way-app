@@ -108,6 +108,7 @@ public sealed class DailyReminders
         // 5. Claim, then send. The claim is the "only once" guarantee: if another
         //    tick or another server already claimed the key, we skip it.
         var sent = 0;
+        var reached = new ReachCount();
         foreach (var d in due)
         {
             cancellationToken.ThrowIfCancellationRequested();
@@ -133,7 +134,8 @@ public sealed class DailyReminders
 
             try
             {
-                await _notifications.SendAsync(d.UserId, notice, Delivery.Auto, cancellationToken);
+                // Everywhere: the app left open on a computer must not keep the phone silent
+                reached.Add(await _notifications.SendAsync(d.UserId, notice, Delivery.Everywhere, cancellationToken));
                 sent++;
             }
             catch (Exception ex) when (ex is not OperationCanceledException)
@@ -143,7 +145,7 @@ public sealed class DailyReminders
             }
         }
 
-        if (sent > 0) _logger.LogInformation("Reminders: sent {Count}.", sent);
+        if (sent > 0) _logger.LogInformation("Reminders: sent {Count}, reaching {Reached}.", sent, reached);
         return sent;
     }
 }

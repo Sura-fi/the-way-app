@@ -2,7 +2,8 @@
 // (docs/reference/bible-plan-2019.pdf, pages 1-3).
 //
 // Amharic: verbatim from the PDF, except a stray space in "? ›" and two typos
-// the client approved fixing (በመጸሐፍ → በመጽሐፍ, ክርሰቲያን → ክርስቲያን).
+// the client approved fixing (በመጸሐፍ → በመጽሐፍ, ክርሰቲያን → ክርስቲያን), and "ነፍስ ልጆች"
+// in the title, the client's wording for the whole app since 2026-12-29.
 // English: a DRAFT translation, waiting for the client's approval.
 // Generated once from the PDF; edit by hand from now on.
 
@@ -28,7 +29,7 @@ export const BIBLE_PLAN_INTRO = {
     en: "In the name of the Father, the Son and the Holy Spirit, one God. Amen.",
   },
   title: {
-    am: "የቀሲስ ደጀኔ ኮርሳ የንስሐ ልጆች የመጽሐፍ ቅዱስ ማንበቢያ ዓመታዊ መርሐግብር",
+    am: "የቀሲስ ደጀኔ ኮርሳ የነፍስ ልጆች የመጽሐፍ ቅዱስ ማንበቢያ ዓመታዊ መርሐግብር",
     en: "The yearly Bible reading plan for the confession children of Kesis Dejene Korsa",
   },
   subtitle: { am: "ኦርቶዶክሳዊ የመጽሐፍ ቅዱስ ንባብ መንገድ", en: "The Orthodox way of reading the Bible" },

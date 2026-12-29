@@ -39,7 +39,7 @@ public sealed class NudgeService
         if (!await _notifications.TryClaimAsync(child.Id, key, cancellationToken))
             return NudgeResult.AlreadyToday;
 
-        await _notifications.SendAsync(child.Id, ReminderTexts.Nudge, Delivery.Auto, cancellationToken);
+        await _notifications.SendAsync(child.Id, ReminderTexts.Nudge, Delivery.Everywhere, cancellationToken);
         return NudgeResult.Sent;
     }
 }

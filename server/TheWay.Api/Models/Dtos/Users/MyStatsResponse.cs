@@ -4,7 +4,8 @@ namespace TheWay.Api.Models.Dtos.Users;
 // (the source of truth) so they survive the offline-cache clear on login.
 public class MyStatsResponse
 {
-    // Days with at least one logged activity (consistent with streak counting).
+    // Of the last 90 days (today included), those with at least one logged activity.
+    // Shown as "Last 90 days"; older logs are deleted, so there is no all-time total.
     public int TotalDays { get; set; }
 
     // Days-with-activity that fall in the current calendar month (per client's local date).

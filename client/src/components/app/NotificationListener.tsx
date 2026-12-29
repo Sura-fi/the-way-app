@@ -1,9 +1,11 @@
 "use client";
 
+import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { useHubEvent } from "@/components/providers/QuoteProvider";
 import { useLocale } from "@/components/providers/LocaleProvider";
+import { repairPush } from "@/lib/push";
 
 /** What the server's in-app channel sends (InAppChannel.cs). */
 interface InAppNotification {
@@ -15,13 +17,18 @@ interface InAppNotification {
 }
 
 /**
- * The app is open, so the server sends notifications here instead of to the
- * phone's notification tray (no duplicates): each one becomes a toast with an
- * Open button. Mounted once in each role's layout.
+ * The app is open, so the server sends notifications here (most of them only
+ * here; reminders also go to the phone): each one becomes a toast with an Open
+ * button. Opening the app also checks that phone notifications still work on
+ * this device. Mounted once in each role's layout.
  */
 export function NotificationListener() {
   const { t, locale } = useLocale();
   const router = useRouter();
+
+  useEffect(() => {
+    void repairPush();
+  }, []);
 
   useHubEvent<InAppNotification>("Notification", (n) => {
     if (n.kind === "urgent") return; // UrgentAlert shows these full screen

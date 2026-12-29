@@ -35,8 +35,11 @@ self.addEventListener("push", (event) => {
   const title = data.title || "The Way";
   const options: NotificationOptions & { vibrate?: number[]; renotify?: boolean } = {
     body: data.body ?? "",
-    icon: "/image/icon-transparent.png",
-    badge: "/image/browser-icon.png",
+    // icon: the picture in the message. badge: the tiny one in Android's status
+    // bar, where only the shape counts (Android paints it one colour), so it is
+    // white on transparent. iPhones ignore both and show the Home Screen icon.
+    icon: "/icons/icon-192x192.png",
+    badge: "/icons/badge-96x96.png",
     tag: data.tag ?? data.kind ?? "the-way",
     data: { url: data.url ?? "/" },
     // Urgent: stays on screen until tapped, and vibrates

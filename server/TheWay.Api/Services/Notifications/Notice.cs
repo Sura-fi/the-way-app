@@ -29,8 +29,10 @@ public record Notice(
 
 /// <summary>
 /// Auto: an open app gets the in-app message only; otherwise the phone and
-/// Telegram channels. Everywhere: every channel the person turned on
-/// (urgent messages, and the "send a test" button).
+/// Telegram channels. Everywhere: every channel the person turned on (urgent
+/// messages, reminders, Father's nudge, and the "send a test" button). An app
+/// left open on another device counts as open, so anything the person must not
+/// miss goes Everywhere.
 /// </summary>
 public enum Delivery
 {
