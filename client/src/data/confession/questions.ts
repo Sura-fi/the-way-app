@@ -3,7 +3,7 @@
 import type { ConfessionQuestion } from "./types";
 
 /** Changes whenever the questions change; older sessions on phones are then discarded. */
-export const CONTENT_VERSION = "e51b1c7f52ac";
+export const CONTENT_VERSION = "ce666e5ff716";
 
 export const QUESTIONS: ConfessionQuestion[] = [
   {
@@ -455,11 +455,11 @@ export const QUESTIONS: ConfessionQuestion[] = [
     ],
     "category": "service",
     "question": {
-      "am": "ለአገልግሎት ስትጠራ፣ የንስሐ አባትህን መመሪያ ሳታገኝ አገልግሎቱን ተቀብለሃል? ወይስ የእርሱን መመሪያ እምቢ ብለሃል?",
+      "am": "ለአገልግሎት ስትጠራ፣ የነፍስ አባትህን መመሪያ ሳታገኝ አገልግሎቱን ተቀብለሃል? ወይስ የእርሱን መመሪያ እምቢ ብለሃል?",
       "en": "When you were called to serve, did you accept the service without your Father of repentance's guidance? Or did you refuse his guidance?"
     },
     "summary": {
-      "am": "ለአገልግሎት ስትጠራ፣ የንስሐ አባትህን መመሪያ ሳታገኝ አገልግሎቱን ተቀብለሃል? ወይስ የእርሱን መመሪያ እምቢ ብለሃል?",
+      "am": "ለአገልግሎት ስትጠራ፣ የነፍስ አባትህን መመሪያ ሳታገኝ አገልግሎቱን ተቀብለሃል? ወይስ የእርሱን መመሪያ እምቢ ብለሃል?",
       "en": "When you were called to serve, did you accept the service without your Father of repentance's guidance? Or did you refuse his guidance?"
     },
     "refs": [
@@ -1169,11 +1169,11 @@ export const QUESTIONS: ConfessionQuestion[] = [
     ],
     "category": "god",
     "question": {
-      "am": "በየ40 ቀኑ ወይም ከንስሐ አባት ጋር በተስማማሁት መሠረት ንሰሐ መግባትን ቸል ብዬአለሁ።",
+      "am": "በየ40 ቀኑ ወይም ከነፍስ አባት ጋር በተስማማሁት መሠረት ንሰሐ መግባትን ቸል ብዬአለሁ።",
       "en": "I have neglected to confess every 40 days, or as often as I agreed with my Father of repentance."
     },
     "summary": {
-      "am": "በየ40 ቀኑ ወይም ከንስሐ አባት ጋር በተስማማሁት መሠረት ንሰሐ መግባትን ቸል ብዬአለሁ።",
+      "am": "በየ40 ቀኑ ወይም ከነፍስ አባት ጋር በተስማማሁት መሠረት ንሰሐ መግባትን ቸል ብዬአለሁ።",
       "en": "I have neglected to confess every 40 days, or as often as I agreed with my Father of repentance."
     },
     "refs": [
@@ -3863,7 +3863,7 @@ export const QUESTIONS: ConfessionQuestion[] = [
       "en": "I have had thoughts of taking my own life, or have attempted it."
     },
     "support": {
-      "am": "እነዚህ ሐሳቦች አሁን ካሉብዎ፣ ብቻዎን አይሸከሟቸው። ዛሬውኑ ከንስሐ አባትዎ፣ ከቤተሰብዎ ወይም ከሐኪም ጋር ይነጋገሩ።",
+      "am": "እነዚህ ሐሳቦች አሁን ካሉብዎ፣ ብቻዎን አይሸከሟቸው። ዛሬውኑ ከነፍስ አባትዎ፣ ከቤተሰብዎ ወይም ከሐኪም ጋር ይነጋገሩ።",
       "en": "If these thoughts are with you now, please don't carry them alone. Talk today with your Father of repentance, your family or a doctor."
     },
     "summary": {

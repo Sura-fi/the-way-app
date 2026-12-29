@@ -246,7 +246,7 @@ public class UserService
 
     // ──────────────────────────────────────────
     // MY STATS — God child's own profile-card stats
-    // Days-with-activity, this-month days, current streak.
+    // Active days in the last 90, this-month days, current streak.
     // ──────────────────────────────────────────
     public async Task<MyStatsResponse> GetMyStatsAsync(Guid userId, DateOnly? clientToday)
     {
@@ -264,7 +264,9 @@ public class UserService
 
         return new MyStatsResponse
         {
-            TotalDays = activeLogs.Count,
+            // Logs are kept about 90 days (ReviewCleanupService runs on its own clock),
+            // so count exactly the 90 days ending today.
+            TotalDays = activeLogs.Count(l => l.LogDate > anchor.AddDays(-90) && l.LogDate <= anchor),
             ThisMonthDays = activeLogs.Count(l =>
                 l.LogDate.Year == anchor.Year && l.LogDate.Month == anchor.Month),
             CurrentStreak = CalculateStreak(activeLogs, anchor),

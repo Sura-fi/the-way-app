@@ -79,15 +79,16 @@ public sealed class AppointmentReminders
             .ToHashSet();
 
         var sent = 0;
+        var reached = new ReachCount();
         foreach (var d in due.Where(d => !sentKeys.Contains((d.UserId, d.Key))))
         {
             ct.ThrowIfCancellationRequested();
             if (!await _notifications.TryClaimAsync(d.UserId, d.Key, ct)) continue;
             try
             {
-                await _notifications.SendAsync(d.UserId,
+                reached.Add(await _notifications.SendAsync(d.UserId,
                     AppointmentTexts.Reminder(d.Appointment, d.DayBefore, d.ToFather, d.OtherName, d.Zone),
-                    cancellationToken: ct);
+                    Delivery.Everywhere, ct));
                 sent++;
             }
             catch (Exception ex) when (ex is not OperationCanceledException)
@@ -96,7 +97,7 @@ public sealed class AppointmentReminders
             }
         }
 
-        if (sent > 0) _logger.LogInformation("Appointment reminders: sent {Count}.", sent);
+        if (sent > 0) _logger.LogInformation("Appointment reminders: sent {Count}, reaching {Reached}.", sent, reached);
         return sent;
     }
 }

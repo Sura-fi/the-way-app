@@ -7,6 +7,7 @@ import { ChevronRight, Info, Lock, RotateCcw } from "lucide-react";
 import { useLocale } from "@/components/providers/LocaleProvider";
 import { ConfessionListIcon, ExaminationIcon, IconMedallion, PrayerIcon } from "@/components/app/confession/icons";
 import { expiryText } from "@/components/app/confession/parts";
+import { NoticeLink } from "@/components/app/NoticeLink";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -95,6 +96,8 @@ export default function ConfessionHomePage() {
         </div>
       </div>
 
+      <NoticeLink href="/confession/about">{t("confession.about_link")}</NoticeLink>
+
       <Card className="border-primary/30 bg-primary/5 shadow-none">
         <CardContent className="flex gap-3 p-4">
           <Lock className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
@@ -156,14 +159,6 @@ export default function ConfessionHomePage() {
           )}
         </>
       )}
-
-      <Link
-        href="/confession/about"
-        className="flex items-center justify-between rounded-xl border bg-card p-4 text-sm font-medium transition-colors hover:bg-secondary/40"
-      >
-        <span className={cn(ethiopic)}>{t("confession.about_link")}</span>
-        <ChevronRight className="h-4 w-4 text-muted-foreground" />
-      </Link>
 
       {status !== "approved" && (
         <p className={cn("rounded-lg border border-dashed p-3 text-xs leading-relaxed text-muted-foreground", ethiopic)}>

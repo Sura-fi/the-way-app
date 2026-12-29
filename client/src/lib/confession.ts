@@ -113,9 +113,22 @@ export function upgradeSession(stored: ConfessionSession): ConfessionSession {
   };
 }
 
+/**
+ * Older question sets whose questions are the same as today's: only words were
+ * corrected; every id, its order and its meaning stayed. A session made with
+ * one of them carries on. Keyed by the version they match, so the next import
+ * switches this off by itself.
+ */
+const SAME_QUESTIONS: Record<string, readonly string[]> = {
+  ce666e5ff716: ["e51b1c7f52ac"], // 2.0.1: "Father of repentance" renamed in Amharic
+};
+
 /** Expired, or answered against questions that have since changed. */
 export function isUsable(session: ConfessionSession, now = new Date()): boolean {
-  return session.contentVersion === CONTENT_VERSION && new Date(session.expiresAt) > now;
+  const sameQuestions =
+    session.contentVersion === CONTENT_VERSION ||
+    (SAME_QUESTIONS[CONTENT_VERSION]?.includes(session.contentVersion) ?? false);
+  return sameQuestions && new Date(session.expiresAt) > now;
 }
 
 /** Calendar days until it deletes itself: 7 on the day it's started, 0 on the last day. */

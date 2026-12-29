@@ -41,6 +41,8 @@
     --destructive: 0 41.1% 38.6%;        /* warm-red #8B3A3A */
     --destructive-foreground: 45 100% 98.4%;
 
+    --burgundy: 344 60% 27%;             /* burgundy #6E1C32: notices to read first (our addition) */
+
     --success: 128 15.1% 41.6%;          /* sage #5A7A5E (our addition) */
     --success-foreground: 45 100% 98.4%;
 

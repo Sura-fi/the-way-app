@@ -234,9 +234,14 @@
       "review_delete_failed": "Failed to delete"
     },
     "profile": {
-      "total_days": "Total Days",
+      "last_90": "Last 90 Days",
       "this_month": "This Month",
       "streak": "Day Streak",
+      "tap_hint": "Tap a number to see its days.",
+      "last_90_about": "How many of the last 90 days you did your activities. Older days are cleared, so this never goes above 90.",
+      "this_month_about": "How many days you did your activities this month. It starts again at 0 when a new month begins.",
+      "streak_about": "How many days in a row you have done your activities. If you miss a whole day, it starts again.",
+      "day_counts": "A day counts when you tick at least one of the five activities: these are the green and gold days in the calendar.",
       "back_dashboard": "Go back to dashboard",
       "name_empty": "Name cannot be empty",
       "phone_invalid": "Invalid Ethiopian phone number",

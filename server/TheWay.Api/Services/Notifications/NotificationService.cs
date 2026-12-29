@@ -12,7 +12,8 @@ namespace TheWay.Api.Services.Notifications;
 ///
 ///   app open  → in-app message only (a phone notification would be a duplicate)
 ///   app closed → phone notification (and Telegram, once linked)
-///   urgent / test → every channel they turned on
+///   urgent / reminder / nudge / test → every channel they turned on (the app may
+///                be open on a computer while the person is away from it)
 ///
 /// Each channel is tried on its own: one failing (e.g. a push service is down)
 /// never stops the others.

@@ -46,7 +46,9 @@
     { "find": "በደጋሚ", "with": "በድጋሚ", "why": "new: typo (prayer before confession)" },
     { "find": "ደክመቴን", "with": "ድክመቴን", "why": "new: typo (prayer after confession)" },
     { "find": "አጥቶቼ ተበላሹ", "with": "አጥንቶቼ ተበላሹ", "why": "new: typo, my bones (Psalm 32)" },
-    { "find": "ወደ ዕረፍም", "with": "ወደ ዕረፍትም", "why": "new: typo (Psalm 66)" }
+    { "find": "ወደ ዕረፍም", "with": "ወደ ዕረፍትም", "why": "new: typo (Psalm 66)" },
+
+    { "find": "ንስሐ አባ", "with": "ነፍስ አባ", "why": "the client's wording for the whole app (2026-12-29), with every ending (አባት, አባቱ, አባትዎ)" }
   ],
   "remove_items": [
     {
@@ -61,7 +63,7 @@
   "support": [
     {
       "item": "ራስን የማጥፋት አሳብ አድሮብኛል ወይም ሙከራ አድርጌአለሁ።",
-      "am": "እነዚህ ሐሳቦች አሁን ካሉብዎ፣ ብቻዎን አይሸከሟቸው። ዛሬውኑ ከንስሐ አባትዎ፣ ከቤተሰብዎ ወይም ከሐኪም ጋር ይነጋገሩ።",
+      "am": "እነዚህ ሐሳቦች አሁን ካሉብዎ፣ ብቻዎን አይሸከሟቸው። ዛሬውኑ ከነፍስ አባትዎ፣ ከቤተሰብዎ ወይም ከሐኪም ጋር ይነጋገሩ።",
       "en": "If these thoughts are with you now, please don't carry them alone. Talk today with your Father of repentance, your family or a doctor.",
       "why": "a support line the client approved"
     }

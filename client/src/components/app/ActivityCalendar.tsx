@@ -16,6 +16,8 @@ import { cn } from "@/lib/utils";
 
 interface ActivityCalendarProps {
   refreshKey: number;
+  /** Days before this one ("YYYY-MM-DD") stay unmarked: the Me page counts only the last 90. */
+  since?: string;
 }
 
 // Minimal shape the calendar needs — satisfied by BOTH the server response
@@ -62,7 +64,7 @@ function getMonthDays(year: number, month: number): (number | null)[][] {
   return weeks;
 }
 
-function ActivityCalendar({ refreshKey }: ActivityCalendarProps) {
+function ActivityCalendar({ refreshKey, since }: ActivityCalendarProps) {
   const { isOnline } = useOnline();
   const { t, locale } = useLocale();
   const lang = locale === "am" ? "am" : "en";
@@ -113,10 +115,11 @@ function ActivityCalendar({ refreshKey }: ActivityCalendarProps) {
   const logsByDate = useMemo(() => {
     const map = new Map<string, CalendarLog>();
     for (const log of logs) {
+      if (since && log.logDate < since) continue;
       map.set(log.logDate, log);
     }
     return map;
-  }, [logs]);
+  }, [logs, since]);
 
   const weeks = useMemo(() => getMonthDays(year, month), [year, month]);
 
