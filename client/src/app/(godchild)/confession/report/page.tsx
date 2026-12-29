@@ -55,7 +55,7 @@ export default function ConfessionReportPage() {
   }
 
   const saved = session.status === "saved";
-  const parts = partsFor(session); // Married and servants have their own parts first
+  const parts = partsFor(session); // Married and servants have their own parts too
   const font = ethiopic && "font-ethiopic";
   const setNote = (questionId: string, text: string) => dispatch({ type: "note", questionId, text });
   const expiresOn = new Date(session.expiresAt).toLocaleDateString(lang === "am" ? "am-ET" : "en-US", {

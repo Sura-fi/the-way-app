@@ -62,7 +62,7 @@ export default function ConfessionQuestionsPage() {
 
   const total = questions.length;
   const question = questions[index];
-  const parts = partsFor(session); // Married and servants have their own parts first
+  const parts = partsFor(session); // Married and servants have their own parts too
   const partCount = String(parts.length);
   const categoriesBefore = (i: number) =>
     new Set<CategoryId>(parts.slice(0, parts.indexOf(questions[i].category)));

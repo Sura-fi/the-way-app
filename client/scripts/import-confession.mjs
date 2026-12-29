@@ -14,7 +14,7 @@
 //                   "servant" questions are added for anyone who serves in the church,
 //                   on top of Single or Married
 //   category        marriage | service | god | neighbour | self (marriage and service: parts
-//                   of their own, asked first; Single and Married each have the other three)
+//                   of their own, asked last; Single and Married each have the other three)
 //   question_am/_en the item as asked; line breaks are kept (ሀ) ለ) ሐ))
 //   refs_am/_en     Bible references separated by ";", the same number in both languages
 // Optional columns (fill both languages or neither):
@@ -46,8 +46,9 @@ const STATES = ["single", "married", "servant"];
 // "servant" is added on top of either, so it only needs its own part.
 const BASE_STATES = ["single", "married"];
 // The parts, in the order they are asked: "marriage" (married people only) and
-// "service" (church servants only) are parts of their own, before the core three.
-const CATEGORIES = ["marriage", "service", "god", "neighbour", "self"];
+// "service" (church servants only) are parts of their own, after the core three.
+// Same order as CATEGORIES in src/lib/confession.ts.
+const CATEGORIES = ["god", "neighbour", "self", "marriage", "service"];
 const CORE = ["god", "neighbour", "self"];
 const COLUMNS = ["states", "category", "question_am", "question_en", "refs_am", "refs_en"];
 
@@ -171,7 +172,7 @@ const proseEn = JSON.parse(readFileSync(resolve(here, "../src/data/confession/pr
 })(proseAm, proseEn, "");
 if (errors.length) finish();
 
-// Asked in category order (marriage → God → neighbour → self), CSV order within each
+// Asked in category order (God → neighbour → self → marriage → service), CSV order within each
 questions.sort((a, b) => CATEGORIES.indexOf(a.category) - CATEGORIES.indexOf(b.category));
 
 const body = JSON.stringify(questions, null, 2);
