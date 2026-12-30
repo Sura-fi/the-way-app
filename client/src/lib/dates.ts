@@ -1,3 +1,5 @@
+import { formatEthiopianTime, parseClock } from "@/lib/ethiopianClock";
+
 // ── Calendar-date helpers ───────────────────────
 // The app identifies a day by "YYYY-MM-DD" in the PHONE'S local time.
 // Avoid toISOString() and new Date("2026-11-10") for this: both work in UTC,
@@ -16,20 +18,12 @@ export function todayYmd(): string {
   return toLocalYmd(new Date());
 }
 
-/** Parses "YYYY-MM-DD" as a LOCAL date at midnight. */
-/** "07:00" → "7:00 AM" / "7:00 ጥዋት" (falls back to "07:00" where Intl can't). */
+/** "07:00" → "ጠዋት 1 ሰዓት" / "1:00 morning" (Ethiopian time, see lib/ethiopianClock.ts). */
 export function formatClock(hhmm: string, locale: string): string {
-  const [h, m] = hhmm.split(":").map(Number);
-  try {
-    return new Intl.DateTimeFormat(locale === "am" ? "am-ET" : "en-US", {
-      hour: "numeric",
-      minute: "2-digit",
-    }).format(new Date(2000, 0, 1, h, m));
-  } catch {
-    return hhmm;
-  }
+  return formatEthiopianTime(parseClock(hhmm), locale);
 }
 
+/** Parses "YYYY-MM-DD" as a LOCAL date at midnight. */
 export function parseLocalDate(ymd: string): Date {
   const [y, m, d] = ymd.split("-").map(Number);
   return new Date(y, m - 1, d);

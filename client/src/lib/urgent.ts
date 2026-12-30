@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { useHubEvent } from "@/components/providers/QuoteProvider";
 import { ApiError, apiFetch } from "@/lib/api";
+import { clockOf, formatEthiopianTime } from "@/lib/ethiopianClock";
 
 /** Server: UrgentMessageResponse */
 export interface UrgentMessage {
@@ -68,19 +69,15 @@ export function useUrgentUnread(): number {
   return count;
 }
 
-/** "Thu, Dec 24, 9:41 PM" in the reader's language. */
+/** The day, then Ethiopian time, in the reader's language: "Thu, Dec 24 · 3:41 evening". */
 export function formatWhen(iso: string, locale: string): string {
-  try {
-    return new Intl.DateTimeFormat(locale === "am" ? "am-ET" : "en-US", {
-      weekday: "short",
-      day: "numeric",
-      month: "short",
-      hour: "numeric",
-      minute: "2-digit",
-    }).format(new Date(iso));
-  } catch {
-    return new Date(iso).toLocaleString();
-  }
+  const date = new Date(iso);
+  const day = date.toLocaleDateString(locale === "am" ? "am-ET" : "en-US", {
+    weekday: "short",
+    day: "numeric",
+    month: "short",
+  });
+  return `${day} · ${formatEthiopianTime(clockOf(date), locale)}`;
 }
 
 /**

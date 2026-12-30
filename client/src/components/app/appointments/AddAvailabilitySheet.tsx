@@ -6,6 +6,7 @@ import { toast } from "sonner";
 import { useLocale } from "@/components/providers/LocaleProvider";
 import { useOnline } from "@/components/providers/OnlineStatusProvider";
 import { ModePicker, selectClass } from "@/components/app/appointments/ModePicker";
+import { TimeField } from "@/components/app/appointments/TimeField";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -13,6 +14,7 @@ import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "
 import { apiFetch } from "@/lib/api";
 import { formatDay, formatOtherDay, type AppointmentMode } from "@/lib/appointments";
 import { todayYmd } from "@/lib/dates";
+import { formatEthiopianRange, parseClock } from "@/lib/ethiopianClock";
 import { cn } from "@/lib/utils";
 
 const SLOT_LENGTHS = [15, 20, 30, 45, 60, 90, 120];
@@ -113,16 +115,8 @@ export function AddAvailabilitySheet({
             )}
           </div>
 
-          <div className="grid grid-cols-2 gap-3">
-            <div className="space-y-1.5">
-              <Label htmlFor="avail-start">{t("appointments.from")}</Label>
-              <Input id="avail-start" type="time" step={300} value={start} onChange={(e) => setStart(e.target.value)} className="h-11" />
-            </div>
-            <div className="space-y-1.5">
-              <Label htmlFor="avail-end">{t("appointments.to")}</Label>
-              <Input id="avail-end" type="time" step={300} value={end} onChange={(e) => setEnd(e.target.value)} className="h-11" />
-            </div>
-          </div>
+          <TimeField id="avail-start" label={t("appointments.from")} value={start} onChange={setStart} />
+          <TimeField id="avail-end" label={t("appointments.to")} value={end} onChange={setEnd} />
 
           <div className="grid grid-cols-2 gap-3">
             <div className="space-y-1.5">
@@ -159,13 +153,22 @@ export function AddAvailabilitySheet({
 
           <ModePicker mode={mode} onMode={setMode} location={location} onLocation={setLocation} idPrefix="avail" />
 
-          <p className={cn("rounded-lg p-3 text-sm", valid ? "bg-secondary/70" : "bg-destructive/10 text-destructive")} aria-live="polite">
-            {valid
-              ? t("appointments.preview")
-                  .replace("{count}", String(perDay * (repeatWeeks + 1)))
-                  .replace("{minutes}", String(slotMinutes))
-              : t("appointments.end_after_start")}
-          </p>
+          <div className={cn("rounded-lg p-3 text-sm", valid ? "bg-secondary/70" : "bg-destructive/10 text-destructive")} aria-live="polite">
+            {valid ? (
+              <>
+                <p className="font-semibold">
+                  {formatDay(date, locale)} · {formatEthiopianRange(parseClock(start), parseClock(end), locale)}
+                </p>
+                <p>
+                  {t("appointments.preview")
+                    .replace("{count}", String(perDay * (repeatWeeks + 1)))
+                    .replace("{minutes}", String(slotMinutes))}
+                </p>
+              </>
+            ) : (
+              <p>{t("appointments.end_after_start")}</p>
+            )}
+          </div>
 
           {!isOnline && <p className="text-sm text-destructive">{t("appointments.offline")}</p>}
           <Button size="touch" className="w-full" disabled={busy || !valid || !isOnline} onClick={() => void submit()}>

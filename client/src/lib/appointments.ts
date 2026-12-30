@@ -5,6 +5,7 @@ import { useHubEvent } from "@/components/providers/QuoteProvider";
 import { ApiError, apiFetch } from "@/lib/api";
 import { getStoredUser } from "@/lib/auth";
 import { formatEthiopian, toEthiopian } from "@/lib/ethiopianCalendar";
+import { clockOf, formatEthiopianRange } from "@/lib/ethiopianClock";
 import { toLocalYmd } from "@/lib/dates";
 
 // ── Server shapes (Models/Dtos/Appointments/AppointmentDtos.cs) ──
@@ -63,31 +64,12 @@ export const MAX_UPCOMING = 2;
 
 // ── Times ───────────────────────────────────────
 // The server stores UTC; everything here is shown in the phone's own zone,
-// which is also the zone the app saves to the profile (so reminders match).
+// which is also the zone the app saves to the profile (so reminders match),
+// and in Ethiopian time (lib/ethiopianClock.ts).
 
-const intlLocale = (locale: string) => (locale === "am" ? "am-ET" : "en-US");
-
-/** "9:30 AM" / "9:30 ጥዋት" */
-export function formatTime(iso: string, locale: string): string {
-  try {
-    return new Intl.DateTimeFormat(intlLocale(locale), { hour: "numeric", minute: "2-digit" }).format(new Date(iso));
-  } catch {
-    return new Date(iso).toLocaleTimeString();
-  }
-}
-
-/**
- * "9:30 – 10:00 AM": Intl's formatRange says AM/PM once when both ends share
- * it (shorter, fits one line on a phone). Older browsers get both ends in full.
- */
+/** "ጠዋት 3:30 – 4:00 ሰዓት" / "3:30 – 4:00 morning" */
 export function formatTimeRange(startIso: string, endIso: string, locale: string): string {
-  try {
-    const f = new Intl.DateTimeFormat(intlLocale(locale), { hour: "numeric", minute: "2-digit" });
-    if (typeof f.formatRange === "function") return f.formatRange(new Date(startIso), new Date(endIso));
-  } catch {
-    // fall through
-  }
-  return `${formatTime(startIso, locale)} – ${formatTime(endIso, locale)}`;
+  return formatEthiopianRange(clockOf(new Date(startIso)), clockOf(new Date(endIso)), locale);
 }
 
 /**

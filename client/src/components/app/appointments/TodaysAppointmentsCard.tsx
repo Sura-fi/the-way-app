@@ -4,6 +4,7 @@ import Link from "next/link";
 import { CalendarClock, ChevronRight } from "lucide-react";
 import { useLocale } from "@/components/providers/LocaleProvider";
 import { ModeLine } from "@/components/app/appointments/AppointmentCard";
+import { EthiopianTimeNote } from "@/components/app/appointments/TimeField";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -70,6 +71,7 @@ export function TodaysAppointmentsCard() {
             </Link>
           ))
         )}
+        {booked.length > 0 && <EthiopianTimeNote />}
         {schedule !== null && openLeft > 0 && (
           <p className="text-xs text-muted-foreground">{t("appointments.open_left_today").replace("{count}", String(openLeft))}</p>
         )}

@@ -6,6 +6,7 @@ import { useQuote } from "@/components/providers/QuoteProvider";
 import { useLocale } from "@/components/providers/LocaleProvider";
 import { Card, CardContent } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
+import { clockOf, formatEthiopianTime } from "@/lib/ethiopianClock";
 
 export default function QuoteCallout() {
   const { quote, isLoading } = useQuote();
@@ -54,9 +55,8 @@ export default function QuoteCallout() {
               {new Date(quote.publishedAt).toLocaleDateString(locale === "am" ? "am-ET" : "en-US", {
                 month: "short",
                 day: "numeric",
-                hour: "2-digit",
-                minute: "2-digit",
-              })}
+              })}{" "}
+              · {formatEthiopianTime(clockOf(new Date(quote.publishedAt)), locale)}
             </p>
           </CardContent>
         </Card>

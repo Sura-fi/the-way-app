@@ -638,6 +638,8 @@
       "add_desc": "ቀንና ሰዓት ይምረጡ። የነፍስ ልጆችዎ ሊይዟቸው በሚችሉ ክፍሎች ይከፋፈላሉ።",
       "slot_length": "እያንዳንዱ",
       "minutes": "{count} ደቂቃ",
+      "minutes_label": "ደቂቃ",
+      "time_note": "ሰዓቶቹ በኢትዮጵያ አቆጣጠር ናቸው።",
       "repeat": "ድገም",
       "repeat_none": "ይህ ቀን ብቻ",
       "repeat_weeks": "በየሳምንቱ፣ {count} ሳምንት",
