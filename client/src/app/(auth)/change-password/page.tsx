@@ -3,6 +3,7 @@
 import { useState, FormEvent } from "react";
 import { apiFetch } from "@/lib/api";
 import { getStoredUser, saveAuth } from "@/lib/auth";
+import { errorText } from "@/lib/errors";
 import { useRouter } from "next/navigation";
 import { Eye, EyeOff } from "lucide-react";
 import { useLocale } from "@/components/providers/LocaleProvider";
@@ -63,9 +64,7 @@ export default function ChangePasswordPage() {
       // that has mustChangePassword = true)
       router.push("/dashboard");
     } catch (err) {
-      setError(
-        err instanceof Error ? err.message : t("auth.change_password_failed")
-      );
+      setError(errorText(err, t, "auth.change_password_failed"));
     } finally {
       setIsSubmitting(false);
     }
@@ -101,12 +100,12 @@ export default function ChangePasswordPage() {
             value={currentPassword}
             onChange={(e) => setCurrentPassword(e.target.value)}
             placeholder="••••••••"
-            className="h-11 pr-10"
+            className="h-11 pr-11"
           />
           <button
             type="button"
             onClick={() => setShowCurrentPassword(!showCurrentPassword)}
-            className="absolute inset-y-0 right-0 flex items-center pr-3 text-muted-foreground hover:text-foreground transition-colors"
+            className="absolute inset-y-0 right-0 flex w-11 items-center justify-center text-muted-foreground hover:text-foreground transition-colors"
             aria-label={showCurrentPassword ? t("auth.hide_password") : t("auth.show_password")}
           >
             {showCurrentPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
@@ -128,12 +127,12 @@ export default function ChangePasswordPage() {
             value={newPassword}
             onChange={(e) => setNewPassword(e.target.value)}
             placeholder="••••••••"
-            className="h-11 pr-10"
+            className="h-11 pr-11"
           />
           <button
             type="button"
             onClick={() => setShowNewPassword(!showNewPassword)}
-            className="absolute inset-y-0 right-0 flex items-center pr-3 text-muted-foreground hover:text-foreground transition-colors"
+            className="absolute inset-y-0 right-0 flex w-11 items-center justify-center text-muted-foreground hover:text-foreground transition-colors"
             aria-label={showNewPassword ? t("auth.hide_password") : t("auth.show_password")}
           >
             {showNewPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
@@ -155,12 +154,12 @@ export default function ChangePasswordPage() {
             value={confirmPassword}
             onChange={(e) => setConfirmPassword(e.target.value)}
             placeholder="••••••••"
-            className="h-11 pr-10"
+            className="h-11 pr-11"
           />
           <button
             type="button"
             onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-            className="absolute inset-y-0 right-0 flex items-center pr-3 text-muted-foreground hover:text-foreground transition-colors"
+            className="absolute inset-y-0 right-0 flex w-11 items-center justify-center text-muted-foreground hover:text-foreground transition-colors"
             aria-label={showConfirmPassword ? t("auth.hide_password") : t("auth.show_password")}
           >
             {showConfirmPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}

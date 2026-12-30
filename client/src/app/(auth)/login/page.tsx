@@ -8,6 +8,7 @@ import { useLocale } from "@/components/providers/LocaleProvider";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { errorText } from "@/lib/errors";
 
 export default function LoginPage() {
   const { login } = useAuth();
@@ -38,7 +39,7 @@ export default function LoginPage() {
       await login({ email, password });
       // Redirect happens inside AuthProvider.login()
     } catch (err) {
-      setError(err instanceof Error ? err.message : t("auth.login_failed"));
+      setError(errorText(err, t, "auth.login_failed"));
     } finally {
       setIsSubmitting(false);
     }
@@ -49,7 +50,7 @@ export default function LoginPage() {
       <div className="relative">
         <Link
           href="/"
-          className="absolute left-0 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors"
+          className="absolute -left-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center text-muted-foreground hover:text-foreground transition-colors"
           aria-label={t("auth.back_home")}
         >
           <ArrowLeft className="w-5 h-5" />
@@ -95,12 +96,12 @@ export default function LoginPage() {
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             placeholder="••••••••"
-            className="h-11 pr-10"
+            className="h-11 pr-11"
           />
           <button
             type="button"
             onClick={() => setShowPassword(!showPassword)}
-            className="absolute inset-y-0 right-0 flex items-center pr-3 text-muted-foreground hover:text-foreground transition-colors"
+            className="absolute inset-y-0 right-0 flex w-11 items-center justify-center text-muted-foreground hover:text-foreground transition-colors"
             aria-label={showPassword ? t("auth.hide_password") : t("auth.show_password")}
           >
             {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
@@ -119,7 +120,7 @@ export default function LoginPage() {
           {t("auth.no_account")}{" "}
           <Link
             href="/register"
-            className="text-primary hover:text-primary/80 font-medium transition-colors"
+            className="-my-3 inline-block py-3 font-semibold text-foreground underline decoration-primary decoration-2 underline-offset-4"
           >
             {t("auth.create_one")}
           </Link>

@@ -200,8 +200,9 @@ export default function GodChildLayout({ children }: { children: ReactNode }) {
                   href={href}
                   aria-current={active ? "page" : undefined}
                   className={cn(
-                    // min 44px wide/tall touch target per tab
-                    "flex min-w-[44px] flex-1 flex-col items-center justify-center gap-1 rounded-lg transition-colors",
+                    // min 44px wide/tall touch target per tab; flex-auto shares the bar by
+                    // the length of the names, so the long ones aren't cut off
+                    "flex min-w-[44px] flex-auto flex-col items-center justify-center gap-1 rounded-lg transition-colors",
                     active ? "text-success" : "text-muted-foreground hover:text-foreground"
                   )}
                 >
@@ -218,7 +219,7 @@ export default function GodChildLayout({ children }: { children: ReactNode }) {
                   </span>
                   <span
                     className={cn(
-                      "max-w-full truncate px-0.5 text-[10px] font-bold leading-none",
+                      "max-w-full truncate px-0.5 text-[10px] font-bold leading-snug",
                       locale === "am" && "font-ethiopic"
                     )}
                   >

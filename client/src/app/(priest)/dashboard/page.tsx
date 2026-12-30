@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import Link from "next/link";
 import { ChevronRight, ClipboardCheck, Feather } from "lucide-react";
 import { apiFetch } from "@/lib/api";
+import { errorText } from "@/lib/errors";
 import { useLocale } from "@/components/providers/LocaleProvider";
 import { useHubEvent } from "@/components/providers/QuoteProvider";
 import { PresenceIndicator, PresenceChange } from "@/components/app/PresenceIndicator";
@@ -105,9 +106,7 @@ export default function DashboardPage() {
       // Auto-hide success message after 3 seconds
       setTimeout(() => setPublishSuccess(false), 3000);
     } catch (err) {
-      setPublishError(
-        err instanceof Error ? err.message : t("priest.publish_failed")
-      );
+      setPublishError(errorText(err, t, "priest.publish_failed"));
     }
     setIsPublishing(false);
   };
@@ -127,7 +126,7 @@ export default function DashboardPage() {
 
       {/* ── Ready for review ───────────────────── */}
       <Card>
-        <CardHeader className="flex-row items-center justify-between space-y-0 pb-3">
+        <CardHeader className="flex-row flex-wrap items-center justify-between gap-x-2 gap-y-1 space-y-0 pb-3">
           <CardTitle className="flex items-center gap-2 text-lg">
             <ClipboardCheck className="h-5 w-5 text-primary" />
             {t("priest.needs_review_section")}
@@ -160,8 +159,8 @@ export default function DashboardPage() {
                 className="flex items-center justify-between gap-3 rounded-lg border px-3 py-2.5 transition-colors hover:bg-secondary"
               >
                 <div className="min-w-0">
-                  <p className="truncate font-medium">{u.formalName}</p>
-                  <p className="truncate font-ethiopic text-sm text-muted-foreground">{u.spiritualName}</p>
+                  <p className="break-words font-medium leading-snug">{u.formalName}</p>
+                  <p className="break-words font-ethiopic text-sm text-muted-foreground">{u.spiritualName}</p>
                   <PresenceIndicator isOnline={u.isOnline} lastSeenAt={u.lastSeenAt} className="mt-0.5" />
                 </div>
                 <Badge variant="outline" className="shrink-0" title={t("priest.day7_summary_ready")}>

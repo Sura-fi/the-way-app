@@ -9,6 +9,7 @@ import { Label } from "@/components/ui/label";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Textarea } from "@/components/ui/textarea";
 import { apiFetch } from "@/lib/api";
+import { formatReviewDate } from "@/lib/reviews";
 import { cn } from "@/lib/utils";
 import { Book, Trash2 } from "lucide-react";
 
@@ -26,7 +27,7 @@ export default function NoteSection({
 }: {
   scriptureCard?: React.ReactNode;
 }) {
-  const { t } = useLocale();
+  const { t, locale } = useLocale();
   const { confirm, confirmDialog } = useConfirm();
   const [notes, setNotes] = useState<NoteItem[]>([]);
   const [content, setContent] = useState("");
@@ -152,7 +153,7 @@ export default function NoteSection({
                 </p>
                 <div className="flex items-center justify-between mt-3 pt-3 border-t border-border/20">
                   <span className="text-xs text-muted-foreground">
-                    {new Date(note.updatedAt).toLocaleDateString()}
+                    {formatReviewDate(note.updatedAt, locale)}
                   </span>
                   <Button
                     variant="ghost"

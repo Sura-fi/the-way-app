@@ -56,7 +56,11 @@
       "password_min_placeholder": "ቢያንስ 6 ፊደላት",
       "password_again_placeholder": "የይለፍ ቃሉን እንደገና ይጻፉ",
       "phone_optional": "ስልክ ቁጥር (አማራጭ)",
-      "phone_placeholder": "0912345678 ወይም +251912345678"
+      "phone_placeholder": "0912345678 ወይም +251912345678",
+      "wrong_login": "ኢሜይሉ ወይም የይለፍ ቃሉ ትክክል አይደለም።",
+      "deactivated": "ይህ መለያ ለጊዜው አይሠራም። እባክዎ አባን ያነጋግሩ።",
+      "email_taken": "በዚህ ኢሜይል የተከፈተ መለያ አለ። እባክዎ ይግቡ።",
+      "wrong_current_password": "አሁን ያለው የይለፍ ቃል ትክክል አይደለም።"
     },
     "today": {
       "title": "ዛሬ",
@@ -525,7 +529,8 @@
       "and": "እና",
       "coming_soon": "በቅርቡ",
       "load_failed": "መጫን አልተቻለም። ግንኙነትዎን ያረጋግጡ።",
-      "show_more": "ተጨማሪ አሳይ ({count})"
+      "show_more": "ተጨማሪ አሳይ ({count})",
+      "no_connection": "ግንኙነት የለም። ኢንተርኔትዎን አረጋግጠው እንደገና ይሞክሩ።"
     },
     "urgent": {
       "open": "ክፈት",

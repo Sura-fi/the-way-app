@@ -81,7 +81,7 @@ export function AppointmentCard({
       <CardContent className="space-y-2 p-4">
         <div className="flex items-start justify-between gap-2">
           <div className="min-w-0">
-            {asPriest && <p className="truncate font-bold">{a.godChildName}</p>}
+            {asPriest && <p className="break-words font-bold leading-snug">{a.godChildName}</p>}
             {showDay && (
               <p className={cn("font-semibold", asPriest && "text-sm", locale === "am" && "font-ethiopic")}>
                 {formatDay(ymd, locale)}{" "}

@@ -190,7 +190,7 @@ function ActivityCalendar({ refreshKey, since }: ActivityCalendarProps) {
             <div
               key={i}
               className={cn(
-                "text-center text-[10px] font-semibold text-primary/60 uppercase tracking-widest py-1",
+                "text-center text-[11px] font-semibold text-muted-foreground uppercase tracking-widest py-1",
                 lang === "am" && "font-ethiopic"
               )}
             >
@@ -240,7 +240,7 @@ function ActivityCalendar({ refreshKey, since }: ActivityCalendarProps) {
                       dotColor = "bg-success";
                     } else if (completed > 0) {
                       bg = "bg-primary/15";
-                      textColor = "text-primary font-semibold";
+                      textColor = "text-foreground font-semibold";
                       dotColor = "bg-primary";
                     }
 
@@ -257,7 +257,7 @@ function ActivityCalendar({ refreshKey, since }: ActivityCalendarProps) {
                         )}
                       >
                         <span className="font-ethiopic leading-none tabular-nums">{bigDay}</span>
-                        <span className="mt-0.5 text-[9px] font-normal leading-none tabular-nums opacity-70">
+                        <span className="mt-0.5 text-[10px] font-normal leading-none tabular-nums text-muted-foreground">
                           {smallDay}
                         </span>
                         {completed > 0 && (
@@ -282,7 +282,7 @@ function ActivityCalendar({ refreshKey, since }: ActivityCalendarProps) {
         {/* Legend */}
         <div
           className={cn(
-            "flex items-center justify-center gap-5 text-[10px] text-muted-foreground",
+            "flex items-center justify-center gap-5 text-[11px] text-muted-foreground",
             lang === "am" && "font-ethiopic"
           )}
         >
@@ -302,7 +302,7 @@ function ActivityCalendar({ refreshKey, since }: ActivityCalendarProps) {
 
         {/* Offline notice — calendar falls back to local data when offline */}
         {!isOnline && (
-          <div className="mt-3 flex items-center justify-center gap-1.5 text-[10px] text-muted-foreground/70">
+          <div className="mt-3 flex items-center justify-center gap-1.5 text-[11px] text-muted-foreground">
             <CloudOff className="w-3 h-3" />
             <span>{t("today.offline_data")}</span>
           </div>

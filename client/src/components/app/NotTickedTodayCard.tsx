@@ -80,8 +80,8 @@ export function NotTickedTodayCard() {
             <div key={child.id} className="flex items-center justify-between gap-3 rounded-lg border px-3 py-2">
               <Link href={`/users/${child.id}`} className="group flex min-w-0 items-center gap-1">
                 <div className="min-w-0">
-                  <p className="truncate font-medium group-hover:text-primary">{child.formalName}</p>
-                  <p className="truncate font-ethiopic text-sm text-muted-foreground">{child.spiritualName}</p>
+                  <p className="break-words font-medium leading-snug group-hover:text-primary">{child.formalName}</p>
+                  <p className="break-words font-ethiopic text-sm text-muted-foreground">{child.spiritualName}</p>
                 </div>
                 <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" />
               </Link>

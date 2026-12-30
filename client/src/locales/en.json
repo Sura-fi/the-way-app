@@ -56,7 +56,11 @@
       "password_min_placeholder": "At least 6 characters",
       "password_again_placeholder": "Type password again",
       "phone_optional": "Phone Number (optional)",
-      "phone_placeholder": "0912345678 or +251912345678"
+      "phone_placeholder": "0912345678 or +251912345678",
+      "wrong_login": "The email or password is not right.",
+      "deactivated": "This account has been deactivated. Please talk to Father.",
+      "email_taken": "There is already an account with this email. Please sign in.",
+      "wrong_current_password": "The current password is not right."
     },
     "today": {
       "title": "Today",
@@ -525,7 +529,8 @@
       "and": "and",
       "coming_soon": "Coming soon",
       "load_failed": "Couldn't load. Check your connection.",
-      "show_more": "Show more ({count})"
+      "show_more": "Show more ({count})",
+      "no_connection": "No connection. Check your internet and try again."
     },
     "urgent": {
       "open": "Open",

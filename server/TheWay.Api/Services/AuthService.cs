@@ -203,7 +203,8 @@ public class AuthService
 
         // 2. Verify the current password
         if (!BCrypt.Net.BCrypt.Verify(request.CurrentPassword, user.PasswordHash))
-            throw new UnauthorizedAccessException("Current password is incorrect.");
+            // Not "unauthorized": the app takes a 401 as "your session ended" and signs out
+            throw new InvalidOperationException("Current password is incorrect.");
 
         // 3. Hash and save the new password
         user.PasswordHash = BCrypt.Net.BCrypt.HashPassword(request.NewPassword);
