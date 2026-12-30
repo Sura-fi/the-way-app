@@ -14,6 +14,7 @@ import { AddAvailabilitySheet } from "@/components/app/appointments/AddAvailabil
 import { AppointmentCard, ModeLine } from "@/components/app/appointments/AppointmentCard";
 import { BookForSheet } from "@/components/app/appointments/BookForSheet";
 import { CancelAppointmentDialog } from "@/components/app/appointments/CancelAppointmentDialog";
+import { EthiopianTimeNote } from "@/components/app/appointments/TimeField";
 import {
   AlertDialog,
   AlertDialogCancel,
@@ -222,7 +223,7 @@ function ScheduleContent() {
               triggerClassName="border border-dashed px-4 py-3 text-foreground"
               label={
                 <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                  <span className="whitespace-nowrap font-semibold tabular-nums">
+                  <span className="font-semibold tabular-nums">
                     {formatTimeRange(open[0].slot.startUtc, open[open.length - 1].slot.endUtc, locale)}
                   </span>
                   <Badge variant="success">{t("appointments.open_group").replace("{count}", String(open.length))}</Badge>
@@ -275,6 +276,8 @@ function ScheduleContent() {
           </Button>
         </div>
       </div>
+
+      <EthiopianTimeNote />
 
       <Tabs value={tab} onValueChange={(v) => setTab(v as "agenda" | "calendar")}>
         <TabsList>
@@ -413,7 +416,7 @@ function OpenSlotRow({ slot, onBookFor, onRemove }: { slot: ScheduleSlot; onBook
     <div className={cn("flex items-center gap-3 rounded-xl border border-dashed px-4 py-3", past && "opacity-60")}>
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-          <span className="whitespace-nowrap font-semibold tabular-nums">{formatTimeRange(slot.startUtc, slot.endUtc, locale)}</span>
+          <span className="font-semibold tabular-nums">{formatTimeRange(slot.startUtc, slot.endUtc, locale)}</span>
           <Badge variant="success">{t("appointments.open")}</Badge>
         </div>
         <ModeLine mode={slot.mode} location={slot.location} />

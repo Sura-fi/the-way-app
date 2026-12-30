@@ -5,6 +5,9 @@ const withPWA = withPWAInit({
   register: true,           // Auto-register the service worker
   skipWaiting: true,        // Activate new service worker immediately (don't wait)
   disable: process.env.NODE_ENV === "development", // Disable in dev mode
+  // Its default is to reload the page the moment the internet comes back, which
+  // throws away whatever someone is writing. OnlineStatusProvider does it with care.
+  reloadOnOnline: false,
 });
 
 /** @type {import('next').NextConfig} */

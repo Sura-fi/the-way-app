@@ -8,6 +8,7 @@ import { useOnline } from "@/components/providers/OnlineStatusProvider";
 import { ChildPicker, type PickedChild } from "@/components/app/ChildPicker";
 import { ModeLine } from "@/components/app/appointments/AppointmentCard";
 import { ModePicker } from "@/components/app/appointments/ModePicker";
+import { TimeField } from "@/components/app/appointments/TimeField";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -31,6 +32,7 @@ import {
   type ScheduleSlot,
 } from "@/lib/appointments";
 import { todayYmd } from "@/lib/dates";
+import { formatEthiopianRange, parseClock } from "@/lib/ethiopianClock";
 import { cn } from "@/lib/utils";
 
 /**
@@ -203,17 +205,17 @@ function BookForForm({
             <Label htmlFor="bookfor-date">{t("appointments.date")}</Label>
             <Input id="bookfor-date" type="date" min={today} value={date} onChange={(e) => setDate(e.target.value)} className="h-11" />
           </div>
-          <div className="grid grid-cols-2 gap-3">
-            <div className="space-y-1.5">
-              <Label htmlFor="bookfor-start">{t("appointments.from")}</Label>
-              <Input id="bookfor-start" type="time" step={300} value={start} onChange={(e) => setStart(e.target.value)} className="h-11" />
-            </div>
-            <div className="space-y-1.5">
-              <Label htmlFor="bookfor-end">{t("appointments.to")}</Label>
-              <Input id="bookfor-end" type="time" step={300} value={end} onChange={(e) => setEnd(e.target.value)} className="h-11" />
-            </div>
-          </div>
-          {start >= end && <p className="text-sm text-destructive">{t("appointments.end_after_start")}</p>}
+          <TimeField id="bookfor-start" label={t("appointments.from")} value={start} onChange={setStart} />
+          <TimeField id="bookfor-end" label={t("appointments.to")} value={end} onChange={setEnd} />
+          {start >= end ? (
+            <p className="text-sm text-destructive">{t("appointments.end_after_start")}</p>
+          ) : (
+            date && (
+              <p className="rounded-lg bg-secondary/70 p-3 text-sm font-semibold" aria-live="polite">
+                {formatDay(date, locale)} · {formatEthiopianRange(parseClock(start), parseClock(end), locale)}
+              </p>
+            )
+          )}
           <ModePicker mode={mode} onMode={setMode} location={location} onLocation={setLocation} idPrefix="bookfor" />
         </TabsContent>
       </Tabs>

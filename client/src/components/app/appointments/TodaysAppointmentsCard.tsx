@@ -4,6 +4,7 @@ import Link from "next/link";
 import { CalendarClock, ChevronRight } from "lucide-react";
 import { useLocale } from "@/components/providers/LocaleProvider";
 import { ModeLine } from "@/components/app/appointments/AppointmentCard";
+import { EthiopianTimeNote } from "@/components/app/appointments/TimeField";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -27,7 +28,7 @@ export function TodaysAppointmentsCard() {
 
   return (
     <Card>
-      <CardHeader className="flex-row items-center justify-between space-y-0 pb-3">
+      <CardHeader className="flex-row flex-wrap items-center justify-between gap-x-2 gap-y-1 space-y-0 pb-3">
         <CardTitle className="flex items-center gap-2 text-lg">
           <CalendarClock className="h-5 w-5 text-primary" />
           {t("appointments.today_title")}
@@ -60,7 +61,7 @@ export function TodaysAppointmentsCard() {
               )}
             >
               <div className="min-w-0">
-                <p className="truncate font-medium">{a.godChildName}</p>
+                <p className="break-words font-medium leading-snug">{a.godChildName}</p>
                 <ModeLine mode={a.mode} location={a.location} />
               </div>
               <div className="shrink-0 text-right">
@@ -70,6 +71,7 @@ export function TodaysAppointmentsCard() {
             </Link>
           ))
         )}
+        {booked.length > 0 && <EthiopianTimeNote />}
         {schedule !== null && openLeft > 0 && (
           <p className="text-xs text-muted-foreground">{t("appointments.open_left_today").replace("{count}", String(openLeft))}</p>
         )}

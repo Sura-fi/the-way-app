@@ -6,6 +6,7 @@ import { toast } from "sonner";
 import { useLocale } from "@/components/providers/LocaleProvider";
 import { useHubEvent } from "@/components/providers/QuoteProvider";
 import { apiFetch } from "@/lib/api";
+import { errorText } from "@/lib/errors";
 import { useConfirm } from "@/components/app/ConfirmDialog";
 import { ReplyBubble } from "@/components/app/ReviewReply";
 import { Badge } from "@/components/ui/badge";
@@ -26,7 +27,7 @@ import { cn } from "@/lib/utils";
 import { Trash2, MessageSquare, Calendar, Clock, CheckCircle2 } from "lucide-react";
 
 export default function ReviewSection({ userId }: { userId: string }) {
-  const { t } = useLocale();
+  const { t, locale } = useLocale();
   const { confirm, confirmDialog } = useConfirm();
   const [reviews, setReviews] = useState<ReviewResponse[]>([]);
   const [newReview, setNewReview] = useState("");
@@ -77,7 +78,7 @@ export default function ReviewSection({ userId }: { userId: string }) {
       setReviews([created, ...reviews]);
       setNewReview("");
     } catch (e) {
-      setError(e instanceof Error ? e.message : t("priest.review_submit_failed"));
+      setError(errorText(e, t, "priest.review_submit_failed"));
     }
     setIsSubmitting(false);
   };
@@ -89,7 +90,7 @@ export default function ReviewSection({ userId }: { userId: string }) {
       // Functional update: an Amen or reply may have arrived while the dialog was open
       setReviews((rs) => rs.filter(r => r.id !== reviewId));
     } catch (e) {
-      toast.error(e instanceof Error ? e.message : t("priest.review_delete_failed"));
+      toast.error(errorText(e, t, "priest.review_delete_failed"));
     }
   };
 
@@ -104,7 +105,7 @@ export default function ReviewSection({ userId }: { userId: string }) {
         <MessageSquare className="w-5 h-5" />
         {t("priest.reviews")}
         {reviews.length > 0 && (
-          <span className="ml-1 px-2 py-0.5 rounded-full text-xs font-medium bg-primary/15 text-primary">
+          <span className="ml-1 px-2 py-0.5 rounded-full text-xs font-medium bg-primary/15 text-foreground">
             {reviews.length}
           </span>
         )}
@@ -143,7 +144,7 @@ export default function ReviewSection({ userId }: { userId: string }) {
       {reviews.length > 0 && (
         <div className="flex items-center gap-3">
           <div className="flex-1 h-px bg-border/30" />
-          <span className="text-xs text-muted-foreground/60 uppercase tracking-wider">
+          <span className="text-xs text-muted-foreground uppercase tracking-wider">
             {t("priest.reviews")}
           </span>
           <div className="flex-1 h-px bg-border/30" />
@@ -214,13 +215,13 @@ export default function ReviewSection({ userId }: { userId: string }) {
                       <div className="flex items-center gap-1.5 text-muted-foreground">
                         <Calendar className="w-3 h-3" />
                         <span>
-                          {t("priest.review_created")}: {formatReviewDate(review.createdAt)}
+                          {t("priest.review_created")}: {formatReviewDate(review.createdAt, locale)}
                         </span>
                       </div>
                       {review.acknowledgedAt ? (
                         <Badge variant="success" className="gap-1 rounded-full px-2.5 py-1 font-medium">
                           <CheckCircle2 className="w-3 h-3" />
-                          {t("priest.review_amen")} · {formatReviewDate(review.acknowledgedAt)}
+                          {t("priest.review_amen")} · {formatReviewDate(review.acknowledgedAt, locale)}
                         </Badge>
                       ) : review.reply ? (
                         <Badge variant="outline" className="gap-1 rounded-full border-transparent bg-primary/10 px-2.5 py-1 font-medium text-muted-foreground">
@@ -228,7 +229,7 @@ export default function ReviewSection({ userId }: { userId: string }) {
                           {t("priest.review_replied")}
                         </Badge>
                       ) : (
-                        <span className="text-muted-foreground/60 italic">
+                        <span className="text-muted-foreground italic">
                           {t("priest.review_no_response")}
                         </span>
                       )}

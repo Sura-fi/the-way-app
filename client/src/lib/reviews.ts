@@ -70,12 +70,11 @@ export function getExpiryStyle(daysLeft: number) {
   }
 }
 
-export function formatReviewDate(dateStr: string): string {
-  return new Date(dateStr).toLocaleDateString("en-US", {
+export function formatReviewDate(dateStr: string, locale: string): string {
+  return new Date(dateStr).toLocaleDateString(locale === "am" ? "am-ET" : "en-US", {
     year: "numeric",
     month: "long",
     day: "numeric",
-    timeZone: "UTC",
   });
 }
 

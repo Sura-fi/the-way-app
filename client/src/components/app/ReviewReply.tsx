@@ -28,13 +28,14 @@ export function ReplyBubble({
   reply: string;
   repliedAt: string | null;
 }) {
+  const { locale } = useLocale();
   return (
     <div className="space-y-1 rounded-lg bg-secondary/70 p-3">
       <p className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
         <CornerDownRight className="h-3.5 w-3.5 shrink-0" />
         <span>
           {label}
-          {repliedAt && ` · ${formatReviewDate(repliedAt)}`}
+          {repliedAt && ` · ${formatReviewDate(repliedAt, locale)}`}
         </span>
       </p>
       <p className="whitespace-pre-wrap break-words text-sm">{reply}</p>

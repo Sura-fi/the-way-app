@@ -229,7 +229,7 @@ function CommentCard({
   onUpdated: (updated: ReviewResponse) => void;
   onAlreadyReplied: () => void;
 }) {
-  const { t } = useLocale();
+  const { t, locale } = useLocale();
   const [replying, setReplying] = useState(false);
   const daysLeft = getDaysRemaining(review.expiresAt);
   const expiry = getExpiryStyle(daysLeft);
@@ -260,7 +260,7 @@ function CommentCard({
             instead of squeezing the date onto two lines */}
         <div className="flex flex-wrap items-center justify-between gap-2">
           <span className="whitespace-nowrap text-xs text-muted-foreground">
-            {formatReviewDate(review.createdAt)}
+            {formatReviewDate(review.createdAt, locale)}
           </span>
           <div className="ml-auto flex flex-wrap items-center justify-end gap-2">
             {!review.reply && !replying && (
@@ -272,7 +272,7 @@ function CommentCard({
             {review.acknowledgedAt ? (
               <Badge variant="success" className="gap-1 whitespace-nowrap rounded-full font-medium">
                 <CheckCircle2 className="h-3 w-3" />
-                {t("history.amen")} · {formatReviewDate(review.acknowledgedAt)}
+                {t("history.amen")} · {formatReviewDate(review.acknowledgedAt, locale)}
               </Badge>
             ) : (
               <Button

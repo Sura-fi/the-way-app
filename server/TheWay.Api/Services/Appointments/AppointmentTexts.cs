@@ -6,22 +6,23 @@ namespace TheWay.Api.Services.Appointments;
 
 /// <summary>
 /// What appointment notifications say. Times are written in the READER's time
-/// zone; the Amharic text uses the Ethiopian date. Day names and AM/PM are
-/// spelled out here so they don't depend on the server's culture data.
+/// zone and in Ethiopian time (EthiopianClock); the Amharic text also uses the
+/// Ethiopian date. Day names are spelled out here so they don't depend on the
+/// server's culture data.
 /// </summary>
 public static class AppointmentTexts
 {
     private static readonly string[] DaysAm = ["እሑድ", "ሰኞ", "ማክሰኞ", "ረቡዕ", "ሐሙስ", "ዓርብ", "ቅዳሜ"];
 
-    /// <summary>"Sat, Dec 27 · 9:00 AM" / "ቅዳሜ፣ ታኅሣሥ 18 · 9:00 ጥዋት".</summary>
+    /// <summary>"Sat, Dec 27 · 3:00 morning (Ethiopian time)" / "ቅዳሜ፣ ታኅሣሥ 18 · ጠዋት 3 ሰዓት".</summary>
     public static LocalizedText When(DateTime startUtc, string? timeZone)
     {
         var local = UserClock.LocalNow(timeZone, startUtc);
         var eth = EthiopianCalendar.ToEthiopian(DateOnly.FromDateTime(local));
-        var hour12 = local.Hour % 12 == 0 ? 12 : local.Hour % 12;
+        var time = TimeOnly.FromDateTime(local);
         var am = $"{DaysAm[(int)local.DayOfWeek]}፣ {EthiopianCalendar.MonthNamesAm[eth.Month - 1]} {eth.Day} · " +
-                 $"{hour12}:{local.Minute:00} {(local.Hour < 12 ? "ጥዋት" : "ከሰዓት")}";
-        var en = local.ToString("ddd, MMM d · h:mm tt", CultureInfo.InvariantCulture);
+                 EthiopianClock.FormatAm(time);
+        var en = $"{local.ToString("ddd, MMM d", CultureInfo.InvariantCulture)} · {EthiopianClock.FormatEn(time)} (Ethiopian time)";
         return new LocalizedText(am, en);
     }
 

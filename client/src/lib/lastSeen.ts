@@ -1,6 +1,8 @@
 // "Last seen" formatting in the viewer's local time zone.
 // lastSeenAt comes from the server as UTC ("…Z"), so Date converts it automatically.
 
+import { clockOf, formatEthiopianTime } from "@/lib/ethiopianClock";
+
 type Translate = (key: string) => string;
 
 const intlLocale = (locale: string) => (locale === "am" ? "am-ET" : "en-US");
@@ -20,7 +22,7 @@ export function formatLastSeen(
   if (minutes < 60) return t("presence.minutes_ago").replace("{n}", String(minutes));
 
   const intl = intlLocale(locale);
-  const time = seen.toLocaleTimeString(intl, { hour: "numeric", minute: "2-digit" });
+  const time = formatEthiopianTime(clockOf(seen), locale);
 
   // Whole calendar days between the two local dates
   const startOf = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
@@ -39,8 +41,7 @@ export function formatLastSeen(
 
 // Full date + time, used as a hover tooltip
 export function formatFullDateTime(iso: string, locale: string): string {
-  return new Date(iso).toLocaleString(intlLocale(locale), {
-    dateStyle: "medium",
-    timeStyle: "short",
-  });
+  const date = new Date(iso);
+  const day = date.toLocaleDateString(intlLocale(locale), { dateStyle: "medium" });
+  return `${day} · ${formatEthiopianTime(clockOf(date), locale)}`;
 }

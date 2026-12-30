@@ -159,17 +159,18 @@ export default function ChildrenPage() {
                       !user.isActive && "opacity-50 border-border/20"
                     )}
                   >
-                    <CardContent className="flex items-center justify-between gap-3 p-5">
+                    {/* One under the other on a phone, side by side from 640px up */}
+                    <CardContent className="flex flex-col gap-3 p-5 sm:flex-row sm:items-center sm:justify-between">
                       <div className="min-w-0">
-                        <p className="font-medium group-hover:text-primary transition-colors flex items-center gap-2">
+                        <p className="font-medium group-hover:text-primary transition-colors flex flex-wrap items-center gap-x-2 gap-y-1">
                           {user.formalName}
                           {user.currentDayInWeek >= 5 && (
                             <span
                               className={cn(
-                                "text-[10px] px-1.5 py-0.5 rounded-sm font-bold",
+                                "shrink-0 whitespace-nowrap text-[11px] px-1.5 py-0.5 rounded-sm font-bold",
                                 user.currentDayInWeek === 7
                                   ? "bg-destructive/20 text-destructive animate-pulse"
-                                  : "bg-primary/20 text-primary"
+                                  : "bg-primary/20 text-foreground"
                               )}
                               title={user.currentDayInWeek === 7
                                 ? t("priest.day7_summary_ready")
@@ -189,7 +190,7 @@ export default function ChildrenPage() {
                           className="mt-1"
                         />
                       </div>
-                      <div className="shrink-0 text-right">
+                      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 sm:block sm:shrink-0 sm:text-right">
                         <span
                           className={cn(
                             "inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold tracking-wide border",
@@ -204,21 +205,17 @@ export default function ChildrenPage() {
                         {user.isActive && typeof user.todayToggles === "number" && (
                           <p
                             className={cn(
-                              "text-xs mt-1 font-semibold",
-                              user.todayToggles === 0
-                                ? "text-primary"
-                                : user.todayToggles === 5
-                                  ? "text-success"
-                                  : "text-muted-foreground"
+                              "text-xs sm:mt-1 font-semibold",
+                              user.todayToggles === 5 ? "text-success" : "text-foreground"
                             )}
                           >
                             {t("priest.today_count").replace("{count}", String(user.todayToggles))}
                           </p>
                         )}
-                        <p className="text-xs text-muted-foreground mt-1" title={t("bible.title")}>
+                        <p className="text-xs text-muted-foreground sm:mt-1" title={t("bible.title")}>
                           📖 {user.biblePercent ?? 0}%
                         </p>
-                        <p className="text-xs text-muted-foreground mt-1">
+                        <p className="text-xs text-muted-foreground sm:mt-1">
                           {t("priest.week_short").replace("{week}", String(user.currentWeekNumber))} • {t("priest.joined")}{" "}
                           {new Date(user.createdAt).toLocaleDateString(locale === "am" ? "am-ET" : "en-US", {
                             month: "short",
