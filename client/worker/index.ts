@@ -80,3 +80,61 @@ self.addEventListener("notificationclick", (event) => {
     })()
   );
 });
+
+// ── After an update: renew the pages kept for offline use ──
+// Every page that was opened is kept so it also opens without internet. Those
+// copies outlive an update, and each one starts the version it came from. An
+// older version must not run beside a newer one: it treats the newer version's
+// confession list as unknown and deletes it (isUsable in lib/confession.ts).
+//
+// install: this version is arriving, so there is internet. Fetch those pages
+//   again and put them aside. A page that can't be fetched is left out.
+// activate: this version takes over. Swap the pages in and drop the old ones.
+//   Requests wait while this runs, so it only touches the phone's own storage.
+//
+// The names are next-pwa's. The "rsc" ones hold what a tap on a link loads: the
+// next page's content without the whole document (told apart by its headers).
+const PAGE_CACHES = ["pages", "start-url", "pages-rsc", "pages-rsc-prefetch"];
+const aside = (name: string) => `renewed-${name}`;
+
+self.addEventListener("install", (event) => {
+  event.waitUntil(
+    Promise.all(
+      PAGE_CACHES.map(async (name) => {
+        await caches.delete(aside(name)); // left over from an update that didn't finish
+        if (!(await caches.has(name))) return;
+        const renewed = await caches.open(aside(name));
+        const kept = await (await caches.open(name)).keys();
+        await Promise.all(
+          kept.map(async (request) => {
+            try {
+              const page = await fetch(request.url, { headers: request.headers, cache: "no-store" });
+              if (page.ok && !page.redirected) await renewed.put(request, page);
+            } catch {
+              // no internet after all: this page is left out
+            }
+          })
+        );
+      })
+    ).catch(() => {}) // never keep the update itself from installing
+  );
+});
+
+self.addEventListener("activate", (event) => {
+  event.waitUntil(
+    (async () => {
+      await Promise.all(
+        PAGE_CACHES.map(async (name) => {
+          await caches.delete(name);
+          if (!(await caches.has(aside(name)))) return;
+          const [renewed, pages] = await Promise.all([caches.open(aside(name)), caches.open(name)]);
+          for (const request of await renewed.keys()) {
+            const page = await renewed.match(request);
+            if (page) await pages.put(request, page);
+          }
+          await caches.delete(aside(name));
+        })
+      );
+    })()
+  );
+});
