@@ -3,510 +3,9 @@
 import type { ConfessionQuestion } from "./types";
 
 /** Changes whenever the questions change; older sessions on phones are then discarded. */
-export const CONTENT_VERSION = "ce666e5ff716";
+export const CONTENT_VERSION = "baf9fa8a7500";
 
 export const QUESTIONS: ConfessionQuestion[] = [
-  {
-    "id": "marriage-01",
-    "states": [
-      "married"
-    ],
-    "category": "marriage",
-    "question": {
-      "am": "ለትዳር አጋሬ የማሳየውን ፍቅር፣ እንክብካቤና ትኩረት ቀንሻለሁ።",
-      "en": "I have lessened the love, care and attention I show my spouse."
-    },
-    "summary": {
-      "am": "ለትዳር አጋሬ የማሳየውን ፍቅር፣ እንክብካቤና ትኩረት ቀንሻለሁ።",
-      "en": "I have lessened the love, care and attention I show my spouse."
-    },
-    "refs": [
-      {
-        "en": "Exodus 20:12",
-        "am": "ዘጸ 20፡12"
-      },
-      {
-        "en": "1 Timothy 5:8",
-        "am": "1 ጢሞ 5፡8"
-      },
-      {
-        "en": "Ephesians 5:33",
-        "am": "ኤፌ 5፡33"
-      },
-      {
-        "en": "1 Peter 4:8",
-        "am": "1 ጴጥ 4፡8"
-      },
-      {
-        "en": "1 John 3:17",
-        "am": "1 ዮሐ 3፡17"
-      },
-      {
-        "en": "Ephesians 5:28",
-        "am": "ኤፌ 5፡28"
-      }
-    ]
-  },
-  {
-    "id": "marriage-02",
-    "states": [
-      "married"
-    ],
-    "category": "marriage",
-    "question": {
-      "am": "የትዳር ኃላፊነቶቻችንን በተመለከተ ራስ ወዳድ ነኝ። (ኃላፊነቶቼን በአግባቡ አልወጣም።)",
-      "en": "I am selfish about our responsibilities in marriage. (I don't carry out my responsibilities properly.)"
-    },
-    "summary": {
-      "am": "የትዳር ኃላፊነቶቻችንን በተመለከተ ራስ ወዳድ ነኝ። (ኃላፊነቶቼን በአግባቡ አልወጣም።)",
-      "en": "I am selfish about our responsibilities in marriage. (I don't carry out my responsibilities properly.)"
-    },
-    "refs": [
-      {
-        "en": "Exodus 20:12",
-        "am": "ዘጸ 20፡12"
-      },
-      {
-        "en": "1 Peter 3:7",
-        "am": "1 ጴጥ 3፡7"
-      },
-      {
-        "en": "Colossians 3:19",
-        "am": "ቆላ 3፡19"
-      },
-      {
-        "en": "Colossians 3:18",
-        "am": "ቆላ 3፡18"
-      },
-      {
-        "en": "Ephesians 5:28",
-        "am": "ኤፌ 5፡28"
-      }
-    ]
-  },
-  {
-    "id": "marriage-03",
-    "states": [
-      "married"
-    ],
-    "category": "marriage",
-    "question": {
-      "am": "ቂም በመያዜ ወይም ስህተት ሠርቼ ይቅርታ ባለመጠየቄ ምክንያት ከትዳር አጋሬ ጋር አለመግባባቶች ረዘም ላለ ጊዜ ቆይተዋል።",
-      "en": "Because I held a grudge, or did wrong and didn't ask for forgiveness, disagreements with my spouse have gone on for a long time."
-    },
-    "summary": {
-      "am": "ቂም በመያዜ ወይም ስህተት ሠርቼ ይቅርታ ባለመጠየቄ ምክንያት ከትዳር አጋሬ ጋር አለመግባባቶች ረዘም ላለ ጊዜ ቆይተዋል።",
-      "en": "Because I held a grudge, or did wrong and didn't ask for forgiveness, disagreements with my spouse have gone on for a long time."
-    },
-    "refs": [
-      {
-        "en": "Exodus 20:12",
-        "am": "ዘጸ 20፡12"
-      },
-      {
-        "en": "Mark 11:25",
-        "am": "ማር 11፡25"
-      },
-      {
-        "en": "Ephesians 4:31",
-        "am": "ኤፌ 4፡31"
-      },
-      {
-        "en": "Luke 6:35",
-        "am": "ሉቃ 6፡35"
-      },
-      {
-        "en": "Matthew 6:15",
-        "am": "ማቴ 6፡15"
-      }
-    ]
-  },
-  {
-    "id": "marriage-04",
-    "states": [
-      "married"
-    ],
-    "category": "marriage",
-    "question": {
-      "am": "የትዳር አጋሬ ላይ አካላዊ፣ ስሜታዊ ወይም በንግግር በደል ፈጽሜለሁ። (ይህ ተገቢውን አካላዊ፣ ስሜታዊ ወይም ቃላዊ እንክብካቤን ካለመስጠት እስከ የታቀደበት ጉዳት እስከማድረስ ድረስ የሚያካትት ነው።)",
-      "en": "I have wronged my spouse physically, emotionally or with words. (This covers everything from not giving the physical, emotional or spoken care they need to deliberately causing harm.)"
-    },
-    "summary": {
-      "am": "የትዳር አጋሬ ላይ አካላዊ፣ ስሜታዊ ወይም በንግግር በደል ፈጽሜለሁ። (ይህ ተገቢውን አካላዊ፣ ስሜታዊ ወይም ቃላዊ እንክብካቤን ካለመስጠት እስከ የታቀደበት ጉዳት እስከማድረስ ድረስ የሚያካትት ነው።)",
-      "en": "I have wronged my spouse physically, emotionally or with words. (This covers everything from not giving the physical, emotional or spoken care they need to deliberately causing harm.)"
-    },
-    "refs": [
-      {
-        "en": "Exodus 20:12",
-        "am": "ዘጸ 20፡12"
-      },
-      {
-        "en": "1 Peter 3:7",
-        "am": "1 ጴጥ 3፡7"
-      },
-      {
-        "en": "Colossians 3:19",
-        "am": "ቆላ 3፡19"
-      },
-      {
-        "en": "Ephesians 5:28",
-        "am": "ኤፌ 5፡28"
-      },
-      {
-        "en": "1 Peter 4:8",
-        "am": "1 ጴጥ 4፡8"
-      }
-    ]
-  },
-  {
-    "id": "service-01",
-    "states": [
-      "servant"
-    ],
-    "category": "service",
-    "question": {
-      "am": "የቅድስት ቤተክርስትያንን ቀኖናዎቿን፣ ሥርዓቶቿን፣ ትውፊቶቿን፣ ሃይማኖታዊ ልማዶቿንና ትምህርቶቿን በእምነት በታማኝና በጽናት ጠብቀሃል?",
-      "en": "Have you kept the canons, rites, traditions, religious customs and teachings of the Holy Church in faith, faithfully and steadfastly?"
-    },
-    "asksDuty": true,
-    "summary": {
-      "am": "የቅድስት ቤተክርስትያንን ቀኖናዎቿን፣ ሥርዓቶቿን፣ ትውፊቶቿን፣ ሃይማኖታዊ ልማዶቿንና ትምህርቶቿን በእምነት በታማኝና በጽናት ጠብቀሃል?",
-      "en": "Have you kept the canons, rites, traditions, religious customs and teachings of the Holy Church in faith, faithfully and steadfastly?"
-    },
-    "refs": [
-      {
-        "en": "Exodus 20:3",
-        "am": "ዘጸ 20፡3"
-      }
-    ]
-  },
-  {
-    "id": "service-02",
-    "states": [
-      "servant"
-    ],
-    "category": "service",
-    "question": {
-      "am": "በአገልግሎትህ ሥር ያሉትን ምእመናን በእውነተኛ እምነት ለማስተማርና በቅድስናና በጽድቅ የተሞላ ሕይወት እንዲመሩ ለመምራት የምትችለውን ሁሉ ጥረት አድርገሃል?",
-      "en": "Have you made every effort to teach the faithful in your care the true faith, and to guide them to live a life full of holiness and righteousness?"
-    },
-    "asksDuty": true,
-    "summary": {
-      "am": "በአገልግሎትህ ሥር ያሉትን ምእመናን በእውነተኛ እምነት ለማስተማርና በቅድስናና በጽድቅ የተሞላ ሕይወት እንዲመሩ ለመምራት የምትችለውን ሁሉ ጥረት አድርገሃል?",
-      "en": "Have you made every effort to teach the faithful in your care the true faith, and to guide them to live a life full of holiness and righteousness?"
-    },
-    "refs": [
-      {
-        "en": "Exodus 20:3",
-        "am": "ዘጸ 20፡3"
-      }
-    ]
-  },
-  {
-    "id": "service-03",
-    "states": [
-      "servant"
-    ],
-    "category": "service",
-    "question": {
-      "am": "በአገልግሎትህ ሥር ያሉትን ምእመናን ወደሃቸዋል? በርኅራኄና በጥበብ አስተናግደሃቸዋል? በሁሉም የሕይወታቸው ክፍል አስበህላቸዋል?",
-      "en": "Have you loved the faithful in your care? Have you treated them with compassion and wisdom? Have you cared for them in every part of their lives?"
-    },
-    "asksDuty": true,
-    "summary": {
-      "am": "በአገልግሎትህ ሥር ያሉትን ምእመናን ወደሃቸዋል? በርኅራኄና በጥበብ አስተናግደሃቸዋል? በሁሉም የሕይወታቸው ክፍል አስበህላቸዋል?",
-      "en": "Have you loved the faithful in your care? Have you treated them with compassion and wisdom? Have you cared for them in every part of their lives?"
-    },
-    "refs": [
-      {
-        "en": "Exodus 20:13",
-        "am": "ዘጸ 20፡13"
-      }
-    ]
-  },
-  {
-    "id": "service-04",
-    "states": [
-      "servant"
-    ],
-    "category": "service",
-    "question": {
-      "am": "የጠፋውን ልጅ/ ሰው ፈልገኸዋል? ወደ እምነቱና ወደ ቤተ ክርስቲያን ለመመለስ ጥረት አድርገሃል? ቢያንስ ወደ እግዚአብሔር እንዲመለስ ጸልየሃል?",
-      "en": "Have you sought the lost child or person? Have you tried to bring them back to the faith and to the Church? Have you at least prayed for them to return to God?"
-    },
-    "asksDuty": true,
-    "summary": {
-      "am": "የጠፋውን ልጅ/ ሰው ፈልገኸዋል? ወደ እምነቱና ወደ ቤተ ክርስቲያን ለመመለስ ጥረት አድርገሃል? ቢያንስ ወደ እግዚአብሔር እንዲመለስ ጸልየሃል?",
-      "en": "Have you sought the lost child or person? Have you tried to bring them back to the faith and to the Church? Have you at least prayed for them to return to God?"
-    },
-    "refs": [
-      {
-        "en": "Exodus 20:3",
-        "am": "ዘጸ 20፡3"
-      }
-    ]
-  },
-  {
-    "id": "service-05",
-    "states": [
-      "servant"
-    ],
-    "category": "service",
-    "question": {
-      "am": "አቅመ ደካሞችን፣ የተገፉትን፣ ወይም የሚያስታውሳቸውና የሚጠይቃቸው ሰው የሌላቸውን ችላ ብለሃል?",
-      "en": "Have you neglected the weak, the cast-aside, or those who have no one to remember and visit them?"
-    },
-    "summary": {
-      "am": "አቅመ ደካሞችን፣ የተገፉትን፣ ወይም የሚያስታውሳቸውና የሚጠይቃቸው ሰው የሌላቸውን ችላ ብለሃል?",
-      "en": "Have you neglected the weak, the cast-aside, or those who have no one to remember and visit them?"
-    },
-    "refs": [
-      {
-        "en": "Exodus 20:13",
-        "am": "ዘጸ 20፡13"
-      }
-    ]
-  },
-  {
-    "id": "service-06",
-    "states": [
-      "servant"
-    ],
-    "category": "service",
-    "question": {
-      "am": "በአገልግሎትህ ሥር ካሉት ሰዎች ጋር በምትገናኝበት ጊዜ ታጋሽና በመከራ የምትጸና ሆነሃል?",
-      "en": "Have you been patient, and steadfast in hardship, when dealing with the people in your care?"
-    },
-    "asksDuty": true,
-    "summary": {
-      "am": "በአገልግሎትህ ሥር ካሉት ሰዎች ጋር በምትገናኝበት ጊዜ ታጋሽና በመከራ የምትጸና ሆነሃል?",
-      "en": "Have you been patient, and steadfast in hardship, when dealing with the people in your care?"
-    },
-    "refs": [
-      {
-        "en": "Exodus 20:13",
-        "am": "ዘጸ 20፡13"
-      }
-    ]
-  },
-  {
-    "id": "service-07",
-    "states": [
-      "servant"
-    ],
-    "category": "service",
-    "question": {
-      "am": "በምትሰጠው አገልግሎት ውስጥ አድልዎ ፈጽመሃል? ለተመረጠ ሰው ወይም ለተወሰነ ቡድን የተለየ ወገንተኝነት አሳይተሃል?",
-      "en": "Have you shown favouritism in your service? Have you taken the side of a chosen person or a particular group?"
-    },
-    "summary": {
-      "am": "በምትሰጠው አገልግሎት ውስጥ አድልዎ ፈጽመሃል? ለተመረጠ ሰው ወይም ለተወሰነ ቡድን የተለየ ወገንተኝነት አሳይተሃል?",
-      "en": "Have you shown favouritism in your service? Have you taken the side of a chosen person or a particular group?"
-    },
-    "refs": [
-      {
-        "en": "Exodus 20:13",
-        "am": "ዘጸ 20፡13"
-      }
-    ]
-  },
-  {
-    "id": "service-08",
-    "states": [
-      "servant"
-    ],
-    "category": "service",
-    "question": {
-      "am": "በምእመናን ላይ ተመጻድቀሃል? ወይስ ከአቅማቸው በላይ ሸክም ጭነህባቸዋል?",
-      "en": "Have you been self-righteous toward the faithful? Or have you laid burdens on them beyond their strength?"
-    },
-    "summary": {
-      "am": "በምእመናን ላይ ተመጻድቀሃል? ወይስ ከአቅማቸው በላይ ሸክም ጭነህባቸዋል?",
-      "en": "Have you been self-righteous toward the faithful? Or have you laid burdens on them beyond their strength?"
-    },
-    "refs": [
-      {
-        "en": "Exodus 20:13",
-        "am": "ዘጸ 20፡13"
-      }
-    ]
-  },
-  {
-    "id": "service-09",
-    "states": [
-      "servant"
-    ],
-    "category": "service",
-    "question": {
-      "am": "ተነሳሕያንን ወይም ወደ ቤተ ክርስቲያን ለመመለስ የሚጥሩትን ሰዎችን አልተቀበልካቸውም? አልገፋሃቸውም?",
-      "en": "Have you failed to welcome penitents, or those trying to return to the Church? Have you pushed them away?"
-    },
-    "summary": {
-      "am": "ተነሳሕያንን ወይም ወደ ቤተ ክርስቲያን ለመመለስ የሚጥሩትን ሰዎችን አልተቀበልካቸውም? አልገፋሃቸውም?",
-      "en": "Have you failed to welcome penitents, or those trying to return to the Church? Have you pushed them away?"
-    },
-    "refs": [
-      {
-        "en": "Exodus 20:13",
-        "am": "ዘጸ 20፡13"
-      }
-    ]
-  },
-  {
-    "id": "service-10",
-    "states": [
-      "servant"
-    ],
-    "category": "service",
-    "question": {
-      "am": "ለክህነት ሥልጣንና ሥርዓት (ለፓትርያርኩ፣ ለጳጳሱና ለካህኑ) ተገዝተሃል? ለክህነታቸው የሚገባውን ክብር፣ ሞገስና አክብሮት ሰጥተሃል?",
-      "en": "Have you submitted to the authority and order of the priesthood (the Patriarch, the bishop and the priest)? Have you given their priesthood the honour, grace and respect it deserves?"
-    },
-    "asksDuty": true,
-    "summary": {
-      "am": "ለክህነት ሥልጣንና ሥርዓት (ለፓትርያርኩ፣ ለጳጳሱና ለካህኑ) ተገዝተሃል? ለክህነታቸው የሚገባውን ክብር፣ ሞገስና አክብሮት ሰጥተሃል?",
-      "en": "Have you submitted to the authority and order of the priesthood (the Patriarch, the bishop and the priest)? Have you given their priesthood the honour, grace and respect it deserves?"
-    },
-    "refs": [
-      {
-        "en": "Exodus 20:16",
-        "am": "ዘጸ 20፡16"
-      },
-      {
-        "en": "Hebrews 13:17",
-        "am": "ዕብ 13፡17"
-      },
-      {
-        "en": "Romans 13:2",
-        "am": "ሮሜ 13፡2"
-      }
-    ]
-  },
-  {
-    "id": "service-11",
-    "states": [
-      "servant"
-    ],
-    "category": "service",
-    "question": {
-      "am": "ለአገልግሎት በአደራ የተሰጡህን ሰዎች በተናጠል በመቅረብ፣ መንፈሳዊ ጉብኝቶችን አድርገሃልን?",
-      "en": "Have you gone to the people entrusted to your service one by one, and made spiritual visits?"
-    },
-    "asksDuty": true,
-    "summary": {
-      "am": "ለአገልግሎት በአደራ የተሰጡህን ሰዎች በተናጠል በመቅረብ፣ መንፈሳዊ ጉብኝቶችን አድርገሃልን?",
-      "en": "Have you gone to the people entrusted to your service one by one, and made spiritual visits?"
-    },
-    "refs": [
-      {
-        "en": "Exodus 20:13",
-        "am": "ዘጸ 20፡13"
-      }
-    ]
-  },
-  {
-    "id": "service-12",
-    "states": [
-      "servant"
-    ],
-    "category": "service",
-    "question": {
-      "am": "ለቤተ ክርስቲያን አጠቃላይ አገልግሎቶች፣ ለራስህ አገልግሎትና በአገልግሎትህ ሥር ላሉት ምእመናን ጸልየሃል?",
-      "en": "Have you prayed for the Church's services as a whole, for your own service, and for the faithful in your care?"
-    },
-    "asksDuty": true,
-    "summary": {
-      "am": "ለቤተ ክርስቲያን አጠቃላይ አገልግሎቶች፣ ለራስህ አገልግሎትና በአገልግሎትህ ሥር ላሉት ምእመናን ጸልየሃል?",
-      "en": "Have you prayed for the Church's services as a whole, for your own service, and for the faithful in your care?"
-    },
-    "refs": [
-      {
-        "en": "Exodus 20:13",
-        "am": "ዘጸ 20፡13"
-      }
-    ]
-  },
-  {
-    "id": "service-13",
-    "states": [
-      "servant"
-    ],
-    "category": "service",
-    "question": {
-      "am": "በቤተክርስቲያን ውስጥ ብቻ ሳይሆን፣ በህይወትህ በሁሉም ዘርፎች ለምታገለግላቸው ሰዎች «ክርስቶስን የሚመስል» አርአያ በመሆን ጥሩ ምሳሌ ሆነሃልን?",
-      "en": "Have you been a good example, a \"Christ-like\" model, to the people you serve, not only in church but in every part of your life?"
-    },
-    "asksDuty": true,
-    "summary": {
-      "am": "በቤተክርስቲያን ውስጥ ብቻ ሳይሆን፣ በህይወትህ በሁሉም ዘርፎች ለምታገለግላቸው ሰዎች «ክርስቶስን የሚመስል» አርአያ በመሆን ጥሩ ምሳሌ ሆነሃልን?",
-      "en": "Have you been a good example, a \"Christ-like\" model, to the people you serve, not only in church but in every part of your life?"
-    },
-    "refs": [
-      {
-        "en": "Exodus 20:13",
-        "am": "ዘጸ 20፡13"
-      }
-    ]
-  },
-  {
-    "id": "service-14",
-    "states": [
-      "servant"
-    ],
-    "category": "service",
-    "question": {
-      "am": "ለአገልግሎት ስትጠራ፣ የነፍስ አባትህን መመሪያ ሳታገኝ አገልግሎቱን ተቀብለሃል? ወይስ የእርሱን መመሪያ እምቢ ብለሃል?",
-      "en": "When you were called to serve, did you accept the service without your Father of repentance's guidance? Or did you refuse his guidance?"
-    },
-    "summary": {
-      "am": "ለአገልግሎት ስትጠራ፣ የነፍስ አባትህን መመሪያ ሳታገኝ አገልግሎቱን ተቀብለሃል? ወይስ የእርሱን መመሪያ እምቢ ብለሃል?",
-      "en": "When you were called to serve, did you accept the service without your Father of repentance's guidance? Or did you refuse his guidance?"
-    },
-    "refs": [
-      {
-        "en": "Exodus 20:3",
-        "am": "ዘጸ 20፡3"
-      },
-      {
-        "en": "Romans 12:6–8",
-        "am": "ሮሜ 12፡6-8"
-      },
-      {
-        "en": "1 Peter 4:10",
-        "am": "1 ጴጥ 4፡10"
-      },
-      {
-        "en": "2 Timothy 1:6",
-        "am": "2 ጢሞ 1፡6"
-      },
-      {
-        "en": "1 Timothy 4:14",
-        "am": "1 ጢሞ 4፡14"
-      }
-    ]
-  },
-  {
-    "id": "service-15",
-    "states": [
-      "servant"
-    ],
-    "category": "service",
-    "question": {
-      "am": "አገልግሎትህን በተቻለህ መጠን በትጋትና በታማኝነት አዘጋጅተሃል? ለአገልግሎትህ በቂ ጊዜ፣ ትኩረትና ዝርዝር ጥንቃቄ ሰጥተሃል? እንዲሁም በአገልግሎትህ ወቅት ሰነፍ ከመሆን፣ ነገሮችን በችኮላ ከመፈጸምና ሥራን ወደፊት ከማስተላለፍ (ማጓተት) ተቆጥበሃልን?",
-      "en": "Have you prepared for your service as diligently and faithfully as you can? Have you given it enough time, attention and care for detail? And in your service, have you kept from being lazy, rushing things, and putting work off?"
-    },
-    "asksDuty": true,
-    "summary": {
-      "am": "አገልግሎትህን በተቻለህ መጠን በትጋትና በታማኝነት አዘጋጅተሃል? ለአገልግሎትህ በቂ ጊዜ፣ ትኩረትና ዝርዝር ጥንቃቄ ሰጥተሃል? እንዲሁም በአገልግሎትህ ወቅት ሰነፍ ከመሆን፣ ነገሮችን በችኮላ ከመፈጸምና ሥራን ወደፊት ከማስተላለፍ (ማጓተት) ተቆጥበሃልን?",
-      "en": "Have you prepared for your service as diligently and faithfully as you can? Have you given it enough time, attention and care for detail? And in your service, have you kept from being lazy, rushing things, and putting work off?"
-    },
-    "refs": [
-      {
-        "en": "Exodus 20:13",
-        "am": "ዘጸ 20፡13"
-      }
-    ]
-  },
   {
     "id": "god-01",
     "states": [
@@ -4474,6 +3973,507 @@ export const QUESTIONS: ConfessionQuestion[] = [
       {
         "en": "James 1:26",
         "am": "ያዕ 1፡26"
+      }
+    ]
+  },
+  {
+    "id": "marriage-01",
+    "states": [
+      "married"
+    ],
+    "category": "marriage",
+    "question": {
+      "am": "ለትዳር አጋሬ የማሳየውን ፍቅር፣ እንክብካቤና ትኩረት ቀንሻለሁ።",
+      "en": "I have lessened the love, care and attention I show my spouse."
+    },
+    "summary": {
+      "am": "ለትዳር አጋሬ የማሳየውን ፍቅር፣ እንክብካቤና ትኩረት ቀንሻለሁ።",
+      "en": "I have lessened the love, care and attention I show my spouse."
+    },
+    "refs": [
+      {
+        "en": "Exodus 20:12",
+        "am": "ዘጸ 20፡12"
+      },
+      {
+        "en": "1 Timothy 5:8",
+        "am": "1 ጢሞ 5፡8"
+      },
+      {
+        "en": "Ephesians 5:33",
+        "am": "ኤፌ 5፡33"
+      },
+      {
+        "en": "1 Peter 4:8",
+        "am": "1 ጴጥ 4፡8"
+      },
+      {
+        "en": "1 John 3:17",
+        "am": "1 ዮሐ 3፡17"
+      },
+      {
+        "en": "Ephesians 5:28",
+        "am": "ኤፌ 5፡28"
+      }
+    ]
+  },
+  {
+    "id": "marriage-02",
+    "states": [
+      "married"
+    ],
+    "category": "marriage",
+    "question": {
+      "am": "የትዳር ኃላፊነቶቻችንን በተመለከተ ራስ ወዳድ ነኝ። (ኃላፊነቶቼን በአግባቡ አልወጣም።)",
+      "en": "I am selfish about our responsibilities in marriage. (I don't carry out my responsibilities properly.)"
+    },
+    "summary": {
+      "am": "የትዳር ኃላፊነቶቻችንን በተመለከተ ራስ ወዳድ ነኝ። (ኃላፊነቶቼን በአግባቡ አልወጣም።)",
+      "en": "I am selfish about our responsibilities in marriage. (I don't carry out my responsibilities properly.)"
+    },
+    "refs": [
+      {
+        "en": "Exodus 20:12",
+        "am": "ዘጸ 20፡12"
+      },
+      {
+        "en": "1 Peter 3:7",
+        "am": "1 ጴጥ 3፡7"
+      },
+      {
+        "en": "Colossians 3:19",
+        "am": "ቆላ 3፡19"
+      },
+      {
+        "en": "Colossians 3:18",
+        "am": "ቆላ 3፡18"
+      },
+      {
+        "en": "Ephesians 5:28",
+        "am": "ኤፌ 5፡28"
+      }
+    ]
+  },
+  {
+    "id": "marriage-03",
+    "states": [
+      "married"
+    ],
+    "category": "marriage",
+    "question": {
+      "am": "ቂም በመያዜ ወይም ስህተት ሠርቼ ይቅርታ ባለመጠየቄ ምክንያት ከትዳር አጋሬ ጋር አለመግባባቶች ረዘም ላለ ጊዜ ቆይተዋል።",
+      "en": "Because I held a grudge, or did wrong and didn't ask for forgiveness, disagreements with my spouse have gone on for a long time."
+    },
+    "summary": {
+      "am": "ቂም በመያዜ ወይም ስህተት ሠርቼ ይቅርታ ባለመጠየቄ ምክንያት ከትዳር አጋሬ ጋር አለመግባባቶች ረዘም ላለ ጊዜ ቆይተዋል።",
+      "en": "Because I held a grudge, or did wrong and didn't ask for forgiveness, disagreements with my spouse have gone on for a long time."
+    },
+    "refs": [
+      {
+        "en": "Exodus 20:12",
+        "am": "ዘጸ 20፡12"
+      },
+      {
+        "en": "Mark 11:25",
+        "am": "ማር 11፡25"
+      },
+      {
+        "en": "Ephesians 4:31",
+        "am": "ኤፌ 4፡31"
+      },
+      {
+        "en": "Luke 6:35",
+        "am": "ሉቃ 6፡35"
+      },
+      {
+        "en": "Matthew 6:15",
+        "am": "ማቴ 6፡15"
+      }
+    ]
+  },
+  {
+    "id": "marriage-04",
+    "states": [
+      "married"
+    ],
+    "category": "marriage",
+    "question": {
+      "am": "የትዳር አጋሬ ላይ አካላዊ፣ ስሜታዊ ወይም በንግግር በደል ፈጽሜለሁ። (ይህ ተገቢውን አካላዊ፣ ስሜታዊ ወይም ቃላዊ እንክብካቤን ካለመስጠት እስከ የታቀደበት ጉዳት እስከማድረስ ድረስ የሚያካትት ነው።)",
+      "en": "I have wronged my spouse physically, emotionally or with words. (This covers everything from not giving the physical, emotional or spoken care they need to deliberately causing harm.)"
+    },
+    "summary": {
+      "am": "የትዳር አጋሬ ላይ አካላዊ፣ ስሜታዊ ወይም በንግግር በደል ፈጽሜለሁ። (ይህ ተገቢውን አካላዊ፣ ስሜታዊ ወይም ቃላዊ እንክብካቤን ካለመስጠት እስከ የታቀደበት ጉዳት እስከማድረስ ድረስ የሚያካትት ነው።)",
+      "en": "I have wronged my spouse physically, emotionally or with words. (This covers everything from not giving the physical, emotional or spoken care they need to deliberately causing harm.)"
+    },
+    "refs": [
+      {
+        "en": "Exodus 20:12",
+        "am": "ዘጸ 20፡12"
+      },
+      {
+        "en": "1 Peter 3:7",
+        "am": "1 ጴጥ 3፡7"
+      },
+      {
+        "en": "Colossians 3:19",
+        "am": "ቆላ 3፡19"
+      },
+      {
+        "en": "Ephesians 5:28",
+        "am": "ኤፌ 5፡28"
+      },
+      {
+        "en": "1 Peter 4:8",
+        "am": "1 ጴጥ 4፡8"
+      }
+    ]
+  },
+  {
+    "id": "service-01",
+    "states": [
+      "servant"
+    ],
+    "category": "service",
+    "question": {
+      "am": "የቅድስት ቤተክርስትያንን ቀኖናዎቿን፣ ሥርዓቶቿን፣ ትውፊቶቿን፣ ሃይማኖታዊ ልማዶቿንና ትምህርቶቿን በእምነት በታማኝና በጽናት ጠብቀሃል?",
+      "en": "Have you kept the canons, rites, traditions, religious customs and teachings of the Holy Church in faith, faithfully and steadfastly?"
+    },
+    "asksDuty": true,
+    "summary": {
+      "am": "የቅድስት ቤተክርስትያንን ቀኖናዎቿን፣ ሥርዓቶቿን፣ ትውፊቶቿን፣ ሃይማኖታዊ ልማዶቿንና ትምህርቶቿን በእምነት በታማኝና በጽናት ጠብቀሃል?",
+      "en": "Have you kept the canons, rites, traditions, religious customs and teachings of the Holy Church in faith, faithfully and steadfastly?"
+    },
+    "refs": [
+      {
+        "en": "Exodus 20:3",
+        "am": "ዘጸ 20፡3"
+      }
+    ]
+  },
+  {
+    "id": "service-02",
+    "states": [
+      "servant"
+    ],
+    "category": "service",
+    "question": {
+      "am": "በአገልግሎትህ ሥር ያሉትን ምእመናን በእውነተኛ እምነት ለማስተማርና በቅድስናና በጽድቅ የተሞላ ሕይወት እንዲመሩ ለመምራት የምትችለውን ሁሉ ጥረት አድርገሃል?",
+      "en": "Have you made every effort to teach the faithful in your care the true faith, and to guide them to live a life full of holiness and righteousness?"
+    },
+    "asksDuty": true,
+    "summary": {
+      "am": "በአገልግሎትህ ሥር ያሉትን ምእመናን በእውነተኛ እምነት ለማስተማርና በቅድስናና በጽድቅ የተሞላ ሕይወት እንዲመሩ ለመምራት የምትችለውን ሁሉ ጥረት አድርገሃል?",
+      "en": "Have you made every effort to teach the faithful in your care the true faith, and to guide them to live a life full of holiness and righteousness?"
+    },
+    "refs": [
+      {
+        "en": "Exodus 20:3",
+        "am": "ዘጸ 20፡3"
+      }
+    ]
+  },
+  {
+    "id": "service-03",
+    "states": [
+      "servant"
+    ],
+    "category": "service",
+    "question": {
+      "am": "በአገልግሎትህ ሥር ያሉትን ምእመናን ወደሃቸዋል? በርኅራኄና በጥበብ አስተናግደሃቸዋል? በሁሉም የሕይወታቸው ክፍል አስበህላቸዋል?",
+      "en": "Have you loved the faithful in your care? Have you treated them with compassion and wisdom? Have you cared for them in every part of their lives?"
+    },
+    "asksDuty": true,
+    "summary": {
+      "am": "በአገልግሎትህ ሥር ያሉትን ምእመናን ወደሃቸዋል? በርኅራኄና በጥበብ አስተናግደሃቸዋል? በሁሉም የሕይወታቸው ክፍል አስበህላቸዋል?",
+      "en": "Have you loved the faithful in your care? Have you treated them with compassion and wisdom? Have you cared for them in every part of their lives?"
+    },
+    "refs": [
+      {
+        "en": "Exodus 20:13",
+        "am": "ዘጸ 20፡13"
+      }
+    ]
+  },
+  {
+    "id": "service-04",
+    "states": [
+      "servant"
+    ],
+    "category": "service",
+    "question": {
+      "am": "የጠፋውን ልጅ/ ሰው ፈልገኸዋል? ወደ እምነቱና ወደ ቤተ ክርስቲያን ለመመለስ ጥረት አድርገሃል? ቢያንስ ወደ እግዚአብሔር እንዲመለስ ጸልየሃል?",
+      "en": "Have you sought the lost child or person? Have you tried to bring them back to the faith and to the Church? Have you at least prayed for them to return to God?"
+    },
+    "asksDuty": true,
+    "summary": {
+      "am": "የጠፋውን ልጅ/ ሰው ፈልገኸዋል? ወደ እምነቱና ወደ ቤተ ክርስቲያን ለመመለስ ጥረት አድርገሃል? ቢያንስ ወደ እግዚአብሔር እንዲመለስ ጸልየሃል?",
+      "en": "Have you sought the lost child or person? Have you tried to bring them back to the faith and to the Church? Have you at least prayed for them to return to God?"
+    },
+    "refs": [
+      {
+        "en": "Exodus 20:3",
+        "am": "ዘጸ 20፡3"
+      }
+    ]
+  },
+  {
+    "id": "service-05",
+    "states": [
+      "servant"
+    ],
+    "category": "service",
+    "question": {
+      "am": "አቅመ ደካሞችን፣ የተገፉትን፣ ወይም የሚያስታውሳቸውና የሚጠይቃቸው ሰው የሌላቸውን ችላ ብለሃል?",
+      "en": "Have you neglected the weak, the cast-aside, or those who have no one to remember and visit them?"
+    },
+    "summary": {
+      "am": "አቅመ ደካሞችን፣ የተገፉትን፣ ወይም የሚያስታውሳቸውና የሚጠይቃቸው ሰው የሌላቸውን ችላ ብለሃል?",
+      "en": "Have you neglected the weak, the cast-aside, or those who have no one to remember and visit them?"
+    },
+    "refs": [
+      {
+        "en": "Exodus 20:13",
+        "am": "ዘጸ 20፡13"
+      }
+    ]
+  },
+  {
+    "id": "service-06",
+    "states": [
+      "servant"
+    ],
+    "category": "service",
+    "question": {
+      "am": "በአገልግሎትህ ሥር ካሉት ሰዎች ጋር በምትገናኝበት ጊዜ ታጋሽና በመከራ የምትጸና ሆነሃል?",
+      "en": "Have you been patient, and steadfast in hardship, when dealing with the people in your care?"
+    },
+    "asksDuty": true,
+    "summary": {
+      "am": "በአገልግሎትህ ሥር ካሉት ሰዎች ጋር በምትገናኝበት ጊዜ ታጋሽና በመከራ የምትጸና ሆነሃል?",
+      "en": "Have you been patient, and steadfast in hardship, when dealing with the people in your care?"
+    },
+    "refs": [
+      {
+        "en": "Exodus 20:13",
+        "am": "ዘጸ 20፡13"
+      }
+    ]
+  },
+  {
+    "id": "service-07",
+    "states": [
+      "servant"
+    ],
+    "category": "service",
+    "question": {
+      "am": "በምትሰጠው አገልግሎት ውስጥ አድልዎ ፈጽመሃል? ለተመረጠ ሰው ወይም ለተወሰነ ቡድን የተለየ ወገንተኝነት አሳይተሃል?",
+      "en": "Have you shown favouritism in your service? Have you taken the side of a chosen person or a particular group?"
+    },
+    "summary": {
+      "am": "በምትሰጠው አገልግሎት ውስጥ አድልዎ ፈጽመሃል? ለተመረጠ ሰው ወይም ለተወሰነ ቡድን የተለየ ወገንተኝነት አሳይተሃል?",
+      "en": "Have you shown favouritism in your service? Have you taken the side of a chosen person or a particular group?"
+    },
+    "refs": [
+      {
+        "en": "Exodus 20:13",
+        "am": "ዘጸ 20፡13"
+      }
+    ]
+  },
+  {
+    "id": "service-08",
+    "states": [
+      "servant"
+    ],
+    "category": "service",
+    "question": {
+      "am": "በምእመናን ላይ ተመጻድቀሃል? ወይስ ከአቅማቸው በላይ ሸክም ጭነህባቸዋል?",
+      "en": "Have you been self-righteous toward the faithful? Or have you laid burdens on them beyond their strength?"
+    },
+    "summary": {
+      "am": "በምእመናን ላይ ተመጻድቀሃል? ወይስ ከአቅማቸው በላይ ሸክም ጭነህባቸዋል?",
+      "en": "Have you been self-righteous toward the faithful? Or have you laid burdens on them beyond their strength?"
+    },
+    "refs": [
+      {
+        "en": "Exodus 20:13",
+        "am": "ዘጸ 20፡13"
+      }
+    ]
+  },
+  {
+    "id": "service-09",
+    "states": [
+      "servant"
+    ],
+    "category": "service",
+    "question": {
+      "am": "ተነሳሕያንን ወይም ወደ ቤተ ክርስቲያን ለመመለስ የሚጥሩትን ሰዎችን አልተቀበልካቸውም? አልገፋሃቸውም?",
+      "en": "Have you failed to welcome penitents, or those trying to return to the Church? Have you pushed them away?"
+    },
+    "summary": {
+      "am": "ተነሳሕያንን ወይም ወደ ቤተ ክርስቲያን ለመመለስ የሚጥሩትን ሰዎችን አልተቀበልካቸውም? አልገፋሃቸውም?",
+      "en": "Have you failed to welcome penitents, or those trying to return to the Church? Have you pushed them away?"
+    },
+    "refs": [
+      {
+        "en": "Exodus 20:13",
+        "am": "ዘጸ 20፡13"
+      }
+    ]
+  },
+  {
+    "id": "service-10",
+    "states": [
+      "servant"
+    ],
+    "category": "service",
+    "question": {
+      "am": "ለክህነት ሥልጣንና ሥርዓት (ለፓትርያርኩ፣ ለጳጳሱና ለካህኑ) ተገዝተሃል? ለክህነታቸው የሚገባውን ክብር፣ ሞገስና አክብሮት ሰጥተሃል?",
+      "en": "Have you submitted to the authority and order of the priesthood (the Patriarch, the bishop and the priest)? Have you given their priesthood the honour, grace and respect it deserves?"
+    },
+    "asksDuty": true,
+    "summary": {
+      "am": "ለክህነት ሥልጣንና ሥርዓት (ለፓትርያርኩ፣ ለጳጳሱና ለካህኑ) ተገዝተሃል? ለክህነታቸው የሚገባውን ክብር፣ ሞገስና አክብሮት ሰጥተሃል?",
+      "en": "Have you submitted to the authority and order of the priesthood (the Patriarch, the bishop and the priest)? Have you given their priesthood the honour, grace and respect it deserves?"
+    },
+    "refs": [
+      {
+        "en": "Exodus 20:16",
+        "am": "ዘጸ 20፡16"
+      },
+      {
+        "en": "Hebrews 13:17",
+        "am": "ዕብ 13፡17"
+      },
+      {
+        "en": "Romans 13:2",
+        "am": "ሮሜ 13፡2"
+      }
+    ]
+  },
+  {
+    "id": "service-11",
+    "states": [
+      "servant"
+    ],
+    "category": "service",
+    "question": {
+      "am": "ለአገልግሎት በአደራ የተሰጡህን ሰዎች በተናጠል በመቅረብ፣ መንፈሳዊ ጉብኝቶችን አድርገሃልን?",
+      "en": "Have you gone to the people entrusted to your service one by one, and made spiritual visits?"
+    },
+    "asksDuty": true,
+    "summary": {
+      "am": "ለአገልግሎት በአደራ የተሰጡህን ሰዎች በተናጠል በመቅረብ፣ መንፈሳዊ ጉብኝቶችን አድርገሃልን?",
+      "en": "Have you gone to the people entrusted to your service one by one, and made spiritual visits?"
+    },
+    "refs": [
+      {
+        "en": "Exodus 20:13",
+        "am": "ዘጸ 20፡13"
+      }
+    ]
+  },
+  {
+    "id": "service-12",
+    "states": [
+      "servant"
+    ],
+    "category": "service",
+    "question": {
+      "am": "ለቤተ ክርስቲያን አጠቃላይ አገልግሎቶች፣ ለራስህ አገልግሎትና በአገልግሎትህ ሥር ላሉት ምእመናን ጸልየሃል?",
+      "en": "Have you prayed for the Church's services as a whole, for your own service, and for the faithful in your care?"
+    },
+    "asksDuty": true,
+    "summary": {
+      "am": "ለቤተ ክርስቲያን አጠቃላይ አገልግሎቶች፣ ለራስህ አገልግሎትና በአገልግሎትህ ሥር ላሉት ምእመናን ጸልየሃል?",
+      "en": "Have you prayed for the Church's services as a whole, for your own service, and for the faithful in your care?"
+    },
+    "refs": [
+      {
+        "en": "Exodus 20:13",
+        "am": "ዘጸ 20፡13"
+      }
+    ]
+  },
+  {
+    "id": "service-13",
+    "states": [
+      "servant"
+    ],
+    "category": "service",
+    "question": {
+      "am": "በቤተክርስቲያን ውስጥ ብቻ ሳይሆን፣ በህይወትህ በሁሉም ዘርፎች ለምታገለግላቸው ሰዎች «ክርስቶስን የሚመስል» አርአያ በመሆን ጥሩ ምሳሌ ሆነሃልን?",
+      "en": "Have you been a good example, a \"Christ-like\" model, to the people you serve, not only in church but in every part of your life?"
+    },
+    "asksDuty": true,
+    "summary": {
+      "am": "በቤተክርስቲያን ውስጥ ብቻ ሳይሆን፣ በህይወትህ በሁሉም ዘርፎች ለምታገለግላቸው ሰዎች «ክርስቶስን የሚመስል» አርአያ በመሆን ጥሩ ምሳሌ ሆነሃልን?",
+      "en": "Have you been a good example, a \"Christ-like\" model, to the people you serve, not only in church but in every part of your life?"
+    },
+    "refs": [
+      {
+        "en": "Exodus 20:13",
+        "am": "ዘጸ 20፡13"
+      }
+    ]
+  },
+  {
+    "id": "service-14",
+    "states": [
+      "servant"
+    ],
+    "category": "service",
+    "question": {
+      "am": "ለአገልግሎት ስትጠራ፣ የነፍስ አባትህን መመሪያ ሳታገኝ አገልግሎቱን ተቀብለሃል? ወይስ የእርሱን መመሪያ እምቢ ብለሃል?",
+      "en": "When you were called to serve, did you accept the service without your Father of repentance's guidance? Or did you refuse his guidance?"
+    },
+    "summary": {
+      "am": "ለአገልግሎት ስትጠራ፣ የነፍስ አባትህን መመሪያ ሳታገኝ አገልግሎቱን ተቀብለሃል? ወይስ የእርሱን መመሪያ እምቢ ብለሃል?",
+      "en": "When you were called to serve, did you accept the service without your Father of repentance's guidance? Or did you refuse his guidance?"
+    },
+    "refs": [
+      {
+        "en": "Exodus 20:3",
+        "am": "ዘጸ 20፡3"
+      },
+      {
+        "en": "Romans 12:6–8",
+        "am": "ሮሜ 12፡6-8"
+      },
+      {
+        "en": "1 Peter 4:10",
+        "am": "1 ጴጥ 4፡10"
+      },
+      {
+        "en": "2 Timothy 1:6",
+        "am": "2 ጢሞ 1፡6"
+      },
+      {
+        "en": "1 Timothy 4:14",
+        "am": "1 ጢሞ 4፡14"
+      }
+    ]
+  },
+  {
+    "id": "service-15",
+    "states": [
+      "servant"
+    ],
+    "category": "service",
+    "question": {
+      "am": "አገልግሎትህን በተቻለህ መጠን በትጋትና በታማኝነት አዘጋጅተሃል? ለአገልግሎትህ በቂ ጊዜ፣ ትኩረትና ዝርዝር ጥንቃቄ ሰጥተሃል? እንዲሁም በአገልግሎትህ ወቅት ሰነፍ ከመሆን፣ ነገሮችን በችኮላ ከመፈጸምና ሥራን ወደፊት ከማስተላለፍ (ማጓተት) ተቆጥበሃልን?",
+      "en": "Have you prepared for your service as diligently and faithfully as you can? Have you given it enough time, attention and care for detail? And in your service, have you kept from being lazy, rushing things, and putting work off?"
+    },
+    "asksDuty": true,
+    "summary": {
+      "am": "አገልግሎትህን በተቻለህ መጠን በትጋትና በታማኝነት አዘጋጅተሃል? ለአገልግሎትህ በቂ ጊዜ፣ ትኩረትና ዝርዝር ጥንቃቄ ሰጥተሃል? እንዲሁም በአገልግሎትህ ወቅት ሰነፍ ከመሆን፣ ነገሮችን በችኮላ ከመፈጸምና ሥራን ወደፊት ከማስተላለፍ (ማጓተት) ተቆጥበሃልን?",
+      "en": "Have you prepared for your service as diligently and faithfully as you can? Have you given it enough time, attention and care for detail? And in your service, have you kept from being lazy, rushing things, and putting work off?"
+    },
+    "refs": [
+      {
+        "en": "Exodus 20:13",
+        "am": "ዘጸ 20፡13"
       }
     ]
   }

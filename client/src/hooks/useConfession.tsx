@@ -135,7 +135,11 @@ export function ConfessionProvider({ children }: { children: ReactNode }) {
 
   const lifeState = session?.state;
   const serves = session?.serves ?? false;
-  const questions = useMemo(() => (lifeState ? questionsFor({ state: lifeState, serves }) : []), [lifeState, serves]);
+  const contentVersion = session?.contentVersion;
+  const questions = useMemo(
+    () => (lifeState && contentVersion ? questionsFor({ state: lifeState, serves, contentVersion }) : []),
+    [lifeState, serves, contentVersion]
+  );
 
   const value = useMemo(
     () => ({ session, questions, loading, start, dispatch, remove }),

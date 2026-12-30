@@ -22,10 +22,17 @@ import { CONTENT_VERSION, QUESTIONS } from "@/data/confession/questions";
 import type { Bilingual, CategoryId, ConfessionQuestion, LifeState } from "@/data/confession/types";
 
 /**
- * Every part, in the order asked: married people's own part, then church
- * servants' own part, then the three everyone has.
+ * Every part, in the order asked: the three everyone has, then married
+ * people's own part, then church servants' own part.
  */
-export const CATEGORIES: CategoryId[] = ["marriage", "service", "god", "neighbour", "self"];
+export const CATEGORIES: CategoryId[] = ["god", "neighbour", "self", "marriage", "service"];
+/**
+ * Up to 2.0.1 the married and servants' parts came first. A list keeps the
+ * order it was started in: its place (currentIndex) counts questions in that
+ * order, so changing it halfway would skip some and ask others twice.
+ */
+const EARLIER_CATEGORIES: CategoryId[] = ["marriage", "service", "god", "neighbour", "self"];
+const EARLIER_ORDER_VERSIONS: readonly string[] = ["e51b1c7f52ac", "ce666e5ff716"]; // 2.0.0, 2.0.1
 /** The states of life to choose from. Serving in the church is a switch on top ("servant" questions). */
 export const LIFE_STATES: LifeState[] = ["single", "married"];
 export const KEEP_DAYS = 7;
@@ -60,12 +67,19 @@ export type SessionEvent =
   | { type: "note"; questionId: string; text: string }
   | { type: "save" };
 
-/** Whose questions: the state of life, and whether they serve in the church. */
-export type Examinee = Pick<ConfessionSession, "state" | "serves">;
+/**
+ * Whose questions: the state of life, whether they serve in the church, and
+ * the version the list was started with (it decides the order of the parts).
+ */
+export type Examinee = Pick<ConfessionSession, "state" | "serves" | "contentVersion">;
+
+const orderFor = (who: Examinee): CategoryId[] =>
+  EARLIER_ORDER_VERSIONS.includes(who.contentVersion) ? EARLIER_CATEGORIES : CATEGORIES;
 
 /** The questions for a person, in the order they're asked. */
 export function questionsFor(who: Examinee): ConfessionQuestion[] {
-  return QUESTIONS.filter((q) => q.states.includes(who.state) || (who.serves && q.states.includes("servant")));
+  const own = QUESTIONS.filter((q) => q.states.includes(who.state) || (who.serves && q.states.includes("servant")));
+  return orderFor(who).flatMap((category) => own.filter((q) => q.category === category));
 }
 
 /**
@@ -74,7 +88,7 @@ export function questionsFor(who: Examinee): ConfessionQuestion[] {
  */
 export function partsFor(who: Examinee): CategoryId[] {
   const own = questionsFor(who);
-  return CATEGORIES.filter((category) => own.some((q) => q.category === category));
+  return orderFor(who).filter((category) => own.some((q) => q.category === category));
 }
 
 /** A state of life (or serving in the church) with no questions yet is shown as "coming soon". */
@@ -115,12 +129,14 @@ export function upgradeSession(stored: ConfessionSession): ConfessionSession {
 
 /**
  * Older question sets whose questions are the same as today's: only words were
- * corrected; every id, its order and its meaning stayed. A session made with
- * one of them carries on. Keyed by the version they match, so the next import
- * switches this off by itself.
+ * corrected or the parts moved (see EARLIER_CATEGORIES); every id kept its
+ * meaning and its place within its part. A session made with one of them
+ * carries on. Keyed by the version they match, so the next import switches
+ * this off by itself.
  */
 const SAME_QUESTIONS: Record<string, readonly string[]> = {
-  ce666e5ff716: ["e51b1c7f52ac"], // 2.0.1: "Father of repentance" renamed in Amharic
+  // 2.0.2: the married and servants' parts moved last. 2.0.1: "Father of repentance" renamed in Amharic
+  baf9fa8a7500: ["ce666e5ff716", "e51b1c7f52ac"],
 };
 
 /** Expired, or answered against questions that have since changed. */

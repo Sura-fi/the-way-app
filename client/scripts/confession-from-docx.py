@@ -20,7 +20,7 @@ The document's shape (checked below, so a changed document can't import silently
     Psalms and the closing line.
 
 The list is for Single and Married alike. Two parts came separately, each in a
-CSV of its own, and are asked first:
+CSV of its own, and are asked last:
   * married people's part, content/confession/married.csv (the client sent it as
     a screenshot, source/married.jpg);
   * church servants' part, content/confession/servants.csv (taken on 2026-12-26
@@ -456,7 +456,7 @@ def main():
     married = read_extra(MARRIED, "marriage")
     servants = read_extra(SERVANTS, "service")
     extra = {"marriage": len(married), "service": len(servants)}
-    items = married + servants + items  # the parts that came separately are asked first
+    items = items + married + servants  # the parts that came separately are asked last
     for item in items:
         item["original"] = item["question"]  # the client's own text, before corrections
     items, prose, notices = apply_corrections(items, prose)
@@ -516,7 +516,7 @@ def main():
         + ("\n".join(report) if report else "None: every reference can be read.\n"),
         encoding="utf-8",
     )
-    counts = {c: sum(1 for i in items if i["category"] == c) for c in [*EXTRA_PARTS, *CATEGORIES]}
+    counts = {c: sum(1 for i in items if i["category"] == c) for c in [*CATEGORIES, *EXTRA_PARTS]}
     print(f"Read {sum(EXPECTED.values())} + {len(married)} married + {len(servants)} servants' items, "
           f"{len(items)} after corrections "
           f"({', '.join(f'{c} {n}' for c, n in counts.items())}); "

@@ -8,7 +8,7 @@
 export type LifeState = "single" | "married" | "servant";
 /**
  * The parts of the list. "marriage" (married people) and "service" (church
- * servants) are parts of their own, asked before the three everyone has.
+ * servants) are parts of their own, asked after the three everyone has.
  */
 export type CategoryId = "marriage" | "service" | "god" | "neighbour" | "self";
 
